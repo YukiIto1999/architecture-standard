@@ -1,68 +1,56 @@
-# typescript ecosystem
+# typescript
 
-typescript の言語としての採用と、実現規律、採用物を置く。
-言語の採用は、TypeScript 7.0 である。
-判断基準は、上流が現に開発する最新の系に追随し、言語の型検査と JSX を標準本文の実現規律に使えることである。
-compiler API を要する検査は、言語版と別に安定 API を提供する採用物で満たせることである。
-撤回条件は、上流が現に開発する最新の系に追随できず、上位規律が要求する機構の不足を実証した場合、または実現規律を満たせなくなることである。
-TypeScript 本体が安定 API を再び同梱したことを compiler API 採用の再評価トリガーとする。
-実現軸と書式は、[languages の README](../README.md) の言語 ecosystem に従う。
+TypeScript が担う役割（viewer、extension、web の entry と bundler、IDE と browser-extension の host）で、上位の保証と原則をどの機構と検査で満たすかと、採用物を置く。
 
-## 実現軸
+## 言語の採用
 
-| ファイル | 意味 |
+- 採用: TypeScript の上流が現に開発する最新の系を既定にする。型検査は compiler の実行用パッケージで行い、構文木と型を読む構造検査は安定した compiler API を提供する別のパッケージで行う。
+- 前提: TypeScript で書くと決めた実装単位。どの部分を TypeScript で書くかは [structure](../../structure/README.md) とプロジェクトが決める。
+- 判断基準: 型検査と JSX を手段に使え、構造検査に要る compiler API を言語の版と別に固定できること。
+- 撤回の契機: 上流の最新の系へ追随できなくなること。TypeScript 本体が安定した compiler API を再び同梱したときは、構造検査のパッケージの分離を見直す。
+- 現行の設定（2026-12-02 確認、typescript 7.0.2）: 型検査は TypeScript 7、構造検査は `@typescript/typescript6` の compiler API。両者の解決は [typescript-compiler-api](./typescript-compiler-api.md) にある。
+
+## 実現の軸
+
+| ファイル | 扱うこと |
 |---|---|
-| [formation](./formation.md) | 値・型・不変条件のモデリング(実現軸) |
-| [translation](./translation.md) | 外界境界での意味の出し入れ(実現軸) |
-| [connection](./connection.md) | 副作用と依存の渡し方(実現軸) |
-| [coordination](./coordination.md) | 非同期・並行・取り消しの実行(実現軸) |
-| [publication](./publication.md) | 外部公開面と host(実現軸) |
-| [inspection](./inspection.md) | 検証(実現軸) |
-| [conventions](./conventions.md) | 命名・整形・ドキュメントコメント・型名接尾辞(全域規律) |
+| [formation](./formation.md) | 値、型、不変条件 |
+| [translation](./translation.md) | 信頼境界での parse と、生成した契約の利用 |
+| [connection](./connection.md) | 効果、依存、想定内の失敗 |
+| [coordination](./coordination.md) | 取り消し、期限、並行、後始末 |
+| [viewer](./viewer.md) | viewer の状態、remote の読み口、見た目、telemetry |
+| [publication](./publication.md) | 公開面と host（Chromium、VSCode、Vite の entry） |
+| [inspection](./inspection.md) | 型検査、lint、構造検査、テストの実行系 |
+| [conventions](./conventions.md) | 命名、整形、ドキュメントコメント |
 
-## 採用
+## 採用物
 
-採用物ごとに一つのファイルを置き、用途・採用・判断基準・撤回条件を持つ。
-
-| ファイル | 用途 | 採用 |
+| ファイル | 用途 | 前提 |
 |---|---|---|
-| [axe-core-playwright](./axe-core-playwright.md) | 実 browser で描画した UI で、自動判定できる accessibility の違反を検出する道具である | TypeScript は @axe-core/playwright である |
-| [cucumber-js](./cucumber-js.md) | 業務語彙の executable spec を実行する道具である | TypeScript は cucumber-js である |
-| [chromium](./chromium.md) | extension とその UI を動かす browser-extension の host である | Chromium の Manifest V3 と拡張 API である |
-| [eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) | 関数の複雑さを linter の規則として測る道具である | TypeScript は eslint-plugin-sonarjs の cognitive-complexity 規則を、oxlint の JS plugin として読み込んだものである |
-| [fast-check](./fast-check.md) | 入出力の不変量を性質として多くの入力で検査する property-based testing である | TypeScript は fast-check である |
-| [knip](./knip.md) | エントリーポイントからの到達可能性で、未使用のファイル・エクスポート・依存を見つける道具である | TypeScript は knip である |
-| [kobalte](./kobalte.md) | 見た目を持たない振る舞いだけの UI component を提供する機構である | @kobalte/core の SolidJS 2.0 対応版である |
-| [mutator](./mutator.md) | テストの検出力を評価し改善する mutation 分析である | TypeScript は @mizchi/mutator である |
-| [opentelemetry-js](./opentelemetry-js.md) | 利用者の環境で動く viewer の trace と構造化 event を、境界の殻で収集する機構である | TypeScript は OpenTelemetry JS の WebTracerProvider と span event、OTLP/HTTP の trace exporter である |
-| [oxfmt](./oxfmt.md) | 表記を道具の既定で一意に揃える formatter である | TypeScript は oxfmt である |
-| [oxlint](./oxlint.md) | 型情報を要さない規則の違反をビルドで止める linter である | TypeScript は oxlint である |
-| [playwright](./playwright.md) | UI をブラウザ越しに操作し見た目と疎通を確かめる実行系である | TypeScript は Playwright である |
-| [solidjs](./solidjs.md) | GUI の surface を組む骨格である | SolidJS 2.0 系、@solidjs/web、@solidjs/vite-plugin である |
-| [tailwind](./tailwind.md) | styling を組む機構である | TypeScript は Tailwind CSS の Vite plugin である |
-| [testcontainers](./testcontainers.md) | 実依存のコンテナを起動し、本物に近い依存で検証する道具である | TypeScript は testcontainers の node 実装である |
-| [ts-results-es](./ts-results-es.md) | viewer・extension・host の軽い役割に見合う、副作用と想定内失敗を型で表す機構である | TypeScript は ts-results-es である |
-| [tsdoc](./tsdoc.md) | ドキュメントコメントの存在、構文、宣言と tag の機械判定できる対応、最初の一行と句読点を検査する道具である | TypeScript は @typescript/typescript6 と @microsoft/tsdoc を使う構造検査である |
-| [tsgolint](./tsgolint.md) | 型情報を要する規則の違反を、ビルドで止める linter である | TypeScript は `oxlint-tsgolint` である |
-| [typescript-compiler-api](./typescript-compiler-api.md) | 依存方向と境界の禁止、および構文で判定できる形を実行可能な検査として検証する道具である | TypeScript は @typescript/typescript6 の compiler API を使う AST 構造検査である |
-| [valibot](./valibot.md) | 受信側固有の業務値と公開契約外の入力を schema で検証し、その型を導出する機構である | TypeScript は valibot である |
-| [vite](./vite.md) | viewer を載せる host の entry と bundler である | Vite と @solidjs/vite-plugin である |
-| [vite-plus](./vite-plus.md) | TypeScript の build、lint、format、テストを、一つの入口と一つの設定で駆動する統合 toolchain である | TypeScript は `vite-plus` である |
-| [vitest](./vitest.md) | 単体・性質・結合のテストの実行系と、テストが実行していない箇所を見つけるカバレッジ計測である | TypeScript は Vitest と Vitest の coverage(v8 provider)である |
-| [vscode-jsonrpc](./vscode-jsonrpc.md) | extension が接続する core のプロセスとの間で、JSON-RPC の小さい契約だけを外へ出す機構である | TypeScript は vscode-jsonrpc である |
-| [vscode](./vscode.md) | extension の surface を動かす ide の host である | VSCode である |
+| [axe-core-playwright](./axe-core-playwright.md) | 実ブラウザの描画で、機械判定できる accessibility の違反を検出する | Playwright で利用者面を検査する |
+| [chromium](./chromium.md) | browser-extension の host | browser-extension を配る |
+| [cucumber-js](./cucumber-js.md) | 業務語彙の executable spec を実行する | 検証される公開面 を TypeScript の実装単位が所有する |
+| [eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) | 関数の cognitive complexity を lint で測る | oxlint で lint する |
+| [fast-check](./fast-check.md) | property-based testing | 性質で確かめる対象がある |
+| [knip](./knip.md) | 到達可能性で未使用のファイル、export、依存を見つける | entry を宣言できるパッケージ |
+| [kobalte](./kobalte.md) | 見た目を持たない headless の UI コンポーネント | SolidJS の viewer |
+| [mutator](./mutator.md) | mutation 分析 | mutation 分析を行う |
+| [opentelemetry-js](./opentelemetry-js.md) | viewer の trace と構造化 event の収集 | 採用済みの collector を持つ |
+| [oxfmt](./oxfmt.md) | formatter | TypeScript のコード |
+| [oxlint](./oxlint.md) | 型情報を要さない lint | TypeScript のコード |
+| [playwright](./playwright.md) | ブラウザを駆動するテストの実行系 | ブラウザで動く利用者面がある |
+| [solidjs](./solidjs.md) | GUI の surface を組む骨格 | GUI の viewer を持つ |
+| [tailwind](./tailwind.md) | styling | SolidJS の viewer |
+| [testcontainers](./testcontainers.md) | 実依存のコンテナを使う結合テスト | テストの実行環境でコンテナを動かせる |
+| [ts-results-es](./ts-results-es.md) | 想定内の失敗を表す Result と AsyncResult | TypeScript のコード |
+| [tsdoc](./tsdoc.md) | ドキュメントコメントの構文の parse | 構造検査でドキュメントコメントを見る |
+| [tsrs](./tsrs.md) | 型情報を要する lint の backend | TypeScript のコード |
+| [typescript-compiler-api](./typescript-compiler-api.md) | 構文木と型を読む構造検査 | 構造検査を持つ |
+| [valibot](./valibot.md) | 公開契約の外の入力と業務の値のスキーマ | TypeScript のコード |
+| [vite](./vite.md) | viewer の entry と bundler | viewer を持つ |
+| [vite-plus](./vite-plus.md) | ビルド、lint、format、テストの統合 toolchain | TypeScript のコード |
+| [vitest](./vitest.md) | 単体、性質、結合のテストの実行系とカバレッジ | TypeScript のコード |
+| [vscode-jsonrpc](./vscode-jsonrpc.md) | extension と core のプロセスの JSON-RPC 接続 | extension が別プロセスの core に接続する |
+| [vscode](./vscode.md) | IDE の host | IDE の extension を配る |
 
-## 言語機構で満たす用途
-
-外部の採用物を持たず、言語機構または既存の採用で満たす用途を示す。
-
-| 用途 | 満たし方 | 置き場 |
-|---|---|---|
-| server の middleware | server の役割を持たないため採用を持たない | — |
-| 非同期の runtime | 言語・実行環境に組み込みの非同期基盤を使い、外部の runtime を別に選ばない | [coordination](./coordination.md) |
-| 取り消しの伝達 | 組み込みの機構(AbortController)で表し、外部ライブラリを採らない | [coordination](./coordination.md) |
-| エラー型の定義 | 判別子つきの union という言語機構で表し、外部ライブラリを採らない | [formation](./formation.md) |
-| 直列化 | 公開契約は共有の生成器が生成する codec で満たし、公開契約外は境界が所有する schema と標準の JSON 機構を使う | [translation](./translation.md) |
-| 公開契約の型・操作の生成 | 取り込んだ contract-generator の TypeScript emitter を使い、純粋な型・構築・codec の公開入口と通信処理を分離する | [translation](./translation.md) |
-| schema migration | server 側の永続化の役割を持たないため採用を持たない | — |
-| API の禁止 | import を介さない参照を oxlint の no-restricted-properties・no-restricted-globals で満たし、専用の道具を置かない | [inspection](./inspection.md) |
+公開契約の型、構築、codec、通信処理は、[tools/build/typespec](../../tools/build/typespec.md) が採用する生成器の TypeScript の出力を使い、言語別のスキーマの生成器を重ねて採用しない。境界の契約は [translation](./translation.md) にある。

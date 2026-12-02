@@ -1,64 +1,52 @@
-# csharp ecosystem
+# csharp
 
-csharp の言語としての採用と、実現規律、採用物を置く。
-言語の採用は、.NET 10 と C# 14 である。
-判断基準は、言語ごとの実現規律と検証方法を標準本文で完結して定められることと、この ecosystem の採用物が target できる最新の release であることである。
-撤回条件は、判断基準を満たさなくなることであり、次の .NET の release の GA、基盤版の保守終了、実現規律の欠落を再評価のトリガーとする。
-実現軸と書式は、[languages の README](../README.md) の言語 ecosystem に従う。
+C# で実装する単位が使う、言語の版と ecosystem の採用を置く。上位の保証と原則をどの機構と検査で満たすかは実現の軸のファイルに、言語固有の規約は [conventions](./conventions.md) に置く。
 
-## 実現軸
+## 版
 
-| ファイル | 意味 |
+- 言語: .NET と C# の最新の GA 版を既定にする。ecosystem の採用物がその版を target できる限り、版を上げる。
+- 前提: C# で書くと決めた実装単位。どの部分を C# で書くかは [structure](../../structure/README.md) とプロジェクトが決める。
+- 撤回の契機: 次の .NET の GA、使っている版の保守の終了、採用物が新しい版を target しないこと。
+- 現行の設定（2026-12-02 確認、.NET 10.0.15）: .NET 10（LTS）と C# 14。.NET 11（C# 15）は 2026-11-10 に GA したが、[EffectSystem](./effectsystem.md) と [TypeModeling](./typemodeling.md) の v0.4.0 が net10.0 を target するので、それらが net11.0 を target するまで上げない。
+
+## 実現の軸
+
+| ファイル | 扱うこと |
 |---|---|
-| [formation](./formation.md) | 値・型・不変条件のモデリング(実現軸) |
-| [translation](./translation.md) | 外界境界での意味の出し入れ(実現軸) |
-| [connection](./connection.md) | 副作用と依存の渡し方(実現軸) |
-| [coordination](./coordination.md) | 非同期・並行・取り消しの実行(実現軸) |
-| [publication](./publication.md) | 外部公開面と host(実現軸) |
-| [inspection](./inspection.md) | 検証(実現軸) |
-| [conventions](./conventions.md) | 命名・整形・ドキュメントコメント・型名接尾辞(全域規律) |
+| [formation](./formation.md) | 値、型、不変条件のモデリング |
+| [translation](./translation.md) | 外界の表現とドメイン型の変換、生成した契約の利用 |
+| [connection](./connection.md) | 副作用、依存の渡し方、データアクセス |
+| [coordination](./coordination.md) | 非同期、並行、取り消し、資源の解放 |
+| [publication](./publication.md) | 可視性と、server・worker・埋め込みの host |
+| [inspection](./inspection.md) | 警告、analyzer、構造検査の設定 |
+| [conventions](./conventions.md) | 命名、ファイル、整形、ドキュメントコメント |
 
 ## 採用
 
-採用物ごとに一つのファイルを置き、用途・採用・判断基準・撤回条件を持つ。
-
-| ファイル | 用途 | 採用 |
+| ファイル | 用途 | 前提 |
 |---|---|---|
-| [archunit-net](./archunit-net.md) | 依存方向と境界の禁止、および構文で判定できる形を実行可能な検査として検証する道具である | C# は ArchUnitNET である |
-| [aspnet-core](./aspnet-core.md) | server・server の middleware・BFF の session 管理・OIDC クライアント | C# は ASP.NET Core の Minimal API である |
-| [banned-api-analyzers](./banned-api-analyzers.md) | 禁止した API の呼び出しを、ビルドで検出する検査である | C# は Microsoft.CodeAnalysis.BannedApiAnalyzers である |
-| [consoleappframework](./consoleappframework.md) | CLI の surface の骨格である | C# は ConsoleAppFramework である |
-| [coverlet-mtp](./coverlet-mtp.md) | テストが実行していない箇所を見つけるカバレッジ計測である | C# は coverlet.MTP である |
-| [cscheck](./cscheck.md) | 入出力の不変量を性質として多くの入力で検査する property-based testing である | C# は CsCheck である |
-| [csharpier](./csharpier.md) | 表記を道具の既定で一意に揃える formatter である | C# は CSharpier である |
-| [dapper-aot](./dapper-aot.md) | Dapper の SQL 結果から型への写像をビルド時に生成し、対応する呼出しの利用を補助検査する道具である | C# は DapperAOT である |
-| [dapper](./dapper.md) | 手書き SQL の実行結果を型へ薄く写す永続化アクセス層である | C# は Npgsql の上の Dapper である |
-| [duende-access-token-management](./duende-access-token-management.md) | BFF が保持する token の交換と更新を担う機構である | C# は Duende.AccessTokenManagement である |
-| [grate](./grate.md) | schema を変更する forward-only の SQL script を、履歴順に一度だけ、アプリの配備から独立して適用する道具である | C# は grate の up の one-time script である |
-| [mutation-dotnet](./mutation-dotnet.md) | テストの検出力を評価し改善する mutation 分析である | C# は mutation-dotnet である |
-| [npgsql](./npgsql.md) | PostgreSQL へ接続し、transaction の確定と制約違反の判別を担う data provider である | C# は Npgsql である |
-| [reqnroll](./reqnroll.md) | 業務語彙の executable spec を実行する道具である | C# は Reqnroll である |
-| [roslyn-documentation-comment-analyzer](./roslyn-documentation-comment-analyzer.md) | ドキュメントコメントの存在、構文、宣言と tag の機械判定できる対応、最初の一行と句読点を検査する道具である | C# は Roslyn の documentation-comment analyzer である |
-| [sonaranalyzer-csharp](./sonaranalyzer-csharp.md) | 規則の違反をビルドで止める linter である | C# は SonarAnalyzer.CSharp である |
-| [stackexchange-redis](./stackexchange-redis.md) | Valkey へ接続する client である | C# は StackExchange.Redis である |
-| [streamjsonrpc](./streamjsonrpc.md) | extension が接続する core のプロセスとの間で、JSON-RPC の小さい契約だけを外へ出す機構である | C# は StreamJsonRpc である |
-| [testcontainers](./testcontainers.md) | 実依存のコンテナを起動し、本物に近い依存で検証する道具である | C# は Testcontainers for .NET である |
-| [tunit](./tunit.md) | 単体・性質・結合のテストの実行系である | C# は TUnit である |
-| [wolverine](./wolverine.md) | 背景処理の durable な queue と、業務のデータが決める時刻の予約の骨格である | C# は Wolverine であり、PostgreSQL を backend にした queue に限って使う |
+| [effectsystem](./effectsystem.md) | 副作用の記述と実行（標準の所有者の自作） | 業務規則と副作用を持ち、寿命のある実装単位 |
+| [typemodeling](./typemodeling.md) | 閉じた階層、Result、値オブジェクト（標準の所有者の自作） | 閉じた直和や検証済みの値を型で表す |
+| [aspnet-core](./aspnet-core.md) | HTTP の server、middleware、BFF のセッション、OIDC クライアント | C# で HTTP の surface を持つ |
+| [duende-access-token-management](./duende-access-token-management.md) | BFF が保持する token の更新 | BFF が利用者の代理で API を呼ぶ |
+| [wolverine](./wolverine.md) | worker の durable な queue と時刻の予約 | C# の worker を持ち、正本が PostgreSQL にある |
+| [consoleappframework](./consoleappframework.md) | CLI の骨格 | C# で CLI の surface を持つ |
+| [streamjsonrpc](./streamjsonrpc.md) | extension と core のプロセスの JSON-RPC 接続 | C# の core のプロセスに extension が接続する |
+| [npgsql](./npgsql.md) | PostgreSQL の data provider | C# から PostgreSQL に書き込む |
+| [dapper](./dapper.md) | 手書き SQL の結果を型へ写す層 | SQL を隠さず、変更追跡を持ち込まない |
+| [dapper-aot](./dapper-aot.md) | Dapper の写像のビルド時生成 | Dapper を使う |
+| [grate](./grate.md) | forward-only のスキーマ変更の適用 | C# の実装単位が PostgreSQL のスキーマを所有する |
+| [stackexchange-redis](./stackexchange-redis.md) | Valkey のクライアント | セッション、cache、一時データを Valkey に置く |
+| [tunit](./tunit.md) | テストの実行系 | C# の実装単位がテストを持つ |
+| [cscheck](./cscheck.md) | property-based testing | 性質で表せる不変量か状態の遷移を持つ |
+| [reqnroll](./reqnroll.md) | 業務語彙の実行可能な仕様 | 業務語彙の仕様を C# の公開面に対して実行する |
+| [testcontainers](./testcontainers.md) | 実依存のコンテナを使うテスト | 実依存で確かめる結合テストを持つ |
+| [coverlet-mtp](./coverlet-mtp.md) | カバレッジの計測 | TUnit の実行基盤でテストを走らせる |
+| [mutation-dotnet](./mutation-dotnet.md) | mutation 分析（標準の所有者の自作） | C# の実装単位で mutation 分析を行う |
+| [archunit-net](./archunit-net.md) | 依存の向きと境界の構造検査 | 複数の層か単位を持つ |
+| [sonaranalyzer-csharp](./sonaranalyzer-csharp.md) | linter | C# の実装単位がある |
+| [banned-api-analyzers](./banned-api-analyzers.md) | 禁止した API の呼び出しの検出 | C# の実装単位がある |
+| [roslyn-documentation-comment-analyzer](./roslyn-documentation-comment-analyzer.md) | ドキュメントコメントの検査 | ドキュメントコメントを書く |
+| [csharpier](./csharpier.md) | formatter | C# の実装単位がある |
 
-## 言語機構で満たす用途
-
-外部の採用物を持たず、言語機構または既存の採用で満たす用途を示す。
-
-| 用途 | 満たし方 | 置き場 |
-|---|---|---|
-| 非同期の runtime | 言語・実行環境に組み込みの非同期基盤を使い、外部の runtime を別に選ばない | [coordination](./coordination.md) |
-| 取り消しの伝達 | 組み込みの機構(CancellationToken)で表し、外部ライブラリを採らない | [coordination](./coordination.md) |
-| 副作用と想定内失敗の表現 | libs の EffectSystem の Effect・公開 runtime と TypeModeling の Result を使い、第二の効果体系を置かない | [connection](./connection.md) |
-| エラー型の定義 | sealed record の階層を TypeModeling の Closed 属性で標識し、suppressor と明示的に有効にした TYPMOD021 で網羅性を守る | [formation](./formation.md) |
-| 直列化 | System.Text.Json の native reader・writer と生成 codec を使い、serializer との接続は source generation と生成 converter で満たす | [translation](./translation.md) |
-| 公開契約の型・操作の生成 | 取り込んだ contract-generator の C# emitter を使い、型・codec の assembly と通信処理を分離する | [translation](./translation.md) |
-| 未使用コードの検出 | コンパイラと lint の到達可能性に基づく検出で満たし、専用の道具を置かない | [inspection](./inspection.md) |
-| UI の accessibility 検査 | viewer を TypeScript に委ねるため採用を持たない | — |
-| desktop と mobile の shell | Rust の host に委ね、C# の core とは公開契約で接続する | [tauri](../rust/tauri.md) |
-| mobile への core の組込 | Native AOT の共有ライブラリとして C ABI を公開する | [publication](./publication.md) |
+採用物を持たず言語機構で満たす用途: 非同期の runtime と取り消し（Task と CancellationToken。[coordination](./coordination.md)）、直列化（System.Text.Json と生成 codec。[translation](./translation.md)）、未使用コードの検出（コンパイラと analyzer の診断。[inspection](./inspection.md)）。desktop と mobile の shell は C# で持たず、[tauri](../rust/tauri.md) の host から公開契約で接続する。

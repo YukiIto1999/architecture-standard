@@ -1,69 +1,66 @@
 # extension の構造
 
-extension は、拡張の surface である。
-host は、runtimes の [ide](../../runtimes/ide/layout.md) または [browser-extension](../../runtimes/browser-extension/layout.md) が担う。
-host の機能を remote API または埋め込み protocol の operation へ写像する。
-host に求める能力を port として定義する。
-host 非依存で、host の分岐を持たない。
-UI の体験は [concerns/experience](../../../concerns/experience/README.md)、可達性と識別性の規律は [concerns/accessibility](../../../concerns/accessibility/README.md) に従う。
-extension は [skeleton](../../skeleton.md) の依存と命名に従う。
+extension は、host（ブラウザ、IDE、Obsidian のようなアプリケーション）を拡張する extension と plugin の surface である。
+被ホストであり、host の機能を remote の API か埋め込みの protocol の操作へ写す。
+host は [runtimes](../../runtimes/) の [ide](../../runtimes/ide/layout.md) や [browser-extension](../../runtimes/browser-extension/layout.md) が担う。UI を持つ機能は [viewer](../viewer/layout.md) を再利用する。
 
-## フォルダ構成
+## extension の単位は features、shared、composition に分ける
 
 ```
 extension/
 ├─ features/
-│  └─ <feature>     remote API または埋め込み protocol を呼ぶ拡張の機能。
-├─ shared/          host 非依存の primitive と host port。
-└─ composition      host port の注入・features の組み立て。
+│  └─ <feature>     remote の API か埋め込みの protocol を呼ぶ拡張の機能。
+├─ shared/          host に依らない primitive と、host の能力を表す port。
+└─ composition      host が呼ぶ組み立ての入口。port の注入と features の組み立て。
 ```
 
-`features` は、1 feature を1ファイルに置く。
-`shared` は host 非依存の primitive と、host の能力を表す port を置く。
-`composition` は、host が呼び出す組み立ての所有単位である。
-host の実行 context ごとに必要な features を組み立て、単一の常駐 instance を前提にしない。
+| 単位 | 持つもの | 依存してよいもの |
+|---|---|---|
+| features | 拡張の機能。注入されたクライアントか protocol の操作を呼ぶ | shared、generated の型・構築・codec、viewer の公開 API |
+| shared | host に依らない primitive と port | libs |
+| composition | host の実行文脈ごとの組み立て | features、shared |
 
-## 依存方向
+features と shared は composition を参照しない。extension と viewer は、それぞれの shared を統合しない。
+実行文脈ごとの entry、host への登録、起動と停止は host が持ち、extension は host から呼ばれる公開の入口を提供する。composition は実行文脈ごとに要る features を組み立て、一つの常駐のインスタンスを前提にしない。
+実行文脈の間の通信は host の adapters に閉じ、extension は限られた操作と検証済みの入力だけを受け取る。
 
-依存の向きは [concerns/dependency](../../../concerns/dependency/README.md) に従う。
-composition が features を組み立て、host port を注入する。
-core への接続は、host が注入した client または protocol の port を使う。
-features は shared を参照できる。
-features と shared は、composition を参照しない。
-extension の外との依存は [skeleton](../../skeleton.md) に従う。
-host 非依存の技術的な処理は、[libs](../../libs/layout.md) の公開 API を直接利用し、core や host を仲介にしない。
-依存方向の規律は [concerns/dependency](../../../concerns/dependency/README.md) に従う。
+- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[composition-root](../../../principles/separation/composition-root.md)
+- 判定:
+  - features が、host の登録か実行文脈の起動を自分で行っている。
+  - 実行文脈の間のメッセージを、features が検証せずに受けている。
 
-## host 非依存
+## 資格情報は host が取得して使い、extension と viewer の状態と port の型に入れない
 
-extension は、host に求める能力を port として定義する。
-host が、port の実装を注入する。
-一つの extension surface は、複数の host から port の実装を注入される。
-extension は、host の分岐を持たない。
-port は目的と operation を表し、host の API 型、実行 context、message の wire 型を公開契約に含めない。
-具体 host ごとの実装は [runtimes](../../runtimes/) に置く。
-UI を持つ機能は、独立した surface である [viewer](../viewer/) を再利用し、その公開 API を参照する。
-extension と viewer は、それぞれの shared を統合しない。
-実行 context ごとの entry、host への登録、起動と停止は host が所有し、extension は host から呼ばれる公開入口を提供する。
-実行 context 間の通信は host の adapters に閉じ、extension は限定した operation と検証済みの入力だけを受け取る。
-資格情報の取得と認証付き通信は host が所有し、extension と viewer の状態や port のデータ型に資格情報を含めない。
+- 実現する: [sealed-secret-type](../../../concerns/secrets/sealed-secret-type.md)
+- 前提: 認証付きの通信を使う extension。
+- 判定: extension の状態か port の型に、token などの資格情報が現れる。
 
-## core への接続
+## port は目的と操作を表し、host の型を port と公開契約に入れない
 
-extension は、core を直接埋め込まない。
-remote の関心は、host が port として注入する client で server の API を呼ぶ。
-extension 自身は、remote と local のどちらも [contracts/generated](../../contracts/generated.md) の型・構築・codec を利用し、通信の実装は host の port から受け取る。
-local の関心は、core を埋め込んだ埋め込み surface へ、host が port として注入する protocol の client・stub で接続する。
-protocol の意味と wire の binding は [contracts/protocol](../../contracts/protocol.md) が定め、extension がそのスキーマや通信実装を実行時に直接 import しない。
-local の接続は、host が要求する場合に限って使う。
-server の API を、この接続で置き換えない。
-extension は、注入された client または protocol の operation を呼び、業務判断を持たない。
-接続の依存は [skeleton](../../skeleton.md) に従う。
-接続の機構は [languages](../../../languages/) が定める。
+extension は host の分岐を持たず、host の API の型、実行文脈、メッセージの wire の型を port と公開契約に含めない。host ごとの実装は runtimes に置く。
 
-## 配布
+- 実現する: [purpose-driven-ports](../../../principles/separation/purpose-driven-ports.md)
+- 判定: port の型か操作に、特定の host の API の型が現れる。
 
-extension の公開と配布は、[deploy](../../deploy/layout.md) の「公開と配布の選択」に従う。
-公開または配布を選び、その channel が marketplace の場合に、marketplace へ成果物を提出する。
-手元だけで利用する extension は、host が認めるローカルの読み込みを使い、marketplace への登録と提出を必須にしない。
-公開用とローカル用で実装を分けず、配布経路に応じて必要な metadata と接続設定を組み立てる。
+## core へは host が注入する接続で届き、extension は core を埋め込まない
+
+remote の関心は、host が注入するクライアントで server の API を呼ぶ。
+local の関心は、core を埋め込んだ [embedded](../embedded/layout.md) の surface へ host が注入する protocol のクライアントでつなぎ、host が求める場合に限って使う。server の API をこの接続で置き換えない。
+extension 自身は [contracts/generated](../../contracts/generated.md) の型・構築・codec を使い、protocol の定義や通信の実装を実行時に直接 import しない。
+
+- 実現する: [purpose-driven-ports](../../../principles/separation/purpose-driven-ports.md)
+- 判定:
+  - extension が core を直接 import している。
+  - extension が通信の実装か protocol の定義を直接 import している。
+
+## 所有者だけが使う extension は、host が認めるローカルの読み込みで導入し、そのために権限を広げない
+
+host が開発者に認める読み込み（展開したフォルダの読み込み、パッケージの手動の導入、plugin のフォルダへの配置）で導入し、marketplace への登録、審査、配布の署名を用意しない。
+ローカルの読み込みのために、manifest の権限、host が求める検証、接続先の認証を、公開するときより緩めない。
+配布へ移るときは、同じ実装に経路ごとの入力を足す（[deploy](../../deploy/layout.md) の「手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる」）。主体の外へ配る extension の署名と更新は deploy の手段が持つ。
+
+- 実現する: [proportional-mechanisms](../../../principles/construction/proportional-mechanisms.md)、[least-privilege](../../../concerns/security/least-privilege.md)
+- 前提: `利用者: 所有者だけ`、`成果物の流通: 主体の中で完結する`。
+- 判定:
+  - 所有者だけが使う extension に、marketplace の登録、審査への対応、配布の署名の運用がある。
+  - ローカルの読み込みのために、権限、host の検証、接続先の認証を、公開する版より緩めている。

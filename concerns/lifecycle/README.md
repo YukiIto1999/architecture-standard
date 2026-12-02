@@ -1,17 +1,12 @@
 # lifecycle
 
-## 概要
-lifecycle は、プロセスの起動・健全性の宣言・終了を全系で統べる規律である。
-principles の [separation](../../principles/separation/README.md) と [data](../../principles/data/README.md) が定める境界と、確定した状態と業務事実の永続化を、全系のプロセスの寿命の扱いとして具象化する。
+lifecycle は、プロセスを起動、入れ替え、停止しても、突然死しても、仕事とデータが失われず、外からプロセスの状態を判断できることを扱う。停止の時の取り消しと合流の意味は [concurrency](../concurrency/README.md)、再実行の冪等は [resilience](../resilience/README.md)、停止を越える進行と再試行の状態は [workflow](../workflow/README.md)、スキーマの切り替えは [migration](../migration/README.md) が持つ。
 
-## 規律
+## 規範
 
-- [速く起動し、検証に失敗したら止める](./fast-validated-startup.md) — 機械(起動拒否test+時間計測)
-- [生存と準備を分けて公開する](./liveness-vs-readiness.md) — 機械(生存と準備の面のtest)
-- [合図を受けたら受付をやめ、期限内で終える](./graceful-shutdown.md) — 機械(受付停止・drain test)
-- [突然死に耐える](./crash-tolerance.md) — 機械+レビュー(突然死後の回復test+再生する履歴の種別と保持期間の決定の記録のレビュー)
-
-## 参照
-起動時の検証は [configuration](../configuration/README.md)、取り消しの協調は [concurrency](../concurrency/README.md) に従う。
-確定点は [transaction](../transaction/README.md)、冪等性と再実行・過負荷の抑制は [resilience](../resilience/README.md)、再配送は [messaging](../messaging/README.md) に従う。
-面の構造は [structure](../../structure/)、言語別の機構は [languages](../../languages/) が定める。
+| 規範 | 強さ |
+|---|---|
+| [起動時に設定と前提の全体を検証し、失敗したら処理を受ける前に止める](./fast-validated-startup.md) | 既定 |
+| [生存は自身の状態だけで判定し、外部依存は準備で示す](./liveness-vs-readiness.md) | 既定 |
+| [停止の合図で受付をやめ、仕事をコミット済みか再実行できる状態にして終える](./graceful-shutdown.md) | 必須 |
+| [合図のない停止の後も、コミット済みの状態と冪等な再実行で回復できる](./crash-tolerance.md) | 必須 |

@@ -1,28 +1,53 @@
 # persistence
 
-## 概要
-persistence は、永続データの設計を全系で統べる規律である。
-principles の [data](../../principles/data/README.md) が定める業務事実と現在情報の分離、今の状態の導出、導出値の再構築、整合性の所在を、関係と制約による永続データの設計として具象化する。
-persistence は静止した関係と制約を扱い、書き込みパスの動的な確定は [transaction](../transaction/README.md) が扱う。
-永続化と一時データの実現に用いる store は単一とし、採用は [tools/platforms](../../tools/platforms/README.md) が定める。
-cache の規律の正本は [caching](../caching/README.md) に置く。
-store の採用では、persistence は datastore と一時データの store の単一採用だけを扱う。
+persistence は、永続データを関係と制約でどう表すかを扱い、保持の契約がある事実を失わないこと、消すべき値を残さないこと、関係の意図をデータ層が拒めることを保証する。
+principles の [data](../../principles/data/README.md) の原則を、関係データベースの形として詳細化する。
+一つのコミットに何を含め、書き込みの経路をどう閉じるかは [transaction](../transaction/README.md)、稼働中の構造の切替は [migration](../migration/README.md)、短命な控えは [caching](../caching/README.md)、個人情報の保持と消去の契約は [privacy](../privacy/README.md)、tenant の分離は [tenant-isolation](../authorization/tenant-isolation.md) が扱う。
+データストアの採用とその製品での実現は [tools/platforms/postgresql](../../tools/platforms/postgresql.md) と [tools/platforms/valkey](../../tools/platforms/valkey.md) が持つ。
+
+規範は、次の語でデータを分けて使う。
+
+| 語 | 意味 |
+|---|---|
+| リソース | 時刻を持たない同一性。キーの行があることで存在を表す |
+| 業務事実 | 保持の契約がある活動。業務が起きた時刻を一つ持つ |
+| 事実の行 | 業務事実の行と、削除を事実として残すリソースのキーの行 |
+| 可変属性、現在関係 | 事実の行から導けない今の値と今の結び付き。現在値が正本 |
+| 定義 | 業務の操作では増減せず、規則の改定とともにコードと一緒に変わる一覧 |
+| 期間 | 始まりの行と、それを指す終わりの業務事実の対で表す状態の一回 |
+| 控え | 正本から導いた値を保存したもの。捨てても正本から作り直せる。更新の仕方で次の三つに分かれる |
+| 同じコミットの控え | 正本と同じコミットで更新し、反映した事実の版を持つ控え。書き込みの判断に使ってよい控えはこれだけである |
+| 派生読みモデル | コミットの後に別の経路で更新する、読み取り用の控え |
+| cache | 許す古さの範囲で再利用する、短命な控え（[caching](../caching/README.md)） |
+
+`保持の義務: なし` の系（単純な CRUD、個人の道具）では、すべてを現在値で持ち、事実の追記、期間、時刻の軸の規範は前提が成り立たない。
 
 ## 規律
 
-- [事実・状態・時間を別の関係に落とす](./fact-state-time-relations.md) — レビュー(schema設計の分類と遷移表の照合+状態の列と関係の不在と控えの関係の形と記録の時刻の列のレビュー)
-- [期間の判定を一か所のビューに定義する](./period-state-views.md) — 機械+レビュー(実datastoreで期間の閉じ方と開いた回が複数ある組の判定を検査+判定の書き写しと認可の置き場のレビュー)
-- [業務事実を保持期間の間は追記で残す](./append-only-facts.md) — 機械+レビュー(関係名の denylist 検査+保持期間内の更新削除と消せる行のビュー外の削除の拒否を実datastoreで検査+datastore が付ける時刻の列への書き込み権限の不在の検査+schema 設計のレビュー)
-- [保存済みの事実を意味と値を保って移行する](./fact-preserving-migrations.md) — 機械+レビュー(移行前後の意味と値の照合、保存行の不変・変換結果の実行検査+方式選択と保持範囲と撤去条件の照合)
-- [正規化して一つの事実を一箇所に置く](./normalization.md) — レビュー(属性の単位と正本のschema設計はreview)
-- [関係の意図を制約で表す](./relational-constraints.md) — 機械+レビュー(実datastore制約テストと外部キーの循環の検査+参照先と削除規則のレビュー)
-- [読み取りと確定の単位で問い合わせ数を制限する](./bounded-query-count.md) — 機械+レビュー(読み取り・確定ごとの問い合わせ数と全体の上限の検査+単位の分割と確定範囲のレビュー)
-- [物理の最適化は計測した根拠で行う](./measured-physical-optimization.md) — 機械+レビュー(計測+再構築の検証+派生読みモデルの更新方式と書き込みの可否の判定からの隔離のレビュー)
-- [派生の再構築を決定的にする](./deterministic-rebuild.md) — 機械(再構築決定性テストと、控えの再構築結果と保存した値の照合および並行する追記との版の連続のテスト)
-- [datastore と一時データの store を単一に採用する](./single-store-adoption.md) — 機械+レビュー(store単一性の構造検査)
+保持する事実:
 
-## 参照
-データの原則は [data](../../principles/data/README.md)、論理設計と物理設計の分離は [modeling](../../principles/modeling/README.md)、書き込みパスの一貫性は [transaction](../transaction/README.md) に従う。
-スキーマの切替と別 datastore への移行は [migration](../migration/README.md) に従う。
-可変な正本の取得 cache の鮮度・無効化・不在・障害時の意味は [caching](../caching/cache-aside.md) の「可変な正本の取得 cache の古さを期限と無効化で閉じる」に従う。
-永続化の置き場は [structure/core/infrastructure](../../structure/core/infrastructure.md)、言語別の実現は [languages](../../languages/) が定める。
+- [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./append-only-facts.md) — 必須
+- [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./fact-state-time-relations.md) — 既定
+- [期間の閉じ方は一箇所に定義し、すべての読み書きがその定義から今の状態を導く](./period-state-views.md) — 既定
+- [活動の時刻、記録の時刻、適用の始まりを別の値にし、業務事実には活動の時刻を一つだけ持たせる](./time-axes.md) — 既定
+- [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./retention-deletion.md) — 必須
+- [作り直せない正本は、別の故障の範囲に置いたバックアップから実際に復元できることを確かめる](./restorable-backups.md) — 必須
+- [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./erasable-values-apart.md) — 既定
+- [保存形式を変える移行は、事実の意味と値を照合で確かめて保ち、記録の無い値は不明として表す](./fact-preserving-migrations.md) — 必須
+
+関係と制約:
+
+- [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./resource-identity.md) — 既定
+- [可変属性は変更、保持、消去の単位ごとに関係へ分け、業務事実の行には正本を指す識別子だけを持たせる](./normalization.md) — 既定
+- [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./relational-constraints.md) — 既定
+- [定義は移行だけが変え、業務の書き込みには参照させるだけにする](./definitions-by-migration.md) — 既定
+- [tenant の行を持つ関係は、tenant を含む一意制約と複合外部キーで、他の tenant の行との衝突と参照を拒む](./tenant-scoped-rows.md) — 既定
+- [書き込みの振る舞いはアプリケーションに置き、データストアには宣言だけを置く](./no-datastore-procedures.md) — 既定
+
+導出と読み取り:
+
+- [書き込みの判断が読む控えは、事実と同じコミットで更新し、反映した事実の版を確かめてから使う](./versioned-state-copy.md) — 必須
+- [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./deterministic-rebuild.md) — 必須
+- [一つの読み取りとコミットの問い合わせ数を件数によらない上限に収め、関連する値はまとめて読む](./bounded-query-count.md) — 既定
+- [外部キーと判定の索引は設計の時点で置き、論理設計を崩す物理の最適化は計測した箇所にだけ入れる](./measured-physical-optimization.md) — 既定
+- [頁を辿って全体を処理される読み取りは、一意の鍵で終わる並びと並びの値を指す続きで、要素を重複も欠落もさせない](./stable-pagination.md) — 必須

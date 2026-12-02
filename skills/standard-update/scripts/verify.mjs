@@ -1,0 +1,593 @@
+#!/usr/bin/env node
+// 標準本文の機械検査。入口は verify.sh、回帰テストは verify.test.mjs。
+// 検査するのは、読み手に見える壊れ方と、実際に起きた不整合（強さの逆転、関係の向き、前提の欠落、一覧のずれ、古い知識、移動先の喪失）だけ。
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const CHECKS = ["links", "norms", "means", "relations", "ledgers", "adoptions", "processes", "moves", "skills"];
+
+const REQUIRED_ENTRIES = ["README.md", "principles", "concerns", "structure", "tools", "languages", "process"];
+const BODY_ROOT_FILES = ["README.md", "CONTRIBUTING.md"];
+const BODY_DIRS = ["principles", "concerns", "structure", "tools", "languages", "process", "skills", "docs"];
+const NORM_AREAS = ["principles", "concerns"];
+const MEANS_AREAS = ["structure", "tools", "languages"];
+const ADOPTION_HEADINGS = ["用途", "採用", "判断基準", "撤回の契機"];
+const PROCESS_HEADINGS = ["順序", "止める条件", "戻り先", "範囲外"];
+const FIELDS = ["強さ", "前提", "守るもの", "引き換え", "実現する", "詳細化する", "対立する", "判定", "適用"];
+const RELATION_FIELDS = ["実現する", "詳細化する", "対立する"];
+const PURPOSES = ["正しさ", "安全とセキュリティ", "法令と個人情報", "契約"];
+const PURPOSE_VALUE = new RegExp(`^(${PURPOSES.join("|")})(、(${PURPOSES.join("|")}))*。\\S`);
+const MOVE_STATES = new Set(["移動", "統合", "分割", "削除"]);
+const MOVES_HEADER = "旧パス\t新パス\t状態\t理由";
+const CURRENT_SETTINGS = /現行の設定/;
+const CURRENT_SETTINGS_DATED = /現行の設定（\d{4}-\d{2}-\d{2} 確認、[^）]+）/;
+const DESCRIPTION_MAX = 100;
+
+/**
+ * Markdown を code fence の外の行と見出しに分ける。
+ * fence は行頭 0〜3 個の空白に続く 3 文字以上の ` か ~ で、閉じは同じ文字で同じ長さ以上、後ろは空白だけ。
+ * 閉じのない fence は文書末尾まで続く。
+ */
+export function parseMarkdown(text) {
+  const lines = text.split(/\r?\n/);
+  const body = [];
+  const headings = [];
+  let open = "";
+  lines.forEach((line, index) => {
+    const fence = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (fence) {
+      if (open === "") {
+        if (!(fence[1][0] === "`" && line.slice(fence[0].length).includes("`"))) open = fence[1];
+      } else if (fence[1][0] === open[0] && fence[1].length >= open.length && line.slice(fence[0].length).trim() === "") {
+        open = "";
+      }
+      body.push("");
+      return;
+    }
+    if (open !== "") {
+      body.push("");
+      return;
+    }
+    body.push(line);
+    const heading = line.match(/^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/);
+    if (heading) headings.push({ level: heading[1].length, text: (heading[2] ?? "").trim(), line: index + 1 });
+  });
+  return { body, headings };
+}
+
+const LINK = /!?\[(?:[^\]\\]|\\.)*\]\(\s*(<[^>\n]*>|[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g;
+const REFERENCE_DEFINITION = /^ {0,3}\[(?!\^)[^\]]+\]:\s*(<[^>]*>|\S+)/;
+
+/** code fence と inline code の外にある相対リンクの、anchor と query を除いた target と行番号を返す。 */
+export function relativeLinks(body, firstLine = 1) {
+  const links = [];
+  body.forEach((line, index) => {
+    const text = line.replace(/(`+)[\s\S]*?\1/g, "");
+    const targets = [...text.matchAll(LINK)].map((match) => match[1]);
+    const definition = text.match(REFERENCE_DEFINITION);
+    if (definition) targets.push(definition[1]);
+    for (let target of targets) {
+      if (target.startsWith("<")) target = target.slice(1, -1);
+      if (target === "" || target.startsWith("#") || target.startsWith("/") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(target)) continue;
+      target = target.replace(/[?#].*$/, "");
+      if (target === "") continue;
+      try {
+        target = decodeURI(target);
+      } catch {
+        // 不正な percent-encoding は書かれたまま照合する。
+      }
+      links.push({ target, line: firstLine + index });
+    }
+  });
+  return links;
+}
+
+function isDirectory(file) {
+  try {
+    return fs.statSync(file).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+function markdownFiles(root, dir) {
+  const result = [];
+  const walk = (relative) => {
+    for (const entry of fs.readdirSync(path.join(root, relative), { withFileTypes: true })) {
+      const child = path.posix.join(relative, entry.name);
+      if (entry.isDirectory()) walk(child);
+      else if (entry.isFile() && entry.name.endsWith(".md")) result.push(child);
+    }
+  };
+  if (isDirectory(path.join(root, dir))) walk(dir);
+  return result.sort();
+}
+
+function childDirectories(root, dir) {
+  if (!isDirectory(path.join(root, dir))) return [];
+  return fs
+    .readdirSync(path.join(root, dir), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => path.posix.join(dir, entry.name))
+    .sort();
+}
+
+/** `<dir>/*.md` のうち README.md 以外。 */
+function memberFiles(root, dir) {
+  if (!isDirectory(path.join(root, dir))) return [];
+  return fs
+    .readdirSync(path.join(root, dir), { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md")
+    .map((entry) => path.posix.join(dir, entry.name))
+    .sort();
+}
+
+/** 見出しの直下（次の見出しより前）の行。 */
+function sectionLines(doc, heading) {
+  const next = doc.headings.find((candidate) => candidate.line > heading.line);
+  const end = next ? next.line - 1 : doc.body.length;
+  return doc.body.slice(heading.line, end).map((text, offset) => ({ text, line: heading.line + 1 + offset }));
+}
+
+/**
+ * 節の欄を読む。欄は行頭の `- <名前>:` で始まり、続く字下げした行までを値に含む。
+ * 返り値は名前ごとの出現の配列（値の行、行番号、値の中の相対リンク）。
+ */
+export function sectionFields(doc, heading) {
+  const lines = sectionLines(doc, heading);
+  const fields = new Map();
+  let current = null;
+  for (const entry of lines) {
+    const match = entry.text.match(/^- ([^:：\s]+):(.*)$/);
+    if (match && FIELDS.includes(match[1])) {
+      current = { name: match[1], line: entry.line, value: match[2].trim(), lines: [entry.text] };
+      if (!fields.has(current.name)) fields.set(current.name, []);
+      fields.get(current.name).push(current);
+      continue;
+    }
+    if (current && /^\s+\S/.test(entry.text)) {
+      current.lines.push(entry.text);
+      continue;
+    }
+    current = null;
+  }
+  for (const occurrences of fields.values()) {
+    for (const field of occurrences) field.links = relativeLinks(field.lines, field.line);
+  }
+  return fields;
+}
+
+class Report {
+  constructor() {
+    this.results = new Map(CHECKS.map((check) => [check, []]));
+  }
+  fail(check, file, line, message) {
+    this.results.get(check).push(line ? `${file}:${line}: ${message}` : `${file}: ${message}`);
+  }
+  get failed() {
+    return [...this.results.values()].some((violations) => violations.length > 0);
+  }
+}
+
+function makeReader(root) {
+  const cache = new Map();
+  return (file) => {
+    if (!cache.has(file)) cache.set(file, parseMarkdown(fs.readFileSync(path.join(root, file), "utf8")));
+    return cache.get(file);
+  };
+}
+
+const resolveFrom = (file, target) => path.posix.normalize(path.posix.join(path.posix.dirname(file), target)).replace(/\/$/, "");
+
+/** principles と concerns の規範を集める。識別子は規範ファイルのパス。 */
+function collectNorms(root, read) {
+  const norms = new Map();
+  for (const area of NORM_AREAS) {
+    for (const dir of childDirectories(root, area)) {
+      for (const file of memberFiles(root, dir)) {
+        const doc = read(file);
+        const h2s = doc.headings.filter((heading) => heading.level === 2);
+        const heading = h2s[0] ?? null;
+        const fields = heading ? sectionFields(doc, heading) : new Map();
+        const strength = fields.get("強さ")?.[0]?.value ?? null;
+        norms.set(file, { file, h2s, heading, fields, strength });
+      }
+    }
+  }
+  return norms;
+}
+
+/** structure、tools、languages の手段の節（欄を一つでも持つ見出し）を集める。 */
+function collectMeans(root, read) {
+  const means = [];
+  for (const area of MEANS_AREAS) {
+    for (const file of markdownFiles(root, area)) {
+      if (path.posix.basename(file) === "README.md") continue;
+      const doc = read(file);
+      for (const heading of doc.headings) {
+        if (heading.level < 2) continue;
+        const fields = sectionFields(doc, heading);
+        if (fields.size > 0) means.push({ file, heading, fields });
+      }
+    }
+  }
+  return means;
+}
+
+/** process と CONTRIBUTING の、`- 強さ:` を持つ規律の節。 */
+function collectWorkRules(root, read) {
+  const files = [...markdownFiles(root, "process"), ...(fs.existsSync(path.join(root, "CONTRIBUTING.md")) ? ["CONTRIBUTING.md"] : [])];
+  const rules = [];
+  for (const file of files) {
+    const doc = read(file);
+    for (const heading of doc.headings) {
+      const fields = sectionFields(doc, heading);
+      if (fields.has("強さ")) rules.push({ file, heading, fields });
+    }
+  }
+  return rules;
+}
+
+function duplicateFields(fields, check, file, title, report) {
+  for (const [name, occurrences] of fields) {
+    if (occurrences.length > 1) report.fail(check, file, occurrences[1].line, `「${title}」に \`- ${name}:\` が複数ある`);
+  }
+}
+
+function checkLinks(root, read, report) {
+  const files = [...BODY_ROOT_FILES.filter((file) => fs.existsSync(path.join(root, file))), ...BODY_DIRS.flatMap((dir) => markdownFiles(root, dir))];
+  for (const file of files) {
+    for (const link of relativeLinks(read(file).body)) {
+      if (!fs.existsSync(path.join(root, path.posix.dirname(file), link.target))) report.fail("links", file, link.line, `リンク先がない: ${link.target}`);
+    }
+  }
+}
+
+function checkNorms(norms, report) {
+  const slugs = new Map();
+  for (const norm of norms.values()) {
+    const slug = path.posix.basename(norm.file, ".md");
+    if (slugs.has(slug)) report.fail("norms", norm.file, 0, `識別子 ${slug} が ${slugs.get(slug)} と重なる`);
+    else slugs.set(slug, norm.file);
+    if (norm.h2s.length !== 1) {
+      report.fail("norms", norm.file, norm.h2s[1]?.line ?? 0, `H2 はちょうど一つにする（${norm.h2s.length} 個ある）`);
+      if (!norm.heading) continue;
+    }
+    const { fields, heading } = norm;
+    const title = heading.text;
+    duplicateFields(fields, "norms", norm.file, title, report);
+    if (fields.has("適用")) report.fail("norms", norm.file, fields.get("適用")[0].line, "`- 適用:` は `- 前提:` に改めた");
+    for (const name of ["強さ", "前提", "判定"]) {
+      if (!fields.has(name)) report.fail("norms", norm.file, heading.line, `「${title}」に \`- ${name}:\` の欄がない`);
+    }
+    if (norm.strength !== null && !["必須", "既定"].includes(norm.strength)) {
+      report.fail("norms", norm.file, fields.get("強さ")[0].line, "強さは `必須` か `既定` のどちらか一語にする");
+    }
+    const purpose = fields.get("守るもの")?.[0];
+    if (norm.strength === "必須") {
+      if (!purpose) report.fail("norms", norm.file, heading.line, `必須の「${title}」に \`- 守るもの:\` がない（破れたときに目的のどれがどう壊れるかを書く）`);
+      else if (!PURPOSE_VALUE.test(purpose.value)) {
+        report.fail("norms", norm.file, purpose.line, `守るものは「${PURPOSES.join("」「")}」の一つ以上を「、」で並べ、「。」の後に壊れ方を書く`);
+      }
+      if (fields.has("対立する")) report.fail("norms", norm.file, fields.get("対立する")[0].line, "必須の規範は `- 対立する:` を持たない（必須は既定に勝つ）");
+      if (fields.has("実現する")) report.fail("norms", norm.file, fields.get("実現する")[0].line, "`- 実現する:` は既定のやり方を書く既定の規範だけが持つ");
+    }
+    if (norm.strength === "既定") {
+      if (purpose) report.fail("norms", norm.file, purpose.line, "既定の規範は `- 守るもの:` を持たない（守るものに効くなら必須にする）");
+      if (!fields.has("引き換え")) report.fail("norms", norm.file, heading.line, `既定の「${title}」に \`- 引き換え:\` がない`);
+    }
+  }
+}
+
+function checkMeans(means, report) {
+  for (const entry of means) {
+    const { file, heading, fields } = entry;
+    const title = heading.text;
+    duplicateFields(fields, "means", file, title, report);
+    for (const name of ["強さ", "守るもの", "詳細化する", "対立する"]) {
+      if (fields.has(name)) report.fail("means", file, fields.get(name)[0].line, `手段の節「${title}」は \`- ${name}:\` を持たない（強さと守るものは実現する規範が持つ）`);
+    }
+    if (fields.has("適用")) report.fail("means", file, fields.get("適用")[0].line, "`- 適用:` は `- 前提:` に改めた");
+    for (const name of ["実現する", "判定"]) {
+      if (!fields.has(name)) report.fail("means", file, heading.line, `手段の節「${title}」に \`- ${name}:\` がない`);
+    }
+  }
+}
+
+/** 関係の欄のリンクの先を規範に解決する。先が規範でなければ違反を報告し、規範のパスの配列を返す。 */
+function relationTargets(field, file, norms, report) {
+  if (field.links.length === 0) {
+    report.fail("relations", file, field.line, `\`- ${field.name}:\` に規範へのリンクがない`);
+    return [];
+  }
+  const targets = [];
+  for (const link of field.links) {
+    const resolved = resolveFrom(file, link.target);
+    if (!norms.has(resolved)) report.fail("relations", file, link.line, `\`- ${field.name}:\` の先 ${link.target} が principles か concerns の規範ではない`);
+    else targets.push(resolved);
+  }
+  return targets;
+}
+
+function checkRelations(norms, means, workRules, report) {
+  const refines = new Map();
+  const conflicts = new Map();
+  for (const norm of norms.values()) {
+    for (const name of RELATION_FIELDS) {
+      for (const field of norm.fields.get(name) ?? []) {
+        const targets = relationTargets(field, norm.file, norms, report);
+        if (targets.includes(norm.file)) report.fail("relations", norm.file, field.line, `\`- ${name}:\` が自分自身を指す`);
+        if (name === "詳細化する") refines.set(norm.file, targets);
+        if (name === "対立する") {
+          conflicts.set(norm.file, targets);
+          for (const target of targets) {
+            if (norms.get(target).strength === "必須") report.fail("relations", norm.file, field.line, `対立の先 ${target} が必須（必須との衝突は欄に書かない）`);
+          }
+        }
+      }
+    }
+  }
+  for (const [file, targets] of conflicts) {
+    for (const target of targets) {
+      if (!(conflicts.get(target) ?? []).includes(file)) report.fail("relations", file, norms.get(file).fields.get("対立する")[0].line, `対立が片側だけにある（${target} の \`- 対立する:\` にこの規範がない）`);
+    }
+  }
+  const state = new Map();
+  const visit = (file, trail) => {
+    if (state.get(file) === "done") return;
+    if (state.get(file) === "open") {
+      report.fail("relations", file, 0, `\`- 詳細化する:\` が循環する: ${[...trail.slice(trail.indexOf(file)), file].join(" → ")}`);
+      return;
+    }
+    state.set(file, "open");
+    for (const target of refines.get(file) ?? []) visit(target, [...trail, file]);
+    state.set(file, "done");
+  };
+  for (const file of refines.keys()) visit(file, []);
+  for (const entry of [...means, ...workRules]) {
+    for (const name of RELATION_FIELDS) {
+      for (const field of entry.fields.get(name) ?? []) relationTargets(field, entry.file, norms, report);
+    }
+  }
+}
+
+function linkedPaths(readme, read) {
+  return relativeLinks(read(readme).body).map((link) => ({ ...link, resolved: resolveFrom(readme, link.target) }));
+}
+
+function checkLedgers(root, read, norms, report) {
+  for (const area of NORM_AREAS) {
+    const areaReadme = `${area}/README.md`;
+    const areaLinks = fs.existsSync(path.join(root, areaReadme)) ? linkedPaths(areaReadme, read) : null;
+    if (!areaLinks) report.fail("ledgers", areaReadme, 0, "README.md がない");
+    for (const folder of childDirectories(root, area)) {
+      if (areaLinks && !areaLinks.some((link) => link.resolved === folder || link.resolved === `${folder}/README.md`)) {
+        report.fail("ledgers", areaReadme, 0, `フォルダ ${folder}/ へのリンクがない`);
+      }
+      const readme = `${folder}/README.md`;
+      if (!fs.existsSync(path.join(root, readme))) {
+        report.fail("ledgers", readme, 0, "README.md がない");
+        continue;
+      }
+      const doc = read(readme);
+      const links = linkedPaths(readme, read);
+      // 一覧の行（箇条か表の行）だけを台帳として読み、説明の文からのリンクは数えない。
+      const isEntry = (link) => /^\s*(?:[-*+] |\|)/.test(doc.body[link.line - 1]);
+      for (const member of memberFiles(root, folder)) {
+        const listed = links.filter((link) => link.resolved === member && isEntry(link));
+        if (listed.length === 0) {
+          report.fail("ledgers", readme, 0, `規範 ${path.posix.basename(member)} を一覧（箇条か表の行）に載せていない`);
+          continue;
+        }
+        const strength = norms.get(member)?.strength;
+        if (!["必須", "既定"].includes(strength)) continue;
+        const other = strength === "必須" ? "既定" : "必須";
+        for (const link of listed) {
+          const text = doc.body[link.line - 1];
+          if (!text.includes(strength) || text.includes(other)) report.fail("ledgers", readme, link.line, `${path.posix.basename(member)} の強さを ${strength} と書いていない`);
+        }
+      }
+      for (const link of links) {
+        if (path.posix.dirname(link.resolved) === folder && link.resolved.endsWith(".md") && !fs.existsSync(path.join(root, link.resolved))) {
+          report.fail("ledgers", readme, link.line, `存在しない規範をリンクしている: ${link.target}`);
+        }
+      }
+    }
+  }
+}
+
+function hasHeading(doc, level, text) {
+  return doc.headings.some((heading) => heading.level === level && heading.text === text);
+}
+
+function checkAdoptions(root, read, report) {
+  const files = ["tools", "languages"].flatMap((area) => childDirectories(root, area).flatMap((dir) => memberFiles(root, dir)));
+  for (const file of files) {
+    const doc = read(file);
+    if (!hasHeading(doc, 2, "用途")) {
+      if (file.startsWith("tools/")) report.fail("adoptions", file, 0, "tools のファイルは採用ファイルで、見出し `## 用途` を持つ");
+      continue;
+    }
+    const missing = ADOPTION_HEADINGS.filter((text) => !hasHeading(doc, 2, text));
+    if (missing.length > 0) report.fail("adoptions", file, 0, `見出し ${missing.map((text) => `\`## ${text}\``).join(" ")} がない`);
+    doc.body.forEach((text, index) => {
+      if (CURRENT_SETTINGS.test(text) && !CURRENT_SETTINGS_DATED.test(text)) {
+        report.fail("adoptions", file, index + 1, "「現行の設定」に確かめた日付と版を書く（例: 現行の設定（2026-12-02 確認、tokio 1.54.1）:）");
+      }
+    });
+  }
+}
+
+function checkProcesses(root, read, workRules, report) {
+  for (const file of memberFiles(root, "process")) {
+    const missing = PROCESS_HEADINGS.filter((text) => !hasHeading(read(file), 2, text));
+    if (missing.length > 0) report.fail("processes", file, 0, `見出し ${missing.map((text) => `\`## ${text}\``).join(" ")} がない`);
+  }
+  for (const { file, heading, fields } of workRules) {
+    const title = heading.text;
+    duplicateFields(fields, "processes", file, title, report);
+    const strength = fields.get("強さ")[0];
+    if (strength.value !== "既定") report.fail("processes", file, strength.line, `手順と改訂の規律「${title}」の強さは既定にする`);
+    for (const name of ["前提", "引き換え", "判定"]) {
+      if (!fields.has(name)) report.fail("processes", file, heading.line, `「${title}」に \`- ${name}:\` の欄がない`);
+    }
+    for (const name of ["守るもの", "適用"]) {
+      if (fields.has(name)) report.fail("processes", file, fields.get(name)[0].line, `手順と改訂の規律「${title}」は \`- ${name}:\` を持たない`);
+    }
+  }
+}
+
+function checkMoves(root, report) {
+  const dir = path.join(root, "docs");
+  if (!isDirectory(dir)) return;
+  for (const name of fs.readdirSync(dir).filter((entry) => /^moves-.*\.tsv$/.test(entry)).sort()) {
+    const file = `docs/${name}`;
+    const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
+    if (lines[0] !== MOVES_HEADER) report.fail("moves", file, 1, `見出しの行は「${MOVES_HEADER.replaceAll("\t", " ⇥ ")}」にする`);
+    lines.slice(1).forEach((line, index) => {
+      if (line === "") return;
+      const at = index + 2;
+      const [oldPath, newPaths = "", state = "", reason = ""] = line.split("\t");
+      // 分割では旧い識別子が一部を持ち続けてよい。それ以外の状態では旧い識別子は残らない。
+      if (state !== "分割" && fs.existsSync(path.join(root, oldPath))) report.fail("moves", file, at, `旧いパス ${oldPath} がまだある（一部を残して分けたなら状態を分割にする）`);
+      if (!MOVE_STATES.has(state)) report.fail("moves", file, at, `状態「${state}」は ${[...MOVE_STATES].join("・")} のどれかにする`);
+      if (reason.trim() === "") report.fail("moves", file, at, "理由がない");
+      const targets = newPaths.split(/[、;]\s*/).map((entry) => entry.trim()).filter(Boolean);
+      if (state === "削除") return;
+      if (targets.length === 0) report.fail("moves", file, at, "新しいパスがない（削除なら状態を削除にする）");
+      for (const target of targets) {
+        if (!fs.existsSync(path.join(root, target.replace(/#.*$/, "")))) report.fail("moves", file, at, `新しいパス ${target} がない`);
+      }
+    });
+  }
+}
+
+/** frontmatter の単純な `key: value` と、`>` `|` のブロック値を読む。 */
+export function parseFrontmatter(text) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) return null;
+  const fields = {};
+  const lines = match[1].split(/\r?\n/);
+  for (let index = 0; index < lines.length; index++) {
+    const entry = lines[index].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!entry) continue;
+    let value = entry[2].trim();
+    if (/^[>|][+-]?$/.test(value)) {
+      const block = [];
+      while (index + 1 < lines.length && (/^\s/.test(lines[index + 1]) || lines[index + 1] === "")) block.push(lines[++index].trim());
+      value = block.join(value.startsWith(">") ? " " : "\n").trim();
+    } else if (/^(["']).*\1$/.test(value)) {
+      value = value.slice(1, -1);
+    }
+    fields[entry[1]] = value;
+  }
+  return fields;
+}
+
+function checkSkills(root, report) {
+  for (const dir of childDirectories(root, "skills")) {
+    const name = path.posix.basename(dir);
+    const file = `${dir}/SKILL.md`;
+    if (!fs.existsSync(path.join(root, file))) {
+      report.fail("skills", file, 0, "SKILL.md がない");
+      continue;
+    }
+    const text = fs.readFileSync(path.join(root, file), "utf8");
+    const fields = parseFrontmatter(text);
+    if (!fields) {
+      report.fail("skills", file, 0, "YAML frontmatter がない");
+      continue;
+    }
+    if (fields.name !== name) report.fail("skills", file, 0, `frontmatter の name（${fields.name ?? "なし"}）がディレクトリ名 ${name} と一致しない`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || name.length > 64) report.fail("skills", file, 0, "name は 64 字以下の英小文字、数字、ハイフンにする");
+    const description = fields.description ?? "";
+    const length = [...description].length;
+    if (length === 0) report.fail("skills", file, 0, "frontmatter に description がない");
+    if (length > DESCRIPTION_MAX) report.fail("skills", file, 0, `description が ${length} 字ある（${DESCRIPTION_MAX} 字以内）`);
+    if (/[<>]/.test(description)) report.fail("skills", file, 0, "description に < や > を含めない");
+  }
+}
+
+/** 標準を検査し、Report を返す。`only` は検査の id の配列（省略時はすべて）。 */
+export function verifyStandard(root, { only = CHECKS } = {}) {
+  const report = new Report();
+  const read = makeReader(root);
+  const run = new Set(only);
+  const norms = collectNorms(root, read);
+  const means = collectMeans(root, read);
+  const workRules = collectWorkRules(root, read);
+  if (run.has("links")) checkLinks(root, read, report);
+  if (run.has("norms")) checkNorms(norms, report);
+  if (run.has("means")) checkMeans(means, report);
+  if (run.has("relations")) checkRelations(norms, means, workRules, report);
+  if (run.has("ledgers")) checkLedgers(root, read, norms, report);
+  if (run.has("adoptions")) checkAdoptions(root, read, report);
+  if (run.has("processes")) checkProcesses(root, read, workRules, report);
+  if (run.has("moves")) checkMoves(root, report);
+  if (run.has("skills")) checkSkills(root, report);
+  report.run = CHECKS.filter((check) => run.has(check));
+  return report;
+}
+
+const CHECK_TITLES = {
+  links: "相対リンクの先が存在する",
+  norms: "規範の欄（強さ、前提、判定。必須は守るもの、既定は引き換え）と識別子の一意性",
+  means: "手段の節は実現すると判定を持ち、強さと守るものを持たない",
+  relations: "実現する・詳細化する・対立するの先が規範で、詳細化は循環せず、対立は両側にある",
+  ledgers: "principles と concerns の一覧が規範とフォルダをすべてリンクし、強さが一致する",
+  adoptions: "採用ファイルの見出しと、現行の設定の確認日と版",
+  processes: "process の見出しと、手順と改訂の規律の欄",
+  moves: "移動表の旧いパスが無く、新しいパスがあり、状態と理由がある",
+  skills: "Skill の frontmatter（name とディレクトリ名、description の長さ）",
+};
+
+const USAGE = `usage: verify.sh [--standard-root ROOT] [--only ${CHECKS.join(",")}]`;
+
+function usageError(message) {
+  process.stderr.write(`FAIL: ${message}\n${USAGE}\n`);
+  process.exit(2);
+}
+
+function main(argv) {
+  let rootArg = null;
+  let only = CHECKS;
+  for (let index = 0; index < argv.length; index++) {
+    const arg = argv[index];
+    if (arg === "--standard-root") {
+      if (rootArg !== null || !argv[index + 1]) usageError("--standard-root には空でないパスを一度だけ指定する");
+      rootArg = argv[++index];
+    } else if (arg === "--only") {
+      only = (argv[++index] ?? "").split(",").filter(Boolean);
+      const unknown = only.filter((check) => !CHECKS.includes(check));
+      if (only.length === 0 || unknown.length > 0) usageError(`--only の検査名が不正: ${unknown.join(",") || "（空）"}`);
+    } else if (arg === "--help" || arg === "-h") {
+      process.stdout.write(`${USAGE}\n`);
+      process.exit(0);
+    } else {
+      usageError(`不明な引数: ${arg}`);
+    }
+  }
+  const root = path.resolve(rootArg ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
+  if (!isDirectory(root)) usageError(`--standard-root が存在するディレクトリではない: ${rootArg}`);
+  if (only.some((check) => check !== "skills")) {
+    for (const entry of REQUIRED_ENTRIES) {
+      if (!fs.existsSync(path.join(root, entry))) usageError(`標準の root に ${entry} がない: ${root}`);
+    }
+  }
+
+  const report = verifyStandard(root, { only });
+  for (const check of report.run) {
+    const violations = report.results.get(check);
+    if (violations.length === 0) {
+      process.stdout.write(`PASS ${check}: ${CHECK_TITLES[check]}\n`);
+    } else {
+      process.stdout.write(`FAIL ${check}: ${CHECK_TITLES[check]}（${violations.length} 件）\n`);
+      for (const violation of violations) process.stdout.write(`  ${violation}\n`);
+    }
+  }
+  if (report.run.length > 1) process.stdout.write(`${report.failed ? "FAIL" : "PASS"}\n`);
+  process.exit(report.failed ? 1 : 0);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

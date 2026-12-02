@@ -1,15 +1,14 @@
 # migration
 
-## 概要
-migration は、新旧の稼働条件を踏まえて系を別の形へ移す過程を全系で統べる規律である。
-principles の [evolution](../../principles/evolution/README.md) が定める段階的で可逆な段と収縮までの波及を、データと正本を移す作業として具象化する。
-migration は停止切替と併存時の移行の段および切替の判定を扱い、静止した関係と制約は [persistence](../persistence/README.md)、書き込みパスの確定点は [transaction](../transaction/README.md) が扱う。
+migration は、稼働している系のスキーマとデータストアを別の形へ移す間に守る性質を扱う。
+保証するのは、移行の途中で動いている program が壊れないこと、戻れない段の前に結果を確かめること、新旧の正本が同時に別々の書き込みを受けないことである。
+principles の [evolution](../../principles/evolution/README.md) の段階的で可逆な変更を、スキーマとデータストアの切替として詳細化する。
+保存済みの事実の意味と値を保つことは [fact-preserving-migrations](../persistence/fact-preserving-migrations.md) が、作業の順序と止める条件は [process/migration](../../process/migration.md) が扱う。
+無停止での移行は、`停止: 許さない` の系の条件であり、この概念の前提ではない。
 
 ## 規律
 
-- [新旧の併存に応じてスキーマを切り替える](./schema-change-cutover.md) — 機械+レビュー(停止切替の停止確認・復旧点・照合後の再開と併存時の新旧整合検査+移行照合)
-- [別 datastore の移行を同じ時点で検証して切り替える](./datastore-cutover.md) — 機械+レビュー(新旧差分検証+移行照合)
-
-## 参照
-段階的で可逆な変更は [evolution](../../principles/evolution/README.md)、関係と制約の設計は [persistence](../persistence/README.md)、migration event の確定点は [transaction](../transaction/README.md) に従う。
-移行の順序と確認点は [process/migration](../../process/migration.md) が定める。
+- [旧い構造を使う経路が動いている間は互換のない変更を一度で適用せず、止めて切り替えるか互換を保つ段に分ける](./schema-change-cutover.md) — 必須
+- [移行で戻れなくなる段の前に、戻る先を用意し、新旧の意味と値を照合してから進む](./verify-before-no-return.md) — 必須
+- [スキーマの移行は所有者ごとの前進だけの集合にし、各集合を一つの適用者が直列に適用する](./migration-applier.md) — 既定
+- [別のデータストアへの切替は、書き込みを止めた同じ時点で新旧を照合し、通った後に読み書きを一度に移す](./datastore-cutover.md) — 必須

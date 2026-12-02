@@ -1,28 +1,22 @@
 # experience
 
-## 概要
-experience は、利用者に向けた画面の体験を統べる規律である。
-適用範囲は、利用者が判断し操作する面である。
-GUI の viewer を主に、extension の UI や console の対話にも及ぶ。
-視覚的な重み、target size、mouse 操作、route の規律は、visual UI だけに適用する。
-console には、判断、feedback、進行表示の規律を適用する。
-principles の [legibility](../../principles/legibility/README.md) が定める明瞭さと [separation](../../principles/separation/README.md) が定める責務の境界を、利用者に向けた面へ具象化する。
-設計の目的は、利用者の判断と操作を、楽に安全に迷いなくすることである。
-コードの設計が変更を楽にするのと、同じ型である。
+experience は、利用者面が利用者の判断と操作を、楽に、安全に、迷いなくすることを保証する規範の群である。対象は GUI の viewer を主に、拡張の UI と console の対話にも及ぶ。
+[accessibility](../accessibility/README.md) は experience の最低保証で、experience の規範はそれを満たしたうえに足す。
+console の入出力の形は [console](../../structure/surfaces/console/layout.md)、viewer の構造は [viewer](../../structure/surfaces/viewer/layout.md) が扱う。
 
-## 規律
+## 規範
 
-- [判断の易しさを最適化する](./decision-simplicity.md) — 機械+レビュー(空状態での正常完了または次の操作の UI test+主たる判断が一つか、その場に必要な情報と説明が揃うかの判断)
-- [主操作と既定値を先に示し、頻用操作に近道を備える](./primary-action-defaults.md) — レビュー(主操作・既定値の判断)
-- [状態と結果を即時に返す](./immediate-feedback.md) — 機械(browser を駆動する integration の表示時間の計測)
-- [誤りを防ぎ、起きたら回復を助け、取り返せるようにする](./error-prevention-recovery.md) — 機械+レビュー(回復経路test+文言判断)
-- [利用者の語彙と現実に合わせ、操作できることを見える形で示す](./user-vocabulary-affordance.md) — 機械+レビュー(操作が作用した対象と結果の UI test+操作できると分かるか、その効果を事前に読み取れるかの判断)
-- [情報を局面と依存でまとめ、余白と階層で導く](./information-grouping.md) — レビュー(配置・余白と、稀用の情報と操作の要否と置き場の判断のみ)
-- [同じ目的に同じ画面のパターンを使う](./consistent-patterns.md) — レビュー(pattern統一と画面横断の照合の判断)
-- [情報構造を作業の流れに沿わせ、現在地を示す](./workflow-aligned-navigation.md) — レビュー(流れ整合の判断のみ)
-- [誇張せず、効かないものを見せない](./honest-capability-display.md) — 機械+レビュー(状態遷移test+誘導判断)
-
-## 参照
-明瞭さは [legibility](../../principles/legibility/README.md)、責務の境界は [separation](../../principles/separation/README.md)、不正状態の排除は [modeling](../../principles/modeling/README.md)、境界での parse は [types](../types/README.md)、語彙の統一は [naming](../../principles/naming/README.md) に従う。
-利用者面の可達性と識別性は [accessibility](../accessibility/README.md) に従う。
-viewer の構造は [structure/surfaces/viewer](../../structure/surfaces/viewer/layout.md)、見た目と機構は [languages](../../languages/) が定める。
+| 規範 | 強さ |
+|---|---|
+| [利用者のデータを消す、上書きする、外へ送る操作には、実行の後の取り消しか、実行の前の確認を備える](./error-prevention-recovery.md) | 必須 |
+| [その場の判断に要る情報と操作を一緒に置き、無関係なものを同じ強さで並べない](./decision-simplicity.md) | 既定 |
+| [完了へ進む操作が定まる面では、その操作を際立たせる](./primary-action-defaults.md) | 既定 |
+| [多くの利用者がそのまま受け入れる値だけを選択済みにし、予測できない項目は空にする](./predictable-defaults.md) | 既定 |
+| [操作に即時に反応し、系の現状と結果を示す](./immediate-feedback.md) | 既定 |
+| [候補が決まっている値は自由入力でなく選択で受け、連動する選択肢は成り立つ組だけを出す](./constrained-input.md) | 既定 |
+| [画面の語を利用者の業務の語にし、操作名から効果を予測できるようにする](./user-vocabulary-affordance.md) | 既定 |
+| [同じ目的の入力、表示、操作の後の遷移は、どの画面でも同じ部品と同じ振る舞いにする](./consistent-components.md) | 既定 |
+| [画面の構成と遷移を作業の流れに沿わせ、戻っても作業の文脈を失わせない](./workflow-aligned-navigation.md) | 既定 |
+| [状態が変わっても、操作と主な領域の位置を動かさない](./stable-layout.md) | 既定 |
+| [効かない操作を効くように見せず、権限や前提の欠けた操作は非活性にして理由を示す](./honest-capability-display.md) | 既定 |
+| [対話できない呼び出しでは入力を待たず、要る入力が無ければ効果を起こす前に理由を返して失敗する](./non-interactive-callers.md) | 既定 |

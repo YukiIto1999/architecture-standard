@@ -1,12 +1,13 @@
 # requirements
 
-requirements は、要件の確定に関する原則を置く。
-目的から要件を導き、判断を左右する主張の根拠と決定状態を分けて記録し、検証できる形で要件と制約を定め、定めた仕様自体の欠陥を実装の合否と別に確かめる。
-確定した制約と振る舞いの検証は [verification](../verification/README.md) に従う。
+requirements は、何を作るかを決める原則を置く。
+要件は目的から具体例を通して導き、判断を左右する主張は根拠の種類を分けて推測だけで決めず、要件は観測できる形で書き、仕様そのものの欠陥は実装の合否と別に確かめる。
+定めた要件をどの手段で確かめるかは [verification](../verification/README.md) が持つ。
 
 ## 規律
 
-- [目的から要件を導く](./purpose-driven-requirements.md) — レビュー(design 手順1-2の照合)
-- [根拠と決定状態を分ける](./evidence-decision-separation.md) — レビュー(design 手順1の照合)
-- [検証できる形で要件と制約を定める](./verifiable-requirements.md) — レビュー(design 手順3の照合)
-- [仕様自体の欠陥を実装の合否と別に確かめる](./specification-quality.md) — レビュー(design 手順3の照合)
+- [要件は、候補の手段からでなく目的から具体例を挙げて導く](./purpose-driven-requirements.md) — 既定
+- [判断を左右する主張は根拠の種類を分け、推測だけで決めずに確かめてから決める](./evidence-decision-separation.md) — 必須
+- [判断を左右する主張を書き残すときは、根拠の種類の語と出典を添える](./evidence-labels.md) — 既定
+- [要件と受入条件は、観測できる尺度と判定の基準で書く](./verifiable-requirements.md) — 既定
+- [仕様の欠陥は、実装の合否と別に確かめる](./specification-quality.md) — 既定

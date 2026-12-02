@@ -1,32 +1,33 @@
-# 意味回収の順序
+# 意味の回収の順序
 
-意味回収は、既存システムの修正または評価より先に、判断に必要な目的・語彙・状態・責務・依存・実行時の流れを根拠付きで復元する。
-根拠の扱いは [principles/requirements](../principles/requirements/evidence-decision-separation.md) の「根拠と決定状態を分ける」に、概念と状態の性質は [principles/modeling](../principles/modeling/README.md) と [principles/separation](../principles/separation/README.md) に従う。
+意味の回収は、既存のシステムを直す、評価する、移すより前に、判断に要る目的、語彙、状態、責務、依存、実行時の流れを根拠付きで復元する。
+回収する範囲は、後に続く作業の判断に要るものに限る。
+根拠の扱いは [evidence-decision-separation](../principles/requirements/evidence-decision-separation.md) が持つ。
 
 ## 順序
 
-1. 回収する主張と、対象 repo の build・test・主要な実行例のうち、その主張を観測できる入口を対応付ける。
-   [verification](./verification.md) に従って有効な既存証跡を再利用し、判断に必要な観測が足りない場合と再現自体を求められた場合は、該当する入口を許可された範囲で実行する。
-   今回再現できた結果、再利用した結果と未確認の範囲を分け、入口の修復は行わない。
-2. 判断または変更を左右する主張を抽出し、[principles/requirements](../principles/requirements/evidence-decision-separation.md) の「根拠と決定状態を分ける」に従って根拠の状態と決定の状態を分類する。
-3. 一次資料、契約、入口の文書、利用者から、system purpose、actor、主要な use case、bounded context を回収する。
-4. 主要概念を、コード・DB・API・UI・error・log・test の表現から横断して追い、一つのコンテキスト内の語彙と境界間の対応を回収する。
-5. 判断に関わる state ごとに、意味、kind、authority、owner、writer、reader、lifecycle、derivation、invariant を回収する。
-6. 現行の transition・pipeline・effect・外部 I/O・dependency を実行経路から回収する。
-   pipeline の各段では、入力の保証、新たに得る保証、失う情報、失敗、effect を記録する。
-7. 重要な値を出力から authority まで逆向きに追跡し、主要な操作を入力から decision・transition・effect まで順向きに追跡する。
-8. 資料と実装の矛盾、複数の authority、到達不能または不可能な state、責務と依存の不一致を、確定した事実と `Unknown` に分ける。
-9. 判断に必要な意味が回収できた範囲だけを、目的に応じて [audit](./audit.md)・[design](./design.md)・[refactoring](./refactoring.md)・[migration](./migration.md) へ渡す。
+1. 回収する主張と、それを観測できる入口（ビルド、テスト、主な実行例）を対応付ける。
+   [verification](./verification.md) の条件で有効な既存の証跡を再利用し、観測が足りない場合か再現を求められた場合だけ、許された範囲で入口を実行する。入口が壊れていても直さない。
+2. 判断や変更を左右する主張を挙げ、根拠の状態と決定の状態を分ける。
+3. 一次資料、契約、入口の文書、利用者から、システムの目的、アクター、主な use-case、コンテキストを回収する。
+4. 主な概念を、コード、DB、API、UI、エラー、ログ、テストの表現から横断して追い、コンテキストの中の語彙と、コンテキストの間の対応を回収する。
+5. 判断に関わる状態ごとに、意味、正本、所有者、書き手、読み手、寿命、導出、不変条件を回収する。
+6. 遷移、pipeline、効果、外部の入出力、依存を実行経路から回収する。重要な値は出力から正本へ逆向きに、主な操作は入力から判断、遷移、効果へ順向きに追う。
+7. 資料と実装の矛盾、複数の正本、到達できない状態、責務と依存の不一致を、確かめた事実と `Unknown` に分ける。
 
-## 確認点
+## 止める条件
 
-主張の分類が、[principles/requirements](../principles/requirements/evidence-decision-separation.md) の「根拠と決定状態を分ける」の完了条件を満たすことを確かめる。
-一般的な慣習または領域知識で、システム固有の仕様を補っていないことを確かめる。
-目的に必要な view だけを作り、該当しない map や空の節を定型で増やしていないことを確かめる。
-重要な state と値について、authority、owner、lifecycle、derivation と、順方向・逆方向の実行経路を説明できることを確かめる。
-判断に必要な主張が根拠付きで確定したか `Unknown` として残り、その `Unknown` に依存する判断が後続へ渡されていない時点で止める。
+- 判断に要る主張が、根拠付きで決まったか `Unknown` として残り、`Unknown` に依存する判断を後続へ渡していない時点で止める。
+- 目的に要る見取り図だけを作る。当たらない図や空の節を定型で増やさない。
+- 一般的な慣習や領域の知識で、システム固有の仕様を埋めない。
+- 読み取り専用の回収は、意味、状態、責務、依存の診断で止め、修正や目標の構造を提案しない。
+
+## 戻り先
+
+- 回収した範囲を、目的に応じて [audit](./audit.md)、[design](./design.md)、[refactoring](./refactoring.md)、[migration](./migration.md) へ渡す。
+- 後続の作業で根拠の不足が出たら、その主張だけをこの順序で回収し直す。
 
 ## 範囲外
 
-実装の修正、目標構造の設計、移行順序の決定は扱わない。
-現在の挙動を意図された仕様として確定しない。
+- 実装の修正、目標の構造の設計、移行の順序の決定。
+- 現在の振る舞いを、意図された仕様とみなすこと。

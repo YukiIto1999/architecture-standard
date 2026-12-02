@@ -1,15 +1,15 @@
 # data
 
-data は、データと状態に関する原則を置く。
-整合性を守るモデルの境界と一度に確定する範囲を区別し、データを意味で分類し、業務事実と現在情報を分けて保持し、今の状態を事実の行から導き、整合性をデータ層の制約で守り、原則がぶつかるときの順位を定める。
-論理と物理の分離は [modeling](../modeling/README.md)、正本と互換の独立は [separation](../separation/README.md)、状態の命名は [naming](../naming/README.md) に従う。
-concerns の [persistence](../../concerns/persistence/README.md) が永続データの関係と制約を、[transaction](../../concerns/transaction/README.md) が書込経路の確定を、[privacy](../../concerns/privacy/README.md) が個人情報の保持と消去を定める。
+data は、データの正本と保持と整合性について、データストアの種類に閉じない判断基準を置く。
+守るのは、保持の契約がある事実を失わないこと、消すべき情報を残さないこと、同時に守る不変条件を破らないこと、古い写しで書き込みを判断しないことであり、その範囲で正本を一つに保って変更を容易にする。
+関係データベースでの具体の形は [persistence](../../concerns/persistence/README.md) が、不可分な書き込みの範囲と書き込みの経路は [transaction](../../concerns/transaction/README.md) が、個人情報の保持と消去は [privacy](../../concerns/privacy/README.md) が扱う。
 
 ## 規律
 
-- [整合性を集約境界に閉じる](./aggregate-integrity.md) — 機械+レビュー(同一コンテキストの複数集約の同時確定の失敗注入テスト+境界と確定範囲のレビュー)
-- [データを事実・状態・時間で分類する](./fact-state-time.md) — レビュー(業務上の確定の境界と分類、リソースの単位・同一性・範囲、時刻の軸と記録の扱いのモデリングレビュー)
-- [業務事実と現在情報を分けて保持する](./preserve-facts-and-current-state.md) — 機械+レビュー(実 datastore の消去・競合・原子性・保持期限削除の検証と派生値の再構築検証+保持契約のレビュー)
-- [今の状態を事実の行から導く](./derive-state-from-facts.md) — 機械+レビュー(実 datastore の期間の判定と閉じ方の検証と、控えの同じ確定での更新・版のずれと欠落での判定拒否・再構築との照合の検証+控えのアクセス要件と更新方式と状態の記録の不在のレビュー)
-- [整合性をデータ層の制約で守る](./database-integrity.md) — 機械+レビュー(実 datastore 制約テストと手続きの不在の検査+守らない条件の記録のレビュー)
-- [データの原則は定めた順位で優先する](./precedence.md) — レビュー(原則の衝突と例外の決定の記録のレビュー)
+- [一つの事実の正本を一箇所に置き、他の場所からは識別子で指す](./one-source-per-fact.md) — 既定
+- [正本が系の外の既存の置き場にあるなら、そこを直接読み書きし、系の中に正本を作らない](./source-stays-in-place.md) — 既定
+- [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./preserve-facts-and-current-state.md) — 必須
+- [同時に守る不変条件は、一つの集約が所有し、一つの不可分な書き込みに閉じる](./aggregate-integrity.md) — 必須
+- [導ける値は既定では導き、持つなら正本から作り直せる控えにする](./derive-state-from-facts.md) — 既定
+- [書き込みの可否は、正本か、正本と一緒に更新された写しだけで判断する](./write-decisions-on-current-facts.md) — 必須
+- [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./precedence.md) — 既定

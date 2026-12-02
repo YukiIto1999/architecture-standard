@@ -1,30 +1,40 @@
 # protocol 層
 
-protocol 層は、canonical を非 HTTP のローカル protocol へ束ねる binding を定める層である。
-protocol は、プロセスまたは言語の ABI をまたぐ非 HTTP のローカル通信に置き、埋め込み surface との通信と、webview と host の IPC を含める。
-protocol は [layout](./layout.md) の依存に従い、canonical を参照する。
+protocol は、canonical を非 HTTP のローカル通信へ束ねる binding である。
+webview と host の IPC、native ライブラリの ABI、ローカルの別プロセスとの通信のように、プロセスか言語の ABI をまたぐ非 HTTP の通信があるときに置く。
+canonical を参照して媒体への対応だけを持ち、操作と値の意味を書き直さない。
 
-## wire への射影
+## 操作のすべての結果を、識別情報で一意に復元できる要求と応答へ写す
 
-protocol は、canonical の操作と全ての結果を、選んだ protocol の要求と応答へ写像する。
-command や tag 等の識別情報、payload の有無と encoding を定め、対応の欠落や複数の結果への曖昧な復元を許さない。
-protocol は媒体への対応を所有し、canonical の操作や値の意味を再定義しない。
-この binding から生成したデータ型を、提供側と利用側の要求と応答に使う。
-通信 stub はその通信を所有する境界に置き、生成した dispatch が契約を検証して提供側 handler へ渡す。
-core の業務操作へ接続する handler は契約 adapter が実現し、その保護された公開入口を使う。
-host の設定や要求の中継と取消など、host が所有する技術操作は host の公開 Interface へ接続し、そのための core の operation を新設しない。
-データ型と stub の分離と生成能力は [generated](./generated.md) に従う。
-同一プロセスの native 境界でも、ABI は生成した codec の payload を渡す媒体とし、業務の DTO や管理された object の配置を ABI の共有構造にしない。
-ABI の呼出規約、buffer と handle の所有権、初期化・準備・停止、非同期要求の識別・完了・取消を binding に定め、両端の stub を同じ定義から生成する。
+protocol は、canonical の操作とすべての結果を、選んだ protocol の要求と応答へ写す。
+コマンドや tag などの識別情報、payload の有無と encoding、canonical のエラーを写す失敗の形を binding に定める。
+この binding から生成した型と stub を両端で使い、生成した dispatch が契約を検証してから提供側の handler へ渡す。
+core の業務操作へつなぐ handler は [adapters](./adapters.md) が実現し、host が所有する技術操作（設定、要求の中継と取り消しなど）は host の公開 Interface へつなぎ、そのための core の操作を足さない。
+具体の protocol と encoding はプロジェクトが一つに決め、同じ通信の経路で複数の形式を並べない。
 
-## スタイル
+- 実現する: [unambiguous-values](../../principles/modeling/unambiguous-values.md)、[parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 判定:
+  - 二つの結果が同じ識別情報と payload の形に写り、受け手が区別できない。
+  - 提供側の handler が、生成した dispatch の検証を通らない要求を受ける。
+  - 同じ通信の経路に、複数の encoding が並んでいる。
 
-protocol は、言語非依存の単一の形式に従う。
-JSON を使う場合の受入規則は [layout](./layout.md) の「JSON の相互運用 profile」に従う。
-エラーの表現は、canonical のエラーを protocol の失敗の形へ写す。
+## native の ABI では、生成した codec の payload を渡し、両端の stub を同じ定義から生成する
 
-## 機構
+同じプロセスで言語をまたぐ native の ABI でも、生成した codec の payload を渡し、業務の DTO や管理された object の配置を ABI の共有構造にしない。
+呼び出し規約、初期化・準備・停止、非同期の要求の識別・完了・取り消しを binding に定め、両端の stub を同じ定義から生成する。
 
-具体の protocol は標準に固定せず、project が単一の採用を決定の記録に明記する。
-失敗の形式も、protocol の採用とあわせて決定の記録に明記する。
-HTTP と違い、ローカル protocol には problem+json のような単一の標準形式が定まらないためである。
+- 実現する: [logical-physical-separation](../../principles/modeling/logical-physical-separation.md)
+- 前提: native ライブラリの ABI を binding にする場合。
+- 判定: 両端の言語の構造体の配置に依存した受け渡しがある。
+
+## native の ABI では、buffer と handle を確保する側、所有する側、解放する側を binding に定める
+
+言語をまたいで渡す buffer と handle は、どちらの側が確保し、渡した後にどちらが所有し、いつどちらの解放関数で解放するかを binding に定め、両端の stub がその取り決めのとおりに解放する。
+取り消しと失敗の経路でも、所有する側が解放する。
+
+- 実現する: [resource-release](../../concerns/concurrency/resource-release.md)
+- 前提: native ライブラリの ABI を binding にする場合。
+- 判定:
+  - buffer か handle の所有と解放の責任が binding に書かれていない。
+  - 一方の言語のアロケーターで確保した buffer を、他方の言語の解放関数で解放している。
+  - 失敗か取り消しの経路で、渡した buffer か handle が誰にも解放されない。

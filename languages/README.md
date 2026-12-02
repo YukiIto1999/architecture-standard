@@ -1,98 +1,29 @@
 # languages
 
-languages は、採用した言語ごとに、上位規律をその言語の機構でどう満たすかと、その言語 ecosystem に属する採用物を定める正本です。
+languages は、採用した言語ごとに、上位の保証と原則をどの言語機構で満たし、どの検査で確かめ、どこで誤りやすいかと、その言語の ecosystem の採用物を定める。
+上位の規律（[principles](../principles/README.md)、[concerns](../concerns/README.md)、[structure](../structure/README.md)）を言い直さず、各規律の最初の文で実現する上位の規律にリンクし、言語固有の差分だけを書く。
+言語に依らない道具、基盤、外部サービスの採用は [tools](../tools/README.md) が持つ。
 
-languages は、上位の設計原則である [principles](../principles/)、横断規律である [concerns](../concerns/)、構造設計である [structure](../structure/) が要求する性質に従い、採用と選定の枠組みは [tools](../tools/) に従います。
-その性質を各言語の機構と採用物でどう満たすかだけを定め、上位規律を再定義しません。
+## 言語
 
-## 設計思想
-
-言語の版、標準機構の変化、その言語 ecosystem の採用物の入れ替えという変更理由は、すべて languages に集約します。
-言語横断の開発道具、自運用基盤、外部 Web サービスの採用は languages に置かず、[tools](../tools/) の区分に従います。
-一つの言語 ecosystem の中では、実現軸の規律と採用物のツールファイルを同じ場所に置き、選定と使用を分けません。
-
-## 構成
-
-| 言語 ecosystem | 場所 | 中身 |
-|---|---|---|
-| rust | [rust](./rust/) | 言語の採用、実現軸の規律、採用物ごとのツールファイル |
-| csharp | [csharp](./csharp/) | 言語の採用、実現軸の規律、採用物ごとのツールファイル |
-| typescript | [typescript](./typescript/) | 言語の採用、実現軸の規律、採用物ごとのツールファイル |
-
-各言語 ecosystem のディレクトリ配下に置かれた `README.md` が、所属するファイルの正本台帳を兼ねています。
-
-公開契約の共通生成経路の採用は [tools/build/typespec](../tools/build/typespec.md) が定めます。
-各 ecosystem は translation に言語別の型・構築・codec・操作と効果の接続を、inspection にその検証機構を置き、言語別の schema 入力 generator を重ねて採用しません。
-
-## 6つの実現軸と全域規律
-
-コード上で責務が現れる場所に応じて、3言語共通で以下の6つの実現軸と1つの全域規律を定めています。
-
-| ファイル | 分類 | 担う責務 |
-|---|---|---|
-| `formation` | 実現軸 | 値・型・不変条件のモデリング。ドメインの核となる状態表現 |
-| `translation` | 実現軸 | 外界との境界における意味の出し入れ。DTO変換とバリデーション |
-| `connection` | 実現軸 | 副作用と依存の注入・受け渡し。データアクセスとクライアント接続 |
-| `coordination` | 実現軸 | 非同期処理、並行実行、処理の取り消し・タイムアウト制御 |
-| `publication` | 実現軸 | 外部公開面とプロセスの起動・ホスティング |
-| `inspection` | 実現軸 | 自動テスト、静的解析、不変条件の検証機構 |
-| `conventions` | 全域規律 | 命名規則、コード整形、ドキュメントコメント、型名接尾辞の一貫性 |
-
-具体的なライブラリやツールの採用規律は、これらの軸ファイルではなく、個別のツールファイルに記述されます。
-
-## 言語と役割
-
-| 言語 | 役割 |
+| 言語 | 既定の役割 |
 |---|---|
-| [rust](./rust/) | server・console・worker・desktop と mobile の host・埋め込み surface・extension が接続する core のプロセスと言語サービス |
-| [csharp](./csharp/) | server・console・worker・埋め込み surface・extension が接続する core のプロセス |
-| [typescript](./typescript/) | viewer・extension・web、ide と browser-extension の host |
+| [rust](./rust/README.md) | server、console、worker、core、desktop と mobile の host（[tauri](./rust/tauri.md)）、埋め込みの surface |
+| [csharp](./csharp/README.md) | server、console、worker、core、埋め込みの surface |
+| [typescript](./typescript/README.md) | viewer、extension、web、IDE とブラウザ extension の host |
 
-言語の間で揃えるのは保証、すなわち満たす性質とその検証であり、実装の形の双子性ではありません。
-Rust と C# が共通に担う実行面では、言語の選択だけで業務機能、公開契約、失敗の意味、永続化、背景処理、検証と運用の能力を欠かしません。
-構文、型機構、メモリ管理、ビルドと runtime の違いは、それぞれの機構で扱い、同じライブラリの形や同じ内部構造を要求しません。
-採用物の不足は機能差として黙認せず、必要な保証、既存機構で満たせない根拠、補う実現と検証を対応付けます。
-同等にする価値がない用途や一方の言語が担わない実行面は、対象と理由を区別し、共通に担う機能の欠落と混同しません。
-実装単位と言語の対応を適用時の入力とし、各 ecosystem の README が定める言語の採用のうち使用する各言語の規律を適用する。
-自己ホストの surface と埋め込み surface は、core の言語に従う。
-desktop と mobile を持つ場合、その host は core の言語によらず Rust が担い、shell と desktop の自動更新の機構は [tauri](./rust/tauri.md) が定める。
-desktop と mobile の追加のために、既存の core と server の言語を変えない。
-web の host の platform は browser であり、言語を持たない。
-その bundler と entry は typescript が担う。
-言語と基盤の版は各 ecosystem の README が定め、改訂は standard-update で行う。
-遵守は、各実現軸の採用機構と規律の完了条件・禁止事項で照合して判定する。
+役割は既定であり、プロジェクトは用途に合う言語を選ぶ。core を持つプロジェクトでは、自己ホストの surface と埋め込みの surface は core の言語で書くのが既定である。
+desktop や mobile を足すために、既存の core と server の言語を変えない。
 
-## 言語の単一性
+言語の間で揃えるのは保証（満たす性質とその検証）であり、実装の形や内部構造の双子性ではない。同じ目的の機構は、一つの言語の中では一つに揃えるのが既定である。
 
-同じ目的の機構は、一つの言語の中で一つに固定する。
-言語 ecosystem が機構を定めていない目的では、project が単一の採用を決定の記録に明記する。
-逸脱は、root の [README](../README.md) が定める要件に従う。
-機構の採用は、[tools](../tools/README.md) の選定の共通基準に従う。
+## 各言語のファイル
 
-## 言語 ecosystem の書式
+| ファイル | 中身 |
+|---|---|
+| `README.md` | 言語と基盤の版、実現の軸の一覧、採用物の一覧と前提 |
+| 実現の軸 | formation（値と型と不変条件）、translation（境界での意味の出し入れ）、connection（効果と依存の受け渡し）、coordination（非同期と並行）、publication（公開面と起動）、inspection（検査の道具の設定）。言語によっては軸を統合したり足したりする（typescript の viewer など） |
+| `conventions.md` | 命名、整形、ドキュメントコメントの範囲など、その言語の規約 |
+| 採用物 | 用途、採用、判断基準、撤回の契機の四つの見出しを持つ。版に依存する事実は「現行の設定」に確認日を付けて置く |
 
-各ファイルは、`## 概要` で従う上位規律への参照を述べる。
-その下に軸内の規律ごとの `## 規律名` を置き、各規律を必須の5節で書く。
-末尾に `## 参照` を置く。
-conventions.md も同じ書式に従うが、置き場を持たず全ての実現軸に一様に適用する規律である点だけが異なる。
-inspection.md は、`## 参照` の直前に `## 規則と検証機構の対応` の付表を置き、規律ごとの検証手段を一覧にする。
-
-- 要求では、言語機構ごとに守る規則を一文単位に分け、命令形で記す。
-- 根拠は、上位規律の再導出でなく、その言語の機構で上位規律をどう満たすかを述べる。
-- 完了条件は、満たされた状態を観測できる形で示す。
-- 禁止事項は、してはならないことを書く。
-- 行動は、適用と是正の手順を書く。
-- 例は、避けたい書き方と望ましい書き方をその言語の実コードで対比し、規律を明確にするのに役立つときだけ加える。
-
-製品を主駆動とする規律は、軸のファイルでなく採用したツールのファイルに置く。
-機構の規律が上位規律と重なるときは、上位規律が正である。
-
-## ツールファイルの書式
-
-言語 ecosystem のツールファイルは、[tools](../tools/README.md) のツールファイルの書式と選定の共通基準に従う。
-
-## 判定の枠
-
-languages は、採用と判断基準で判定する。
-対象が採用と同じ機構を使っているかを照合し、実現軸と採用物の規律の完了条件および禁止事項への合致を確かめる。
-逸脱は、[README](../README.md) の標準の単一性に従い project の決定の記録に残す。
+規律の書式は root の [README](../README.md) が定める。実現の軸の規律は、一つのファイルに複数置いてよい。

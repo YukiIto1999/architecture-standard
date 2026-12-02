@@ -1,6 +1,19 @@
 # Kobalte
 
-用途は、見た目を持たない振る舞いだけの UI component を提供する機構である。
-採用は、@kobalte/core の SolidJS 2.0 対応版である。
-判断基準は、viewer、bundler plugin、UI component の peer 宣言が同時に成立する一組へ版を固定でき、見た目を持たない振る舞いだけの UI component と design token による見た目を分離できることである。
-撤回条件は、判断基準を満たさなくなることであり、保守の停止と、採用している viewer の機構と UI component の安定版の到達を再評価のトリガーとする。
+## 用途
+
+見た目を持たず、振る舞いとアクセシビリティだけを持つ headless の UI コンポーネント。
+
+## 採用
+
+@kobalte/core。入力の部品の手段は [viewer](./viewer.md)、見た目は [tailwind](./tailwind.md) の design token で与える。
+
+現行の設定（2026-12-02 確認、@kobalte/core 2.0.0）: peer は `solid-js` と `@solidjs/web` の `^2.0.0` で、`Select`、`Combobox`、`NumberField`、`DateField`、`DatePicker`、`FileField` などを持つ。
+
+## 判断基準
+
+[solidjs](./solidjs.md) と [vite](./vite.md) の plugin と peer の宣言が同時に成り立つ一組の版に固定でき、振る舞いと見た目を分けられること。
+
+## 撤回の契機
+
+保守の停止。採用している SolidJS の版を peer に持たなくなること。

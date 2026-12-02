@@ -1,117 +1,150 @@
 # deploy の構造
 
-deploy は、成果物を配備先へ届ける ops と platform の領域である。
-配備先は managed service・cluster・on-prem など様々であり、同じ規律で扱う。
-deploy は、ops と platform を持つ project にだけ置く。
-deploy は [skeleton](../skeleton.md) の依存と命名に従う。
+deploy は、surface と runtime の成果物を配備先へ届け、主体の外へ配る置き場である。置くかどうかは [skeleton](../skeleton.md) の deploy の節による。
+この部で infrastructure は配備先の宣言を指し、core の infrastructure の層とは別である。
 
-## フォルダ構成
+## 区画は前提が成り立つものだけ置く
 
 ```
 deploy/
-├─ infrastructure/   宣言的に定義した配備先。
-├─ delivery/         immutable な成果物を配備先へ反映する。
-├─ provenance/       成果物の出所の証明と署名。
-└─ secrets/          at-rest で暗号化した secret。
+├─ infrastructure/   配備先の宣言
+├─ delivery/         成果物を配備先へ反映する定義
+├─ provenance/       成果物の署名、SBOM、provenance
+└─ secrets/          暗号化した secret
 ```
 
-`infrastructure` は配備先を宣言的に定義する。
-`delivery` は成果物を配備先へ届ける。
-`provenance` は成果物の完全性を検証できるようにする。
-`secrets` は暗号化した secret を持つ。
+infrastructure は配備先を自分たちで運用するとき、delivery は配備先へ反映するとき、provenance は下の配布形態の表が署名か provenance を求めるとき、secrets は secret をリポジトリで持つときに置く。
 
-## 配備の単位
+- 実現する: [proportional-mechanisms](../../principles/construction/proportional-mechanisms.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 判定: 主体が運用する配備先へだけ配備するプロジェクトに、provenance の区画がある。
 
-配備は、1 顧客 1 配備を既定とする。
-顧客ごとに専有の実行環境を用意し、その中にシステムと datastore を立てる。
-複数の顧客が一つの実行環境を共有するマルチテナントの基盤を、前提にしない。
+## 同じ主体のプロジェクトは同じ deploy の形を使い、各プロジェクトの配備の宣言はそのプロジェクトの中に置く
 
-## 配備先の共有
+接続先、secret の参照、移行の適用計画のような一つのプロジェクトの配備の事実は、そのプロジェクトの `deploy/` に置く。開発環境の設定（dotfiles、エディタやエージェントの設定）に、プロジェクトの配備の事実を置かない。
+同じ主体の複数のプロジェクトは、区画、宣言の書き方、反映の入口を揃え、新しいプロジェクトも同じ形で始める。
 
-一つの配備先へ複数の配備を載せる場合も、配備ごとに専有の実行環境を保つ。
-この環境は配備全体を隔離する境界であり、個々のアプリケーション成果物を包む配布形式ではない。
-自運用の server と worker でこの環境を実現する機構と隔離の検証は、[tools/platforms/nixos](../../tools/platforms/nixos.md) の「共有ホストの配備を隔離する」が定める。
-hardware、機の利用者、接続経路、共有する listener、機の鍵、OS の世代の固定は、どの配備にも属さない配備先そのものの事実である。
-配備先そのものの事実の正本は、その配備先を所有する一つの project の infrastructure に置く。
-どの project が配備先を所有するかを、その配備先へ載せる全ての project の決定の記録に明記する。
-所有しない project は、配備先そのものの事実を参照し、再定義も上書きもしない。
-配備先に載っている配備の一覧は、各配備の宣言を正本とする。
-配備先の上の一覧は、[principles/data](../../principles/data/preserve-facts-and-current-state.md) の「業務事実と現在情報を分けて保持する」に従う控えとして扱う。
-反映は、一覧へ自らの項を冪等に加除し、他の配備の項を変えず、更新した一覧を配備先へ書き戻す。
-共有する配備先の再現は、配備先そのものの事実と、一覧が指す各配備の宣言から行い、running な実行環境から数え上げない。
-常駐 service の反映は、対象の配備の生存と準備の面を運用で使う経路から観測し、配備先全体の集約状態では判定しない。
-共有する公開入口がない service には、反映の確認のための公開経路を設けない。
+- 実現する: [consistent-patterns](../../principles/construction/consistent-patterns.md)、[information-scope](../../principles/documentation/information-scope.md)
+- 判定:
+  - 同じ主体のプロジェクトのあいだで、deploy の区画か反映の入口が理由なく違う。
+  - プロジェクトの接続先や配備の手順が、開発環境の設定か別のプロジェクトにだけある。
 
-## 公開と配布の選択
+## 共有する配備先そのものの事実は、その配備先を所有する一か所に置き、各プロジェクトは参照する
 
-成果物を公開または配布するかは、project が用途と利用者に応じて選ぶ。
-公開可能な品質で構築することは、公開、store への提出、配布 channel の運用を必須にする理由ではない。
-手元での利用と公開・配布で別実装を保守せず、同じ実装から必要な成果物を作る。
-手元で利用する場合も host の読み込み条件、権限、接続先の認証と origin の制約を保ち、配布しないことを安全性の緩和理由にしない。
-配布を選ぶ場合は、利用者、channel、更新経路と提供側が要求する提出条件を定める。
+hardware、計算機の利用者、接続の経路、共有する listener、計算機の鍵、OS の世代は、どの配備にも属さない配備先そのものの事実である。これらの正本は、その配備先を所有する一つのリポジトリ（配備先のプロジェクトか、そのプロジェクトの `deploy/infrastructure/`）に置き、載る各プロジェクトはそれを参照して再定義しない。どこが所有するかは、載る各プロジェクトの README に一文で書く。
+共有する配備先は、配備先そのものの事実と各配備の宣言から再現し、動いている実行環境から数え上げない。
 
-## 配備対象と配備先
+- 実現する: [one-source-per-fact](../../principles/data/one-source-per-fact.md)
+- 前提: 一つの配備先に二つ以上のプロジェクトの配備を載せる。
+- 判定:
+  - 同じ listener、OS の世代、計算機の鍵が、複数のプロジェクトに別々に宣言されている。
+  - 配備先を、宣言でなく動いている実行環境の一覧から作り直している。
 
-deploy は、surface と runtime が作る成果物を配備対象として受け取る。
-他の領域は、deploy を参照しない。
-deploy は core の業務型や operation を参照せず、成果物とその起動・設定の公開契約を配備の入力として使う。
-schema migration は、所有元が公開する artifact と適用時の設定を入力にし、core の内部の型や operation を適用の入口にしない。
-プログラムの起動、動作に必要な初期化、接続と終了は、surface と runtime および [concerns/lifecycle](../../concerns/lifecycle/README.md) が定める。
-配備の処理を、プログラムや test の起動部品として共用しない。
-deploy の規律は、特定の配備先に縛られない。
-配備先ごとの違いは、infrastructure と delivery の定義に閉じ込める。
-server と worker を載せる OS と service の管理は、[tools/platforms/nixos](../../tools/platforms/nixos.md) が定める。
-利用者の端末の OS は、server と worker の OS の採用の対象に含まれない。
-利用者の端末で動く成果物(desktop・extension・console など)を store や marketplace で配布する経路は、deploy の配備先に含めない。
-配布は、配布 channel を使う場合、release の成果物を提出手順へ渡す形で行い、更新も配布機構に任せる。
-配布する成果物について、配布機構が更新を提供しない場合は、署名を検証する自動更新の配布先を project が運用し、その配備先の宣言を infrastructure に置く。
-配布機構が更新を提供する成果物に対して、自前の更新機構を作らない。
-release する成果物の供給網の保証は [concerns/security](../../concerns/security/README.md) に従う。
+## 一つの配備先に複数の配備を載せるなら、配備ごとに隔離した実行環境を持ち、反映は自分の配備だけを変える
 
-## infrastructure
+配備ごとに、ネットワーク、永続領域、書き込み権限、資源の上限を分ける。反映は自分の配備の項だけを加え除き、他の配備の宣言と永続領域を変えない。隔離の機構と確かめ方は [tools/platforms/nixos](../../tools/platforms/nixos.md) にある。
 
-infrastructure は、配備先を宣言的に定義する。
-手で変えた snowflake な構成を作らない。
-同じ定義から、同じ配備先を再現する。
-secret を含む state の暗号化は、[concerns/secrets](../../concerns/secrets/README.md) の規律に従う。
-infrastructure の内部は、配備先の単位ごとに分ける。
-一つの配備先の宣言を一つの単位にまとめ、複数の配備先の定義を一つの単位に混ぜない。
-server と worker の配備先では、service の起動・監視・再起動、資源制限、固定の時刻と間隔による起動の宣言も infrastructure に置く。
-その宣言が起動する入口と設定は、成果物の起動と設定の公開契約を入力にする。
-OS が担う仕事とアプリケーションが担う仕事の分担は、[worker](../surfaces/worker/layout.md) の「OS と worker の分担」に従う。
+- 実現する: [least-privilege](../../concerns/security/least-privilege.md)、[defense-in-depth](../../concerns/security/defense-in-depth.md)
+- 前提: 一つの配備先に二つ以上の配備を載せる。
+- 判定:
+  - ある配備の service の権限で、別の配備の永続領域へ書き込めるか、管理操作ができる。
+  - 一つの配備の反映が、別の配備の宣言か永続領域を変えている。
 
-## delivery
+## 顧客ごとに配備を分けて tenant を分けるなら、一つの配備に一つの顧客のシステムとデータストアを立てる
 
-delivery は、immutable な成果物を配備先へ反映する。
-成果物は、配備先の宣言的な配備機構が運ぶ immutable な形とする。
-配備を隔離する環境の形式を、成果物の形式の前提にしない。
-server と worker は実行環境の OS の宣言から直接起動し、監視や資源制限をアプリケーション成果物に重ねて実装しない。
-成果物の semantic versioning による版づけと不変性は [concerns/security](../../concerns/security/README.md) に、generated の drift 検査は [contracts/generated](../contracts/generated.md) に従う。
-配備先の desired state を、宣言として版で管理する。
-running な配備先を、手続きで直接書き換えない。
-無停止を要件とする反映では、準備の面が処理可能を宣言してから振り分け、全インスタンスの同時離脱を避ける。
-回帰は、新しい版を切らず、前の不変な版の desired state へ宣言を戻して反映する。
-反映と回帰と migration を行う時点の順序は、[process/release](../../process/release.md) が定める。
-独立した migration の集合の適用計画は delivery の反映定義に含め、各所有者の artifact を入力にして順に適用する。
-集合をまとめて適用するために、コンテキストや採用依存の migration SQL を delivery へ写して一つの原本にしない。
-反映時の生存と準備の規律は [concerns/lifecycle](../../concerns/lifecycle/README.md) に従う。
-delivery の内部は、反映する配備先の単位に対応させて分ける。
-一つの配備先への反映定義を一つの単位にまとめる。
-delivery には、その project の配備への反映定義だけを置く。
-配備先の種別に共通する反映は、採用した tool の標準機構を再利用し、配備先ごとに同じ機構の実装を複製しない。
-不足を補う技術機構の成立条件と正本の管理は [libs](../libs/layout.md) に従い、独立した repository や公開を成立条件にしない。
-停止を伴う切替と新旧が併存する切替の条件、および併存時の拡張・移行・収縮の段の区切りは [concerns/migration](../../concerns/migration/README.md) に従う。
+- 実現する: [tenant-isolation](../../concerns/authorization/tenant-isolation.md)
+- 前提: `tenant: 複数` で、顧客ごとに専有の配備を提供する業務モデル。複数の顧客が一つの配備を共有する系は、[tenant-isolation](../../concerns/authorization/tenant-isolation.md) と [tenant-scoped-rows](../../concerns/persistence/tenant-scoped-rows.md) を行で実現する。
+- 判定: 顧客ごとに専有とした配備のデータストアに、別の顧客の行がある。
 
-## provenance
+## サービスの起動、監視、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない
 
-provenance は、成果物の出所の証明と署名を、配備の前に検証できるようにする。
-SLSA provenance と SBOM と署名の生成は、release が行う。
-SBOM は、配備先へ届ける最終成果物から生成する。
-配備の前の provenance と署名の検証は、[process/release](../../process/release.md) が定める。
-attestation は、署名と内容を検証するまで、安全の証明にならない。
+宣言は `deploy/infrastructure/` に置き、起動する入口と設定は成果物の起動と設定の公開契約を入力にする。プログラムは停止の合図を受けた後の受付の停止と期限内の終了を自分で受け持つ。実行基盤の採用は [tools/platforms/nixos](../../tools/platforms/nixos.md) が、worker の定時の入口は [worker](../surfaces/worker/layout.md) が持つ。
 
-## secrets
+- 実現する: [reuse-before-new](../../principles/construction/reuse-before-new.md)、[graceful-shutdown](../../concerns/lifecycle/graceful-shutdown.md)
+- 前提: 主体が運用する配備先で、サービスを宣言で管理できる実行基盤を使う。
+- 判定:
+  - アプリケーションが、自分の再起動の loop、資源の上限の強制、固定の時刻の scheduler を持つ。
+  - 再起動か資源の上限の設定が、実行基盤の宣言とアプリケーションの両方にある。
 
-secrets は、secret を at-rest 暗号化して保つ。
-暗号化の機構の採用は、[tools/platforms/sops](../../tools/platforms/sops.md) が定める。
-secret の型・読み込み・回転・失効・監査は、[concerns/secrets](../../concerns/secrets/README.md) に従う。
+## 手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる
+
+配布の経路（store、marketplace、パッケージレジストリ、自前の配布先）が求める metadata、識別子、署名の設定、接続先は、同じ実装をビルドするときの経路ごとの入力として組み立てる。登録、審査、channel の運用は、配ると決めてから始める。
+配らないことを、host の読み込みの条件、権限、接続先の認証を緩める理由にしない。
+
+- 実現する: [no-speculation](../../principles/construction/no-speculation.md)、[least-privilege](../../concerns/security/least-privilege.md)
+- 判定:
+  - 手元用と配布用で、別のソースか経路で分岐した実装がある。
+  - 手元で読み込むために、配る版より広い権限か緩い認証を宣言している。
+
+## 主体の外へ配る成果物の署名、SBOM、provenance は、配布形態ごとに次の手段で同じビルドから作り、deploy/provenance に置く
+
+| 配布形態 | 署名 | SBOM | provenance |
+|---|---|---|---|
+| パッケージレジストリへ公開する | レジストリの仕組み（trusted publishing など） | 作らない（利用側が依存を解決する） | レジストリが受け付けるなら作る |
+| バイナリやイメージを主体の外へ配る | Cosign の鍵ペア署名 | 配る最終成果物から作る | SLSA の Build Provenance |
+| 自動更新する desktop や拡張 | updater の署名か、OS や store の署名 | 配る最終成果物から作る | SLSA の Build Provenance |
+
+作る時点と検証の時点は [process/release](../../process/release.md) が持つ。機構の採用は [cosign](../../tools/build/cosign.md) と [syft](../../tools/build/syft.md) による。
+
+- 実現する: [supply-chain-assurance](../../concerns/security/supply-chain-assurance.md)、[distributed-artifact-provenance](../../concerns/security/distributed-artifact-provenance.md)
+- 判定:
+  - 配る成果物の署名、SBOM、provenance が、配る成果物と別のビルドで作られている。
+  - 署名か provenance を備える成果物を、検証せずに配備するか更新に使っている。
+
+## 配る版は版番号と digest で一意にし、タグを付け直さず、直すときは新しい版を作る
+
+- 実現する: [immutable-published-versions](../../concerns/security/immutable-published-versions.md)
+- 前提: `成果物の流通: 主体の外へ配る`。
+- 判定: 配布の手順に、既存のタグか版番号を上書きする操作（force push、同じ版の再公開）がある。
+
+## 配布の経路が更新を届けるならそれに任せ、届けない成果物には署名を検証する自動更新の配布先を宣言する
+
+store、marketplace、OS のパッケージの仕組みのように、経路が更新の配信と検証を備えるなら、自前の更新の機構を作らない。
+経路が更新を届けない desktop や拡張に自動更新を付けるなら、更新の配布先を `deploy/infrastructure/` に宣言し、更新の機構が署名を検証してから適用する。desktop の更新の機構は言語の採用（[rust の publication](../../languages/rust/publication.md)）による。
+
+- 実現する: [fix-delivery-for-distributed](../../concerns/security/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../concerns/security/supply-chain-assurance.md)
+- 判定:
+  - 更新を届ける経路で配る成果物が、自前の更新の確認や取得の機構を持つ。
+  - 自前の更新の配布先が宣言に無く、手で用意されている。
+
+## 主体が運用する配備先へは成果物を digest で指定して配備し、配備する成果物の SBOM を脆弱性の検査に使う
+
+署名と provenance は、配る成果物の前提に当たらないので求めない。SBOM は配備する最終成果物から作る。
+
+- 実現する: [known-vulnerabilities](../../concerns/security/known-vulnerabilities.md)、[pinned-dependencies](../../concerns/security/pinned-dependencies.md)
+- 前提: `成果物の流通: 主体の中で完結する` で、作った計算機の外の配備先で動かす。
+- 判定:
+  - 配備の宣言が、成果物を可変のタグで指定している。
+  - 配備する成果物の依存の一覧を、脆弱性の検査に掛けていない。
+
+## deploy は成果物と、その起動と設定の公開契約だけを入力にする
+
+deploy は core の業務型や operation を参照しない。スキーマの移行は、所有者が公開する移行の成果物と適用時の設定を入力にする。配備先ごとの違いは infrastructure と delivery の定義に閉じる。
+
+- 実現する: [stable-abstract-dependencies](../../principles/separation/stable-abstract-dependencies.md)
+- 判定: deploy のスクリプトが、core のソースか内部の operation を呼んでいる。
+
+## 配備先は宣言で定義し、同じ宣言から同じ配備先を再現する
+
+一つの配備先の宣言を一つの単位にまとめ、複数の配備先の定義を一つの単位に混ぜない。手で変えた構成を作らない。
+
+- 実現する: [one-source-per-fact](../../principles/data/one-source-per-fact.md)
+- 前提: 主体が運用する配備先がある。
+- 判定: 配備先の構成に、宣言に無い手作業の変更がある。
+
+## delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す
+
+動いている配備先を手続きで書き換えない。戻すか前進の修正かの判断は [process/release](../../process/release.md) の段 6 による。
+独立した移行の集合を適用する計画は delivery の反映定義に含め、各所有者の成果物を入力にして順に適用し、移行の SQL を delivery へ写して一つの原本にしない。
+
+- 実現する: [incremental-reversible-change](../../principles/evolution/incremental-reversible-change.md)、[migration-applier](../../concerns/migration/migration-applier.md)
+- 判定:
+  - 戻すために新しい版を切るか、動いている配備先を手で書き換えている。
+  - 複数の所有者の移行が、delivery の中の一つのファイルに写されている。
+
+## secret は deploy/secrets に暗号化して置き、宣言には参照を置く
+
+暗号化の機構の採用は [tools/platforms/sops](../../tools/platforms/sops.md) にある。
+
+- 実現する: [secret-storage](../../concerns/secrets/secret-storage.md)
+- 前提: secret をリポジトリで持つ。
+- 判定: deploy の宣言か delivery の定義に、secret の値が平文で現れる。

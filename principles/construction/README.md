@@ -1,17 +1,18 @@
 # construction
 
-construction は、実装の構成に関する原則を置く。
-値を不変に扱い、関数を全域にし、判断と集合を構造化し、パターンを統一し、単純な形を既定にし、投機的な要素を作らない。
-型駆動と値・区分・集合による業務知識の捉え方は [modeling](../modeling/README.md) に従う。
-副作用をどこに置くかは [separation](../separation/README.md) に従う。
+construction は、何を作るか作らないかと、要求されたものをどの形と重さで作るかの規範を置く。
+作る前に既製のものと既にあるもので足りるかを確かめ、仕組みは前提が成り立つものだけを置き、単純な形を既定にし、要求されていないものを作らない。
+置き場、名前、書き方の約束（structure のフォルダの構成、型名の接尾辞、Git のコミットの件名の形など）は、[consistent-patterns](./consistent-patterns.md) を実現する手段である。
+型に何を持たせるかは [modeling](../modeling/README.md) が、副作用の置き場は [separation](../separation/README.md) が決める。
 
 ## 規律
 
-- [値を不変に扱い、変換の連なりで組む](./immutable-transformations.md) — 機械+レビュー(型による不変既定の機構+型だけで強制できない非破壊更新と局所更新の所有範囲、段の前提と保証の接続、同じ抽象度の操作による合成、契約を変えない差し替え前後の観測結果の照合)
-- [関数を全域にする](./total-functions.md) — 機械(型と unwrap deny)
-- [業務判断を型と多態で構造化する](./decisions-as-types.md) — 機械+レビュー(網羅の型検査+分類条件の境界テスト+arm 照合)
-- [集合処理を名前のある操作で表す](./named-collection-operations.md) — 機械+レビュー(集合の構築・業務操作の検証+責務と規則の所有の照合)
-- [同じ目的に同じパターンを使う](./consistent-patterns.md) — レビュー(同種実装の照合レビュー)
-- [単純な形を既定にする](./simplicity-by-default.md) — レビュー(対価説明のレビュー)
-- [新しい要素を最後に選ぶ](./reuse-before-new.md) — レビュー(review 手順8の照合)
-- [投機的で説明できない要素を作らない](./no-speculation.md) — 機械+レビュー(未使用検出+要求照合)
+- [作る前に、既製のものと既にあるもので目的を満たせるかを順に確かめ、満たす最初の段で止める](./reuse-before-new.md) — 既定
+- [仕組みは前提が成り立つものだけを置き、その重さを利用者と寿命と変更の頻度に合わせる](./proportional-mechanisms.md) — 既定
+- [要求を満たす形のうち、変更理由と処理の流れを追える最も単純な形を既定にする](./simplicity-by-default.md) — 既定
+- [現に要求されていない要素を作らず、共通化は知識の一致で決める](./no-speculation.md) — 既定
+- [顧客や対象ごとに違う知識は宣言に置き、実装は宣言をどの対象にも同じ規則で解釈する](./instance-knowledge-in-declarations.md) — 既定
+- [置き場、名前、書き方は、共有の約束と既にある同じ目的の形に揃える](./consistent-patterns.md) — 既定
+- [単純な形を崩す最適化は、計測が根拠を示した箇所にだけ入れる](./optimize-after-measurement.md) — 既定
+- [想定内の失敗は戻り値の型に現し、欠陥とは分ける](./total-functions.md) — 既定
+- [値は不変に扱い、処理を入力から出力を返す変換の合成で組む](./immutable-transformations.md) — 既定

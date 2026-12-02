@@ -1,16 +1,13 @@
 # secrets
 
-## 概要
-secrets は、secret となる資格情報と鍵の取得、保管、限定した保持、参照、回転、失効、監査の lifecycle を統べる規律である。
-principles の [separation](../../principles/separation/README.md) が定める関心の隠蔽を、全系の secrets の扱いとして具象化する。
-secret の値と lifecycle の正本は secrets であり、設定由来の参照解決と対話認証による取得、永続保管とメモリ上の保持、正当な資格情報の発行・交換を区別する。
+secrets は、取得した値だけで認証や権限を行使できる値（パスワード、API キー、token、私有鍵、暗号の鍵）を、使う部品の外へ出さず、保管し、寿命と失効を持たせる規範の群である。[security](../security/README.md) の下位にあり、鍵の保管と回転はここに置く。
+公開の識別子や接続先、公開のクライアント ID のように、それだけでは権限を持たない値は secret でない。暗号の方式の選択は [standard-cryptography](../security/standard-cryptography.md)、設定の読み込みは [configuration](../configuration/README.md) が扱う。
 
-## 規律
+## 規範
 
-- [secret を分けて専用の型に封じる](./sealed-secret-type.md) — 機械+レビュー(型封じ+非流出・生存期間・発行応答の検査)
-
-## 参照
-設定の構造と読み込みの規律は [configuration](../configuration/README.md) に従う。
-暗号の姿勢は [security](../security/README.md) に従う。
-資格情報からの認証主体の確定は [authentication](../authentication/README.md)、操作と対象への許可の評価は [authorization](../authorization/README.md) に従う。
-配備における secret の置き場は [structure/deploy](../../structure/deploy/) が定める。
+| 規範 | 強さ |
+|---|---|
+| [secret の値を、それを使う部品の外へ出さない](./sealed-secret-type.md) | 必須 |
+| [secret は平文で保存せず、設定には参照を置く](./secret-storage.md) | 必須 |
+| [secret には期限と失効の手段を持たせ、手元の破棄と発行元での失効を区別する](./secret-lifecycle.md) | 既定 |
+| [資格情報を発行する応答は、受信者とスコープを検証し、cache させない](./credential-issuance.md) | 必須 |

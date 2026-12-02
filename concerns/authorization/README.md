@@ -1,20 +1,16 @@
 # authorization
 
-## 概要
-authorization は、アクセス制御の流れを全系で統べる規律である。
-principles の [separation](../../principles/separation/README.md) が定める変更理由での分割・関心の隠蔽・副作用の隔離を、全系のアクセス制御として具象化する。
-authorization は、操作、対象、policy、適用点の宣言を公開入口で強制し、検証済み資格情報の許可範囲と認証主体に対する policy を独立に評価して、操作と対象へのアクセスを制限する。
-資格情報の検証と認証主体の確定は [authentication](../authentication/README.md) が扱う。
+authorization は、認証主体と資格情報のスコープに対して、操作と対象へのアクセスを許すかを決め、拒否した要求を保護対象に触れさせないための規範の群である。[security](../security/README.md) の下位にあり、既定の拒否と tenant の分離はここに置く。
+主体の特定は [authentication](../authentication/README.md) が扱う。拒否のうち、説明責任のために記録が要るものは [audit-trail](../audit-trail/README.md) が扱う。
 
-## 規律
+## 規範
 
-- [業務規則と認可を分ける](./business-rule-separation.md) — 機械+レビュー(認可test+重複レビュー)
-- [入口で評価し、通った要求だけ進める](./evaluate-at-entry.md) — 機械+レビュー(matrix+評価位置レビュー)
-- [認可の宣言を公開入口で強制する](./declarative-access-guards.md) — 機械+レビュー(宣言一覧の一対一検査+迂回経路レビュー)
-- [拒否は業務の前で止める](./deny-before-business.md) — 機械+レビュー(権限matrix+機微文脈判断)
-
-## 参照
-分離の原則は [separation](../../principles/separation/README.md)、実行文脈の伝播は [context-propagation](../context-propagation/README.md)、安全の姿勢は [security](../security/README.md) に従う。
-外部へ公開するエラーの形は [effect](../effect/README.md) に従う。
-資格情報の検証と認証主体の確定は [authentication](../authentication/README.md)、application 所有の確定は [transaction](../transaction/README.md) に従う。
-認可の宣言と保護入口の surface ごとの構造は [surfaces](../../structure/surfaces/)、言語別の実現は [languages](../../languages/) が定める。
+| 規範 | 強さ |
+|---|---|
+| [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./evaluate-at-entry.md) | 必須 |
+| [一覧と検索は、許された行だけを問い合わせの条件で絞る](./filter-collections.md) | 必須 |
+| [tenant は検証した資格情報から作り、全ての読み書きと非同期の仕事に含める](./tenant-isolation.md) | 必須 |
+| [判定できない要求と、保護の定めのない入口は拒否する](./default-deny.md) | 必須 |
+| [拒否の応答に、内部の情報と対象の存在を漏らさない](./opaque-denial.md) | 必須 |
+| [業務の不変条件を、認可のポリシーだけに置かない](./business-rule-separation.md) | 必須 |
+| [認可は入口ごとの宣言として表し、保護入口で強制する](./declarative-access-guards.md) | 既定 |

@@ -2,11 +2,11 @@
   "name": "architecture-standard",
   "private": true,
   "type": "module",
-  "skillPackageAbi": 1,
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "verify": "bash skills/standard-update/scripts/verify.sh --standard-root . && bash skills/standard-update/scripts/skill-package-check.sh --standard-root ."
+    "verify": "bash skills/standard-update/scripts/verify.sh --standard-root . && bash skills/standard-update/scripts/skill-package-check.sh --standard-root .",
+    "test": "bash skills/standard-update/scripts/verify-test.sh"
   }
 }

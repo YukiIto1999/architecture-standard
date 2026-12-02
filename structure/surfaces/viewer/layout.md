@@ -1,17 +1,13 @@
 # viewer の構造
 
 viewer は、GUI の surface である。
-feature ごとのスライスに分け、host に求める能力を ui port として定義する。
-host 非依存で、host の分岐を持たない。
-状態の分離は [state](./state.md)、見た目は [styling](./styling.md) で規定する。
-利用者に向けた体験の規律は [concerns/experience](../../../concerns/experience/README.md)、可達性と識別性の規律は [concerns/accessibility](../../../concerns/accessibility/README.md) に従う。
-viewer は [skeleton](../../skeleton.md) の依存と命名に従う。
+被ホストであり、host に求める能力を ui port として定め、host（[runtimes](../../runtimes/)）が実装を注入する。
 
-## フォルダ構成
+## viewer は app、pages、widgets、features、entities、shared の層に分け、参照を下へだけ向ける
 
 ```
 viewer/
-├─ app/            初期化・配線・文脈の供給・ui port の受け取り。
+├─ app/            組立点。初期化、配線、文脈の供給、ui port の受け取り。
 ├─ pages/
 │  └─ <page>       route に対応する画面。
 ├─ widgets/
@@ -20,54 +16,75 @@ viewer/
 │  └─ <feature>    利用者の操作。
 ├─ entities/
 │  └─ <entity>     画面の業務モデル。
-└─ shared/         host 非依存の primitive と ui port。
+└─ shared/         host に依らない primitive、design tokens、ui port。
 ```
 
-`features` と `entities` は、業務の関心ごとにスライスを置く。
-各スライスは、内部を隠し、public API だけを公開する。
-同じ層のスライスは、互いを参照しない。
-複数のスライスが共有するものは、下の層に置く。
+参照は app、pages、widgets、features、entities、shared の順に下り、下の層は上の層を参照しない。
+features と entities は業務の関心ごとにスライスを置き、技術の種類でまとめない。
+各スライスは内部を隠して公開 API だけを公開し、同じ層のスライスは互いを参照しない。複数のスライスが共有するものは下の層に置く。
+画面が数枚で業務の関心が一つの viewer は、層を畳んで pages と shared だけで始め、関心が増えたときに分ける。
 
-## 依存方向
+- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[split-by-change-reason](../../../principles/separation/split-by-change-reason.md)、[proportional-mechanisms](../../../principles/construction/proportional-mechanisms.md)
+- 判定:
+  - 下の層が上の層を import しているか、同じ層のスライスが互いを import している。
+  - スライスが、技術の種類（components、hooks、api）でまとめられている。
+  - 画面が数枚の viewer に、空に近い層とスライスが並んでいる。
 
-依存の向きは [concerns/dependency](../../../concerns/dependency/README.md) に従う。
-app が composition root であり、各層を組み立てる。
-参照は、app・pages・widgets・features・entities・shared の順に下る。
-下位の層は、上位の層を参照しない。
-技術カテゴリでまとめず、feature と entity で分ける。
-viewer の外との依存は [skeleton](../../skeleton.md) に従う。
-host 非依存の技術的な処理は、[libs](../../libs/layout.md) の公開 API を直接利用し、core や host を仲介にしない。
-依存方向の規律は [concerns/dependency](../../../concerns/dependency/README.md) に従う。
+## viewer は host の API を参照せず、通信と観測の収集を ui port で受ける
 
-## 画面の形
+viewer は host の分岐を持たず、host の API や型を参照しない。
+remote の通信、エラーの報告と telemetry の収集は ui port として定め、host が実装を注入する。viewer 自体は通信と収集の機構を持たない。
+host に依らない技術的な処理は [libs](../../libs/layout.md) の公開 API を直接使う。
 
-一覧と詳細を組む形は、[concerns/experience](../../../concerns/experience/README.md) が用途で定める。
-画面の形は、詳細（1件の事実と操作）、一覧（集合の探索）、一覧+ペイン（一覧から選択して隣で判断）、編成（複数行を段階操作で確定）、作業卓（当日の判断集約）、設定（定義の編集）の用途から選ぶ。
-枠カードは、並んで比較または選択される判断単位や、選択操作を伴う塊に限る。
-設定画面や詳細画面の区画を無目的な枠カードで囲まず、見出し、余白、境界罫線で区切って情報密度を保つ。
-ルート分割は、一覧の page と詳細の page を分け、route で繋ぐ。
-並置は、一つの page を一覧と詳細の widget で構成する。
-route と URL の状態は [state](./state.md) に従う。
+- 実現する: [purpose-driven-ports](../../../principles/separation/purpose-driven-ports.md)
+- 判定: viewer のソースに、特定の host の API か型の import がある。
 
-## 文言
+## 状態は正本の所在と寿命で分けて置く
 
-viewer は、単一の locale で作り、多言語化は project が加算で持ち込む。
-画面の文言は、業務の語彙に従う。
-語彙の規律は [principles/naming](../../../principles/naming/README.md) に従う。
+remote の状態（正本が surface の外の系にあり、viewer は取得した写しを持つ）は、cache、再取得、無効化を備えた仕組みで扱い、local の入れ物へ複製しない。型は generated の型を使う。
+local の状態は、URL（遷移と共有で寿命が決まる）を pages、一時（一つのコンポーネントに閉じる）を各コンポーネント、横断（複数のコンポーネントで共有）を共有する複数のスライスの下の層に置き、分類の違う状態を一つの入れ物に混ぜない。
 
-## host 非依存
+- 実現する: [bounded-staleness](../../../concerns/caching/bounded-staleness.md)、[information-owners](../../../principles/documentation/information-owners.md)
+- 判定:
+  - remote の値が local の store に複製され、再取得の後に食い違う。
+  - 書き込みの後に、関係する remote の状態の無効化が無い。
 
-viewer は、host に求める能力を ui port として定義する。
-host が、ui port の実装を注入する。
-一つの viewer surface は、複数の host から ui port の実装を注入される。
-viewer は、host の分岐を持たない。
-具体 host は [runtimes](../../runtimes/) が担う。
+## 一覧と詳細は、route を分けるなら別の page に、並置するなら一つの page の widget にし、一覧の条件を URL に置く
 
-## 観測
+route を分ける組み方では、一覧の page と詳細の page を分け、検索の条件、絞り込み、選択を一覧の URL の状態に置いて、詳細から戻ったときに復元する。
+並置する組み方では、一つの page を一覧と詳細の widget で構成し、選択を URL の状態に置く。
+どちらを選ぶかの判断は [workflow-aligned-navigation](../../../concerns/experience/workflow-aligned-navigation.md) が持つ。
 
-エラーの報告と telemetry の収集は、viewer の業務の判断に混ぜず、境界の殻で行う([concerns/observability](../../../concerns/observability/README.md) に従う)。
-収集は ui port として定義し、host が実装を注入する。
-viewer 自体は、収集の機構を持たない。
-観測に個人情報が載る場合は、[concerns/privacy](../../../concerns/privacy/README.md) に従う。
-収集の機構は [languages](../../../languages/) が定める。
-host の実装は [runtimes](../../runtimes/) に従う。
+- 実現する: [workflow-aligned-navigation](../../../concerns/experience/workflow-aligned-navigation.md)
+- 判定:
+  - 一覧の検索の条件か選択が、コンポーネントの一時の状態にだけあり、詳細から戻ると消える。
+  - 並置の組み方で、一覧と詳細が別の page の状態を読み合っている。
+
+## 選択肢は入力先の操作が公開する集合から ui port で受け、区分は識別子で送る
+
+業務の区分の識別子と表示名を分け、表示名や表示順から送る区分を復元しない。
+選択肢は、入力先の操作が公開する選択可能な集合から ui port を通して受け取り、認可、現在の状態、廃止による制限を viewer で別に定めない。
+同じ値の選択は、どの画面でも entities か shared の同じ部品で受ける。
+
+- 実現する: [constrained-input](../../../concerns/experience/constrained-input.md)、[consistent-components](../../../concerns/experience/consistent-components.md)
+- 判定:
+  - viewer が独自の一覧で選択肢を絞り、操作が受け付けない値を送れる。
+  - 同じ値の選択が、画面ごとに別の部品か別の候補の源で受けられている。
+
+## 見た目の値は design tokens に集め、振る舞いは headless の部品に置く
+
+色、間隔、字形の値は shared の design tokens に集め、コンポーネントは token を用途で参照する（値が同じでも用途が違えば別の token にする）。
+配置は host に依らない layout primitive で組む。
+振る舞いと可達性（focus、keyboard、ARIA）は見た目を持たない headless の部品が持ち、テーマで外観を変えても状態の条件と可能な操作を変えない。
+
+- 実現する: [consistent-components](../../../concerns/experience/consistent-components.md)、[keyboard-operation](../../../concerns/accessibility/keyboard-operation.md)
+- 判定:
+  - コンポーネントに、色や間隔の値が直接書かれている。
+  - 同じ目的の操作の部品が、画面ごとに別の keyboard の振る舞いを持つ。
+
+## 文言は単一の locale で作り、多言語化は要求が現れたときに足す
+
+viewer は単一の locale で作り、文言は業務の語彙で書く。
+
+- 実現する: [no-speculation](../../../principles/construction/no-speculation.md)、[user-vocabulary-affordance](../../../concerns/experience/user-vocabulary-affordance.md)
+- 判定: 多言語の要求が無いのに、文言の翻訳の仕組みと複数の locale の資源がある。

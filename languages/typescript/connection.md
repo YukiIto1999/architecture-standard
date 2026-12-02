@@ -1,206 +1,86 @@
 # connection
 
-## 概要
-connection は、TypeScript で副作用と依存の渡し方を扱う実現軸である。
-concerns の [effect](../../concerns/effect/README.md) が定める効果システムを、viewer・extension・host の軽い役割に合わせて満たす。
-効果の表現と Result の規律は [ts-results-es](./ts-results-es.md) が持つ。
-[separation](../../principles/separation/README.md) の依存の向きと [dependency](../../concerns/dependency/inward-dependencies.md) の「依存を内側へ一方向に向ける」の規律に従う。
-資格情報の取得、保管、限定した保持、発行・交換応答は [secrets](../../concerns/secrets/README.md) の共通契約に従う。
-Web BFF frontend の token 非公開はこの軸で扱い、Chromium host の資格情報と認証付き通信の具体的な機構は [chromium](./chromium.md)、IDE host の機構は [vscode](./vscode.md) が定める。
+TypeScript で効果、依存、想定内の失敗を扱う手段を置く。
 
-## 依存を環境で受け、host の能力を port で宣言する
+## 効果の型は、Effect の関数として遅延させ、deferEffect だけで作る
 
-### 要求
-効果が要求する依存は環境で受け取り、module の最上位に可変な singleton を作らない。
-現在時刻・乱数・ネットワーク通信の host API(`Date.now()`、`Math.random()`、`crypto.getRandomValues()`、`fetch` など)は、製品の code では、port を実装する host の adapters と `withDeadlineEffect` の実装の中だけで呼ぶ。
-test の file は、[inspection](./inspection.md) の「構造」が定める集合であり、この制限の対象にしない。
-host API の集合は、時刻・乱数・ネットワーク通信の global API だけを持ち、[coordination](./coordination.md) の「取り消し」が定める外部 I/O と待機の symbol の集合と、同じ symbol を重ねて持たない。
-Effect の本体と業務の核は、時刻・乱数・ネットワーク通信を環境の port から受ける。
-host に求める能力は viewer の ui port または extension の host port の型で宣言し、実装は host の composition が注入する。
-本番とテストで、環境の実装を差し替える。
+TypeScript では、ライブラリでなく次の形を効果の型として採用する。`Effect<Env, E, A>` は `(env, signal: AbortSignal, deadlineAt: number) => AsyncResult<A, E>` として呼べる値で、プロジェクトが一つ持つ effect モジュールの `deferEffect` だけが作る。この形は、生成器の TypeScript 出力が `typescript-effect-module` に求める契約と同じである。駆動は言語の Promise と `AbortSignal` に任せる（[delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)）。`Effect`、`deferEffect`、期限の wrapper の内部の作りは、そのモジュールの文書とテストが持つ。
 
-### 根拠
-依存を環境で受ければ、計算が要求する能力が型に出て、組立点だけが具象を知る。
-module の最上位の可変な singleton は、隠れた共有状態になり、差し替えとテストを阻む。
-host の能力を viewer の ui port または extension の host port の型で宣言すれば、実装に縛られず host の composition が差し込める。
-本番とテストで環境を差し替えると、host の能力をテストで制御できる。
-環境の型は宣言した能力しか示さないので、本体が時刻・乱数・ネットワーク通信の host API を直接呼んでも型検査は通り、環境を差し替えてもその呼出しをテストで制御できない。
-呼出位置を host の adapters と期限 wrapper に限れば、本体が使う時刻・乱数・通信が環境の port の型に現れる。
-global の `fetch` は host API の集合だけに入るので adapters の中でだけ呼べる。
-Effect の本体が呼ぶ外部 I/O は port の method であり外部 I/O の symbol の集合だけに入り、その呼出しは、[inspection](./inspection.md) の「構造」が定める Effect の内側と期限 wrapper の実装の内側に限られる。
-そのため、一つの symbol を呼べる位置は一つに決まる。
-test の file は時刻の計測や乱数の固定のように host API を直接呼ぶ検証を持つので、製品の code の制限から外す。
-oxlint の override は規則の option を併合せず置き換えるので、adapters・期限 wrapper・test の file の override が host API の項目だけを除いて残りの禁止項目を再掲しなければ、Web storage などの他の禁止項目が外れる。
-lint は設定に列挙した property と global の参照だけを拒否するので、引数なしの `new Date()` と列挙に無い host API による迂回はレビューで確かめる。
+[effect-system](../../concerns/effect/effect-system.md) の前提が成り立たず、生成した通信処理だけを使うプロジェクトは、`Effect` と `deferEffect` だけのモジュールを置き、生成した呼び出しを adapter の中で実行して、効果の型をコードの他の部分へ広げない。
 
-### 完了条件
-効果が要求する依存が、環境で受け取られている。
-module の最上位に、可変な singleton がない。
-host に求める能力が viewer の ui port または extension の host port の型で宣言され、host の composition が注入している。
-製品の code の時刻・乱数・ネットワーク通信の host API の呼出しが、host の adapters と `withDeadlineEffect` の実装に限られている。
-host API の集合と外部 I/O と待機の symbol の集合が、共通の symbol を持たない。
-adapters・期限 wrapper・test の file の override が、host API の項目を除いた全ての禁止項目を再掲している。
-
-### 禁止事項
-module の最上位に、可変な singleton を作ること。
-業務の核で、依存を直接生成すること。
-製品の code で、時刻・乱数・ネットワーク通信の host API を、host の adapters と `withDeadlineEffect` の実装の外で呼ぶこと。
-host API の symbol を、外部 I/O と待機の symbol の集合にも入れること。
-override で、host API の項目と一緒に他の禁止項目を外すこと。
-
-### 行動
-依存を環境で受け、host の能力を viewer の ui port または extension の host port の型で宣言し、host の composition が注入する。
-時刻・乱数・ネットワーク通信を環境の port で宣言し、host の adapters がその実装で host API を呼ぶ。
-時刻・乱数・ネットワーク通信の host API を oxlint の no-restricted-properties と no-restricted-globals に列挙する。
-host の adapters・`withDeadlineEffect` の実装・test の file の override には、host API の項目を除いた全ての禁止項目を再掲する。
-本番とテストで、環境の実装を差し替える。
+- 実現する: [effect-system](../../concerns/effect/effect-system.md)
+- 判定:
+  - `Effect` の型が通常の関数型と区別できない（nominal でない）か、型の偽装を含めて `deferEffect` の実装の外で作られている。
+  - export された Effect の factory の本体が `deferEffect` への委譲の他に処理を持つか、parameter に default 値や destructuring の初期値がある（どちらも factory の本体より前に評価され、生成の時点で副作用を起こしうる）。構造検査で全件を見る。
+  - fiber runtime や要求のチャネルを持つ効果ライブラリを、この形と並べて使っている。
 
 ### 例
-モジュール最上位の可変 singleton は、隠れた共有状態になる。
 
 ```typescript
-export const userGateway = new UserGateway();
+export const loadCurrent = (
+  userId: UserId = readCurrentUserId(),
+): Effect<HasUsers, LoadError, User> =>
+  deferEffect((env, signal, deadlineAt) => env.users.find(userId, signal, deadlineAt));
 ```
-
-viewer の例では、依存を環境で受け、host の能力を ui port で宣言する。
 
 ```typescript
-interface HasUsers { users: UserGateway }
-interface UiPort { notify(message: Message): void }
+export const loadUser = (userId: UserId): Effect<HasUsers, LoadError, User> =>
+  deferEffect((env, signal, deadlineAt) => env.users.find(userId, signal, deadlineAt));
 ```
 
-Effect の本体が時刻を直接取得すると、環境の型に現れない依存になる。
+前者は factory を呼んだ時点で `readCurrentUserId()` が走る。
 
-```typescript
-export const isExpired = (tokenId: TokenId): Effect<HasTokens, LoadError, boolean> =>
-  deferEffect((env, signal, deadlineAt) =>
-    env.tokens.find(tokenId, signal, deadlineAt).map((token) => token.expiresAt < Date.now()));
-```
+## Effect は実行境界で、期限の wrapper を通してだけ実行する
 
-時刻を環境の port から受ければ、要求が型に現れ、テストで時刻を固定できる。
+TypeScript の host では実行境界が一つに集まらず、UI の event handler と JSX の `on` 属性、remote の読み口の `createMemo` の compute、extension と host のコマンド、メッセージ、event の listener、host が呼ぶ provider の method、`activate` と `deactivate` がそれに当たる。プロジェクトはその形（関数を渡す登録 API の symbol と引数の位置、object を渡す登録 API の method 名、JSX の属性名、host が名前で呼ぶ export 関数と entry のファイル）を構造検査の設定に列挙し、Effect はその内側で、プロジェクトが一つ持つ期限の wrapper（以下 `withDeadlineEffect`）から実行する。列挙した API が本当に入口かはレビューで確かめる。テストのファイル（[inspection](./inspection.md) の定義）は wrapper の契約を外から確かめるので対象にしない。
 
-```typescript
-interface HasClock { clock: Clock }
-export const isExpired = (tokenId: TokenId): Effect<HasTokens & HasClock, LoadError, boolean> =>
-  deferEffect((env, signal, deadlineAt) =>
-    env.tokens.find(tokenId, signal, deadlineAt).map((token) => token.expiresAt < env.clock.now()));
-```
+- 実現する: [effect-system](../../concerns/effect/effect-system.md)
+- 判定:
+  - `withDeadlineEffect` の呼び出しが、列挙した実行境界の外にある。
+  - `deferEffect` に渡す関数の内側で `withDeadlineEffect` を呼んでいる（理由は [coordination](./coordination.md) にある）。
 
-時刻の host API は、port を実装する adapter だけが呼ぶ。
+## 依存は env の型か引数で受け、時刻、乱数、通信の host API は adapter の中でだけ呼ぶ
 
-```typescript
-export const systemClock: Clock = { now: () => Date.now() };
-```
+依存は、Effect の `env` の型、構成子の引数、関数の引数のどれで受けてもよく、プロジェクトの中でどれかに揃える。host の能力は viewer の ui port か extension の host port の型で宣言し、host の composition が実装を注入する。環境の型は宣言した能力しか示さないので、本体が `Date.now()` や `fetch` を直接呼んでも型検査は通る。`Date.now`、`Math.random`、`crypto.getRandomValues`、`fetch` などを oxlint の `no-restricted-properties` と `no-restricted-globals` に列挙し、host の adapter、`withDeadlineEffect` の実装、テストのファイルだけを override で外す。override は規則の option を置き換えるので、各 override に他の禁止項目を再掲する。
 
-## Web BFF frontend に認証 token を公開しない
+- 実現する: [composition-root](../../principles/separation/composition-root.md)、[transitive-effect-classification](../../concerns/effect/transitive-effect-classification.md)
+- 判定:
+  - 列挙した host API を、host の adapter と `withDeadlineEffect` の実装の外で呼んでいる。引数なしの `new Date()` や列挙に無い host API で迂回している（レビューで見る）。
+  - モジュールの最上位で作った可変なインスタンス（`export const gateway = new Gateway()` など）を、他のモジュールが import して使っている。
 
-### 要求
-Web BFF を利用する通常の Web frontend は、認証の token を受け取らず、localStorage、sessionStorage、IndexedDB、メモリの store に置かない。
-Web BFF への API の呼び出しは、ブラウザが送る session cookie と、状態を変える要求の CSRF token の専用 header を認証と CSRF の経路にする。
-CSRF token は、専用 header で返すためだけに保持し、localStorage、sessionStorage、IndexedDB に置かない。
-資格情報の取得と認証付き通信を所有する別の host の adapter には、この Web frontend 向けの token 非公開を一律に適用せず、[secrets](../../concerns/secrets/README.md) の保管と保持の契約、および host ごとの機構を適用する。
+## 想定内の失敗は Result と判別子つき union で返し、unwrap をテストの外で使わない
 
-### 根拠
-Web frontend が JavaScript から読める token を持つと、XSS によって token を持ち出される経路が生まれる。
-CSRF token は応答で受け取り header で返す設計なので JavaScript から扱うが、Web storage へ複製すると session の更新と失効に伴う破棄を一つの所有者に閉じられない。
-Web BFF が token をブラウザへ公開しない理由と、CSRF の方式は [structure/surfaces/server/layout](../../structure/surfaces/server/layout.md) に従う。
-Web BFF frontend と資格情報の consumer である host の adapter は責務が異なり、適用範囲を分けることは平文の永続保管や UI への token 公開を許可することではない。
+想定内の失敗は [ts-results-es](./ts-results-es.md) の `Result` と `AsyncResult` で返し、エラーは判別子つきの union にする。Err は `isErr()` で絞った後の `error`、`mapErr`、`unwrapOr` で扱う。
 
-### 完了条件
-Web BFF frontend が認証の token を受け取らず、localStorage、sessionStorage、IndexedDB、メモリの store に置いていない。
-Web BFF への API の呼び出しが、session cookie と CSRF token の専用 header を定めた認証と CSRF の経路として使っている。
-CSRF token が、localStorage、sessionStorage、IndexedDB に置かれず、session の再生成と失効で古い値を破棄されている。
-別の host が資格情報を扱う場合は、値を使う adapter と保持期間が明示され、機密でない設定、一般状態、viewer、host 非依存の extension へ値が渡っていない。
+- 実現する: [typed-expected-failures](../../concerns/effect/typed-expected-failures.md)
+- 判定:
+  - 想定内の失敗を throw で表している。
+  - ts-results-es の `unwrap`、`expect`、`unwrapErr`、`expectErr` の呼び出しが、テストのファイルの外にある（Err や Ok のときに送出し、型に現れた失敗を欠陥へ変える）。構造検査で見る。
 
-### 禁止事項
-Web BFF frontend へ認証の token を渡し、JavaScript から読める store に置くこと。
-CSRF token を、localStorage、sessionStorage、IndexedDB に置くこと。
-Web BFF frontend 以外であることを理由に、資格情報の平文の永続保管や、一般状態と UI への公開を許可すること。
+## 取り消しは Err にせず、signal の reason の rejection のまま返す
 
-### 行動
-Web BFF frontend の認証を session cookie に閉じ、状態を変える API の呼び出しでは CSRF token の専用 header を使う。
-Web BFF の token、session、CSRF の規律は [structure/surfaces/server/layout](../../structure/surfaces/server/layout.md) に従う。
-別の host の資格情報 consumer は、host の composition が注入する adapter として分け、Chromium の実現は [chromium](./chromium.md)、IDE の実現は [vscode](./vscode.md) が定める。
+TypeScript では、取り消しを `AbortSignal` の reason で reject された Promise として返し、`E` の一つの種類にしない。欠陥は throw のまま伝える。どこで取り消しと識別するかは [coordination](./coordination.md) にある。生成したクライアントも同じ形で返す。
 
-### 例
-Web BFF frontend へ token を返して web storage に置くと、XSS から読み取れる。
+- 実現する: [failure-defect-cancellation](../../concerns/effect/failure-defect-cancellation.md)
+- 判定:
+  - `E` の union に、`cancelled` や `aborted` のような取り消しを表す種類がある。
+  - mapper か `catch` が、中断と識別した rejection を Err か成功の既定値へ写している。
 
-```typescript
-localStorage.setItem("access_token", response.accessToken);
-```
+## throw しうる API は、Result.wrap と Result.wrapAsync に渡す関数の中で呼ぶ
 
-通信は branded Effect に遅延し、BFF adapter が session cookie と CSRF header を扱う。
+Promise を返す API は `new AsyncResult(Result.wrapAsync(() => call()).then((r) => r.mapErr(mapper)))`、同期の DOM API と `postMessage` は `Result.wrap(() => call()).mapErr(mapper)` の形で受け、mapper で想定内の失敗だけを判別子つきのエラーへ写し、欠陥と中断は再送出する。構造検査の設定に、Promise を返す API と同期の API の symbol を別の集合として列挙する。
 
-```typescript
-const submitLogin = (body: LoginBody): Effect<HasBff, LoginError, Session> =>
-  deferEffect((env, signal, deadlineAt) =>
-    new AsyncResult(
-      Result.wrapAsync<LoginResponse, unknown>(
-        () => env.bff.login(body, signal, deadlineAt),
-      ).then((received) => received.mapErr((error) => toLoginError(signal, error))),
-    ));
-```
+- 実現する: [failure-defect-cancellation](../../concerns/effect/failure-defect-cancellation.md)
+- 判定:
+  - 呼び出し式を関数リテラルの外で評価している（Promise を返す前の同期の throw が変換を抜ける）。
+  - `Result.wrap` か `Result.wrapAsync` のエラーの型引数が `unknown` でない（捕まえた値を無検査で当てるので実体と食い違う）か、結果に `mapErr` が繋がっていない。
 
-期限 wrapper は、UI の event handler として JSX の `on` 属性に渡す関数の内側で実行する。
+## Web BFF の frontend は認証の token を受け取らず、セッション cookie と CSRF のヘッダーで呼ぶ
 
-```tsx
-<form
-  onSubmit={async () => {
-    const loginResult = await withDeadlineEffect(
-      env,
-      submitLogin(body),
-      deadlinePolicy.createAt(),
-      parentSignal,
-      resumeSource,
-    );
-    if (loginResult.isErr()) showLoginError(loginResult.error);
-  }}
-/>;
-```
+CSRF token はメモリだけに置く。
 
-以後の remote 読み出しは、await を持たない同期の compute で run ごとの signal を作り、Effect を期限 wrapper から実行する。
-入力の読取りと取消の結び方は、[solidjs](./solidjs.md) の「remote の規律」に従う。
-
-```typescript
-const session = createMemo(() => {
-  const controller = new AbortController();
-  onCleanup(() => controller.abort());
-  return withDeadlineEffect(
-    env,
-    loadSession(),
-    deadlinePolicy.createAt(),
-    controller.signal,
-    resumeSource,
-  );
-});
-```
-
-## 生成した契約値を使い、通信を port に通す
-
-### 要求
-viewer と extension は contracts/generated の純粋な型・構築・codec の公開入口を使い、生成した通信 client と transport を import しない。
-型だけの import は import type とし、構築と codec の runtime import は通信依存を持たない公開入口に限る。
-viewer の通信は ui port、extension の通信は host port を通して行う。
-生成した通信 client を使うのは、viewer の ui port または extension の host port を実装する host の adapters に限る。
-
-### 根拠
-純粋な構築と codec は、surface の local な値にも契約の検証を適用でき、通信の実装への依存を要しない。
-通信を port に通し client の利用を host の adapters に集めれば、surface を host ごとの通信実装から切り離せる。
-
-### 完了条件
-viewer と extension の生成物への import が、純粋な型・構築・codec の公開入口に閉じている。
-viewer の通信が ui port を、extension の通信が host port を通っている。
-生成した通信 client の import が、対応する port を実装する host の adapters に限られている。
-
-### 禁止事項
-純粋な生成入口の再輸出を経由して、通信 client または transport を surface へ流入させること。
-surface の通信を、対応する port の外で行うこと。
-
-### 行動
-生成物の純粋な入口と通信の入口を分け、型だけの参照には import type を使う。
-local 構築と decode は純粋な入口を使い、生成した通信 client は host の adapters が port の実装として使う。
-
-## 参照
-効果システムは [effect](../../concerns/effect/README.md)、依存の向きは [dependency](../../concerns/dependency/README.md) に従う。
-取り消しの AbortSignal は [coordination](./coordination.md)、状態は [solidjs](./solidjs.md) に従う。
-資格情報の保管と保持は [secrets](../../concerns/secrets/README.md) に従い、host ごとの機構は [chromium](./chromium.md) と [vscode](./vscode.md) が定める。
+- 実現する: [browser-session](../../concerns/authentication/browser-session.md)
+- 前提: Web BFF を使う通常の Web frontend。資格情報を扱う別の host（Chromium、VSCode）は [publication](./publication.md) にある。
+- 判定:
+  - frontend が access token か refresh token を応答で受け取るか、JavaScript から読める場所（Web storage、IndexedDB、store）に置いている。
+  - CSRF token を Web storage に置いているか、状態を変える要求に専用ヘッダーで付けていない（実行テストで見る）。

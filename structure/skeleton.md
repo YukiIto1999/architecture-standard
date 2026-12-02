@@ -1,178 +1,219 @@
 # skeleton
 
-skeleton は、ターゲットプロジェクトの root の構造を定める。
-関心は、アクターと変更理由で分ける。
-対話様式の入口は、surfaces の直下に第一級の境界として置く。
-gui・hosts のような技術カテゴリの箱を作らない。
-surfaces は、対話様式というアクターの軸で束ねており、技術カテゴリの箱ではない。
+skeleton は、対象プロジェクトの root の形という手段を置く。
+どの仕組みを置くかの判断は [proportional-mechanisms](../principles/construction/proportional-mechanisms.md) が持ち、ここは前提が成り立ったときの置き方を書く。
+下の節の前提に当たらない成果物は、最後の節の一般の置き方に従う。
 
-## root 構成
+## 業務の判断を値と純粋な関数に置き、I/O を adapter と入口に置く
+
+最小の形でも、業務の判断と I/O を別の関数かモジュールに分ける。
+
+- 実現する: [effects-at-boundaries](../principles/separation/effects-at-boundaries.md)
+- 判定: 業務の判断の関数が、ファイル、データストア、ネットワーク、時刻を直接読み書きする。
+
+## 一つの入口と一つの core から始め、一つのパッケージで足りる間はモジュールで分ける
 
 ```
 <project>/
-├─ core/
-├─ libs/
-├─ contracts/
-│  ├─ canonical/
-│  ├─ http/
-│  ├─ protocol/
-│  ├─ toolchain/
-│  ├─ generated/
-│  └─ adapters/
-├─ surfaces/
-│  ├─ server/
-│  ├─ console/
-│  ├─ worker/
-│  ├─ viewer/
-│  ├─ extension/
-│  └─ <embedded>/
-├─ runtimes/
-├─ deploy/
-└─ tests/
+├─ core/              業務の判断と、それが使う I/O の adapter
+└─ surfaces/<入口>/    利用者が使う一つの入口と、core を組み立てる組立点
 ```
 
-上は、実行時とビルドのコード境界の最大構成である。
-core・contracts・tests は、常に置く。
-contracts は canonical を常に持ち、http・protocol は通信の関心があるときに、generated は canonical の契約を code から使うときに、adapters は契約を core の公開 application 入口へ接続するときに置く。
-server・console・worker・viewer・extension の surface は、surfaces の直下に、対応する関心があるときに置く。
-runtimes・deploy は、対応する関心があるときに置く。
-libs は、対応する機構があるときに置く。
+一つの言語の一つのパッケージで足りる間は、core と入口を同じパッケージの中のモジュールとして分ける。
+ファイルの配置は言語の規約（[languages](../languages/)）に、core の内部は [core/layout](./core/layout.md) の最小の形に従う。
+テストは言語の規約の置き場に置く。
+下の節の単位は、それぞれの前提が成り立つまで置かない。
+`利用者: 所有者だけ`、`到達範囲: 同じ計算機`、`同時に書く主体: 一つ`、`成果物の流通: 主体の中で完結する` の系では、server、データストアのサーバー、BFF、認可の基盤、worker、deploy の前提がどれも成り立たない。
 
-schema migration の artifact の所有と置き場は [core/infrastructure](./core/infrastructure.md) の「永続化」に従い、全コンテキストの DDL をまとめる root の `migrations/` は置かない。
-集合を適用する配備の計画は [deploy](./deploy/layout.md) の delivery に置き、artifact の所有と分ける。
+- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)、[simplicity-by-default](../principles/construction/simplicity-by-default.md)
+- 判定: 下の節のどの前提にも当たらない単位が root にある。
 
-| 境界 | 役割 |
+## 正本が系の外の既存の置き場にあれば、core の adapter がそこを直接読み書きする
+
+利用者のファイル群、利用者が別のアプリケーションで編集する文書、外部のサービスを読み書きする adapter を core の infrastructure に置き、port の背後でその置き場を正本として扱う。
+速く読むための控えを持つなら、置き場から作り直す処理を同じ adapter の側に置く。
+
+- 実現する: [source-stays-in-place](../principles/data/source-stays-in-place.md)
+- 判定:
+  - 置き場の内容を取り込むデータストアが core の中にあり、書き込みがそこだけに向かう。
+  - 控えを置き場から作り直す処理が無い。
+
+## 一つの主体だけが書く系の中の状態は、ローカルのファイルか組み込みのデータストアに置く
+
+- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 前提: `同時に書く主体: 一つ`。
+- 判定: データストアのサーバーがある。
+
+## 複数の主体が同時に書く状態は、core の infrastructure の store から共有のデータストアで持つ
+
+- 実現する: [no-shared-mutable-state](../concerns/concurrency/no-shared-mutable-state.md)、[single-write-path](../concerns/transaction/single-write-path.md)
+- 前提: `同時に書く主体: 複数`。
+- 判定: 複数のプロセスが、同期の仕組みを持たないファイルを同時に書く。
+
+## core をコンテキストごとに分け、組み立てを core/composition に置く
+
+- 実現する: [context-relationships](../principles/separation/context-relationships.md)、[split-by-change-reason](../principles/separation/split-by-change-reason.md)
+- 前提: 業務のコンテキストが二つ以上ある。
+- 判定: 二つのコンテキストの判断と状態が、一つのモジュールに混ざっている。
+
+## core と各入口を root の別のパッケージにする
+
+- 実現する: [information-hiding](../principles/separation/information-hiding.md)
+- 前提: core を使う入口が二つ以上あるか、入口と core の言語かパッケージが違う。
+- 判定: 入口が core のパッケージの内部のモジュールへ到達している。
+
+## 外の利用側と交わす契約は contracts に置き、両端のコードが分かれるなら生成物も contracts に置く
+
+`contracts/canonical` と、通信に応じた `http` か `protocol`、core へつなぐ `adapters` を置く。
+主体の外のスクリプトが読む CLI の出力の形だけの契約は、contracts を置かずに surface の型を正本にしてよい。
+契約の両端のコードが分かれるなら `contracts/generated` と `contracts/toolchain` を足す。
+
+- 実現する: [contract-model-separation](../principles/modeling/contract-model-separation.md)、[single-contract-source](../principles/modeling/single-contract-source.md)
+- 前提: `外の利用側: いる`。
+- 判定:
+  - core の型が、そのまま外の利用側への応答の形になっている。
+  - 両端のコードが分かれるのに、generated が無く、両端が手書きの型で同じ契約を写している。
+
+## core の操作を外から受ける入口として、surfaces/server か埋め込みの surface を置く
+
+- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 前提: `呼び出し元: 別のプロセスか計算機がある`。
+- 判定: 同じプロセスの中だけで使う core の前に、server がある。
+
+## 認可は公開入口で強制する
+
+- 実現する: [declarative-access-guards](../concerns/authorization/declarative-access-guards.md)、[evaluate-at-entry](../concerns/authorization/evaluate-at-entry.md)、[proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 前提: `権限の差: あり`。
+- 判定: `権限の差: なし` の系に、認可の基盤がある。
+
+## server が配るページの利用者を認証するなら、server に token を持つ BFF を置く
+
+- 実現する: [browser-session](../concerns/authentication/browser-session.md)
+- 前提: server が配るページ（Web の viewer）の利用者を、server が認証する。
+- 判定: server が配るページの viewer が、access token を自分で持って API を呼んでいる。
+
+## 背景の処理を worker のプロセスに分けるかは、worker の構造の節で決める
+
+worker を置く前提と判定は [worker](./surfaces/worker/layout.md) の「背景の処理は、要求の処理と資源や停止を分けたいときだけ worker のプロセスに分ける」が持つ。どこで動かすかによらず、応答の後も続く処理には所有者を置く。
+
+- 実現する: [structured-concurrency](../concerns/concurrency/structured-concurrency.md)
+- 前提: 要求への応答の後も続く処理か、時刻で始まる処理がある。
+- 判定: 要求の処理が、応答の後も続く処理を所有者なしに始めている。
+
+## host の中で動く surface と host を、surfaces と runtimes に分けて置く
+
+surfaces には抽象の対話様式（viewer、extension）を、runtimes には具体の host の名を置き、両方に同じ名を並べない。
+
+- 実現する: [purpose-driven-ports](../principles/separation/purpose-driven-ports.md)、[classification-granularity](../principles/separation/classification-granularity.md)
+- 前提: GUI をブラウザ、desktop の shell、mobile の shell で動かすか、IDE、ブラウザ、application の拡張として動く。
+- 判定: viewer か extension のソースに、host の API の型が現れる。
+
+## 自作する業務を知らない技術契約は libs/\<mechanism\> に置き、各消費側が直接依存する
+
+- 実現する: [reuse-before-new](../principles/construction/reuse-before-new.md)、[split-by-change-reason](../principles/separation/split-by-change-reason.md)
+- 前提: 業務を知らない技術契約を自作すると決めた。
+- 判定: 業務を知らない技術の部品が core の中にあり、入口がそれを core 経由で使っている。
+
+## 検証は同じ task 名で、リポジトリの入口の一つのコマンドから走らせる
+
+単一の言語の単一のパッケージなら、言語の native な task 実行を使う。
+言語かパッケージが二つ以上なら root を workspace にし、orchestrator（採用は [tools/build/nx](../tools/build/nx.md)）は task graph の順序、affected の選択、cache だけを担う。
+
+- 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)、[consistent-patterns](../principles/construction/consistent-patterns.md)
+- 判定: 検証を走らせるのに、パッケージごとに別のコマンドを順に打つ必要がある。
+
+## root をまたぐ依存の表を、root の tests の arch テストで検査する
+
+arch テストは、ソースの依存を runtime、ビルド、テストの phase ごとに、成果物の消費と区別して検査し、ビルドかテストの依存が production の成果物へ混入したら失敗する。
+検査の対象の単位（コンテキスト、機構、surface、runtime）は実際のフォルダから導き、単位を足しても検査から漏れないようにする。
+言語ごとの検査は [languages](../languages/) の inspection が実現する。
+
+- 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)、[enforce-existence](../principles/verification/enforce-existence.md)
+- 前提: root が二つ以上のパッケージに分かれている。
+- 判定:
+  - 依存の表に無い辺が、検査に落ちずに入っている。
+  - 検査の対象の単位を手で列挙していて、足した単位が検査から漏れる。
+
+## 配備と配布の定義は deploy に置く
+
+- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 前提: `成果物の流通: 主体の外へ配る` か、作った計算機の外の配備先で動かす。
+- 判定: 作った計算機でだけ使う成果物に、deploy がある。
+
+## 製品がライブラリなら、公開 API を利用側への公開面にし、入口と deploy を置かない
+
+- 実現する: [information-hiding](../principles/separation/information-hiding.md)
+- 前提: 製品がライブラリで、`外の利用側: いる`。
+- 判定: ライブラリに、利用側が使わない入口か deploy がある。
+
+## 上の節に当たらない成果物は、変更理由を共有する最も近い単位の内側に置く
+
+生成のスクリプト、性能の計測、子プロセスの入口などは、変更理由を共有する root の単位、パッケージ、コンテキストの中に置き、その単位の依存の規則に従う。
+
+- 実現する: [split-by-change-reason](../principles/separation/split-by-change-reason.md)、[consistent-patterns](../principles/construction/consistent-patterns.md)
+- 判定: root の直下に、どの単位とも変更理由を共有しない置き場がある。
+
+## root の単位
+
+| 単位 | 文書 |
 |---|---|
-| core | 業務と外部依存の adapter を内包する。媒体を知らない。 |
-| libs | 業務非依存の技術基盤と、言語・library・framework の不足を補う機構を収める。core の子ではなく、各消費側が公開 API を直接使う。 |
-| contracts | 公開契約を canonical・http・protocol・generated に分け、adapters で core の公開 application 入口へ接続する。 |
-| surfaces | 対話様式ごとの入口を束ねる。直下に server・console・worker・viewer・extension・埋め込み surface を置く。 |
-| server | API の surface。core を埋め込み、http を公開する。Web BFF を提供する場合は、token を仲介する。 |
-| console | CLI の surface。core を埋め込む。 |
-| worker | 背景処理・定期実行の surface。core を埋め込む。 |
-| viewer | GUI の surface。被ホストで、host は runtimes に置く。 |
-| extension | 拡張の surface。被ホストで、host は runtimes に置く。core は埋め込まない。 |
-| 埋め込み surface | core を埋め込み protocol を公開する surface。host が同梱して起動または初期化する。 |
-| runtimes | 被ホストの surface の具体 host。 |
-| deploy | 配備。IaC・GitOps・provenance。 |
-| tests | root の規模のテスト。境界・依存方向・契約の drift・conformance。 |
+| core | [core/layout](./core/layout.md) |
+| libs | [libs](./libs/layout.md) |
+| contracts | [contracts](./contracts/layout.md) |
+| surfaces | [surfaces](./surfaces/README.md) |
+| runtimes | [runtimes](./runtimes/README.md) |
+| deploy | [deploy](./deploy/layout.md) |
+| tests | [tests](./tests/layout.md) |
 
-core の内部は [core](./core/layout.md)、libs の内部は [libs](./libs/layout.md)、contracts の内部は [contracts](./contracts/layout.md)、tests の内部は [tests](./tests/layout.md) に従う。
-surfaces の内部は [server](./surfaces/server/layout.md)・[console](./surfaces/console/layout.md)・[worker](./surfaces/worker/layout.md)・[viewer](./surfaces/viewer/layout.md)・[extension](./surfaces/extension/layout.md)・[embedded](./surfaces/embedded/layout.md) に従う。
-runtimes の内部は [runtimes](./runtimes/README.md) に、deploy の内部は [deploy](./deploy/layout.md) に従う。
+## 依存は入口と adapter から業務の判断へ一方向に張り、root をまたぐ依存は表の辺を既定にする
 
-## 入口の命名
+一つのパッケージの中でも、入口と adapter のモジュールから業務の判断のモジュールへ一方向に依存させ、循環させない。
+入口の追加は surfaces の直下に閉じ、既存の core と他の入口を変えない。
+root をまたぐときは、同じリポジトリの中でも参照先の公開面だけを使う。
+表の「依存してよい先」は許可された辺であり、その先へ依存しないことは違反ではない。
+表に無い辺が要るときは、依存を一方向に保てるかに照らして決め、プロジェクトの arch テストの許可表へ加える。
+成果物の消費、localhost のサービスやファイルシステムへの接続は、ソースの依存と区別する。
 
-surfaces の入口は、抽象的な対話様式で命名する。
-server は API、console は CLI、worker は背景処理、viewer は GUI、extension は拡張を表す。
-runtimes の中は、具体的なランタイムやプラットフォームの名で命名する。
-surfaces と runtimes で、同じ名を並べない。
-
-## 自己ホストと被ホスト
-
-自己ホストの surface は、それ自身がプロセスとして走る。
-server・console・worker は core を埋め込み、root で自己完結する。
-自己ホストの surface に、runtimes のエントリを作らない。
-被ホストの surface は、host の中でだけ走る。
-viewer と extension は、それぞれ surfaces に surface を置き、具体 host を runtimes に置く。
-一つの surface は、複数の host から共有される。
-host の中で走る surface は、その host を runtimes に置く。
-埋め込みの surface は、core を埋め込み、言語非依存の protocol を公開し、自身の runtimes エントリを持たず、同梱する host の runtime が起動または初期化する。
-埋め込みの surface は、server の有無によらず、被ホストの surface が core をローカルの別プロセスまたは別言語の native library として使うときに置く。
-被ホストの surface が core をローカルに使うとき、その置き方は host が core の公開 API を直接呼べるかで決まる。
-直接呼べるなら、host の runtime が core を組み立て、契約 adapter を port の実装へ接続する。
-直接呼べないなら、埋め込みの surface を同梱し、対象 OS で成立するプロセスの起動または native library の初期化で protocol へ接続する。
-surfaces に surface として置き、protocol の対話様式を表す名で命名し、protocol の契約は contracts の protocol 層に置く。
-
-## 依存方向
-
-依存方向の規律は [concerns/dependency](../concerns/dependency/README.md) に従う。
-
-production のソースコードが持つ root またぎ依存は、次の表に従う。
-参照先の公開面だけを使い、同じ repository 内でも package の内部へ到達しない。
-
-| 境界 | 依存してよい先 |
-|---|---|
-| core | libs |
-| libs | 他の libs の機構の公開 domain・application |
-| contracts/adapters | core の公開 API・libs・contracts/generated の型・構築・codec と提供側 Interface |
-| contracts/generated | libs |
-| server | core・libs・contracts/adapters の公開 API・contracts/generated の型・codec と HTTP の提供側接続 |
-| console・worker | core・libs・contracts/adapters の公開 API・contracts/generated の型・構築・codec と提供側 Interface |
-| 埋め込み surface | core・libs・contracts/adapters の公開 API・contracts/generated の型・codec と protocol の提供側接続 |
-| viewer | libs・contracts/generated の型・構築・codec |
-| extension の remote | libs・contracts/generated の型・構築・codec |
-| extension の local | libs・contracts/generated の型・構築・codec |
-| extension(UI を持つ場合) | viewer の公開 API |
-| runtimes/\<host\> | libs・対応する surface・その host の API・port の実装に用いる contracts/generated の型・構築・codec・通信 client・stub と host の技術操作の提供側接続・core を埋め込む場合は core と contracts/adapters の公開 API・その host が HTTP surface を自己ホストする場合は同じ core を埋め込む自己ホスト surface の routes |
-| deploy | 配備の機構に用いる libs の公開 API |
-
-core は composition を含め、contracts・surface・runtime・deploy・tests を参照しない。
-libs は libs 以外の root を参照せず、機構間の公開面と循環の禁止は [libs](./libs/layout.md) に従う。
-deploy と tests は、他の root のソースコードの依存先にしない。
-contracts/canonical・http・protocol は、生成と契約検査の入力であり、実行時に import するコードの依存先ではない。
-contracts/toolchain は共有の生成器へ渡す build-only の生成入力であり、製品の runtime と型検査の依存先にしない。
-データ型と通信 client・stub の依存単位の分離は [contracts/generated](./contracts/generated.md) に従う。
-公開契約と core の application 入出力の写像は [contracts/adapters](./contracts/adapters.md) が所有する。
-
-build と test にだけ存在してよい root またぎ依存は、次の表に従う。
+production のソースの依存:
 
 | 参照元 | 依存してよい先 |
 |---|---|
-| 全ての境界の build | libs の compile-time tool package |
-| root tests | core・libs・contracts・surfaces・runtimes の公開面 |
-| root tests・各境界内の test package | libs の mechanism testing package |
-| 契約を検査する test package | contracts/canonical・http・protocol |
+| core | libs |
+| libs | 他の libs の機構の公開 domain と application |
+| contracts/generated | libs |
+| contracts/adapters | core の利用側への公開面、libs、contracts/generated の型・構築・codec と提供側の Interface |
+| server、console、worker、埋め込みの surface | core、libs、contracts/adapters、contracts/generated の型・構築・codec と提供側の接続 |
+| viewer、extension | libs、contracts/generated の型・構築・codec。UI を持つ extension は viewer の公開 API |
+| runtimes/\<host\> | libs、ホストする surface の公開面、host の API、contracts/generated の型・構築・codec と通信クライアント。core を埋め込む host は core と contracts/adapters。HTTP の surface を自己ホストする host は、その surface の routes |
+| deploy | 配備の機構に使う libs の公開 API |
 
-test の依存を production の依存表へ混ぜない。
-test は deploy の script・設定・secret を実行部品として import、組み込み、呼び出しで再利用しない。
-配備定義や依存の構造を検査対象として読むことは、実行部品としての依存と区別する。
+ビルドとテストにだけある依存:
 
-core・surface・runtime は、必要な libs の公開 API を直接 import し、依存を自分の package で宣言する。
-libs の利用は core の埋め込みを条件にせず、core や別の surface を経由した再公開を要求しない。
-core と surface の公開 API が運ぶ libs の型(Result・Effect)を使う境界も、その機構へ直接依存する。
-libs の公開面と adapter 構築用 API の利用範囲は [libs](./libs/layout.md) に従う。
-canonical operation を HTTP へ束ねる写像の正本は contracts の http であり、自己ホスト surface の routes は生成した提供側接続を登録する。
-runtime がその HTTP surface を自己ホストする場合は routes を参照し、同じ写像を二重に作らない。
-HTTP を持たず core を埋め込む構成には、routes を要求せず、公開契約を持つ port は contracts/adapters を通して接続する。
-
-| 成果物の消費元 | 消費してよい成果物 |
+| 参照元 | 依存してよい先 |
 |---|---|
-| deploy | 配備対象の surface・runtime の成果物、core・libs・採用依存が公開する schema migration の artifact と適用時の設定 |
-| 埋め込み surface を同梱する runtime | 対応する埋め込み surface の成果物 |
-| root tests | 検証対象の成果物 |
+| 各単位のビルド | libs の compile 時の道具 |
+| root の tests | 各 root の公開面 |
+| root の tests と各単位のテストパッケージ | libs の機構の testing パッケージ |
+| 契約を検査するテストパッケージ | contracts/canonical、http、protocol |
 
-成果物の消費はソースコードへの import と区別し、配備、同梱起動または native library の link と組込の入力として明示する。
-localhost の service、filesystem、container への接続もソース依存と区別し、test の実行資源は [tests/layout](./tests/layout.md) に従う。
-production のソース依存表、build・test-only 依存表、成果物の消費表が、root またぎ依存の機械検証の駆動元である。
-表に無い参照元から参照先への root またぎ依存は、禁止とする。
-root の arch test は、ソース参照の runtime・build・test の phase と、成果物の消費を区別して検査する。
-各表から種類と phase ごとの許可 edge を生成し、言語別の検査は [languages](../languages/) の inspection が定める。
-build または test のソース依存が production の成果物へ混入した場合は、失敗する。
+成果物の消費:
 
-contracts 内部の層間の依存は [contracts](./contracts/layout.md) に従う。
-contracts/generated の生成と利用は [contracts/generated](./contracts/generated.md) に従う。
-host は、surface の port を、generated の通信 client・stub または core の埋め込みで実装する。
-core を直接埋め込む host は core を組み立て、contracts/adapters を通して port の入出力を公開 application 入口へ接続する。
-埋め込み surface を使う host はその成果物を消費し、core の組立と契約 adapter の呼出は埋め込み surface が所有する。
-extension は、core を直接埋め込まない。
-extension の local の関心は、core を埋め込んだ別プロセスへ、言語非依存の protocol で接続する。
-そのプロセスは、対応する runtime が同梱して起動する。
-extension が UI を持つ場合は viewer を再利用し、対応する host が viewer もホストして ui port を注入する。
-自己ホスト surface が持つ一時 store の置き場は、各 surface の layout が定める。
+| 消費元 | 消費してよい成果物 |
+|---|---|
+| deploy | 配備する surface と runtime の成果物、スキーマの移行の成果物と適用時の設定 |
+| 埋め込みの surface を同梱する runtime | その埋め込みの surface の成果物 |
+| root の tests | 検証する成果物 |
 
-## workspace
+- core は composition を含め、contracts、surfaces、runtimes、deploy、tests を参照しない。
+- deploy と tests は、他の root のソースの依存先にしない。tests は deploy のスクリプト、設定、secret を実行の部品として再利用しない。
+- contracts/canonical、http、protocol は生成と契約の検査の入力であり、実行時の依存先ではない。contracts/toolchain はビルドだけの入力である。
+- 各消費側は、使う libs の機構へ直接依存して自分のパッケージで宣言し、core や別の入口を経由した再公開を求めない。
+- canonical の operation を HTTP へ束ねる写像の正本は contracts/http である。runtime が HTTP の surface を自己ホストするときは、その routes を参照し、同じ写像を二度作らない。
 
-root は、言語ごとの package を集めた polyglot の monorepo である。
-各コード境界は、その言語の package として workspace に属する。
-package の境界は、依存方向の規律で守る。
-build は、言語ごとの package を横断する task graph を orchestrator で実行する。
-orchestrator は task graph の順序、affected の選択、cache だけを担い、package の依存境界を強制しない。
-orchestrator の採用と選定の判断基準は、[tools/build/nx](../tools/build/nx.md) が定める。
-package の依存境界は、依存方向の各表を入力にした言語別の root arch test で強制する。
-
-## 加算
-
-境界の展開は [principles/construction](../principles/construction/simplicity-by-default.md) の「単純な形を既定にする」と [no-speculation](../principles/construction/no-speculation.md) の「投機的で説明できない要素を作らない」に、分割の契機は [principles/separation](../principles/separation/split-by-change-reason.md) の「変更理由で分ける」に従う。
-媒体の追加は加算で行い、既存の core と server を変えない。
-surface の追加は、surfaces の直下に閉じ、root を変えない。
+- 実現する: [stable-abstract-dependencies](../principles/separation/stable-abstract-dependencies.md)、[information-hiding](../principles/separation/information-hiding.md)
+- 判定:
+  - 業務の判断のモジュールが、入口か adapter のモジュールを import している。
+  - 入口を足すのに、core か他の入口を変えている。
+  - 表に無い辺のソースの依存があり、許可表にも無い。
+  - 同じリポジトリの中で、参照先のパッケージの内部へ到達している。
+  - 同じ HTTP の写像が、contracts/http の外にもある。

@@ -1,6 +1,18 @@
 # async-trait
 
-用途は、実行時に差し替える非同期の port を動的ディスパッチで扱う機構である。
-採用は、Rust は async-trait である。
-判断基準は、edition のネイティブな async trait が dyn に乗らない制約を補い、trait の非同期メソッドを dyn で差し替え可能にすることである。
-撤回条件は、判断基準を満たさなくなることであり、edition のネイティブな async trait が dyn に対応することを再評価のトリガーとする。
+## 用途
+
+dyn で差し替える非同期の trait。
+
+## 採用
+
+async-trait を既定にする。前提は、実行時に差し替える非同期の port を `Arc<dyn Port>` で渡すこと。
+静的に決まる port は native の `async fn` の trait でよい。
+
+## 判断基準
+
+- 非同期の method を持つ trait を dyn で使えること。
+
+## 撤回の契機
+
+- native の `async fn` を持つ trait が dyn に対応すること。

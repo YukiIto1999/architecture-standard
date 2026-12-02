@@ -1,107 +1,125 @@
 # canonical 層
 
-canonical 層は、外部へ公開する契約の意味の正本を定める層である。
-操作・型・エラー・制約を、媒体に依らない意味として記述する。
-canonical は [layout](./layout.md) の依存に従う。
+canonical は、外へ公開する操作と値の意味の正本である。
+操作の入力、識別できる成功と拒否の各結果、結果ごとの値、型のフィールド、直和の variant、値の制約を、媒体に依らない意味として定める。
+HTTP のパス、method、ヘッダー、status のような媒体の詳細は binding が持つ。注釈の置き場は、名前空間や import の名前ではなく、定める内容と変わる理由で決める（型の制約や直和の意味は canonical、wire への写し方は binding）。
+canonical の記述は、[tools/build/typespec](../../tools/build/typespec.md) が採用する契約記述言語で書く。
 
-## 意味の定義
+## canonical は、公開の変わる理由、公開先、互換を管理する単位で分ける
 
-canonical は、公開する操作の入力、識別できる成功と拒否の各結果、結果ごとの値、型の field、直和の variant、値の制約を定義する。
-操作の意味と起こりうる結果を先に定め、通信方式と生成先の表現は、その意味を満たすものを選ぶ。
-公開契約の field、variant、制約を、利用側の手書き DTO にだけ持たせない。
-canonical は HTTP や protocol の詳細を含まず、媒体固有の表現は binding が所有する。
-emitter の注釈は、名前空間や import の名前だけで媒体依存と判定せず、定める内容と変更理由で配置する。
-型の制約や直和の意味を各出力へ保つ注釈は canonical に置き、HTTP の path、method、header、status などを定める注釈は binding に置く。
-application と domain は、公開契約とは独立した責務と保証でモデルと Interface を定める。
-canonical からそれらの型を生成せず、業務モデルを共有するための定義にしない。
-業務の区分を公開する契約は、選択肢の意味と公開する値域を定め、内側の区分との対応を明示する。
-同じ意味と保証を持つ公開区分の定義は共有し、operation ごとに独立した一覧を保守しない。
+core のコンテキストに機械的に対応させず、公開形の分け方から core の責務を決めない。
+host が所有する技術操作は、業務の契約と分けて定める。
+業務の区分を公開する契約は、選択肢の意味と公開する値域を定め、内側の区分との対応は [adapters](./adapters.md) が持つ。
+同じ意味と保証を持つ公開の区分は共有し、操作ごとに別の一覧を保守しない。
 
-## 単一の正本
+- 実現する: [split-by-change-reason](../../principles/separation/split-by-change-reason.md)
+- 判定:
+  - canonical の分け方が core のコンテキストの一覧と機械的に一致し、公開先や互換の単位と食い違っている。
+  - 同じ意味の公開の区分が、操作ごとに別の一覧として保守されている。
 
-canonical は、外部で交わす操作と値の意味の唯一の正本であり、システム全体や core の業務モデルの正本ではない。
-http と protocol は canonical を参照して媒体への対応を定義し、generated は canonical と binding から導く。
-生成先の言語型を、公開契約の別の定義として手で保守しない。
+## 値の範囲、精度、変種を、契約記述言語の scalar、制約、判別付き直和で書く
 
-## 分割
+値の受理範囲と精度は、契約記述言語の scalar と制約で書く。直和は判別子と各 variant の対応を持つ判別付き直和にする。
 
-canonical は、公開する操作と値の変更理由、公開先、互換性を管理する単位で分ける。
-core のコンテキストに機械的に対応させず、公開形の分割から core の責務を決めない。
-host 固有の技術操作を業務の契約と区別し、core の操作を呼ばないことを理由に公開契約の正本を手書きの言語型へ置き換えない。
+- 実現する: [unambiguous-values](../../principles/modeling/unambiguous-values.md)
+- 判定:
+  - canonical の数値や日時が、範囲と精度の注釈なしに、生成先の既定型に落ちる scalar で書かれている。
+  - 判別子のない直和がある。
 
-## 記述
+## 項目を省略できるか（required と optional）と、値に null を許すか（Nullable と NonNullable）を別の軸で指定する
 
-canonical は、単一の契約記述言語で記述し、その記述を契約の単一の正本とする。
-契約記述言語と生成器の採用は、[tools/build/typespec](../../tools/build/typespec.md) が定める。
-生成した公開型が契約を表せない場合は、意味の欠落を canonical で、wire への写像の欠落を binding で、生成表現の欠落を生成器で直す。
+省略は「値を指定しない」、null は「値が無いことを指定する」で、意味が違う。二つを一つの二値に潰さず、binding ごとに表し方を変えない。既定値を持つ任意の入力は、optional かつ NonNullable にする。
 
-## 型の区別と値の意味
+- 実現する: [unambiguous-values](../../principles/modeling/unambiguous-values.md)
+- 判定:
+  - 省略できることを Nullable で表すか、null を許すことを optional で表している。
+  - 部分更新の操作で、未指定と null と削除が同じ表現になっている。
+  - 同じ入力の省略と null の扱いが、binding によって違う。
 
-同じ基礎表現でも取り違えを拒否する役割は、別の型として区別することを宣言する。
-同じ型の別名は alias として定め、名前の違いや制約の存在だけから別の型と推測しない。
-field の値域や形式の制約と、単独で持ち回る型の役割を分ける。
-値の受理範囲、同値性、保存する精度・offset・scale・字句の情報を定め、生成先の既定型から逆算しない。
-正規化で同一視してよい値と、再出力でも区別する情報を分け、JSON 全体の空白や field 順まで保存する保証と混同しない。
-制約は公開面の値だけで判定できる性質に限り、業務状態の照会、認可、domain の呼出しを生成器の predicate に持ち込まない。
+## 任意の入力の既定値は canonical に書き、提供側の生成した受理で一度だけ適用する
 
-## 集合の操作
+クライアントは未指定を送り、既定値は提供側の受理処理だけが適用する。codec は既定値を補わない。
 
-集合を返す操作は、最初から頁を持つ。
-続きは opaque な cursor で表し、client はその中身を解釈しない。
-cursor は続きの位置だけを表し、認可を含めない。
-頁の大きさは任意指定とし、既定値と上限を定義へ書く。
-頁の大きさと cursor の入力は optional かつ NonNullable とし、前者の未指定は既定値、後者の未指定は最初の頁を意味する。
-上限を超える指定は上限へ丸める。
-終端は、次の cursor の不在で表す。
-並びは安定とし、同値は一意の鍵で順序を固定する。
-絞り込みと並び替えは、操作の定義で宣言した項目に限る。
-相対日付などの条件は、評価に使う基準時点と暦の文脈、未指定時の意味を定義し、条件本体と区別する。
-UTC offset とタイムゾーンの違いは [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557) の定義に従い、夏時間や過去の規則を必要とする暦の解釈を offset だけで代用しない。
-総数は、既定で返さない。
-総数の選択を提供する操作は、その入力と返す場合と返さない場合の結果の形を定義し、選択だけでは頁の要素と順序を変えない。
+- 実現する: [consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 判定: 既定値が canonical に無く、クライアントの実装か、提供側の複数の箇所にある。
 
-## 更新の操作
+## 取り違えを拒否したい役割は別の型として宣言し、同じ型の別名は alias にする
 
-更新の操作は、対象の全体の上書きでなく、関心の単位で分けた部分への操作にする。
-関心の単位で分けた更新対象について、その操作は更新対象の完全な desired state を定義する。
-取得と対にした全項目の上書きを、機械的に提供しない。
-更新の項目は必須にし、全項目が任意の更新を作らない。
-変更できない項目は、検証で弾くのでなく、契約から除く。
+識別子や量のように同じ表現で役割の違う値は、別の型として宣言する。同じ意味の別名だけが要るときは alias にする。
 
-## 直和の型
+- 実現する: [meaning-in-types](../../principles/modeling/meaning-in-types.md)
+- 判定:
+  - 役割の違う識別子が同じ型で公開され、取り違えた要求が契約の検証を通る。
+  - 意味の同じ別名に、変換の要る別の型が作られている。
 
-直和は、判別子と各 variant の対応を契約に持つ判別付き直和として定義する。
-判別のない直和は、媒体と生成先を越えて variant を一意に復元できないため canonical に置かない。
+## 増えうる集合を返す公開操作は、最初の版で頁を持たせる
 
-## 値の不在
+頁を持たない集合の操作に後から頁を足すと、応答の形が変わり、公開した契約の破壊的な変更になる。外の利用側がいる契約では、最初の版で頁を持たせる。
 
-項目の必須性と、存在する値の null の許容は、独立に定める。
-required は項目の存在を必須とし、optional は未指定を許し、Nullable と NonNullable は存在する値の null の許容を表す。
-任意指定の入力は未指定時の意味または既定値を canonical に定義し、binding と生成先でもその意味を保持する。
-既定値も型と制約を満たすものとし、提供側の生成された受理処理で未指定の入力に一度だけ適用する。
-client は未指定を送れ、一般の codec は null や不正値を既定値で補修しない。
-未指定と、値の削除は、別の意味であり、別の表現で表す。
-対象の不在と、要素が零の集合は、別の意味であり、別の表現で表す。
-リクエストは必要な項目だけを必須で受け、レスポンスは確定した形で返す。
+- 実現する: [defer-decisions](../../principles/evolution/defer-decisions.md)、[keep-contracts-for-real-consumers](../../principles/evolution/keep-contracts-for-real-consumers.md)
+- 前提: `外の利用側: いる`。要素の数が利用者の操作や時間で増えうる集合を返す操作。契約上の小さな上限がある集合は除く。
+- 判定: 増えうる集合を返す公開操作が、頁を持たずに全件を返す。
 
-## 命名
+## 頁は opaque な cursor、頁の大きさの既定値と上限、安定した並びで表す
 
-操作・型・エラーの名前は、その契約が表す業務または技術の意味の語彙で付ける。
-command・query・result・view の別を、名前で表す。
-HTTP の request・response の語彙を、canonical に持ち込まない。
-名前の規則性は、契約の公開範囲に依らず保つ。
+続きは opaque な cursor で表し、クライアントは中身を解釈しない。cursor は、最後に返した要素の並びの値を包み、位置（offset）を包まない。頁の大きさと cursor は optional かつ NonNullable とし、頁の大きさの未指定は既定値、cursor の未指定は最初の頁を意味する。
+頁の大きさの既定値と上限を定義に書き、上限を超える指定は上限へ丸める。終端は次の cursor の不在で表す。
+並びは安定とし、同値は一意の鍵で順序を固定する。絞り込みと並び替えは、操作の定義で宣言した項目に限る。
+総数は既定で返さない。総数の選択を提供する場合は、返す場合と返さない場合の結果の形を定め、選択だけで頁の要素と順序を変えない。
+相対日付のような条件は、評価の基準時点と暦の文脈、未指定時の意味を定め、条件本体と分ける。
 
-## 進化
+- 実現する: [consistent-patterns](../../principles/construction/consistent-patterns.md)、[stable-pagination](../../concerns/persistence/stable-pagination.md)
+- 前提: 頁を持つ操作。
+- 判定:
+  - cursor の中身をクライアントが組み立てるか解釈している。
+  - 同値の並びが一意の鍵で固定されず、頁をまたいで要素が重複か欠落する。
+  - 頁の形（cursor、大きさ、終端、総数）が、操作ごとに違う。
 
-互換のある変化は、追加で行い、読み手は未知の項目を無視する。
-破壊的な変化は、独立した版として分け、移行の期限を定める。
-恒久的な互換ラッパーや互換専用の層を作らない。
-版を、URL の path へ刻まない。
-互換は、契約の進化と移行の期限で扱う。
-破壊的な変化の切り替えでは、新旧の契約を使う consumer の併存の有無を確定し、併存する間は受け入れの拡張、既定の切り替え、旧の収縮の順に進める([principles/evolution](../../principles/evolution/README.md) に従う)。
-併存しない切り替えでは、切り替えに関係する全 consumer の停止と再開条件を確定する。
-この移行の期限は現行の公開契約を切り替えるために定め、保存事実の保持・回復に必要な旧版の解釈の撤去期限にはしない。
-保存事実の版の解釈と、意味を保つ保存形式の移行は [concerns/persistence](../../concerns/persistence/fact-preserving-migrations.md) の「保存済みの事実を意味と値を保って移行する」に従う。
-制約の変更の互換性は、リクエストとレスポンスで向きが逆になる。
-リクエストの受け入れを広げる変更と、レスポンスの確定を強める変更は互換である。
-リクエストを狭める変更と、レスポンスを広げる変更は破壊的であり、版を分ける。
+## cursor は続きの位置だけを表し、続きの要求も同じ認可を通す
+
+cursor に権限や主体の情報を入れず、cursor を持っていることを権限の根拠にしない。
+
+- 実現する: [evaluate-at-entry](../../concerns/authorization/evaluate-at-entry.md)
+- 判定: cursor の中身に権限や主体の情報が入り、続きの要求で認可の評価が省かれている。
+
+## 更新の操作は、関心の単位で分けた部分ごとに受け、取得と対の全項目の上書きを作らない
+
+更新は、対象の全体の上書きでなく、関心の単位で分けた部分への操作にし、その部分の desired state を受ける。
+変更できない項目は、更新の入力に置かない。
+
+- 実現する: [single-write-path](../../concerns/transaction/single-write-path.md)、[illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 前提: 複数の利用者や画面が、同じ対象の別の部分を更新しうる操作。
+- 判定:
+  - 取得の型と同じ形の全項目の上書きの操作が、版を比べずに、別の部分の同時の更新を失わせる。
+  - 変更できない項目が更新の入力にあり、検証で弾いている。
+
+## 操作、型、エラーの名前は、契約が表す意味の語彙で付ける
+
+コマンド、query、result、view の別を名前で表す。
+HTTP の request と response の語彙を canonical に持ち込まない。
+
+- 実現する: [code-as-documentation](../../principles/legibility/code-as-documentation.md)、[unified-vocabulary](../../principles/naming/unified-vocabulary.md)
+- 判定: canonical の型名に `Request`、`Response`、`Dto` のような媒体の語彙があるか、名前からコマンドと query を見分けられない。
+
+## 公開した契約は追加で進化させ、破壊的な変化は版を分けて期限を決めて移す
+
+互換のある変化は追加で行い、読み手は未知の項目を無視する。
+制約の変更の互換は、リクエストとレスポンスで向きが逆になる。リクエストの受け入れを広げる変更と、レスポンスの保証を強める変更は互換であり、その逆は破壊的である。
+破壊的な変化は独立した版として分け、移行の期限を定める。
+consumer が併存する間は、受け入れの拡張、既定の切り替え、旧の収縮の順に進める（[incremental-reversible-change](../../principles/evolution/incremental-reversible-change.md)）。
+併存させずに切り替えるときは、関係するすべての consumer の停止と再開の条件を決める。
+
+- 実現する: [keep-contracts-for-real-consumers](../../principles/evolution/keep-contracts-for-real-consumers.md)
+- 判定:
+  - 版を分けずに、リクエストの要求を狭めたか、レスポンスの保証を弱めた。
+  - 版を分けた破壊的な変化に、移行の期限が無い。
+
+## 版は期限つきで扱い、URL のパスに刻む恒久的な互換層を作らない
+
+互換は契約の進化と移行の期限で扱い、恒久的な互換ラッパーや互換専用の層を作らない。
+移行の期限は公開契約の切り替えのためのものであり、保存した事実の旧版の解釈を撤去する期限にはしない（保存した事実の版は [fact-preserving-migrations](../../concerns/persistence/fact-preserving-migrations.md)）。
+
+- 実現する: [compatibility-only-for-real-consumers](../../principles/evolution/compatibility-only-for-real-consumers.md)
+- 判定:
+  - URL のパスに版を持つ経路が、撤去の条件なしに残っている。
+  - 互換専用の層かラッパーが、期限なしに置かれている。

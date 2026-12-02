@@ -1,63 +1,69 @@
 # adapters 層
 
-adapters は、公開契約と core の公開 application 入口を接続する層である。
-依存と配置は [layout](./layout.md) に従い、認可の強制は [concerns/authorization](../../concerns/authorization/README.md) に従う。
+adapters は、公開契約と core の公開 application 入口との写像を所有する層である。
+core の port を実装する adapter とは別の概念であり、名前だけで core の infrastructure の約束を当てない。
 
-## フォルダ構成
+## adapter は公開操作ごとに置き、generated と core の公開面の間だけに依存する
 
 ```
 contracts/adapters/
-└─ <operation>    一つの公開 operation と application の接続。
+└─ <operation>    一つの公開操作と application の接続。
 ```
 
-adapter は、core の業務操作へ接続する canonical の operation ごとに置く。
-同じ公開契約を使う surface と host は、同じ adapter の公開入口を使う。
-直接呼出しでも生成された受理処理を公開入口へ接続し、未指定の入力への既定値の適用を迂回しない。
-core を埋め込まない client は generated のデータ型と通信実装を使い、この層へ依存しない。
+adapter は、core の業務操作へつなぐ公開操作ごとに置く。
+同じ公開契約を使う surface と host は、同じ adapter の入口を使う。core を埋め込まないクライアントは generated の型と通信処理を使い、この層へ依存しない。
 
-## 依存方向
-
-| 参照元 | 参照可 | 参照不可 |
+| 参照元 | 参照してよいもの | 参照しないもの |
 |---|---|---|
-| operation の adapter | generated の型と提供側 Interface、core の公開 application Interface、libs の公開 API | core の domain と非公開実装、surface、runtime、deploy、tests |
+| 操作の adapter | generated の型と提供側 Interface、core の公開 application Interface、libs の公開 API | core の domain と非公開の実装、surface、runtime、deploy、テスト |
 
-core の組み立ては [core/composition](../core/composition.md) に従う。
-adapter は組み立て済みの core API と、宣言された入口の保護に必要な技術能力を、起動側の組立点から受け取る。
-通信の起動、資格情報の取得、DB driver の生成を adapter 内へ隠さない。
+adapter は、組み立て済みの core の API と、入口の保護に要る技術能力を、起動側の組立点から受け取る。通信の起動、資格情報の取得、DB driver の生成を adapter の中へ隠さない。
 
-## 入出力の写像
+- 実現する: [consistent-patterns](../../principles/construction/consistent-patterns.md)、[composition-root](../../principles/separation/composition-root.md)
+- 判定:
+  - adapter が core の domain か非公開の実装を参照している。
+  - adapter の中で DB driver、通信クライアント、資格情報の取得を生成している。
 
-公開契約の型と application 入出力との写像は、この層が手書きで所有する。
-adapter は生成した提供側 handler の Interface を実現し、独立して設計された application の入力構築と公開操作へ接続する。
-生成型の field を application の入力構築へ渡し、公開 result と outcome を契約の結果型とエラー型へ写す。
-公開契約の形式と制約は [generated](./generated.md) の構築・復元で保証し、コンテキスト固有の不変条件は application の入力構築から内部の domain の検証付き constructor へ通す。
-契約の復元を繰り返すための検証は足さず、業務型が持つ独立した保証を、契約型の形が似ていることだけで省かない。
-adapter のために domain 型や constructor を外へ公開せず、core に generated の型や Interface を参照・実装させない。
+## 写像は adapter が手書きで持ち、業務の不変条件は domain の検証付き constructor に通す
 
-区分の写像は、公開する選択肢とコンテキストの型が取りうる場合の対応を持つ。
-名前の一致で対応を推測せず、公開しない場合と、複数の内側の場合を一つの公開区分へ写す場合も、その対応に含める。
-公開契約の型と application の型は、外部表現と業務の保証の違いで分け、同じ保証の中間 DTO を写像の都合だけで増やさない。
-生成物の不足は、canonical、binding、生成器の入力へ戻して直す。
+adapter は生成した提供側 handler の Interface を実現し、生成型の値を application の入力の構築へ渡し、application の結果を契約の結果型とエラー型へ写す。
+公開契約の形式と制約は生成した構築と復元が保証し、コンテキスト固有の不変条件は application の入力の構築から domain の検証付き constructor を通す。契約型と業務型の形が似ていることを理由に、業務型の検証を省かない。
+adapter のために domain の型や constructor を公開しない。
+公開契約の型と application の型は外部表現と業務の保証の違いで分け、その間に同じ保証の中間の型を足さない。
 
-## 保護された公開入口
+- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)、[contract-model-separation](../../principles/modeling/contract-model-separation.md)
+- 判定:
+  - adapter が domain の型を、検証付き constructor を通さずに直接構築している。
+  - 契約型と application の入力型の間に、同じフィールドと制約を持つ中間の型がある。
 
-adapter は、公開 operation、対象、認可方針と適用点の宣言を、core の公開入口の実行契約へ結び付ける。
-入口の保護は [concerns/authorization](../../concerns/authorization/declarative-access-guards.md) の「認可の宣言を公開入口で強制する」に従う。
-surface と host へ渡す呼び出し口は、宣言された保護を適用する入口に限定する。
-認証主体と資格情報の許可範囲は、認証と認可の境界内に保ち、core へ principal、token、claim、認証方式の型を渡さない。
-業務が当事者を必要とする操作だけ、検証された主体との対応を経たコンテキストの業務入力を構築する。
+## 区分の対応は adapter に明示し、名前の一致で推測しない
 
-対象に依存する認可の適用点は、application が所有する対象取得の Interface と、その読み取りを含む確定範囲へ結び付ける。
-対象の取得結果から認可に必要な事実だけを取り出し、domain の非公開実装を認可の機構から参照しない。
-adapter が use-case 全体を transaction で包んだり、業務本体へ認可 engine の呼び出しを埋め込んだりしない。
-実行文脈は [concerns/context-propagation](../../concerns/context-propagation/README.md) に従い、業務入力と認証の文脈から分ける。
+公開する選択肢と、コンテキストの型がとりうる場合との対応を adapter が持つ。
+公開しない場合と、複数の内側の場合を一つの公開区分へ写す場合も、その対応に含める。
 
-## 呼び出しと event の接続
+- 実現する: [illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 判定:
+  - 公開区分と内側の区分を、名前の文字列の一致で変換している。
+  - 区分の写像に既定の枝があり、内側の区分を足しても型検査に現れない。
 
-adapter は、一つのコンテキストの公開 use-case または workflow へ接続する。
-use-case の順序、結果による分岐、再開、補償は [core/application](../core/application.md) が定める。
-複数コンテキストの判断・状態変更・進行を一つの業務操作として束ねず、必要になった時点で [core/layout](../core/layout.md) に従い境界を見直す。
-同一コンテキストの同時確定と進行は application が所有し、adapter はトランザクションや workflow の調整を持たない。
-独立した外部からの公開 event を受ける場合、その意味から application 入力への翻訳を所有する。
-外部の型を domain へ流さず、event を経由することだけでコンテキスト間の業務上の結合を正当化しない。
-冪等キーと実行する主体の範囲を外部の契約から取り出す処理も、この層の写像として application の公開入力へ接続する。
+## 保護を宣言した操作は、宣言を適用する入口だけを surface と host へ渡す
+
+保護を宣言した操作では、adapter が公開操作、対象、認可方針と適用点の宣言を、core の公開入口の実行へ結び付け、surface と host へ渡す呼び出し口を宣言を適用する入口に限る。
+adapter は use-case 全体をトランザクションで包まず、業務本体へ認可のエンジンの呼び出しを埋め込まない。
+実行文脈（期限、取り消し、相関）は、業務入力と認証の文脈から分けて渡す。
+
+- 実現する: [declarative-access-guards](../../concerns/authorization/declarative-access-guards.md)、[subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)、[unified-request-context](../../concerns/context-propagation/unified-request-context.md)
+- 判定:
+  - surface か host が、保護を通らない adapter の入口や application を直接呼べる。
+  - adapter がトランザクションを開くか、業務本体に認可の呼び出しを渡している。
+
+## adapter は一つのコンテキストの公開 use-case か workflow へつなぎ、外部の event と鍵もここで写す
+
+use-case の順序、分岐、再開、補償は [core/application](../core/application.md) が持ち、adapter はトランザクションや workflow の調整を持たない。複数のコンテキストの判断と状態変更を、adapter で一つの業務操作に束ねない。
+外部から受ける公開 event、冪等キー、実行する主体の範囲を、外部の契約から取り出して application の公開入力へ写すのもこの層の写像である。
+コンテキストのあいだで渡す integration event も、公開 event から受信側の application 入力への翻訳はこの層が持ち、その adapter を受信側へつなぐ配線は起動側の組立点が行う（[core/composition](../core/composition.md)）。外部の型を domain へ流さない。
+
+- 実現する: [context-relationships](../../principles/separation/context-relationships.md)
+- 判定:
+  - 一つの adapter が、複数のコンテキストの use-case を呼んで一つの業務操作にしている。
+  - 外部の event か契約の型が、domain の型の引数に現れる。

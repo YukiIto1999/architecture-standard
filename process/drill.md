@@ -1,22 +1,25 @@
 # 演習の順序
 
-演習は、稼働する系と運用の穴を、攻撃者と障害の視点で定期的に探す。
-検証の技法は [structure/tests/methods](../structure/tests/methods.md)、脅威の前提は [concerns/security](../concerns/security/README.md) に従う。
+演習は、稼働する系の防御と運用の穴を、攻撃者と障害の視点で探す。
+`利用者: 限られた組織の人 / 不特定` か `到達範囲: 組織のネットワーク / インターネット` で稼働する系が行い、頻度と対象はプロジェクトが決める。
 
 ## 順序
 
-1. 自己ペネトレーション: 信頼境界ごとの abuse case を攻撃者の視点で実行し、認証・認可・入力検証・secret の扱いを突く。
-   対象と手順は、project が脅威モデルから導く。
-2. 運用ロールプレイ: 障害からの復旧・権限の剥奪・secret の失効・backup の復元のシナリオを演じ、runbook・観測・回復経路の穴を確かめる。
-3. 発見を、[audit](./audit.md) の違反と同じ書式で列挙し、是正を [review](./review.md) へ渡す。
-   是正する理由と現在の保証を、[principles/documentation](../principles/documentation/decision-records.md) の「設計判断の理由を決定の記録に残す」に従って対応する正本へ反映する。
+1. 演習の対象、シナリオ、時間枠、影響を許す範囲を決める。突く規範は、[security](../concerns/security/README.md) と [authentication](../concerns/authentication/README.md)、[authorization](../concerns/authorization/README.md)、[secrets](../concerns/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
+2. 自己ペネトレーション: 信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。
+3. 運用のロールプレイ: 障害からの復旧、権限の剥奪、secret の失効、backup からの復元を演じ、runbook、観測、回復の経路の穴を確かめる。
+4. 発見を、[作業に共通の規律](./README.md) の指摘の形で列挙する。
 
-## 確認点
+## 止める条件
 
-演習の頻度と対象が、現在の演習手順と実行設定から辿れることを確かめる。
-発見が、[audit](./audit.md) の確認点が定める書式で、severity と該当箇所を添えて記録されている。
-runbook と観測の修正が、演習の発見へ遡れる。
+- 段 1 で決めた時間枠か、影響を許す範囲を超えそうになったら止める。
+- 実在する利用者のデータや稼働中の受付に、許していない影響の兆候が出たら、直ちに止めて回復を優先する。
+
+## 戻り先
+
+- 発見の是正: [implementation](./implementation.md) で直し、[review](./review.md) で確かめる。
+- runbook と観測の修正は、発見へ遡れる形で行う。
 
 ## 範囲外
 
-検証入口で機械的に判定できる違反の検出は、この順序の範囲外であり [audit](./audit.md) が持つ。
+- 検証入口で機械的に判定できる違反の検出（[verification](./verification.md)）。

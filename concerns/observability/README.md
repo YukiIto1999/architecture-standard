@@ -1,21 +1,15 @@
 # observability
 
-## 概要
-observability は、外部の出力から内部の状態を推し量れる状態を全系で統べる規律である。
-principles の [separation](../../principles/separation/README.md) が定める副作用の境界隔離を全系の観測として具象化し、未知の原因を運用しながら絞り込めるようにする。
-trace と観測 event への付与の扱いは、[参照](#参照) が示す正本に従う。
+observability は、運用する系の外への出力から内部の状態を推し量れることと、系が目標を満たしているかを確かめられることを保証する規範の群である。
+観測（ログ、計測、トレース、エラー報告）は運用のための技術の事象で、業務の事実（[messaging](../messaging/README.md)）とも、説明責任の証跡（[audit-trail](../audit-trail/README.md)）とも別である。
+観測に載せる個人情報は [minimize-personal-data](../privacy/minimize-personal-data.md)、相関の識別子の運び手は [context-propagation](../context-propagation/README.md) が扱う。
+性能、容量、可用性の目標はここに置き、[resilience](../resilience/README.md) の対策と [optimize-after-measurement](../../principles/construction/optimize-after-measurement.md) はその目標を判断に使う。
 
-## 規律
+## 規範
 
-- [事実をイベントとして表し、構造化して出す](./structured-events.md) — 機械+レビュー(print系lint・no-console)
-- [文脈を豊かに載せ、事後に問いを立て直せるようにする](./rich-context.md) — レビュー(review規律照合のみ)
-- [仕込みを境界の殻で行う](./shell-instrumentation.md) — 機械+レビュー(禁止import構造検査)
-- [観測は振る舞いを変えない](./non-invasive-observation.md) — レビュー(review規律照合のみ)
-
-## 参照
-業務の事実の種別は [messaging](../messaging/README.md) に従う。
-観測のための技術イベントは、この概念の扱いであり messaging の種別の外である。
-carrier の正本は [context-propagation](../context-propagation/README.md) であり、trace と観測 event への付与は observability が正本である。
-観測に載せる個人情報の最小化と期限の消去は [privacy](../privacy/README.md) に従う。
-利用者の環境で動く surface の観測の配線は [structure/surfaces/viewer](../../structure/surfaces/viewer/layout.md) が定める。
-観測の機構の置き場は [structure](../../structure/)、言語別の実現は [languages](../../languages/) が定める。
+| 規範 | 強さ |
+|---|---|
+| [業務は業務の値だけで判断し、観測の出力は業務から切り離して、その成否を業務へ伝えない](./non-invasive-observation.md) | 必須 |
+| [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./structured-events.md) | 既定 |
+| [ログと計測の呼び出しは殻に置き、核は判断と途中の事実を値で返す](./shell-instrumentation.md) | 既定 |
+| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./service-level-objectives.md) | 既定 |

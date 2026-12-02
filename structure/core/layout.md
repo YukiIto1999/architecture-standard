@@ -1,25 +1,37 @@
 # core の構造
 
-core のフォルダ構成と、単位間の依存・契約・粒度の規則を定める。
-横断的な規律は [concerns](../../concerns/) に、言語別の実現は [languages](../../languages/) に置く。
-各層と composition の内部は、[domain](./domain.md)・[application](./application.md)・[infrastructure](./infrastructure.md)・[composition](./composition.md) で規定する。
+core は、業務の判断、状態、業務の確定、進行と、それが使う I/O の adapter の置き場である。
+各層の手段は [domain](./domain.md)、[application](./application.md)、[infrastructure](./infrastructure.md)、[composition](./composition.md) に置く。
 
-## フォルダ構成
+この部では、次の語を次の意味で使う。
 
-project が複数の境界付けられたコンテキストを持つとき、core はコンテキストごとに層を分ける。
+| 語 | 意味 |
+|---|---|
+| composition | core の構築関数 `build_core` を置く単位。プロセスの組立点ではなく、組立点（core を埋め込む surface か host の composition）から呼ばれる |
+| adapter | コンテキストの infrastructure に置く、port の実装 |
+| 利用側への公開面 | コンテキストが core の外へ渡す宣言。use-case と workflow の入口、公開入力の構築、コマンド、result、outcome |
+| 組み立てのための公開面 | コンテキストの構築 API。型付きの設定と技術能力を受け取り、利用側への公開面を返す |
+
+## core の層は要るものだけ置き、コンテキストが二つ以上になったらコンテキストごとに分けて composition を足す
+
+```
+core/
+├─ domain/
+├─ application/
+└─ infrastructure/
+```
 
 ```
 core/
 ├─ <context>/
 │  ├─ domain/
 │  │  ├─ <aggregate>
-│  │  ├─ <common-value>
 │  │  ├─ values/
 │  │  └─ events/
 │  ├─ application/
 │  │  ├─ <use-case>
-│  │  ├─ workflows/<workflow>
-│  │  └─ ports/<port>
+│  │  ├─ workflows/
+│  │  └─ ports/
 │  └─ infrastructure/
 │     ├─ persistence/<aggregate>-store
 │     ├─ migrations/
@@ -28,95 +40,66 @@ core/
    └─ build_core
 ```
 
-境界付けられたコンテキストが一つだけの project では、`<context>/` を置かず domain・application・infrastructure を core 直下に畳む。
-この畳み込みは、集約が一つだけのコンテキストで common-value を畳むのと同じ一様規則である。
+層は要るものだけ置く。I/O を持たないコンテキストには infrastructure と ports を置かず、業務の不変条件を持つ集約が無いコンテキストには domain を置かない。
+`values/`、`events/`、`ports/`、`workflows/` は要素が二つ以上になったときに置き、一つなら直に置く。集約が一つのコンテキストでは、共有の値とエラーの型を集約のファイルの中に置く。
+一つのファイルを一つの変更単位（集約、use-case、workflow、port、store、外部システム）に対応させ、下位の型はそのファイルの中に書く。複数の変更単位で共有するか肥大したときだけ分ける。
 
-```
-core/
-├─ domain/
-├─ application/
-├─ infrastructure/
-└─ composition/
-```
+- 実現する: [proportional-mechanisms](../../principles/construction/proportional-mechanisms.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 判定:
+  - コンテキストが一つの系に、`<context>/` か `composition/` がある。
+  - I/O を持たないコンテキストに infrastructure か ports がある。
+  - 要素が一つの集合のフォルダがあるか、一つのファイルに無関係な変更単位が並んでいる。
 
-`composition/` は常に置く。
-`<context>/` は、境界付けられたコンテキストが複数あるときにのみ置く。
-`<context>/` の直下に置ける層は domain・application・infrastructure の3層であり、必要な層のみを置く。
-generic と分類したコンテキストには、業務の不変条件を持つ集約を置かない。
-集約を持たなければ domain 層も置かない。
-分類は [principles/separation](../../principles/separation/README.md) に従う。
-`<common-value>` は、一つのコンテキスト内で複数の集約が共有する値である。
-集約が一つだけのコンテキストでは、common-value を置かず集約のファイル内に畳む。
-値が一つのときは `<common-value>` を直に置き、二つ以上で `values/` に集める。
-エラーの型は、値と同じ規則で置く。
-複数のコンテキストに共通の業務型を置く `core/shared/` は設けない。
-業務を知らない技術機構の共用は [libs](../libs/layout.md) が定める。
+## コンテキストのあいだで共有する業務型は、共有を明示した一つの核にだけ置き、業務を知らない技術の共用は libs に置く
 
-## 単位
+同じチームが常に同時に変える小さな共有の核は、共有することを置き場の名前で明示して一つのモジュールに置く。それ以外に、複数のコンテキストが使う業務型の置き場（`core/shared/` など）を作らない。業務を知らない技術の共用は [libs](../libs/layout.md) に置く。
 
-core 直下の単位の役割を示す。
+- 実現する: [context-relationships](../../principles/separation/context-relationships.md)
+- 判定: 二つ以上のコンテキストが、共有を明示していない同じ業務型のモジュールを import している。
 
-| 単位 | 役割 |
-|---|---|
-| `<context>/` | 業務の判断・状態・確定・進行を独立して所有する境界付けられたコンテキストを置く |
-| `composition/` | 各コンテキストと adapter の公開された構築用 API を使い、独立した application 入口と技術能力を配線する |
+## 依存は infrastructure から application、application から domain へ向け、コンテキストどうしは参照しない
 
-コンテキストの分割は [principles/separation](../../principles/separation/context-relationships.md) の「コンテキストを業務上独立させる」に従う。
-業務上の独立性を満たした境界を、相互参照の禁止と可視性で実装する。
-一つのコンテキストの複数モデルを扱う業務動作は、その application の use-case が組み立てる。
-同じコンテキスト内で複数の確定点にまたがる進行は application が所有し、独立した調整の責務がある場合だけ workflow を置く。
-独立した外部の操作と事実への接続は、各コンテキストが宣言する port と公開 application Interface を通す。
-一つの業務操作、不変条件、transaction、進行を複数のコンテキストが必要とする場合は、port、integration event、workflow、composition に調整を移さず、境界を引き直す。
-
-コンテキストの境界は、言語の可視性の単位(assembly・crate・package)と一致させ、境界の遵守を可視性の機械検査に載せる。
-コンテキストに属する単体の test は、そのコンテキストの内に置き、コンテキストを跨いだ平置きにしない。
-
-## 依存方向
-
-composition から独立した各コンテキストへ依存し、コンテキストどうしは参照しない。
-依存を一方向に保つ原則は [principles/separation](../../principles/separation/README.md) と [concerns/dependency](../../concerns/dependency/README.md) に従う。
-
-単位をまたぐ参照は、参照先の公開面にのみ到達する。
-
-| 参照元 | 公開面で参照可 | 参照不可 |
+| 単位 | 置くもの | 参照してよい先 |
 |---|---|---|
-| composition | 各コンテキスト | なし |
-| コンテキスト | なし | 他のコンテキスト、composition |
+| domain | 集約の不変条件と遷移、値、区分、domain event、エラー | 同じコンテキストの domain、libs の公開面 |
+| application | 業務操作の入口、手順と進行、コミットの範囲、port | 同じコンテキストの domain、libs の公開面 |
+| infrastructure | port の実装、record と wire の型、スキーマの移行、コンテキストの構築 API | 同じコンテキストの application と domain、libs の公開面 |
+| composition | 各コンテキストの構築と、コンテキストのあいだの配送の配線 | 各コンテキストの組み立てのための公開面、libs の公開面 |
 
-コンテキストは、独立して所有する use-case と必要な workflow の入口、公開入力構築、command・result・outcome を公開する。
-この Interface は application が業務上の責務から手で定義し、外部の公開契約や生成 Interface の写しにしない。
-port は application が要求する能力の契約であり、adapter を構築するために必要な範囲だけを公開する。
-コンテキストの domain は公開面に含まれず、domain event はコンテキストの内部に閉じる。
-外部へ公開する event は、application が integration event へ写像し、公開 outcome に含める。
-infrastructure は公開面に含まれない。
-composition が配線で使う adapter の constructor は、構築用の公開面として明示する。
-組立点も公開された構築用 API だけを使い、非公開の adapter や内部の型へ到達しない。
-公開面の要素だけを公開し、公開面の外にある要素は、言語の可視性の機構で閉じる。
-全要素を一律に公開する構成や、公開面を定めず内側へ直接到達できる構成は認めない。
-コンテキストの内部では、参照は infrastructure から application、application から domain へ向かう。
-同一層内の参照は、各層の規則に従う。
-循環は全域で禁止する。
+コンテキストの単体のテストは、そのコンテキストの中に置く。
+core は composition を含め、公開契約の定義と生成物を参照しない。公開契約と業務モデルの分け方は [contracts/layout](../contracts/layout.md) が、写像は [contracts/adapters](../contracts/adapters.md) が持つ。
 
-## 公開契約と業務モデルの独立
+- 実現する: [stable-abstract-dependencies](../../principles/separation/stable-abstract-dependencies.md)
+- 判定:
+  - domain か application が、infrastructure か他のコンテキストを参照している。
+  - コンテキストのあいだに循環した参照がある。
 
-外部の公開契約の定義、binding、生成物と adapter は [contracts](../contracts/layout.md) が定める。
-公開契約と core の業務モデルは、それぞれが異なる責務と変更理由から独立して所有し、共通のモデル定義や型から生成しない。
-core と contracts のあいだで許す参照は [skeleton](../skeleton.md) に従う。
-core は composition を含め、公開契約の定義、生成した型・構築・codec・Interface、binding、通信実装を参照しない。
-コンテキスト固有の command、result、domain 型はそのコンテキストが所有し、独立した application Interface と公開契約の写像は [contracts/adapters](../contracts/adapters.md) が担う。
+## 同じコンテキストの集約を同時に変える業務動作はその use-case に置き、複数のコンテキストの判断を要する操作は分割を見直す
 
-## 1 ファイル 1 概念
+同じコンテキストの中の別々の集約を同時に変える業務動作は、そのコンテキストの application の use-case が各集約の判断を組み、一つのコミットに含める（[application](./application.md)）。
+一つの業務操作の成功に複数のコンテキストの判断が揃う必要が出たら、port、integration event、workflow、composition で調整せず、コンテキストの分割を見直す。
 
-ファイル一つを変更単位一つに対応させる。
-変更単位は、集約・use-case・workflow・store・operation などの末端要素である。
-下位の型は変更単位のファイル内に記述する。
-下位の型のうち、複数の変更単位で共有するもの、または肥大したもののみを別ファイルへ分離する。
-values・events・ports などの集合フォルダは、要素が二つ以上の場合に置く。
+- 実現する: [aggregate-integrity](../../principles/data/aggregate-integrity.md)、[context-relationships](../../principles/separation/context-relationships.md)
+- 判定:
+  - 同じコンテキストの中の集約の同時の変更が、コンテキストをまたぐ操作として event 連携か別のコミットに分けられている。
+  - 一つの業務操作のために、composition か port が別のコンテキストの業務操作を呼んでいる。
 
-## 外部公開
+## コンテキストは利用側への公開面と組み立てのための公開面だけを出し、port と adapter の結合を構築 API の内側で行う
 
-core の構築入口は composition の `build_core` だけである。
-`build_core` は組み立て済みの API を返し、公開 application 入口、公開入力構築、result と outcome の Interface を利用側へ渡す。
-プロセスの起動は、core を埋め込む surface または host が担う。
-外部からの実行は、組み立て済みの API が公開する application の入口を通し、infrastructure の関数や識別子を composition から再公開しない。
-業務を知らずに定められる技術的な子 process の契約と実行入口は [libs](../libs/layout.md) が所有し、core をその仲介にしない。
+利用側への公開面は、application が業務上の責務から手で定義し、公開契約や生成した Interface の写しにしない。domain の型、port、adapter、record を含めない。domain event はコンテキストの内に閉じ、外へ出す事実は application が integration event へ写して outcome に含める。
+組み立てのための公開面は、コンテキストの構築 API だけである。受け取るのは型付きの設定と、libs の公開面の型や driver の資源のような技術能力に限る。構築 API はコンテキストの最も外側の層（infrastructure があれば infrastructure）に置き、port と adapter の結合をその内側で行う。port の署名が domain の型を運んでも、port、adapter、domain は公開面に出ない。
+コンテキストの境界は、言語の可視性の機構（assembly、crate、モジュールなど）で閉じて機械の検査に載せる。可視性の単位の選び方は [languages](../../languages/) の publication が実現する。
+
+- 実現する: [information-hiding](../../principles/separation/information-hiding.md)、[composition-root](../../principles/separation/composition-root.md)
+- 判定:
+  - composition か core の外のコードが、コンテキストの port、adapter、domain の型を名指している。
+  - 言語の可視性の制約を満たすために、domain の型か port を public にしている。
+  - 全要素を一律に公開しているか、公開面を定めずに内側へ到達できる。
+
+## 認証の型は core の外で業務の識別子へ写し、core の公開面には業務の識別子だけを渡す
+
+認証主体から業務の識別子への対応は、core を埋め込む surface の認証の境界が持つ。
+core の利用側への公開面のコマンドは、当事者が業務事実か遷移の条件に要る操作だけ、そのコンテキストの業務主体の識別子を項目に持つ。
+
+- 実現する: [subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)
+- 判定: core の公開面の型に、principal、token、claim、認証方式の型が現れる。

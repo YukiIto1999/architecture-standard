@@ -1,21 +1,29 @@
 # resilience
 
-## 概要
-resilience は、障害への耐性を全系で統べる規律である。
-principles の [data](../../principles/data/README.md) が定める現在情報と必要な業務事実の保持と、[separation](../../principles/separation/README.md) が定める副作用の境界隔離を、全系の障害耐性として具象化する。
-冪等・再試行・行き止まりの正本は resilience であり、[transaction](../transaction/README.md) は書き込みパスへの適用を、[messaging](../messaging/README.md) はイベント消費への適用を書く。
+resilience は、障害の中でも効果を正しく保ち、障害を局所に閉じる性質を扱う。
+中心のモデルは「少なくとも一度の実行を前提にした効果の一度化」である。
+再試行、再配送、停止からの再開、行き止まりからの再投入、利用者の再送信によって、同じ意図の操作は二度以上実行されうる。
+系が保証するのは実行を一度にすることではなく、効果を一度分にすることで、その部品（鍵と範囲、適用済みの記録と寿命、再試行の階層と上限、行き止まり、コミットの後の効果、補償）を下の規範が持つ。
+[transaction](../transaction/README.md) は記録を状態と同じコミットに含める側を、[messaging](../messaging/README.md) は消費の側の仕組みを、[workflow](../workflow/README.md) は進行の状態と補償の開始を持つ。
+期限の意味と伝播、同時実行と滞留の上限は [concurrency](../concurrency/README.md) が、可用性、遅延、容量の目標は [observability](../observability/README.md) が持つ。
 
-## 規律
+## 規範
 
-- [信頼性を観測可能な目標として定める](./reliability-targets.md) — レビュー(目標設定はreview)
-- [再実行のある操作を冪等にする](./idempotent-operations.md) — 機械(冪等再実行テスト)
-- [外部依存の呼び出しを制御する層に置く](./dependency-call-control.md) — 機械+レビュー(呼び出し単位の再試行遮断・期限と、併用時の全体の試行上限への算入のテスト+再試行を担う層の選定のレビュー)
-- [失敗を区画に閉じる](./bulkhead-isolation.md) — レビュー(区画検査の名指しなし)
-- [障害を別経路で覆い隠さない](./no-untested-fallback.md) — レビュー(review規律照合のみ)
-- [過負荷を抑える](./overload-mitigation.md) — 機械(再試行・遮断テスト)
-- [流入を制限する](./admission-control.md) — 機械(上限nack・監視テスト)
-- [再試行の出口を持つ](./dead-letter-exit.md) — 機械(methods表 行き止まり)
+効果の一度化:
 
-## 参照
-port の構造は [structure/core/application](../../structure/core/application.md)、言語別の機構は [languages](../../languages/) が定める。
-時間上限の合成と期限の伝播は [concurrency](../concurrency/README.md)、過負荷の中での健全性の応答の優先は [lifecycle](../lifecycle/README.md) に従う。
+- [同じ意図の再実行では、意図を識別する鍵で重複を見分け、効果を一度分にする](./idempotent-operations.md) — 必須
+- [呼び出し側が指定する冪等の鍵は、操作と要求者の範囲で一意にし、内容の違う再利用を conflict で拒む](./idempotency-key-scope.md) — 必須
+- [適用済みの記録は、同じ鍵の再実行が届きうる最長の期間が過ぎるまで刈り取らない](./applied-record-lifetime.md) — 必須
+- [再試行は、一回の実行の中と実行をまたぐ再実行のそれぞれで一箇所に置き、全体の試行を一つの上限で数える](./retry-budget.md) — 既定
+- [定時の仕事は、停止中に過ぎた予定時刻を再開の後に数え上げ、要る分を実行するか、捨ててよいと決めた分だけを捨てる](./missed-schedule-recovery.md) — 必須
+- [受領した仕事は完了させるか行き止まりに残し、黙って捨てない](./dead-letter-exit.md) — 必須
+- [コミットした状態に伴う外部効果は、コミットの後に起こし、コミットがあれば少なくとも一度は起きるようにする](./post-commit-effects.md) — 必須
+- [コミットの後の効果は、状態と同じコミットで outbox に要求として記録し、別の配送の処理から起こす](./transactional-outbox.md) — 既定
+- [コミットを分けた連鎖の失敗は、完了した段を逆順に補償して収め、打ち消せない段は最後に置く](./compensation.md) — 必須
+
+障害の局所化:
+
+- [外部依存の呼び出しは、port を包む層で期限と再試行と遮断を持つ](./dependency-call-control.md) — 既定
+- [独立に失敗する遠隔の依存の障害は、その依存の区画に閉じる](./failure-containment.md) — 既定
+- [上限に達した入口は新しい流入を明示的に拒み、受領済みと誤認させない](./admission-control.md) — 必須
+- [代替は平常時から通る経路で用意し、障害のときだけ動く経路を置かない](./no-untested-fallback.md) — 既定

@@ -1,54 +1,51 @@
 # 埋め込み surface の構造
 
-埋め込み surface は、core を埋め込み、言語非依存の protocol を公開する surface である。
-自身では起動せず、被ホストの surface を抱える host が同梱して起動または初期化する。
-server の有無によらず、被ホストの surface が core をローカルの別プロセスまたは別言語の native library として使うときに置く。
-埋め込み surface は [skeleton](../../skeleton.md) の依存と命名に従う。
+埋め込み surface は、core を埋め込み、言語に依らない protocol を公開する surface である。
+自身では起動せず、被ホストの surface を抱える host が、別プロセスとして起動するか native ライブラリとして初期化する。
+被ホストの surface が core をローカルの別プロセスか別言語の native ライブラリとして使うときに、server の有無によらず置く。surface の名前は、公開する protocol の対話様式で付ける。
 
-## フォルダ構成
+## 埋め込み surface の単位は endpoints と composition に分ける
 
 ```
 <embedded>/
-├─ endpoints/       生成した protocol 接続の登録と保護された公開入口への配線。
-└─ composition      core の組立・protocol の公開・起動または初期化の入口。
+├─ endpoints/       生成した protocol の提供側接続の登録と、adapters の入口への配線。
+└─ composition      組立点。core の構築、認証の境界、protocol の公開、起動か初期化の入口。
 ```
 
-`endpoints` は生成した protocol の提供側接続を登録し、operation の識別や codec を手書きで重ねない。
-`composition` は単一の組立点である。
-surface の名は、公開する protocol の対話様式で付ける。
+| 単位 | 持つもの | 依存してよいもの |
+|---|---|---|
+| endpoints | 生成した decode・dispatch・encode と adapters の入口の接続 | generated の提供側接続、composition から受け取った呼び出し口 |
+| composition | 組み立て、認証の境界、生存と準備、停止 | すべての単位、core の構築 |
 
-## 依存方向
+endpoints は composition を参照せず、操作の識別や codec を手書きで重ねない。公開する protocol の binding は [contracts/protocol](../../contracts/protocol.md) が持つ。
 
-依存の向きは [concerns/dependency](../../../concerns/dependency/README.md) に従う。
-composition が endpoints を組み立て、core を埋め込む。
-endpoints は composition を参照しない。
-埋め込み surface の外との依存は [skeleton](../../skeleton.md) に従う。
-埋め込み surface 自身の技術的な処理は、[libs](../../libs/layout.md) の公開 API を直接使え、core の operation を仲介にしない。
-依存方向の規律は [concerns/dependency](../../../concerns/dependency/README.md) に従う。
+- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[composition-root](../../../principles/separation/composition-root.md)
+- 判定: endpoints に、生成した dispatch と同じ操作の手書きの識別か codec がある。
 
-## 入口と protocol
+## host の信頼するコードでない側から届く要求は、同じプロセスでも composition の認証の境界と生成した dispatch の検証を通す
 
-endpoints は、binding から生成した decode・dispatch・encode と、契約 adapter の保護された handler を接続する。
-契約の形式と制約の検証は生成処理が所有し、endpoints は業務判断や domain 型への変換を持たない。
-公開契約と application 入出力の写像は [contracts/adapters](../../contracts/adapters.md) が所有する。
-型・codec と提供側接続の分離、未知項目の扱い、生成能力の不足の解消は [contracts/generated](../../contracts/generated.md) に従う。
-composition は protocol の受信機構と組み立て済みの handler を endpoints へ渡し、生成した dispatch を公開する。
-認証境界は、要求の資格情報の発行元、対象、完全性、有効性を検証し、認証主体と資格情報の許可範囲を確定する。
-各 handler は、振り分け済みの単一 operation へ接続する保護された呼び出し口である。
-資格情報が protocol の接続から自明な場合も、接続のどの証拠で認証主体を確定するかを project の決定の記録に明記する。
-endpoint と core の公開 API へ資格情報、principal、token、claim、protocol の認証方式の型を渡さない。
-公開する protocol の binding は [contracts/protocol](../../contracts/protocol.md) に従う。
+webview の内容や他のプロセスのように、host の信頼するコードでない側から要求が届く場合は、同じプロセスにあることを理由に認証と契約の検査を省かない。
+composition の認証の境界が要求の資格情報を検証し、接続のどの証拠で主体を特定するかを composition に書く。要求側が指定した主体を信頼しない。
+送り手が host 自身のコードだけの場合も、生成した dispatch の契約の検査は通す。
 
-## 組み立てと起動
+- 実現する: [credential-to-subject](../../../concerns/authentication/credential-to-subject.md)、[parse-at-boundary](../../../principles/modeling/parse-at-boundary.md)
+- 判定:
+  - webview から届く要求が、検証なしに core の操作へ届く。
+  - 送り手が host の信頼するコードだけかどうかを確かめずに、認証の境界を省いている。
 
-composition は、build_core で core を組み立て、protocol の受信口を公開する。
-別プロセスの成果物では host がプロセスを起動し、native library の成果物では host が初期化の入口を呼ぶ。
-生存と準備の面は、protocol の予約した操作で公開する。
-host は準備を確認してから要求を振り分け、プロセスの起動成功や library の load 成功を準備完了とみなさない。
-lifecycle の規律は [concerns/lifecycle](../../../concerns/lifecycle/README.md) に従う。
-native library の正常停止は、新しい要求の受付を止め、実行中の要求と callback の完了を待ってから資源を解放する。
-同一プロセスに置くことは認証と契約の検査を省く理由にせず、host は業務判断と契約 adapter の写像を複製しない。
-検証済みの認証文脈を契約 adapter の保護された入口へ結び付け、業務に必要な主体だけをコンテキストの入力へ対応付ける。
-要求側が指定した認証主体を信頼せず、実行の期限、取消、相関は業務入力から分けて必要な効果へ渡す。
-設定と secret の読み込みは [concerns/configuration](../../../concerns/configuration/README.md) に従う。
-core の組立は [structure/core/composition](../../core/composition.md) に従う。
+## host は準備の完了を確かめてから要求を振り分け、停止では実行中の要求を待つ
+
+生存と準備の面は protocol の予約した操作で公開する。host はプロセスの起動やライブラリの load の成功を準備の完了とみなさず、準備を確かめてから要求を振り分ける。
+native ライブラリの正常な停止は、新しい要求の受付を止め、実行中の要求と callback の完了を待ってから資源を解放する。
+
+- 実現する: [liveness-vs-readiness](../../../concerns/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../concerns/lifecycle/graceful-shutdown.md)、[resource-release](../../../concerns/concurrency/resource-release.md)
+- 判定:
+  - host が、起動か load の直後に準備を確かめずに要求を送っている。
+  - native ライブラリの停止が、実行中の要求か callback の完了を待たずに資源を解放する。
+
+## host は要求を振り分けるだけで、業務判断と写像を複製しない
+
+host は業務判断と [contracts/adapters](../../contracts/adapters.md) の写像を持たず、実行の期限、取り消し、相関を業務入力から分けて渡す。
+
+- 実現する: [effects-at-boundaries](../../../principles/separation/effects-at-boundaries.md)、[unified-request-context](../../../concerns/context-propagation/unified-request-context.md)
+- 判定: host に、core と同じ業務判断か、adapters と同じ写像がある。

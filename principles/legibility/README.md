@@ -1,13 +1,11 @@
 # legibility
 
-legibility は、コードによる概念、責務、不変条件、実現方法の表現に関する原則を置く。
-コードを第一級の文書として明瞭に書き、全体と局所を構造で結び、可読性と視認性を両立し、宣言を使用へ近接させる。
-現在の意味と処理は、構造と命名、制約、コード本体で表す。
-実装コメントと文書を、不明瞭なコードの補足に使わない。
-命名は [naming](../naming/README.md)、コメントは [comment](../comment/README.md)、文書は [documentation](../documentation/README.md) に従う。
+legibility は、読み手がコードから現在の意味を正しく読み取れるようにする原則を置く。
+表現の四つの群は、運ぶものを分担する。
+名前は業務の概念と要素の役割を（[naming](../naming/README.md)）、コードの構造と本体は現在の振る舞い、責務、不変条件を（この群）、コメントは宣言の契約と採らない理由だけを（[comment](../comment/README.md)）、文書と Git のコミットの件名はコードに表せない理由と読者向けの説明を（[documentation](../documentation/README.md)）運ぶ。
+情報の種類ごとの置き場は [information-owners](../documentation/information-owners.md) が定める。
 
 ## 規律
 
-- [コードを第一級の文書として明瞭に書く](./code-as-documentation.md) — レビュー(実装確認点の照合)
-- [可読性と視認性を両立する](./readability-and-scannability.md) — 機械+レビュー(しきい値 lint+レビュー)
-- [宣言と使用を近接させる](./declare-near-use.md) — レビュー(review の照合のみ)
+- [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code-as-documentation.md) — 既定
+- [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./readability-and-scannability.md) — 既定

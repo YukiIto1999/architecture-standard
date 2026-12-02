@@ -1,143 +1,72 @@
 # formation
 
-## 概要
-formation は、TypeScript で値・型・不変条件をモデリングする実現軸である。
-principles の [modeling](../../principles/modeling/README.md) が定める業務意味の型封入と、concerns の [types](../../concerns/types/README.md) が定める型の規律を、TypeScript の機構で満たす。
-業務値の schema は [valibot](./valibot.md) が、独立した公開契約の primitive brand・構築・codec は [translation](./translation.md) が定める。
+TypeScript で値、型、不変条件を表す手段を置く。
 
-## 不正な状態を構築できなくする
+## 場合分けは判別子つき union で表し、網羅を lint と never で確かめる
 
-### 要求
-場合分けのある概念は判別子つきの union で表し、分岐は switch で書いて、switch の網羅を oxlint-tsgolint の `typescript/switch-exhaustiveness-check` に検査させる。
-switch で書かない判別子の分岐は、末尾で残りを never に代入し、形の追加を型検査に検出させる。
-不在は undefined の union で表し、strict の型検査で扱いを強制する。
+リテラルの判別子を持つ union で形を列挙する。switch の網羅は oxlint の type-aware の規則 `typescript/switch-exhaustiveness-check` をエラーにして検査し、switch で書かない分岐は末尾で残りを `never` へ代入する。この規則は既定では無効なので、明示して有効にする（[tsrs](./tsrs.md) の現行の設定）。
 
-### 根拠
-判別子つきの union は、リテラルの判別子で取りうる形を枚挙し、文字列の綴り間違いを型で弾く。
-`typescript/switch-exhaustiveness-check` は、switch の未処理の種別を、default のアームがあっても報告するので、default が新しい種別を黙って受けない。
-この規則は pedantic 区分で既定では無効であり、型情報を要するので、`vite.config.ts` の `lint` block で error にして `typeAware` で実行する。
-`considerDefaultExhaustiveForUnions` を有効にすると default のアームが網羅とみなされるので、有効にしない。
-この規則は switch 文だけを見るので、switch で書かない分岐は、すべての分岐を消すと残りが never になる性質を使い、never への代入で網羅を確かめれば、形の追加が型エラーで気づける。
-switch に never への代入を重ねると、同じ性質を lint と型検査の二つで判定するので、switch には置かない。
-省略可能なプロパティで状態を表すと、不在を実行時に踏む。
-undefined の union と strict の型検査は、不在の扱いを呼び出し側に強制する。
-
-### 完了条件
-場合分けが、判別子つきの union で表されている。
-switch の分岐が、`typescript/switch-exhaustiveness-check` を error にした lint で、全ての種別を処理していると判定されている。
-switch で書かない判別子の分岐が、末尾で残りを never に代入し、形の追加が型エラーになる。
-不在が、undefined の union で表され strict で扱いが強制されている。
-
-### 禁止事項
-場合分けを、省略可能なプロパティの組み合わせで表すこと。
-網羅でない分岐で、形の追加を見逃すこと。
-`considerDefaultExhaustiveForUnions` を有効にして、default のアームを網羅とみなすこと。
-switch に、never への代入の default を重ねること。
-
-### 行動
-場合分けは class の階層でなく判別子つきの union と関数で表し、switch で扱う。
-`vite.config.ts` の `lint` block で `typescript/switch-exhaustiveness-check` を error に設定し、`considerDefaultExhaustiveForUnions` を有効にしない。
-switch で書かない判別子の分岐は、末尾で残りを never に代入する。
+- 実現する: [illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 判定:
+  - 状態を、判別子を持たない省略可能な property の組み合わせで表している。
+  - `typescript/switch-exhaustiveness-check` が無効か、`considerDefaultExhaustiveForUnions` が有効になっている（default のアームが新しい形を黙って受ける）。
+  - switch で書かない判別子の分岐の末尾に、残りを `never` へ代入する文が無い。
 
 ### 例
-省略可能な property の組み合わせでは、`circle` に `radius` が無い状態も表せてしまう。
 
 ```typescript
 interface Shape { kind: string; radius?: number; side?: number }
 ```
 
-判別子つき union と switch で場合分けを閉じれば、形の追加を lint が検出する。
-
 ```typescript
 type Shape =
-  | { kind: "circle"; radius: number }
-  | { kind: "square"; side: number };
-function area(shape: Shape): number {
-  switch (shape.kind) {
-    case "circle": return Math.PI * shape.radius ** 2;
-    case "square": return shape.side ** 2;
-  }
+  | { readonly kind: "circle"; readonly radius: number }
+  | { readonly kind: "square"; readonly side: number };
+```
+
+前者は `circle` に `radius` が無い値も、`kind` の綴り違いも受け入れる。
+
+## 取り違えうる同じ構造の値は、包みの class でなく brand で区別し、構築を検証つきの factory に閉じる
+
+[meaning-in-types](../../principles/modeling/meaning-in-types.md) の前提に当たる値だけを、[valibot](./valibot.md) の `v.brand` で区別する。brand は実行時の包みを作らないので、区別のためだけに一つの値を class で包まない。brand は業務概念ごとに一つのスキーマで定義して型を `v.InferOutput` で導出し、構築は `v.safeParse` を通す factory に閉じて違反を Result の err で返す。複数の要素にまたがる不変条件は、要素を持つ object のスキーマに置く。前提に当たらない値（一つのモデルが private に持つ値、制約があるだけのフィールド）には brand も包みも作らない。
+
+- 実現する: [meaning-in-types](../../principles/modeling/meaning-in-types.md)
+- 判定:
+  - 前提に当たる値（顧客 ID と注文 ID、単価と数量）を裸の `string` や `number` で受け渡し、入れ替えても型検査を通る。
+  - `v.safeParse` を通さずに brand を持つ値を作る箇所（型 assertion を含む）がある。同じ brand 名を複数の箇所で手で宣言している。
+  - 検証も操作も持たず一つの値を包むだけの class か、前提に当たらない値への brand がある。
+
+### 例
+
+```typescript
+const email = request.body.email as Email;
+```
+
+```typescript
+const EmailSchema = v.pipe(v.string(), v.email(), v.brand("Email"));
+type Email = v.InferOutput<typeof EmailSchema>;
+function toEmail(value: string): Result<Email, { kind: "invalidEmail" }> {
+  const parsed = v.safeParse(EmailSchema, value);
+  return parsed.success ? Ok(parsed.output) : Err({ kind: "invalidEmail" });
 }
 ```
 
-switch で書かない分岐は、末尾で残りを `never` に代入すれば、形の追加が型エラーになる。
+前者は任意の文字列が `Email` を名乗れる。
 
-```typescript
-function areaOf(shape: Shape): number {
-  if (shape.kind === "circle") return Math.PI * shape.radius ** 2;
-  if (shape.kind === "square") return shape.side ** 2;
-  const exhaustive: never = shape;
-  return exhaustive;
-}
-```
+## 値の型は readonly で宣言し、外から受けた可変の object は複製してから保持する
 
-## 不変を既定にする
+値の property と配列を `readonly`（`Readonly<T>`、`readonly T[]`）で宣言し、変更は新しい値を作る形で書く。`readonly` は型の上の制約で、同じ object への別の参照からの変更を止めないので、外から受け取った可変の object は複製してから保持する。
 
-### 要求
-値の property は readonly で表し、変更は新しいオブジェクトを作る形で表す。
-固定の値は as const で最も狭いリテラルの型に固定する。
+- 実現する: [immutable-transformations](../../principles/construction/immutable-transformations.md)
+- 判定:
+  - 公開される値の型に、`readonly` の無い property や配列がある。
+  - 外から受け取った可変の object を、複製せずに検証済みの値として保持している。
 
-### 根拠
-readonly と Readonly は、構築の後の書き換えを型で塞ぐ。
-as const は値を最も狭いリテラルの型に固定し、再代入と書き換えを防ぐ。
-不変のデータ構造は、状態の発散を抑える。
+## 型 assertion は、種類を分けた allowlist の箇所に限る
 
-### 完了条件
-値の property が、readonly で表されている。
-変更が、新しいオブジェクトの生成で表されている。
+型を消す箇所（報告の境界）と、検証を終えた converter や factory が型を構築する箇所を別の allowlist に列挙し、[typescript-compiler-api](./typescript-compiler-api.md) の構造検査で照合する。テストのファイルは対象にしない。
 
-### 禁止事項
-値の property を、書き換え可能なまま公開すること。
-
-### 行動
-property を readonly にし、オブジェクト全体は Readonly で包む。
-固定の値は as const で固定し、変更は新しいオブジェクトを作る形で表す。
-
-### 例
-通常の object は property を書き換えられる。
-
-```typescript
-const settings = { mode: "fast" };
-```
-
-`as const` でリテラル型に固定し、`Readonly` で property の書き換えを禁じる。
-
-```typescript
-const config = { mode: "fast" } as const;
-type State = Readonly<{ items: readonly Item[] }>;
-```
-
-## 意味と単位を型で区別する
-
-### 要求
-取り違えの危険がある意味や単位の異なる値は、構造が同じでも別の branded type で区別する。
-
-### 根拠
-同じ `string` でも利用者の識別子と注文の識別子は別の概念で、取り違えると別のものを指す。
-別の brand を付ければ、構造が同型でもコンパイラが取り違えを拒否する。
-
-### 完了条件
-取り違えの危険がある意味や単位の異なる値が、別の branded type で区別されている。
-取り違えが、型エラーになる。
-
-### 禁止事項
-取り違えの危険がある意味や単位の異なる値を、同じプリミティブで扱うこと。
-
-### 行動
-単位ごと・識別子ごとに brand を分け、factory を通して組み立てる。
-
-### 例
-`UserId` と `OrderId` は同じ `string` から構築しても代入互換にならない。
-
-```typescript
-const UserIdSchema = v.pipe(v.string(), v.brand("UserId"));
-const OrderIdSchema = v.pipe(v.string(), v.brand("OrderId"));
-type UserId = v.InferOutput<typeof UserIdSchema>;
-type OrderId = v.InferOutput<typeof OrderIdSchema>;
-function findUser(id: UserId): User { /* ... */ }
-```
-
-## 参照
-業務意味の型封入は [modeling](../../principles/modeling/README.md)、型の規律は [types](../../concerns/types/README.md) に従う。
-命名と整形、ドキュメントコメントの体裁は [conventions](./conventions.md) に従う。
-境界での外部表現の変換は [translation](./translation.md)、Result の機構は [ts-results-es](./ts-results-es.md) に従う。
+- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 判定:
+  - 製品のコードの `as` か角括弧の型 assertion が、allowlist の外にあるか、種類の一致しない allowlist にある。
+  - 型を構築する converter や factory が、検証の前に型を構築している。

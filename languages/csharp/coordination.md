@@ -1,191 +1,49 @@
 # coordination
 
-## 概要
-coordination は、C# で非同期・並行・取り消しの実行を扱う実現軸である。
-principles の [separation](../../principles/separation/README.md) が定める副作用の境界と、concerns の [concurrency](../../concerns/concurrency/README.md) が定める構造化された並行・取り消しの協調・共有可変状態の回避を、C# の機構で満たす。
-取り消しは [effect](../../concerns/effect/README.md) の Canceled 終了を実現し、資源は失敗と取り消しの経路でも using と IAsyncDisposable で解放する。
+非同期、並行、取り消し、期限、資源の解放を C# の機構で実現する。取り消し、期限、合流、終了の意味は [concurrency](../../concerns/concurrency/README.md) の規範が持ち、ここには Task、CancellationToken、[EffectSystem](./effectsystem.md) の `Deadline` での形と、そこで規範が破れる兆候だけを書く。
 
-## 非同期
+## domain は同期の関数に保ち、host が公開する非同期 API は Task を返す
 
-### 要求
-副作用の経路は async/await で書き、domain は同期の純粋な関数に保ち Task を返さない。
-例外と取り消しを追えるよう、async void を使わない。
-surface と host が公開する非同期 API は、呼び出し側が複数回 await しても同じ完了を観測できる Task または Task<T> を返す。
-Effect の内部の Run と AcquireRelease の release は、内部で一度だけ await する ValueTask または ValueTask<T> を返す。
-Task と ValueTask は、application が外へ公開する host port と、一度だけ await する Effect の実行経路で分ける。
-別 assembly の composition root 向けに公開する library の EffectRuntime.Run は後者であり、host port ではない。
+`ValueTask` は一度だけ await される内部の経路（EffectSystem の内部と、その API が要求する delegate）に限る。
 
-### 根拠
-副作用の経路を async/await で書けば、待ちがスレッドを塞がない。
-domain を同期の純粋な関数に保てば、判断が非同期の足場から切れ、テストと合成がしやすい。
-domain が Task を返すと、判断に非同期が侵入し、純粋さが失われる。
-async void は Task を持たないので、例外が捕まえられず、待ち合わせもできない。
-Task は複数回の await と完了の共有を契約にできるため、framework と利用側が観測する公開 host API に合う。
-ValueTask の実行経路を composition root と library 内部に限定すれば、host port へ複数回 await や保存の制約を流出させずに済む。
+- 実現する: [effects-at-boundaries](../../principles/separation/effects-at-boundaries.md)、[delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 判定:
+  - domain の関数が `Task` を返す。
+  - `async void` がある（フレームワークが要求するイベント handler を除く）。
+  - 公開 API が `ValueTask` を返している。
 
-### 完了条件
-副作用の経路が、async/await で書かれている。
-domain が同期の純粋な関数で、Task を返していない。
-async void が、使われていない。
-surface と host が公開する非同期 API が、Task または Task<T> を返している。
-Effect の内部の Run と AcquireRelease の release が、ValueTask または ValueTask<T> を返している。
-公開 host API に ValueTask がなく、Effect 内部に Task が混在していない。
+## 取り消しは CancellationToken を末尾の引数で受けて下流へ渡し、外部効果の前に確かめる
 
-### 禁止事項
-domain の純粋な判断に、Task を持ち込むこと。
-async void で、例外と取り消しを追えなくすること。
-surface または host の公開 API から、ValueTask または ValueTask<T> を返すこと。
-Effect の内部の Run または AcquireRelease の release から、Task または Task<T> を返すこと。
+要求の入口（request、メッセージ、job を受ける境界）より内側の非同期 API が対象で、引数は省略できないものにする。同期の純粋な関数は token を受けない。`Deadline` と token は、認証主体や業務入力と一つの context の型にまとめず個別の引数で渡す（[unified-request-context](../../concerns/context-propagation/unified-request-context.md)）。
 
-### 行動
-副作用の経路を async/await で書き、domain は同期の純粋な関数に保つ。
-公開する host API は Task または Task<T> を返す。
-Effect の内部の Run と release は ValueTask または ValueTask<T> を返す。
+- 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)
+- 判定:
+  - token を受ける API に token を渡していない（CA2016 が検出する）。`CancellationToken cancellationToken = default` の省略可能な引数がある。
+  - 取り消しを確かめずに、新しい I/O か書き込みを始める経路がある。
+  - `OperationCanceledException` を捕まえて再試行している（再試行の層の設定で取り消しを除いていない場合を含む）。
 
-## 取り消し
+## 期限は入口で一度だけ Deadline として作り、内側で timeout を作らない
 
-### 要求
-CancellationToken を非取消の後始末を除く全ての非同期 API の末尾の必須引数として下流まで渡し、取り消しを受けた処理は協調して止まる。
-CancellationToken を省略可能にして渡さない形にせず、親の取り消しと時間切れを一つの通知として下流へ伝える。
-時間の上限は `Deadline.At` の絶対時刻で表し、request、message、job の境界で明示した TimeProvider と `Deadline.FromBudget` から一度だけ生成する。
-境界より内側の非同期 API は、`AcquireRelease` の release と `IAsyncDisposable.DisposeAsync` という非取消の後始末を除き、同じ `Deadline` と CancellationToken を必須の引数として受け取り下流へ渡す。
-非取消の後始末でも元の `Deadline` を保持する。
-`AcquireRelease` の release は同じ `Deadline` を引数で受け、`IAsyncDisposable.DisposeAsync` の呼出側は同じ `Deadline` を後始末の scope に保持するが、どちらにも CancellationToken を渡さない。
-この `Deadline` と CancellationToken は、[context-propagation](../../concerns/context-propagation/unified-request-context.md) の「実行文脈の由来と寿命を保って伝える」に従う実行 metadata を個別の引数へ取り出した値とし、認証主体や業務入力と一つの context の型にまとめない。
-同期の純粋な domain の関数には、`Deadline` と CancellationToken の引数を要求しない。
-`Deadline` ごとに通知を所有する CancellationTokenSource を一つだけ作り、作るのは `Deadline` の処理を始める境界とし、Effect を実行する場合は EffectRuntime.Run とする。
-Effect を実行する host は、`Deadline` を生成して Run へ渡すだけで、期限用の CancellationTokenSource を作らない。
-境界は、同じ TimeProvider と `Deadline.Remaining` で期限の通知を管理し、親の CancellationToken の取り消しと一つの通知元へ合流させ、その token を元の Deadline とともに下流へ渡す。
-開始時の remaining が 0 以下なら、期限切れを同期的に確定して処理を開始しない。遅延0の timer callback が走ることを開始前拒否の保証にしない。
-有効な長い期限を timer 一回の最大遅延で拒否せず、通知 owner が同じ Deadline に対して timer を再設定し、期限に到達したときだけ通知する。
-timer の再設定は新しい時間枠や下流の通知元を作る処理ではない。
-期限または呼び出し上限の通知 owner は、timer、親からの中継登録、下流への callback の寿命と例外を所有し、どちらの通知が先でも下流への通知を一度だけ実行する。
-所有者は、解放時に新しい通知を止め、中継登録、進行中の通知と timer の完了へ合流してから通知元を解放する。
-callback の例外を要求元や native timer へ漏らさず、通知と解放の独立した欠陥を全て回収し、既に確定した処理の終了も保持する。
-境界の内側の hop は、受け取った token を下流へ渡し、`Deadline` から別の timeout を作らない。
-境界の内側の hop は、外部効果を始める前に ThrowIfCancellationRequested で取り消しを確認する。
-期限用の CancellationTokenSource を作る境界は、自身の `Deadline` の超過を想定内の失敗として受け取り、親の CancellationToken の取り消しは取り消しのまま通す。
-境界は、合流した token の状態を取り消しの原因にせず、判定の時点の親の CancellationToken と、通知 owner が記録した期限到達の状態を分けて判定する。
-親の CancellationToken が取り消し済みなら、期限の超過が併存していても取り消しのまま返す。
-親の token が取り消されておらず、通知 owner が期限到達を記録していれば、期限超過の想定内の失敗へ写す。
-親の取り消しにも期限到達にも帰属しない取り消しは、adapter を経ずに境界へ届いた写し損ねなので、取り消しにも期限超過にもせず、専用の欠陥 `UnattributedCancellationException` として返す。
-通知機構自身の欠陥は期限到達と区別し、期限超過の想定内失敗へ写さない。
-境界の内側の hop は、合流した token の取り消しを OperationCanceledException で通し、原因を判定しない。
-呼び出しごとの時間上限は、adapter が `Deadline` から導かない独自の通知 owner で設け、受け取った token の取り消しと合流させて短い方を採る。
-`HttpClient.Timeout` を、呼び出しごとの時間上限の手段にしない。
-上限を設けた adapter は、OperationCanceledException を受けたとき、受け取った token が取り消し済みなら取り消しのまま通し、そうでなく自身の上限への到達が記録されていれば自身の想定内の失敗として受け取る。
-どちらにも帰属しない OperationCanceledException は、下位の層(`HttpClient` の timeout と内部の取り消しなど)が起こした中断として、adapter が通信の失敗の Failed へ写す。
-処理が終了を確定した後に観測した取り消しや `Deadline` の超過は、その終了を書き換えず、`Deadline` の超過を診断として記録する。
-CancellationTokenSource.Cancel は停止要求であり、子の Task の完了待ちとは別に扱う。
-CancellationTokenSource.Dispose は取り消し要求も子の完了待ちも行わないため、所有者が子へ合流した後に実行する。
+request、メッセージ、job の入口で、明示した `TimeProvider` から `Deadline.FromBudget` で一度だけ作り、同じ値を下流へ渡す。Effect を実行する入口では `EffectRuntime.Run` が期限の通知と原因の判定を所有するので、host は `Deadline` を渡すだけで期限用の `CancellationTokenSource` を作らない。Effect を使わない入口では、入口が期限用の `CancellationTokenSource` を一つだけ所有して親の token と合流させ、どちらが発火したかを自分で記録する。
 
-### 根拠
-.NET の取り消しは協調的で、listener に強制されない。
-CancellationToken を境界から末端まで引数で渡せば、取り消しの合図が下流まで届く。
-省略可能にして渡さないと、合図が途中で切れ、処理が止まらない。
-親の取り消しと時間切れを一つの通知元へ合流させれば、内側の処理は同じ token で協調して止まれる。
-`Deadline` を境界で一度だけ作って値のまま渡せば、hop が増えても時間枠の起点は動かない。
-境界が期限用の timeout を一度だけ作り、内側がその token を引き継げば、通常処理の待機期限を引き直さずに済むが、取消後の drain がその期限内に終わる保証にはならない。
-adapter が依存先の呼び出しに設ける上限は、[resilience](../../concerns/resilience/dependency-call-control.md) の「外部依存の呼び出しを制御する層に置く」が定める port 層の上限であり、`Deadline` から導かないので、境界の時間枠を引き直さない。
-`Deadline` と CancellationToken を個別の引数で渡せば、.NET の協調取消と remaining の計算をそのまま使いながら、期限の起点と取消の系統を保てる。
-同期の純粋な domain の関数は期限も取消も観測しないので、引数を要求しても使われない値が核へ入るだけである。
-取り消し後の release または `DisposeAsync` へ CancellationToken を渡すと、後始末自体が中断され、資源を漏らす。
-元の `Deadline` を保持すれば期限超過の診断情報を失わず、期限を理由に後始末を取り消さずに済む。
-Cancel から戻ることや IsCancellationRequested が示すのは要求の状態であり、Task の終了やその finally の完了ではない。
-CancellationToken と CancellationTokenSource は取り消しの原因を保持しないので、合流した token が取り消し済みでも、親、期限、通知機構の欠陥のどれかは判定できない。
-原因を通知と別に記録し、期限の観測を一つの owner に限定すれば、hop の独自 timeout を境界の期限と取り違えずに済む。
-境界は、親の取り消しと自身が記録した期限到達のどちらからも説明できない取り消しを、期限の超過と推測しない。
-通知の合流だけでは callback の例外と完了を回収できず、timer や親側への例外の流出、処理の終了後まで残る callback を防げない。
-HttpClient は、呼び出し側の token、CancelPendingRequests と Dispose が使う内部の source、Timeout を一つの linked CancellationTokenSource にまとめ、内部の source の取り消しを、呼び出し側の token が取り消されていない OperationCanceledException として送出する。
-そのため、親の token が取り消されていないことだけから、取り消しや期限の超過を推測できない。
-`HttpClient` の既定の `Timeout` は 100 秒で、その超過は呼び出し側の token が取り消されていない OperationCanceledException として届く。
-下位の層の timeout と内部の取り消しは、全ての経路で外せないので、状態による帰属に任せ、adapter が通信の失敗へ写す。
-`HttpClient.Timeout` を上限の手段にすると、超過が通信の失敗になり時間上限の超過にならないので、上限は自身の通知 owner で設け、記録した到達状態で判定する。
-親の token が取り消されていれば結果を要らなくなった側が居るので、期限も超過していても取り消しとして通す。
-`Deadline` の超過は、境界にとって応答や再試行を決める必要のある結果であり、結果を要らなくなった親の取り消しとは扱いが異なる。
-境界の内側の処理に伝わるのは、結果を待たなくなったことだけなので、内側は取り消しで終える。
-.NET の協調取消では、取り消しの合図の後に処理が値を返して正常に完了でき、その Task は Canceled でなく RanToCompletion になる。
-返った Succeeded・Failed・Defected は外部効果が確定した結果であり、返却後に取り消しや `Deadline` の超過を観測して別の終了へ置き換えると、成功した書き込みが失敗として報告され、呼び出し側が重複した再実行を始める。
+- 実現する: [deadline-propagation](../../concerns/concurrency/deadline-propagation.md)、[single-termination](../../concerns/concurrency/single-termination.md)
+- 前提: 期限を持つ request、メッセージ、job の入口と、その内側の非同期 API。
+- 判定:
+  - 内側で `Deadline.Remaining` や `At` から `CancelAfter`、`WaitAsync`、`Task.Delay`、timer の遅延を作っている、または受け取った `Deadline` を作り直している（EFFSYS014 と EFFSYS015 が検出する）。
+  - 合流した token が取り消されたことだけから、原因を期限の超過と判定している。
+  - 処理が値を返した後に観測した取り消しや期限の超過で、その結果を書き換えている。.NET の協調取消では、合図の後も処理が正常に完了して値を返しうる。
 
-### 完了条件
-CancellationToken が、非取消の後始末を除く全ての非同期 API に渡されている。
-取り消しを受けた処理が、協調して止まる。
-CancellationToken が、省略されずに渡されている。
-絶対時刻の `Deadline` が、request、message、job の境界で TimeProvider から一度だけ生成されている。
-境界より内側の非同期 API が、`AcquireRelease` の release と `IAsyncDisposable.DisposeAsync` を除いて、同じ `Deadline` と CancellationToken を必須の引数として受け取り下流へ渡している。
-非取消の後始末が元の `Deadline` を保持し、release と `DisposeAsync` のどちらにも CancellationToken が渡されていない。
-`Deadline` ごとの通知元の所有者が一つだけで、Effect を実行する場合は EffectRuntime.Run が作り、Run を呼ぶ host が作っていない。
-期限切れの開始前拒否と、timer の一回の最大遅延を越える有効な期限の通知・解放が検査されている。
-親の取り消しと期限到達が一つの token に合流し、同じ `Deadline` とともに下流へ伝播している。
-親からの同期・非同期・timer による通知と期限通知の各経路で、callback の例外が外へ漏れず、通知と解放の完了および独立した欠陥が回収されている。
-通知の競合でも callback が一度だけ実行され、解放開始後に完了済みの処理へ新しい通知が届いていない。
-境界の内側の hop が、受け取った token を下流へ渡し、`Deadline` から別の timeout を作っておらず、外部効果を始める前に取り消しを確認している。
-境界が、親の CancellationToken が取り消し済みの取り消しを、期限の超過が併存していても取り消しのまま返している。
-境界が、親の token が取り消されておらず、所有者が期限到達を記録した取り消しだけを、期限超過の想定内の失敗へ写している。
-境界が、親の取り消しにも期限到達にも帰属しない取り消しを、`UnattributedCancellationException` の欠陥で返し、通知機構の欠陥を期限超過へ写していない。
-呼び出しごとの時間上限が `Deadline` から導かない adapter 自身の通知 owner で設けられ、`HttpClient.Timeout` が上限の手段にされておらず、adapter が受け取った token、自身の上限の到達状態の順に判定している。
-上限を設けた adapter が、どちらにも帰属しない取り消しを、取り消しにも時間上限の超過にもせず通信の失敗の Failed として返している。
-確定した終了が、後から観測した取り消しや `Deadline` の超過で書き換えられず、`Deadline` の超過が診断として記録されている。
-同期の純粋な domain の関数が `Deadline` と CancellationToken を引数に持たず、`Deadline` と CancellationToken が認証主体や業務入力と同じ context の型にまとめられていない。
+## 呼び出しごとの上限は adapter が設け、呼び出し側の取り消し、自分の上限、それ以外の順に原因を決める
 
-### 禁止事項
-CancellationToken を省略可能にして、渡さずに済ませること。
-境界の `Deadline` から、hop ごとに相対 timeout を引き直し、新しい時間枠を始めること。
-絶対期限を remaining に置き換え、下流へ相対値だけを渡すこと。
-非取消の後始末でないのに、`Deadline` または CancellationToken を受け取らない非同期 API を境界より内側に作ること。
-同期の純粋な domain の関数へ、`Deadline` または CancellationToken を要求すること。
-`Deadline` と CancellationToken を、認証主体や業務入力を含む一つの context の型へまとめること。
-`AcquireRelease` の release または `IAsyncDisposable.DisposeAsync` へ CancellationToken を足し、取り消し可能にすること。
-期限用の CancellationTokenSource を作る境界で、自身の `Deadline` の超過を取り消しのまま返すこと。
-親の CancellationToken が取り消し済みの取り消しを、期限超過の失敗へ写すこと。
-境界の内側の hop で、`Deadline` から別の timeout の CancellationTokenSource を作ること。
-親の token が取り消されていないことだけから、取り消しを期限超過と推測すること。
-親の取り消しにも自身が記録した期限到達にも帰属しない取り消しを、境界で取り消しまたは期限超過として返すこと。
-上限を設けた adapter で、呼出側の取り消しにも独自上限への到達にも帰属しない取り消しを、取り消しまたは時間上限の超過として返すこと。
-`HttpClient.Timeout` を、呼び出しごとの時間上限の手段にすること。
-返却後の ThrowIfCancellationRequested や `Deadline` の再確認で、確定した Succeeded・Failed・Defected を取り消しや期限超過へ書き換えること。
-遅延0の timer 通知に依存して期限切れの処理を開始することや、timer の遅延上限を Deadline の受理範囲へ転用すること。
-token の合流を callback の寿命と例外の所有の代わりにし、callback の例外を要求元や timer へ漏らすこと。
-通知機構の欠陥を期限超過へ写すことや、通知・解放の欠陥だけを返して元の処理の終了を消すこと。
+依存先の呼び出しの上限は、adapter が `Deadline` から導かない自分の `CancellationTokenSource` で設けて受け取った token と合流させるか、`HttpClient.Timeout` を使う。`OperationCanceledException` を受けたら、受け取った token が取り消されていれば取り消しのまま通し、そうでなく自分の上限が発火していれば上限超過の失敗に、どちらでもなければ通信の不成立の失敗にする（帰属しない中断の扱いは [single-termination](../../concerns/concurrency/single-termination.md) による）。`HttpClient.Timeout` の発火は、`TaskCanceledException` の `InnerException` が `TimeoutException` であることで見分ける。
 
-### 行動
-CancellationToken を非取消の後始末を除いて末端まで渡し、ThrowIfCancellationRequested で止める。
-境界で TimeProvider から `Deadline` を一度だけ生成し、全ての内側の非同期 API に同じ値を渡す。
-境界の通知 owner が remaining を計算し、開始前拒否と timer の再設定を管理して、親の token と合流させる。
-下流へは remaining でなく元の `Deadline` と合流した token を渡し、内側の hop は受け取った token を下流へ渡す。
-同期の純粋な domain の関数からは `Deadline` と CancellationToken を除き、効果を実行する非同期 API だけが個別の引数で受ける。
-`AcquireRelease` の release と `IAsyncDisposable.DisposeAsync` は非取消の後始末として実行し、元の `Deadline` を保持したまま CancellationToken を渡さない。
-境界で、取り消しで終えた処理を、親の CancellationToken が取り消し済みなら取り消しのまま、親の token が取り消されておらず期限到達が記録されていれば期限超過の想定内の失敗として返し、どちらでもなければ `UnattributedCancellationException` の欠陥として返す。
-内側の hop は、合流した token の取り消しを OperationCanceledException のまま通し、外部効果を始める前に ThrowIfCancellationRequested で取り消しを確認する。
-呼び出しごとの時間上限は adapter が自身の通知 owner で設け、`HttpClient.Timeout` は使わず、受け取った token、自身の上限への到達の順に判定し、どちらでもなければ通信の失敗へ写す。
-通知 owner は、親と timer からの通知、中継の解除、進行中の callback と解放への合流を一つの寿命へ閉じ、元の終了と独立した欠陥を保持して返す。
-処理が終了を確定した後は、取り消しと `Deadline` の再確認の結果で終了を変えず、`Deadline` を越えていれば診断へ記録する。
+- 実現する: [dependency-call-control](../../concerns/resilience/dependency-call-control.md)、[deadline-propagation](../../concerns/concurrency/deadline-propagation.md)
+- 前提: 外部の依存先を呼ぶ adapter が、要求の期限より短い上限を持つ場合。
+- 判定:
+  - 呼び出し側の token が取り消されていないことだけから、上限超過と推測している。
+  - `HttpClient.Timeout` の発火を、呼び出し側の取り消しとして返している。
 
 ### 例
-取り消し token を渡さないと、合図が下流まで届かない。
-
-```csharp
-public async Task Process(Order order) { await _client.SendAsync(order); }
-```
-
-絶対期限は host の request 境界で一度だけ生成する。
-Effect の実行例は [connection](./connection.md) の「効果を境界で実行し analyzer と generator で縛る」に従い、host 側へ期限用の通知元を重ねない。
-内側の非同期 API は、同じ期限と末尾の token を受け取る。
-
-```csharp
-private async Task<Receipt> ProcessCore(
-    Order order,
-    Deadline deadline,
-    CancellationToken cancellationToken)
-{
-    cancellationToken.ThrowIfCancellationRequested();
-    return await _client.SendAsync(order, deadline, cancellationToken);
-}
-```
-
-呼び出しごとの時間上限は `Deadline` から導かず、adapter が通知の寿命と例外を所有する。
-次は adapter の原因判定の部分であり、`limitExpired` は独自上限への到達を通知 owner から観測する関数とする。
-呼出側が取り消し済みならこの catch では扱わず、そうでない場合だけ独自上限の失敗または通信の失敗へ写す。
 
 ```csharp
 catch (OperationCanceledException exception) when (!cancellationToken.IsCancellationRequested)
@@ -197,186 +55,67 @@ catch (OperationCanceledException exception) when (!cancellationToken.IsCancella
 }
 ```
 
-## 並行の組
+`limitExpired` は adapter の上限の通知を所有する側が発火を記録した状態を返す。
 
-### 要求
-処理の所属と終了順序は [concurrency](../../concerns/concurrency/structured-concurrency.md) の「構造化並行で寿命をスコープに束ねる」に従い、所有者が開始済みの Task を保持する。
-Task を返すメソッドの呼び出しから登録を行い、開始途中の同期例外や入力の列挙失敗も、登録済みの Task を回収する終了経路へ接続する。
-子の完了を Task.WhenAny で順に監視し、例外だけでなく返された業務結果も調べ、失敗を検知した時点で兄弟へ取り消しを伝える。
-外部取消と子の取消も終了経路へ接続し、CancellationTokenSource.Cancel(false) が送出する callback の AggregateException を捕捉する。
-開始、監視、Cancel の成否にかかわらず、finally に接続した回収経路で Task.WhenAll を await して全ての開始済みの子を drain する。
-外部 token へ登録した取消 callback は CancellationTokenRegistration.Dispose で登録を外して実行中の callback の完了を待ち、callback の失敗を確定してから CTS を解放する。
-drain 後に全 Task の業務結果、Task.Exception の全 InnerExceptions、callback の失敗を回収し、外部取消も最終結果に残す。
-常駐処理は明示した host の長寿命の所有者が Task と CTS を保持し、停止時に同じ回収経路を実行してから依存資源を解放する。
-並行して走らせる数は SemaphoreSlim で、一括処理は Parallel.ForEachAsync の MaxDegreeOfParallelism で上限を定める。
-個別の job を実行する `RunAsync` は、SemaphoreSlim の permit を取得した後に開始し、permit を保持する間だけ走らせる。
+## 開始した Task を所有者が保持し、Task.WhenAll ですべてを回収してから資源を解放する
 
-### 根拠
-Task を返すメソッドは await より先に実行を始め得るので、await の有無だけでは子の所属を管理できない。
-Task は親の Task と自動的な寿命の木を作らないため、所有者が全ての開始済みの Task を保持して回収する必要がある。
-Task.WhenAll は全てのタスクが完了するまで完了せず、自動的に兄弟を取り消さないため、失敗の早期検知には Task.WhenAny が要る。
-Task<T> が正常完了しても値が業務の失敗を表すことがあり、IsFaulted だけではその失敗を検知できない。
-CancellationTokenSource.Cancel(false) は callback の例外を集約して送出するため、例外の収集と drain を別の段にする。
-WhenAll の Task は全例外を保持するが、await から送出された一つの例外だけを扱うと、他の失敗が失われる。
-開始途中の例外も共通の終了経路で回収すれば、既に開始した子と、それが使う CTS や資源の寿命を保てる。
-並行度を無制限にすると資源が枯渇し外部依存を圧迫するので、SemaphoreSlim や Parallel.ForEachAsync の MaxDegreeOfParallelism で上限を固定する。
-SemaphoreSlim の待機だけを囲って job を外で開始すると、待機中の job も実行に入り、上限が実処理へ効かない。
+並行の組の所有者が開始したすべての `Task` を保持し、失敗を `Task.WhenAny` で順に検知したら兄弟を取り消し、`finally` で `Task.WhenAll` を await してすべてを回収してから、子が使う `CancellationTokenSource` と資源を解放する。回収した各 `Task` の結果と `Exception.InnerExceptions` から組の終了を決める。常駐する処理は host の長寿命の所有者が保持し、停止時に同じ回収を行う。
 
-### 完了条件
-全ての開始済みの Task が所有者に保持され、長寿命の処理も host の停止経路へ接続されている。
-開始途中の同期例外、入力の列挙失敗、監視の失敗でも、開始済みの子の drain が省かれていない。
-Task.WhenAny の完了監視で、例外と業務結果の失敗の両方が検知され、残りの兄弟へ取消が伝わっている。
-Cancel callback の AggregateException が収集され、Cancel の成否にかかわらず Task.WhenAll の drain が完了している。
-drain 後に全 Task の業務結果と例外、callback の失敗、外部取消がそれぞれ観測されている。
-子が使う CTS と依存資源が全ての子の drain より後に解放され、外部取消の callback も CTS の解放前に実行を終えている。
-並行して走る数に、SemaphoreSlim または Parallel.ForEachAsync の MaxDegreeOfParallelism で上限が定められている。
-個別の job が、SemaphoreSlim の permit を取得した後に開始され、permit の解放前に完了している。
+- 実現する: [structured-concurrency](../../concerns/concurrency/structured-concurrency.md)、[single-termination](../../concerns/concurrency/single-termination.md)
+- 前提: 複数の `Task` を並行に開始する処理と、host の寿命を持つ常駐の処理。
+- 判定:
+  - 開始した `Task` を誰も保持していない（`_ = DoAsync()` などで捨てている）。
+  - 失敗の早期検知を `Task.WhenAll` に頼っている、または `Task<T>` が返した業務の失敗を見ずに例外だけを見ている。
+  - `await Task.WhenAll(...)` の送出した一つの例外だけを扱い、他の失敗を捨てている。
+  - `CancellationTokenSource.Cancel()` の例外で回収を飛ばしている。
+  - 子の完了を待たずに `CancellationTokenSource.Dispose` を呼んでいる、または外部の token への登録を `CancellationTokenRegistration.Dispose` で外す前に解放している。
 
-### 禁止事項
-Task を保持する長寿命の所有者を定めずに、要求の範囲を越えて処理を走らせること。
-Task.WhenAll に、自動的な兄弟取消や失敗の早期検知があるとみなすこと。
-Task<T> の IsFaulted だけを調べ、業務結果の失敗を見落とすこと。
-最初の例外だけを伝え、兄弟、callback、後始末の失敗または同時に起きた外部取消を捨てること。
-開始途中または Cancel callback の例外で、Task.WhenAll の drain を飛ばすこと。
-SemaphoreSlim の permit を取得する前に、job の `RunAsync` を開始すること。
+## 並行の数に上限を置き、permit を取ってから仕事を開始する
 
-### 行動
-所有者が保持する Task の集合を子の開始ごとに更新し、開始と監視を共通の回収経路へ接続する。
-子の失敗、取消、外部取消で Cancel(false) を呼び、callback の AggregateException を収集する。
-Task.WhenAll を取消済みの token による待機の打ち切りで包まず、全ての開始済みの子の drain を完了する。
-全 Task の業務結果と Task.Exception を回収し、最初の失敗と追加の失敗を区別して境界へ渡す。
-判定の時点で外部の CancellationToken が取り消し済みで、取消に応じて終えた子があるなら OperationCanceledException を送出し、例外と同時なら集約へ OperationCanceledException を含める。
-外部の token が取り消されていなければ、組が自ら Cancel(false) して取消に応じて終えた子を除く子の業務結果から決める。
-全ての子が業務結果を返して終えたなら、外部取消を後から観測しても結果を書き換えない。
-長寿命の所有者は停止時にも同じ回収を実行し、完了を確認してから CTS と依存資源を解放する。
-個別の並行は SemaphoreSlim で、一括処理は Parallel.ForEachAsync の MaxDegreeOfParallelism で並行度の上限を定める。
-SemaphoreSlim の permit を取得した後に job の `RunAsync` を開始し、`finally` で permit を解放する。
+一括の処理は `Parallel.ForEachAsync` の `MaxDegreeOfParallelism` で、個別の job は `SemaphoreSlim` で制限し、permit は `finally` で解放する。
 
+- 実現する: [bounded-concurrency-backpressure](../../concerns/concurrency/bounded-concurrency-backpressure.md)
+- 判定: permit の取得より先に job の `Task` を作っている。
 
-## blocking 禁止
+## 非同期の経路は await でつなぎ、同期的に待たない
 
-### 要求
-async の経路で .Result・.Wait()・GetAwaiter().GetResult() を呼ばない。
-禁止した呼び出しは、banned API の lint で検出する。
-同期のブロッキング処理を Task.Run に移しても、開始済みの処理が token だけで中断されるとは扱わない。
-停止を要する同期処理には token を確認する短い区切りか、停止を管理できる process の境界を設け、開始済みの処理の完了まで所有者に保持させる。
+`.Result`、`.Wait()`、`GetAwaiter().GetResult()` を [banned-api-analyzers](./banned-api-analyzers.md) で禁止する。
 
-### 根拠
-async のメソッドを同期に待つと、呼び出し元のスレッドが完了まで塞がり、context を捕まえたまま待つ経路では同じスレッドを取り合ってデッドロックを招く。
-sync-over-async はスレッドプールの枯渇も招き、他の非同期処理の実行を遅らせる。
-禁止した呼び出しを banned API として lint で検出すれば、レビューを待たずビルドで止められる。
-Task.Run の token は開始前の取消には使えるが、既に動く delegate の停止には delegate 自身の協調が要る。
+- 実現する: [delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)
+- 判定: 非同期の経路に、禁止した待機の呼び出しがある。
 
-### 完了条件
-async の経路に、.Result・.Wait()・GetAwaiter().GetResult() の呼び出しがない。
-禁止した呼び出しが、banned API の lint で検出されている。
-ブロッキング処理の停止点と完了待ちが、所有者の停止経路へ接続されている。
+## コミット、送信、補償、後始末は CancellationToken.None で完了させ、合図を観測しない処理は終わるまで所有する
 
-### 禁止事項
-async の経路で、.Result・.Wait()・GetAwaiter().GetResult() を呼ぶこと。
-Task.Run または待機の timeout を、開始済みの同期処理の強制停止とみなすこと。
+`CommitAsync`、外部への送信、補償、後始末は、要求の token でなく `CancellationToken.None` で呼んで完了させ、結果を観測してから終了を決める。`AcquireRelease` の release と `DisposeAsync` も token を受けない。合図を観測しない同期の処理（`Task.Run` に出したブロッキングの I/O など）は、token を渡しても止まったとみなさず、所有者が完了を待つか、停止を管理できるプロセスへ隔離する。
 
-### 行動
-async の経路は最後まで await でつなぎ、.Result・.Wait()・GetAwaiter().GetResult() を BannedSymbols.txt に登録して Microsoft.CodeAnalysis.BannedApiAnalyzers で検出する。
-同期処理の token の確認点と停止限界を明示し、待機を打ち切っても実処理の追跡を捨てない。
+- 実現する: [non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
+- 判定:
+  - `CommitAsync` や送信、補償、後始末に要求の `CancellationToken` を渡し、途中で中断させうる。
+  - `Task.Run` に渡した token や `WaitAsync` の時間切れで、開始済みの同期の処理が止まったとみなしている。
+  - 待ちを打ち切った送信やコミットを、取り消しか失敗として返している。
 
-## 共有状態
+## 共有する可変状態は、生産者と消費者の関係では bounded な Channel の一つの消費者に閉じる
 
-### 要求
-生産と消費は System.Threading.Channels で結び、可変の状態は channel を読む単一の消費の実行に閉じ込める。
+生産者と消費者の関係がある場合の既定は、bounded な `System.Threading.Channels` で結び、可変の状態を channel を読む一つの消費者に閉じ込めることである。単一の値の更新は `Interlocked`、読み取りの多い設定は不変のスナップショットの差し替え、短い臨界区間は `lock` で足りる。
 
-### 根拠
-可変の状態を複数の実行から触ると、競合で壊れる。
-channel で生産と消費を結び、可変の状態を単一の消費に閉じ込めれば、状態を触るのが一つの実行だけになる。
-bounded な channel は、生産が消費を追い越したときに背圧をかける。
+- 実現する: [no-shared-mutable-state](../../concerns/concurrency/no-shared-mutable-state.md)
+- 判定: 複数の実行が同期なしで同じ可変のフィールドや collection を書いている。
 
-### 完了条件
-生産と消費が、System.Threading.Channels で結ばれている。
-可変の状態が、channel を読む単一の消費の実行に閉じ込められている。
+## SynchronizationContext を持つ host から呼ばれるライブラリの await には ConfigureAwait(false) を付ける
 
-### 禁止事項
-可変の状態を、複数の実行から直接触ること。
+UI の context を要するコードには付けない。
 
-### 行動
-生産と消費を Channels で結び、可変の状態を単一の消費に閉じ込める。
+- 実現する: [delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)
+- 前提: ライブラリが `SynchronizationContext` を持つ host から呼ばれうる場合。ASP.NET Core、console、worker の host の中だけで使うコードには効かない。
+- 判定: 前提に当たるライブラリの await に `ConfigureAwait(false)` がない（CA2007 で検出できる）。
 
-## ライブラリの作法
+## 資源は using と await using で確保し、子の回収の後に解放する
 
-### 要求
-再利用するライブラリのコードでは、ConfigureAwait(false) を付ける。
-context を要するコードでは、付けない。
+`IDisposable` は `using` で、`IAsyncDisposable` は `await using` で確保する。Effect の中で取得する資源は EffectSystem の `AcquireRelease` に任せ、別の機構を重ねない。子が使う資源の範囲は、子の回収より外側に置く。
 
-### 根拠
-await の完了時に既定で実行の context を捕まえて再開するが、ライブラリのコードは context を要さない。
-ConfigureAwait(false) を付ければ、context を捕まえず、context と blocking の衝突によるデッドロックを避け、再開が速くなる。
-
-### 完了条件
-再利用するライブラリのコードに、ConfigureAwait(false) が付いている。
-
-### 禁止事項
-context を要さない再利用のコードで、context を捕まえたまま再開すること。
-
-### 行動
-再利用するライブラリのコードに ConfigureAwait(false) を付ける。
-
-## 資源解放
-
-### 要求
-coordination が扱う購読・channel・timer などの資源は、`IDisposable` を `using` で、`IAsyncDisposable` を `await using` で確保し、範囲の終わりだけでなく失敗や取り消しの経路でも解放する。
-Effect の中で取得する資源の解放は、connection の `AcquireRelease` に委ね、ここで別の機構を重ねない。
-`AcquireRelease` の release と `IAsyncDisposable.DisposeAsync` は、取り消し後も完了まで実行する非取消の後始末にする。
-後始末は元の `Deadline` を保持するが、CancellationToken を受け取らない。
-子が使う資源の using または await using の範囲は、子の drain の外側に置き、drain が終わる前に抜けない。
-Dispose または DisposeAsync が失敗する経路では、元の処理の終了理由と解放の失敗をともに保持し、他の必要な解放を続ける。
-AcquireRelease の release が失敗した場合は、`ResourceReleaseException<TFailure, TValue>` の Defected で返す。
-その `UseOutcome` は、使用が返した型付き EffectExit の Returned と、使用が送出した例外の Threw を区別し、元の instance を保持する。
-`InnerException` は解放の例外を保持し、使用の失敗や確定結果を解放の欠陥だけで消さない。
-
-### 根拠
-`using`/`await using` は、例外や早期リターンでスコープを抜けるときも `IDisposable`/`IAsyncDisposable` の `Dispose`/`DisposeAsync` を呼ぶ言語機構である。
-`await using` は `IAsyncDisposable` を要求するので、`IDisposable` にしか対応しない資源へ付けると CS8410 になる。
-Effect の中で確保した資源は、`AcquireRelease` が成功・失敗・取り消しのいずれでも一度だけ解放するので、coordination がそこへ委ねれば機構が二重にならない。
-非取消の後始末にすれば、取り消しを受けた後でも解放処理を中断せず、資源の漏れを防げる。
-`IAsyncDisposable.DisposeAsync()` は引数を持たないため、`await using` は取り消し済みの token を解放へ渡さない。
-using と await using は資源の解放を呼ぶが、別に開始した Task の完了待ちや、処理の失敗と解放例外の集約は行わない。
-
-### 完了条件
-coordination が扱う資源が、`IDisposable` は `using`、`IAsyncDisposable` は `await using` で確保されている。
-Effect の中の資源取得と解放が、connection の `AcquireRelease` に委ねられている。
-`AcquireRelease` の release と `IAsyncDisposable.DisposeAsync` が非取消で完了し、元の `Deadline` が後始末の範囲に保持されている。
-子の drain が using または await using の終了より先に完了し、処理と解放の両方が失敗してもどちらの失敗も観測されている。
-AcquireRelease の使用と解放がともに失敗する場合も、UseOutcome の型と元の instance、解放例外が保持されている。
-
-### 禁止事項
-資源を、`using` も `await using` も無いまま持ち回ること。
-Effect の中の資源解放を、`AcquireRelease` を介さず手で書くこと。
-release または `DisposeAsync` へ CancellationToken を渡し、後始末を中断可能にすること。
-using または await using だけで、子の完了待ちと全失敗の回収を保証できるとみなすこと。
-
-### 行動
-coordination が直接扱う資源は、`IDisposable` なら `using`、`IAsyncDisposable` なら `await using` で確保する。
-Effect の中で取得する資源は connection の `AcquireRelease` に委ねる。
-release と `DisposeAsync` は、元の `Deadline` を保持する非取消の後始末として完了まで待つ。
-子の drain を資源の範囲内で完了し、処理と解放の両方が失敗する場合の集約を所有者の終了経路で行う。
-
-### 例
-手動の解放は例外経路で抜ける。
-
-```csharp
-var subscription = source.Subscribe(handler);
-DoWork(); subscription.Dispose();
-```
-
-同期資源は `using`、非同期資源は `await using` の scope で解放する。
-`IObservable.Subscribe` が返すのは `IDisposable` なので `await using` は使えない。
-非同期の後始末は取得時の期限を保持し、token を受けずに完了まで待つ。
-
-```csharp
-using var subscription = source.Subscribe(handler);
-
-await using var lease = await OpenLeaseAsync(deadline, cancellationToken);
-```
-
-## 参照
-並行の規律は [concurrency](../../concerns/concurrency/README.md)、副作用を境界に集める原則は [separation](../../principles/separation/README.md)、効果の取り消しと資源は [effect](../../concerns/effect/README.md)、停止の合図と優雅な終了は [lifecycle](../../concerns/lifecycle/README.md) に従う。
-Effect の中の資源解放は [connection](./connection.md) の `AcquireRelease` に従う。
+- 実現する: [resource-release](../../concerns/concurrency/resource-release.md)
+- 前提: DI のコンテナが寿命を持つ資源（singleton や scoped の登録）には効かない。
+- 判定:
+  - 資源を `using` なしで持ち回り、例外の経路で解放が漏れる。
+  - `using` の範囲を、開始した子の `Task` の回収より先に抜けている。
+  - 処理と解放の両方が失敗したときに、どちらかの失敗を捨てている。

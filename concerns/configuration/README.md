@@ -1,18 +1,14 @@
 # configuration
 
-## 概要
-configuration は、設定の扱いの方針を全系で統べる規律である。
-principles の [separation](../../principles/separation/README.md) が定める副作用の隔離と関心の隠蔽を、全系の設定の扱いとして具象化する。
-secret の値と参照の扱いの正本は [secrets](../secrets/README.md) であり、configuration は secret を値として設定へ置かないことだけを書く。
+configuration は、系が外から受け取る設定と、顧客ごとの差を、どこから読み、どう解決し、どの形で内側へ渡すかを決める規範の群である。
+secret の値と参照は [secrets](../secrets/README.md)、検証に失敗した起動を止めることは [fast-validated-startup](../lifecycle/fast-validated-startup.md)、CLI の option と設定の解決順の関係は [console](../../structure/surfaces/console/layout.md) が扱う。
 
-## 規律
+## 規範
 
-- [設定を型付きの値で扱う](./typed-config.md) — 機械(型+直読禁止の検査)
-- [定めた源からまとめて読む](./single-config-source.md) — 機械+レビュー(env直読lint+決定の記録の照合)
-- [環境差分を設定値で表す](./environment-as-values.md) — 機械+レビュー(型付き値+分岐レビュー)
-- [起動時に検証する](./validate-at-startup.md) — 機械(不正設定の起動拒否test)
-- [起動時設定と実行時 flag を分ける](./config-vs-flags.md) — レビュー(機械判定の名指しなし)
-
-## 参照
-分離の原則は [separation](../../principles/separation/README.md)、検証に失敗した起動の停止は [lifecycle](../lifecycle/README.md)、secret の伝送は [security](../security/README.md) に従う。
-設定の読み込みと flag の配置は、プロセスを起動する [structure/surfaces](../../structure/surfaces/) または [structure/runtimes](../../structure/runtimes/) が定め、言語別の機構は [languages](../../languages/) が定める。
+| 規範 | 強さ |
+|---|---|
+| [設定は起動時に全体を検証し、型付きの値として内側へ渡す](./typed-config.md) | 既定 |
+| [設定の源と優先順位を一箇所で決め、環境変数を既定の源にしない](./single-config-source.md) | 既定 |
+| [環境の差は個別の設定値で表し、コードで環境を判定しない](./environment-as-values.md) | 既定 |
+| [起動時に決まる設定と、一時の切り替えの flag を分け、flag は役目を終えたら除く](./config-vs-flags.md) | 既定 |
+| [顧客ごとの工程と機能の差は、用意した部品の入り切りと値を顧客の設定として持ち、一つのコードで全ての顧客に応える](./per-customer-settings.md) | 既定 |

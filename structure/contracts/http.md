@@ -1,82 +1,92 @@
 # http 層
 
-http 層は、canonical を HTTP の wire へ束ねる binding を定める層である。
-http は、プロセスをまたぐ通信の媒体にだけ置く。
-http は [layout](./layout.md) の依存に従い、canonical を参照する。
+http は、canonical を HTTP の wire へ束ねる binding である。
+プロセスをまたぐ HTTP の通信があるときに置き、canonical を参照して媒体への対応だけを持つ。
+提供側の公開と handler の接続は [surfaces/server](../surfaces/server/layout.md) が、生成と利用は [generated](./generated.md) が持つ。
 
-## wire への射影
+## 操作のすべての結果を、status、media type、判別子で一意に識別できる応答へ写す
 
-http は、canonical の操作と全ての結果を path・method・status・media type・body の有無と encoding へ写像する。
-同じ status と media type に複数の結果を写す場合は、明示した判別子等で一意に識別できる対応を定める。
-request semantics は method 自身が持ち、target resource は method と矛盾しない形で操作を処理する。
-http は、canonical の意味を、method が定める protocol semantics と整合させて wire へ表す。
-path の階層に、リソースの親子関係を深く刻まない。
-階層は、一度公開すると変えにくい。
-提供しない method は、405 で拒む。
-この binding から、提供側の dispatch と利用側の client を生成し、双方に同じ契約の型と codec を使う。
-提供側の公開と handler の接続は [surfaces/server](../surfaces/server/layout.md) が、生成する Interface と結果の分類は [generated](./generated.md) が定める。
-route template と header の名前・値は、HTTP の構文と生成先の routing の構文の両方に照合し、改行・制御文字の注入や曖昧な path parameter を生成前に拒否する。
-実行時の path・query の値は対応する URI component として encode し、header の値へ不正な区切り文字を通さない。
+http は、canonical の操作とすべての結果を、パス、method、status、media type、body の有無と encoding へ写す。
+同じ status と media type に複数の結果を写す場合は、明示した判別子などで一意に識別できる対応を定める。
+すべての応答を具体の status コードで宣言し、成功を 2xx、失敗を 4xx と 5xx に限る。status を持たない既定の応答は宣言しない。
 
-## 応答の status
+- 実現する: [unambiguous-values](../../principles/modeling/unambiguous-values.md)
+- 判定:
+  - 二つの結果が同じ status、media type、body の形に写り、受け手が区別できない。
+  - status を持たない既定の応答が宣言されているか、失敗が 2xx で返る。
 
-操作の応答は、全ての status を具体の status code で宣言する。
-status を持たない既定の応答は宣言しない。
-宣言する status は、成功を 2xx、失敗を 4xx と 5xx に限る。
-宣言していない status の応答は契約に無い応答であり、その扱いは [generated](./generated.md) の「応答の分類」に従う。
+## method は HTTP の意味論のとおりに選び、名前が示さない効果を持たせない
 
-## method の選択
+method は操作の意図で選び、method が定める意味（安全、冪等、cache の扱い）と矛盾させない。
+HTTP の仕様（RFC 9110、RFC 9111）の SHOULD の規定には、明確な理由がない限り従う。
+提供しない method は 405 で拒む。
+パスの階層にリソースの親子関係を深く刻まない。
 
-POST は、target resource 固有の意味に従って request content を処理する操作に使う。
-server が新しい resource の URI を選ぶ作成は、POST に写像する。
-PUT は、client が既知の target URI を指定し、その target resource の完全な desired state を作成または置換する操作に使う。
-PUT は idempotent であり、POST は HTTP の定義上 idempotent ではない。
-method は操作の意図で選び、応答の cache 可能性を中核の差にしない。
+- 実現する: [code-as-documentation](../../principles/legibility/code-as-documentation.md)
+- 判定:
+  - GET か HEAD の操作が状態を変える。
+  - PUT か DELETE の操作が、同じ要求の繰り返しで別の結果になる。
 
-## リクエストの置き場所
+## 操作の入力は body を既定にし、GET の結果を変える読み取りの条件は query に置く
 
-操作の入力は、body を既定にする。
-header は、認証や追跡のような横断的関心事と [Content-Type](https://httpwg.org/specs/rfc9110.html#field.content-type) のような標準の表現・protocol metadata に限り、それ以外のエンドポイント固有の入力を置かない。
-query は、集合の絞り込み、並び、頁、総数の要否、絞り込み条件の評価に必要な文脈に限る。
-GET の操作入力を body に置かず、集合を読む GET ではこれらを query に束ねる。
-POST の preview のように body で条件を渡す操作では、総数の要否と評価の文脈も同じ body に置く。
-query の省略は canonical の未指定へ写し、空文字や文字列 null を未指定や null と暗黙に同一視しない。
+ヘッダーには、認証や追跡のような横断の関心と、Content-Type のような標準の表現と protocol の metadata を置き、操作の入力を置かない。
+GET は body を持たないので、集合を読む GET では、結果を変える読み取りの条件（絞り込み、並び、頁、総数の要否、絞り込み条件の評価に要る文脈など）を query に置く。body で条件を渡す操作（POST の preview など）では、総数の要否と評価の文脈も同じ body に置く。
+secret と個人情報は、ログや履歴に残る URL と query に置かない。
+query のキーの省略は canonical の未指定に写し、空文字の値や文字列の `null` と同一視しない。
 
-## スタイル
+- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)、[sealed-secret-type](../../concerns/secrets/sealed-secret-type.md)、[minimize-personal-data](../../concerns/privacy/minimize-personal-data.md)
+- 判定:
+  - 集合を読む操作が、URL の長さのような制約も無いのに、読み取りの条件を受けるためだけに GET でなく POST になっている。
+  - 空文字の query が、未指定か null として扱われている。
+  - URL か query に、token や secret か、本人を特定できる項目が載る。
 
-http は、REST と OpenAPI 3.x に従う。
-構造化データは JSON に統一し、ファイル本体はそのファイル形式で表す。
-JSON の受入規則は [layout](./layout.md) の「JSON の相互運用 profile」に従う。
-エラーの表現は、RFC 9457 の problem+json に束ねる。
-HTTP 仕様の SHOULD の規定には、明確な理由がない限り従う。
-エラーの内部の詳細は外部の応答へ出さず、利用者の語彙へ翻訳して返す。
-内部の詳細を出さない規律は [concerns/effect](../../concerns/effect/README.md) に従う。
+## 構造化データは JSON、ファイル本体はそのファイル形式の media type で表す
 
-## ファイルの表現
+画像、原本の upload と download、既存のファイル形式の export は、media type と本文の形式を binding に宣言する。
+ファイル本体を JSON に包むためだけの base64 化はしない。
+binary と付随する属性（ファイル名、種別、説明など）を同じ要求で受ける場合は multipart/form-data に束ね、part ごとの形式と canonical の値への対応を binding に定める。属性を、本文が binary であることだけを理由に query や独自のヘッダーへ移さない。
+binary を返す操作の付随属性は、標準のヘッダー（Content-Type、Content-Disposition、Content-Length）で返す。
 
-画像、原本の upload・download、既存のファイル形式の export は、media type と本文の形式を binding に宣言する。
-ファイル本体を JSON に包むためだけの base64 化は行わない。
-binary と付随する属性を同じ要求で受ける場合は [multipart/form-data](https://www.rfc-editor.org/rfc/rfc7578#section-4) の body に束ね、part ごとの形式、標準 metadata と canonical の値への対応を binding に定める。
-ファイル名などの属性を、本文が binary であることだけを理由に query や独自 header へ移さない。
+- 実現する: [logical-physical-separation](../../principles/modeling/logical-physical-separation.md)
+- 判定:
+  - ファイル本体が、base64 の文字列として JSON の中に入っている。
+  - binary の付随属性が、独自のヘッダーか query で渡されている。
 
-## 作成の応答
+## エラーは problem+json で返し、内部の詳細を写さない
 
-新しい resource を作成した場合は、201 を返す。
-POST の処理で resource を作成した場合は、primary resource を識別する `Location` header を返すべきである。
-client が target URI を指定した PUT では、`Location` header を一律に要求しない。
-既存の target resource を PUT で変更した場合は、表現を返すなら 200、表現を返さないなら 204 を返す。
+エラーの表現は RFC 9457 の problem+json に束ね、内部のエラーの型をそのまま直列化しない。
 
-## cache 可能性
+- 実現する: [public-error-shape](../../concerns/effect/public-error-shape.md)
+- 判定:
+  - 失敗の応答の media type が `application/problem+json` でない。
+  - problem の `detail` か拡張の項目に、例外の型名、スタックトレース、SQL が入る。
 
-cache の扱いは、RFC 9111 に従う。
-POST の応答を cache するには、明示的な freshness 情報と、target URI に一致する `Content-Location` の両方を必要とする。
-PUT の応答は cache しない。
-cache は、unsafe method への non-error response を受けたとき、その request の target URI に対する保存済み応答を無効にする。
-この無効化は POST、PUT、DELETE に共通する規則であり、各 method の応答を cache できるかとは別に扱う。
+## JSON の受理は、重複した項目名と不正な文字の符号を拒否する
 
-## 通信様式
+JSON を受理する入口は、同じ object の同じ項目名（escape を戻した後に同じになるものを含む）、先頭の BOM、不正な UTF-8、孤立した surrogate を、先勝ちや置換で通さずに拒否する。
+生成した codec がこれを満たすなら、利用側に追加の作業は要らない。生成器を使わない入口では、採用したパーサーの既定の挙動を確かめて設定する。
 
-http は、request と response の往復を既定とし、状態の変化は client からの再取得で反映する。
-push(server から client への配信)は、標準外とする。
-片方向の push は SSE、双方向の push は WebSocket とする。
-push を採る project は、標準の単一性([README](../../README.md))に従い project の決定の記録に残す。
+- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 判定: JSON の受理が、重複した項目名を先勝ちか後勝ちで通すか、BOM、不正な UTF-8、孤立した surrogate を置換して通している。
+
+## 応答の cache の扱いは HTTP の cache の指示で示し、共有の cache を状態の置き場にしない
+
+cache してよい応答には、RFC 9111 の指示（Cache-Control、ETag など）で許す古さと再検証を示し、利用者ごとの応答は共有の cache に入れない。
+CDN と edge の cache は応答の写しの置き場であり、失っても正本から作り直せる値だけを置く。
+
+- 実現する: [bounded-staleness](../../concerns/caching/bounded-staleness.md)
+- 前提: 共有の cache（CDN、edge、プロキシ）を経由する応答。
+- 判定:
+  - 利用者ごとの応答が、`private` も `no-store` も無いまま共有の cache を通る。
+  - CDN か edge の cache が消えると、正本から取り戻せない値がある。
+
+## 通信は往復を既定とし、HTTP の server push が要るときは SSE か WebSocket を使う
+
+request と response の往復を既定とし、状態の変化はクライアントの再取得で反映する。
+server からクライアントへの配信（HTTP の server push）が要件にある場合（通知、進行の表示、共同編集など）は、片方向は SSE、双方向は WebSocket を既定の手段とする。
+配信するメッセージも canonical に定め、binding に配信の経路と encoding を定める。
+
+- 実現する: [simplicity-by-default](../../principles/construction/simplicity-by-default.md)
+- 判定:
+  - 配信の要件が無いのに、WebSocket か SSE の常時接続がある。
+  - 配信するメッセージの形が canonical に無く、送り手のコードにだけある。

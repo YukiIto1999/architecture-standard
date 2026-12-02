@@ -1,6 +1,18 @@
 # Duende.AccessTokenManagement
 
-用途は、BFF が保持する token の交換と更新を担う機構である。
-採用は、C# は Duende.AccessTokenManagement である。
-判断基準は、token set と expiry を server 側に保持し、期限前の更新で得た token set を同じ session へ置き換えられることである。
-撤回条件は、判断基準を満たさなくなることであり、ライセンス、リリースポリシー、session と token endpoint の互換性の変化を再評価のトリガーとする。
+## 用途
+
+利用者の代理で API を呼ぶ BFF が、サーバー側に保持する token を期限の前に更新する。
+
+## 採用
+
+Duende.AccessTokenManagement を既定にする。前提は、BFF が利用者の代理で API を呼ぶことである。代理で呼ばない BFF には非適用で、登録しない（[publication](./publication.md)）。Duende の商用製品（BFF、IdentityServer）には踏み込まない。
+
+## 判断基準
+
+- token set と期限をサーバー側に保持し、更新で得た token set を同じセッションに置き換えられる。
+
+## 撤回の契機
+
+- ライセンスかリリースポリシーの変更。
+- セッションと token endpoint の互換が壊れる。

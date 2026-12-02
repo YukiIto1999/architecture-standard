@@ -1,29 +1,21 @@
 # effect
 
-## 概要
-effect は、副作用の統合を全系で統べる親規律であり、効果システムを定める。
-効果システムは、生成と合成、要求する依存、想定内の失敗と欠陥と取り消し、資源、境界での解釈を、効果の代数として備える。
-副作用は、遅延した効果の記述として組み、純粋核を包まない。
-要求する依存と想定内の失敗を型に現し、実行は runtime の境界に限る。
-副作用の最下層にあたる現在時刻・乱数・ID の生成・入出力・外部通信の呼出しを、原始効果と呼ぶ。
-効果が要求する依存の配線は、[dependency](../dependency/README.md) に従う。
-principles の [construction](../../principles/construction/README.md) が定める不変と変換の合成と、[separation](../../principles/separation/README.md) が定める副作用の境界隔離を、全系の効果の扱いとして具象化する。
-非同期と取り消しは [concurrency](../concurrency/README.md) へ委譲する。
-失敗の直和の網羅と構築の規律は、[types](../types/unrepresentable-invalid-states.md) の「不正な状態を型で構築できなくする」に従う。
+effect は、処理の結末を呼び出し側が取り違えない形で表すことを扱う。想定内の失敗は型に現れ、欠陥と取り消しは失敗の型に混ざらず、外へ返すエラーは内部の詳細を含まない。想定内の失敗を戻り値の型に現し欠陥と分けることは [total-functions](../../principles/construction/total-functions.md)、純粋な核と効果の殻の分離は [effects-at-boundaries](../../principles/separation/effects-at-boundaries.md) が持ち、effect はそれらを operation の利用側への公開面と、核と殻の境目の判断で詳細化する。終了の分類、取り消し、期限、資源の解放の意味は [concurrency](../concurrency/README.md) が定め、effect はそれを型でどう表すかだけを持つ。効果システムは必須の機構ではなく、前提が成り立つときの既定のやり方である。
 
-## 規律
+## 語
 
-- [純粋核と効果の殻に分ける](./pure-core-effect-shell.md) — 機械+レビュー(原始効果の呼出位置の検査+推移的な呼び出し先と宣言に現れない効果の純粋性判断)
-- [効果を遅延した記述にして端で実行する](./deferred-effect-descriptions.md) — 機械(構築の無実行test+遅延の静的検査)
-- [要求と想定内失敗を型に現す](./typed-requirements-failures.md) — 機械+レビュー(型+暗黙の依存と原始効果の静的検査+迂回レビュー)
-- [失敗と欠陥と取り消しを分ける](./failure-defect-cancellation.md) — 機械(四つの終了、完了と取り消し・期限の競合、時間の上限を設けた側の超過と内側の取り消し、取り消しと超過の重なり、上限の状態によらない中断の非帰属の test+型)
-- [失敗と欠陥を値の出所で判別する](./value-origin-classification.md) — 機械+レビュー(境界parse test+通信の不成立の test+出所判断)
-- [取り消しと資源を言語の機構に委ねる](./cancellation-resource-safety.md) — 機械(資源の解放を閉じる型と取り消し・解放のtest)
-- [合成して部分代替できるようにする](./composable-stages.md) — 機械+レビュー(失敗を現す型+依存する後段の非実行と独立した違反の全件返却と欠陥・取り消しの非蓄積の test+段構成と差し替えの観測結果のレビュー)
+| 語 | 意味 |
+|---|---|
+| 実行境界 | host やランタイムが効果を呼び出して実行する入口（プロセスの main、要求の handler、UI の event handler、listener など）。配線を一箇所に集める組立点（[composition-root](../../principles/separation/composition-root.md)）とは別の語で、一つのプロセスに実行境界は複数ありうる |
 
-## 参照
-不変と変換の合成は [construction](../../principles/construction/README.md)、副作用の隔離は [separation](../../principles/separation/README.md) に従う。
-非同期と取り消しは [concurrency](../concurrency/README.md)、依存の配線は [dependency](../dependency/README.md) に従う。
-失敗の直和の構築規律は [types](../types/README.md) に従う。
-書き込みの確定は [transaction](../transaction/README.md) に従う。
-機構の置き場は [structure](../../structure/)、言語別の実現は [languages](../../languages/) が定める。
+## 規範
+
+| 規範 | 強さ |
+|---|---|
+| [処理が核に属するかは、推移的な呼び出し先の実際の効果で決める](./transitive-effect-classification.md) | 既定 |
+| [想定内の失敗は、その operation で起きうるものだけを型に現す](./typed-expected-failures.md) | 既定 |
+| [失敗の種類で後の処理を決める operation では、欠陥と取り消しを失敗の型に混ぜず、別の結果として返す](./failure-defect-cancellation.md) | 必須 |
+| [失敗と欠陥は、値の出所で分ける](./value-origin-classification.md) | 既定 |
+| [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./public-error-shape.md) | 必須 |
+| [独立した検証の失敗はすべて返し、依存する段は先の失敗で止める](./validation-accumulation.md) | 既定 |
+| [効果システムを採るなら、効果は遅延した記述にして実行境界でだけ実行する](./effect-system.md) | 既定 |

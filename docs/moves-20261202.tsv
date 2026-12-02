@@ -1,0 +1,86 @@
+旧パス	新パス	状態	理由
+concerns/accessibility/keyboard-color-contrast.md	concerns/accessibility/keyboard-operation.md	移動	WCAG の閾値と例外の再掲を除き、keyboard の操作だけを残した。AA の採用は wcag-conformance、CJK の対比は cjk-text-contrast へ分けた
+concerns/accessibility/pointer-target-size.md	concerns/accessibility/wcag-conformance.md	統合	WCAG 2.2 の 2.5.8 は AA に含まれ、参照による採用で足りる
+concerns/authorization/deny-before-business.md	concerns/authorization/opaque-denial.md	統合	拒否を業務の前で止める定めは evaluate-at-entry と重複。漏洩防止と拒否の記録先（診断のログ／証跡）だけを残した
+concerns/concurrency/isolate-async-from-core.md		削除	効果の境界の原則の言い直し。核を非同期の型で包まない判定は concerns/effect/transitive-effect-classification.md に残した
+concerns/configuration/validate-at-startup.md	concerns/configuration/typed-config.md	統合	起動時の全体の検証は型付きの設定へ解釈する判断と同じで、単独では lifecycle への転送しか残らなかった
+concerns/dependency/README.md	principles/separation/README.md	統合	依存の向きは separation の原則と同じ判断で、concerns に置く理由がない
+concerns/dependency/acyclic-stable-dependencies.md	principles/separation/stable-abstract-dependencies.md	統合	循環の禁止と安定への依存を stable-abstract-dependencies に一つにした。詳細の先送りは evolution/defer-decisions と重複するため除いた
+concerns/dependency/composition-root.md	principles/separation/composition-root.md	移動	（理由の記録なし）
+concerns/dependency/constructor-injection.md	principles/separation/composition-root.md	統合	組立点と依存の受け取り方は一つの判断。効果を持たない構成要素に限る記述と例の矛盾を、純粋な核は値を受け殻が port を受ける形で解いた
+concerns/dependency/inward-dependencies.md	principles/separation/stable-abstract-dependencies.md	統合	依存を内側の方針へ向ける判断と例が stable-abstract-dependencies と重複
+concerns/dependency/policy-owned-abstractions.md	principles/separation/stable-abstract-dependencies.md	統合	方針の側が抽象を所有し要る操作に絞る判断が stable-abstract-dependencies と重複
+concerns/dependency/purpose-driven-ports.md	principles/separation/purpose-driven-ports.md	移動	（理由の記録なし）
+concerns/effect/cancellation-resource-safety.md	concerns/concurrency/resource-release.md	統合	要求の大半が concurrency への転送だった。資源の解放の保証は concurrency を正本にした
+concerns/effect/composable-stages.md	concerns/effect/validation-accumulation.md	移動	段の差し替えの形は principles/construction/immutable-transformations.md の再掲なので除き、蓄積と短絡の判断だけを残した
+concerns/effect/deferred-effect-descriptions.md	concerns/effect/effect-system.md	統合	効果システム（遅延した記述、要求と失敗の型、組立点での実行）を前提つきの既定の手段として一つの規律にまとめた
+concerns/effect/pure-core-effect-shell.md	concerns/effect/transitive-effect-classification.md	統合	principles/separation/effects-at-boundaries.md の再掲（読む・判断する・書く、殻を薄く）を除き、推移的な呼び出し先の実際の効果で分類する差分だけを残した
+concerns/effect/typed-requirements-failures.md	concerns/effect/typed-expected-failures.md	移動	要求する依存を型に出す部分は concerns/effect/effect-system.md へ統合し、想定内の失敗の型だけを残した
+concerns/experience/consistent-patterns.md	concerns/experience/consistent-components.md	移動	principles/construction/consistent-patterns.md と識別子が重なったので改名した
+concerns/experience/information-grouping.md	concerns/experience/decision-simplicity.md	統合	局面と依存でまとめる判断は、判断の材料と操作を同じ場所に置く判断と同じ
+concerns/messaging/ordering-retry-deadletter.md	concerns/messaging/per-aggregate-ordering.md	移動	再試行と行き止まりは resilience の適用点として README の一文にし、順序の規律だけを残した
+concerns/messaging/outbox-delivery.md	concerns/resilience/post-commit-effects.md	統合	outbox を公開 event に限らない外部効果一般のコミット後の実行として resilience に置く
+concerns/observability/rich-context.md	concerns/observability/structured-events.md	統合	文脈の付与と構造化は「事後に問いを立て直せる出力」という同じ判断で、一つの規律にした
+concerns/performance/README.md	principles/construction/optimize-after-measurement.md	統合	performance の中身は計測してから最適化する一つの原則
+concerns/performance/measure-before-compare.md	concerns/observability/service-level-objectives.md	統合	遅延の百分位と cache が空の負荷を含む容量の目標を SLO の規律へ移した。同じ条件での前後比較は PrinciplesCore が principles/construction へ移す
+concerns/performance/measured-parallelization.md	principles/construction/optimize-after-measurement.md	統合	並列化は最適化の一手段で、同じ主張の特殊化。独立した入出力を同時に待つことは最適化に当たらないとした
+concerns/performance/optimize-after-measurement.md	principles/construction/optimize-after-measurement.md	移動	（理由の記録なし）
+concerns/persistence/single-store-adoption.md	tools/platforms/postgresql.md	統合	採用の規則で保証ではない。データストアと一時データの store の採用は Tools が tools/platforms/postgresql.md（と valkey.md）で持つ
+concerns/privacy/minimize-and-expire.md	concerns/privacy/retention-and-erasure.md	統合	保持の期限と消去を残し、関係の設計と消去の順序は persistence（fact-state-time-relations、append-only-facts）の参照にした
+concerns/resilience/bulkhead-isolation.md	concerns/resilience/failure-containment.md	統合	区画と遮断は同じ前提（独立に失敗する遠隔の依存）の一つの判断なので一つにした
+concerns/resilience/overload-mitigation.md	concerns/resilience/retry-budget.md	統合	再試行の条件（一時的な失敗、上限、乱数つきの後退）は再試行の階層と全体の上限の規律へ。遮断の部分は failure-containment へ
+concerns/resilience/reliability-targets.md	concerns/observability/service-level-objectives.md	統合	信頼性の目標は性能と容量の目標と一つの SLO の規律にする（OpsUx が受け取り済み）
+concerns/security/distrust-by-default.md	concerns/security/structured-interpreter-input.md	統合	境界での検証は principles/modeling/parse-at-boundary、認可は authorization と重複。固有に残る出口側の防御（解釈系への構造化）を主張にした
+concerns/transaction/invisible-partial-commits.md	concerns/transaction/commit-outcome.md	統合	前半（コミット前を公開しない）は single-commit-point の言い直しで、後半（失敗後の状態を再実行か調査で判定できる）はコミットの結果の三分類と同じ判断なので commit-outcome へまとめた
+concerns/transaction/scoped-idempotency-keys.md	concerns/resilience/idempotency-key-scope.md	統合	冪等を resilience の一つのモデルへ一本化した（Reliability が受け取る）。transaction には記録を同じコミットに含める適用点だけを concerns/transaction/state-event-atomicity.md に残した
+concerns/types/README.md	principles/modeling/README.md	統合	型の規律は modeling の原則の言い直しで、concerns に置く理由がない
+concerns/types/audited-type-loss.md	principles/modeling/parse-at-boundary.md	統合	絞り込みを強制する型で受けることと、型検査を切る変換を境界に閉じることを判定に入れた。箇所の列挙と監査の義務は外した
+concerns/types/parse-once-at-boundary.md	principles/modeling/parse-at-boundary.md	統合	経路によらず同じ変換器を通す判断を parse-at-boundary に入れた。新旧の外部形式の並走は compatibility-isolation の判定に移した
+concerns/types/partial-success-union.md	principles/modeling/parse-at-boundary.md	統合	一部しか読めない入力を別の場合として残す判断は、入力の parse の一部
+concerns/types/unrepresentable-invalid-states.md	principles/modeling/illegal-states-unrepresentable.md	統合	原則の言い直し。網羅検査で場合の追加を現す判断だけを統合先に移した
+concerns/workflow/reverse-compensation.md	concerns/resilience/compensation.md	統合	補償と打ち消せない段を resilience のモデルに置き、workflow は補償の開始（調整役）だけを README に持つ
+principles/comment/no-code-explanation.md	principles/comment/rejected-alternatives.md	統合	「コードを説明しない」と「採らない理由だけを書く」は同じ規律の表と裏。コードを直す側は legibility/code-as-documentation
+principles/construction/decisions-as-types.md	principles/modeling/decisions-as-types.md	移動	（理由の記録なし）
+principles/construction/named-collection-operations.md	principles/modeling/named-collection-operations.md	移動	（理由の記録なし）
+principles/data/database-integrity.md	concerns/persistence/relational-constraints.md	統合	制約で守る判断は関係データベースの具体なので persistence へ。手続きの禁止は concerns/persistence/no-datastore-procedures.md（既定）、一つの事実を一箇所に置く原則は principles/data/one-source-per-fact.md へ分けた
+principles/data/fact-state-time.md	concerns/persistence/resource-identity.md	統合	データモデルの具体で原則ではない。単位と同一性は resource-identity、分類の語は concerns/persistence/README.md の語の表、時刻の軸は concerns/persistence/time-axes.md、業務の確定と保存の区別は principles/data/preserve-facts-and-current-state.md、状態の行き来は concerns/persistence/fact-state-time-relations.md へ分けた
+principles/documentation/bake-into-code.md	principles/documentation/information-owners.md	統合	情報の正本の表（principles/README.md の「情報の正本」、decision-records の How/What/Why/Why not、code-as-documentation、no-code-explanation と合わせて 5 箇所）を一つの規律にする
+principles/legibility/declare-near-use.md		削除	一般的な知識で、高性能なエージェントが誤る判断を含まない。スコープの最小化は言語の lint が実現する
+principles/naming/deliberate-initial-naming.md	principles/naming/rename-cost-by-scope.md	統合	改名の費用に応じて最初の命名に手間をかけるという同じ判断
+principles/naming/meaningful-names.md	principles/naming/restrict-generic-names.md	統合	実体を偽る名前と意味の薄い名前は restrict-generic-names へ、業務の語で名付けることは role-and-concreteness へ。汎用名の禁止の重複を一つにする
+principles/separation/subdomain-investment.md	principles/construction/proportional-mechanisms.md	統合	分類しても要求が何も変わらなかった。業務の差別化に効くかを比例の判断の入力にし、分類と記録の義務は外した
+skills/standard-apply/references/audit-review.md	skills/standard-apply/SKILL.md	統合	観測した実装だけを違反の根拠にし、範囲を最初の違反で打ち切らないことを「作業ごとの注意」に残した。severity を一字一句写す指示と evidence ledger の書式は削除した
+skills/standard-apply/references/change-contract.md	skills/standard-apply/SKILL.md	統合	受入語の意味の確認と実現の段の選択だけを「作業ごとの注意」に一文で残した。並行処理、join、code fence の禁止などの評価事例への補正は削除し、規範として要る内容は領域の担当へ依頼した
+skills/standard-apply/references/recovery.md	skills/standard-apply/SKILL.md	統合	根拠状態の正本は principles/requirements/evidence-decision-separation.md にあり、skill は参照と「診断で止める」の一文だけにした。セルの語の完全一致、六列の強制、worker.rs の例は採点向けの補正として削除した
+skills/standard-apply/references/target-scoping.md	skills/standard-apply/SKILL.md	統合	既知の入口から判断に要る範囲だけ辿ること、狭い検索の空を不在の根拠にしないことを「読む範囲」に残した。相対 path の解決の説明は一般知識として削除した
+skills/standard-audit/SKILL.md	skills/standard-update/SKILL.md	統合	標準そのものの監査は改訂の検査段と同じ観点で足りる。「監査（読み取り専用）」節と手順 6 の一回だけの独立監査にまとめ、directory は削除した
+skills/standard-update/references/verification-duplication.md	skills/standard-update/references/normative-quality.md	統合	検証の重複の比較に固有の反例の作り方を二文に縮めて「判断が分かれる例を作る」に入れた。cyclomatic と cognitive の例は過去の一事例への補正として削除した
+structure/surfaces/viewer/state.md	structure/surfaces/viewer/layout.md	統合	状態の置き場は viewer の単位の所有の規律であり、別ファイルにする量がない
+structure/surfaces/viewer/styling.md	structure/surfaces/viewer/layout.md	統合	design tokens と headless の置き場だけを残した。画面の形と枠カードは concerns/experience へ
+structure/tests/doubles.md	structure/tests/layout.md	統合	ダブルとフィクスチャの置き場だけを layout に残した。ダブルの最小化、共通化の判定、ファクトリの書き方は検証の技法として principles/verification へ。表示名の体裁の規則は特定プロジェクトへの過適合として削除
+structure/tests/methods-contracts.md		削除	生成器の能力の検証は contract-generator の受入条件（標準外）。契約から入力を導く技法と契約駆動の fuzz は principles/verification、利用側が確かめる範囲（生成と drift、写像、binding の往復）は structure/contracts/generated.md、実行の段は process/verification
+structure/tests/methods-domain.md		削除	ドメイン型と権限の検証の技法は principles/verification、実行範囲は process/verification
+structure/tests/methods-persistence.md		削除	実依存と永続化の検証の技法は principles/verification、実行範囲は process/verification
+structure/tests/methods-structure.md		削除	構造の検証の技法は principles/verification。機械検査の置き場（arch の区画）は structure/tests/layout.md
+structure/tests/methods-surfaces.md	principles/verification/user-facing-acceptance.md	分割	利用者面の受入（業務の結果、拒否、回復、保存、画面間の受け渡しの観測）は principles/verification/user-facing-acceptance.md、実行の段は process/verification。CLI の契約を呼び出しごとに観測すること、terminal の所有を実 PTY で確かめることは structure/surfaces/console/layout.md
+structure/tests/methods.md		削除	検証の理論と技法の選択は principles/verification、影響範囲の選択・実行範囲・mutation の扱い・検証の段は process/verification へ。規範から検証への割当表は concerns と principles の各規律の「判定」へ一本化
+tools/build/README.md	tools/README.md	統合	採用の一覧を tools/README の一箇所にし、各ファイルの冒頭と二重に保守しない
+tools/platforms/README.md	tools/README.md	統合	同上
+tools/services/README.md	tools/README.md	統合	中身は「採用は無い」と root の逸脱規則の再掲だけで、区分のファイルを置く理由が無い
+concerns/messaging/idempotent-consumption.md	concerns/resilience/idempotent-operations.md	統合	本文が自ら idempotent-operations の event の消費への適用と書き、判定も鍵が配備上の名前を含むことと同じ判断だった。固有の内容（契約の範囲ごとの鍵、別の契約は重複でない、broker の一度きりの表示は非適用の理由にならない）は idempotent-operations へ移した
+concerns/security/supply-chain-assurance.md	concerns/security/immutable-published-versions.md、concerns/security/distributed-artifact-provenance.md	分割	一規範一判断。署名と検証は supply-chain-assurance に残し、公開した版を変えないこと（必須）と、SBOM と provenance（既定）を分けた。配布形態の表は手段として structure/deploy へ移す
+concerns/authentication/oidc-client.md	concerns/authentication/idp-logout-bounds-session.md	分割	back-channel logout と、受信しないときの絶対の期限は前提（IdP が提供し受信先を登録するか）が違うので分けた。flow、ID Token の検証、token の保持は oidc-client に残した
+concerns/concurrency/cooperative-cancellation.md	concerns/concurrency/non-abandonable-effects.md	分割	下流へ渡すことと取り消し後に新しい外部効果を始めないことは cooperative-cancellation に残し、途中で捨てられない効果を取り消しの外で完了させること、合図を観測しない処理を止まったとみなさないこと、途中で捨てた効果を結果不明にすることを分けた（cq-065、Issue #19、#31）
+concerns/transaction/single-commit-point.md	concerns/transaction/state-event-atomicity.md	統合	前提（データベースに書く）と守るもの（正しさ）が同じで、一つの業務動作の書き込みと伴う記録を同じコミットに含める一つの判断なので、判定を合わせた
+concerns/transaction/conflict-detection.md	concerns/transaction/single-write-path.md	統合	前提（同時に書く主体: 複数）と守るもの（正しさ）が同じで、競合制御を一つにすることと同時の更新を失わせず競合として返すことは一つの判断なので、判定を合わせた
+concerns/caching/cache-aside.md	concerns/caching/bounded-staleness.md	統合	cache-aside、期限の幅、不在の記録はモデルが既に知る手段で、規範に固有の判断は「cache に無いときと届かないときの正本の読み取りは試していない代替経路に当たらない」だけだったので、それを bounded-staleness へ移した。手段は tools/platforms/valkey と structure/core/infrastructure が持つ
+principles/naming/per-kind-naming.md	principles/legibility/code-as-documentation.md	統合	問い合わせの名前で業務の状態を変えない判断は code-as-documentation の「名前が示さない副作用を持たせない」と同じ。真偽値の肯定形と集合の複数形は一般的な知識で、エージェントが誤る判断を含まないので消した
+principles/verification/test-reliability.md	principles/verification/coverage-and-mutation-as-hints.md	分割	頼る前に違反で失敗することを確かめる判断は test-reliability に残し、カバレッジと mutation を承認の条件や数値の目標にしない判断は前提（それらを使う系）が違うので分けた（cq-014）
+concerns/experience/primary-action-defaults.md	concerns/experience/predictable-defaults.md	分割	主操作を際立たせる判断（visual UI）と既定値を選ぶ判断（値の入力を受ける面）は前提が違うので分けた。旧い識別子は主操作の判断を持ち続ける
+skills/standard-update/references/principles.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
+skills/standard-update/references/concerns.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
+skills/standard-update/references/structure.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
+skills/standard-update/references/tools.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
+skills/standard-update/references/process.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
+concerns/messaging/durable-inbox.md	concerns/messaging/durable-receipt.md	分割	処理済みの記録で重複を見分けること（実現する: idempotent-operations）は durable-inbox に残し、payload をコミットしてから ack を返すこと（実現する: dead-letter-exit）を前提が違うので分けた
+concerns/resilience/post-commit-effects.md	concerns/resilience/transactional-outbox.md	分割	コミットの後に少なくとも一度起こす保証（必須）は post-commit-effects に残し、既定の仕組みの outbox を既定の規範に分けた

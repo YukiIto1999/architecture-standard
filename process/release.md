@@ -1,30 +1,31 @@
-# release の順序
+# リリースの順序
 
-release は、成果物の検証から配備先への反映まで、戻せる状態を保って進める。
-成果物、配備先、provenance、secrets の構成は [structure/deploy](../structure/deploy/layout.md) に従う。
+リリースは、受入を確かめた成果物を、戻せる状態を保って配備先へ反映するか、主体の外へ配る。
+配布形態ごとに何を備えるかと、反映と戻しのやり方は [deploy](../structure/deploy/layout.md) の手段が持つ。
 
 ## 順序
 
-1. 成果物の生成と同時に、SLSA provenance と SBOM と署名を生成する([structure/deploy](../structure/deploy/layout.md) の provenance に従う)。
-   SBOM から既知の脆弱性を検査し、検出があれば先へ進めない。
-2. 配備の前に、provenance と署名を検証し、検証できない成果物を配備しない。
-3. datastore の schema migration は、[migration](./migration.md) で確定した切替方式と段の順序で適用する。
-   migration の実施は delivery の反映手順の一部とし、アプリケーションの起動処理へ埋め込まない。
-4. 配備先へ反映し、新しい版の準備の面が処理可能を宣言してから、要求の振り分けまたは停止していた受付の再開を行う。
-   反映の仕方は [structure/deploy](../structure/deploy/layout.md) が定める。
-5. 配備の回帰は、不具合を確認した時点で行う。
-   戻し方は [structure/deploy](../structure/deploy/layout.md) が定める。
+1. リリースする Git のコミットの受入の証拠を、[verification](./verification.md) の条件で照合する。有効な証跡を再利用し、リリースの直前に全量の検証を走らせ直すことや、mutation の分析の完了を待つことを条件にしない。
+2. 成果物を版として固定する（[immutable-published-versions](../concerns/security/immutable-published-versions.md)）。依存の一覧から既知の脆弱性を検査する（[known-vulnerabilities](../concerns/security/known-vulnerabilities.md)）。
+3. 前提が成り立つ系では、成果物と同じビルドで署名（[supply-chain-assurance](../concerns/security/supply-chain-assurance.md)）と SBOM と provenance（[distributed-artifact-provenance](../concerns/security/distributed-artifact-provenance.md)）を作り、配備か更新の前に受け取る側で検証する。
+4. スキーマの移行があれば、[migration](./migration.md) で決めた方式と段の順で、反映の手順の一部として適用する。
+5. 配備先へ反映し、新しい版の準備の面が処理できると示してから、要求の振り分けか、止めていた受付の再開を行う（[liveness-vs-readiness](../concerns/lifecycle/liveness-vs-readiness.md)）。主体の外へ配る成果物は、修正を届ける経路に載せる（[fix-delivery-for-distributed](../concerns/security/fix-delivery-for-distributed.md)）。
+6. 配備の後に不具合を確かめたら、戻すか前進の修正かを [incremental-reversible-change](../principles/evolution/incremental-reversible-change.md) の基準で決める。
 
-## 確認点
+## 止める条件
 
-release する commit と成果物について、[verification](./verification.md) に従う製品受入の証拠を照合し、配備先で必要な確認を行う。
-有効な証跡を再利用し、release の直前に全量検証を走り直すことや mutation 分析の完了待ちを共通条件にしない。
-反映時の生存と準備は、[concerns/lifecycle](../concerns/lifecycle/README.md) の完了条件と禁止事項に照合する。
-共有ホストへの反映では、[structure/deploy](../structure/deploy/layout.md) の「配備先の共有」に定める対象の反映と隔離の確認が成立したことを確かめる。
-既知の脆弱性の検査は、[concerns/security](../concerns/security/README.md) の完了条件と禁止事項に照合する。
-migration の段の区切りは、[concerns/migration](../concerns/migration/README.md) に照合する。
-稼働中のデータを移す配備は、[migration](./migration.md) に従う。
+- 受入の証拠が照合できない: 配備しない。
+- 段 3 の検証ができない: その成果物を配備も配布もしない。
+- [known-vulnerabilities](../concerns/security/known-vulnerabilities.md) の判定に当たる脆弱性が見つかった: 先へ進めない。
+- 準備の面が期限内に処理できると示さない: 振り分けを始めず、段 6 へ進む。
+- 依頼か host の方針が許していない破壊的な操作、公開、不可逆な変更が次の段に要る: [作業に共通の規律](./README.md) の破壊的な操作の規律で止めて確かめる。
+
+## 戻り先
+
+- 受入の証拠の不足: [verification](./verification.md)。
+- 成果物の欠陥: [implementation](./implementation.md)。
+- 稼働中のデータを移す配備: [migration](./migration.md)。
 
 ## 範囲外
 
-成果物の版づけと不変性の規範は扱わない([concerns/security](../concerns/security/README.md) と [structure/deploy](../structure/deploy/layout.md) が正本である)。
+- 配布するか、どの channel で配るかの選択（[deploy](../structure/deploy/layout.md)）。

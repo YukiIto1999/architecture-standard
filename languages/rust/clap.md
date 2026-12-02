@@ -1,39 +1,19 @@
 # clap
 
-用途は、CLI の surface の骨格である。
-採用は、Rust は clap である。
-判断基準は、引数を型で宣言して境界で一度 parse でき、依存を組立点から注入できることである。
-撤回条件は、判断基準を満たさなくなることであり、保守の停止を再評価のトリガーとする。
+## 用途
 
-## console
+CLI の引数の宣言と parse。
 
-### 要求
-console は clap で組み、引数を型で宣言して境界で一度 parse する。
+## 採用
 
-### 根拠
-引数を型で宣言し境界で一度 parse すれば、引数が型に現れ、未検証の値が内側に入らない。
-文字列のキーで引数を取り出すと、型に現れず手で復元することになる。
+clap の derive を既定にする。前提は、Rust で console の surface を持つこと。
+引数は struct と enum に derive で宣言し、入口で一度だけ parse する。
+CLI の入出力の規範は [structure/surfaces/console](../../structure/surfaces/console/layout.md) が扱う。
 
-### 完了条件
-console が clap で組まれている。
-引数が型で宣言され、境界で一度 parse されている。
+## 判断基準
 
-### 禁止事項
-引数を、文字列のキーで取り出すこと。
+- 引数を型で宣言し、境界で一度 parse できること。
 
-### 行動
-引数を struct・enum と derive で宣言し、入口で一度 parse する。
+## 撤回の契機
 
-### 例
-文字列のキーで引数を取り出すと、引数が型に現れず、手作業での復元が必要になる。
-
-```rust
-let matches = Command::new("app").arg(Arg::new("verbose")).get_matches();
-```
-
-derive で引数の型を宣言し、入口の一度の parse で構造化する。
-
-```rust
-#[derive(Parser)] struct Cli { #[arg(short, long)] verbose: bool, #[command(subcommand)] command: Commands }
-let cli = Cli::parse();
-```
+- 保守の停止。
