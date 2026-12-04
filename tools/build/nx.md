@@ -17,6 +17,8 @@ remote cache を持たない系では、各実行者は自分の local cache の
 現行の設定（2026-12-04 確認、Nx 24.1.1）:
 
 - affected は task の単位で選ぶ。変更が task の inputs に届くかで選び、`dependsOn` だけでは影響を運ばない（e2e が依存する serve のような continuous な依存は、その inputs が依存する側の hash に入る）。Ultracache の記録から hash を作る task では、宣言した fileset が task の読んだファイルに置き換わり、`"always": true` を付けた input だけが残る。Nx 23 以前から `nx migrate` した workspace には `affected.legacy: true` が置かれ、project の単位の選択が続く。task の単位の選択では、`nx affected -t <target> --explain` が、実行せずに、変更から選ばれる task とその理由を示す（`affected.legacy` では使えない）。
+- Nx 23（23.3.3 で確認）の affected は project の単位が既定で、task の単位の選択と `--explain` は環境変数 `NX_LEGACY_AFFECTED=false` のときだけ動く。Nx 23 の cache と task の履歴は checkout の外（`~/.nx/<workspace の識別>/`）にあり、`.nx` を消しても cache は残る。
+- 失敗の後も、Nx は既定で独立した task を最後まで走らせる。作業中の確認に入口を使うときは `--nxBail` で最初の失敗で止め、失敗の信号を早く得る。
 - bucket を使う公式の self-host パッケージ（`@nx/s3-cache`、`@nx/gcs-cache`、`@nx/azure-cache`、`@nx/shared-fs-cache`）は、cache の汚染（CVE-2025-36852）のため 2026-05-21 に非推奨になった。remote cache の OpenAPI 仕様は、既存の鍵への書き込みに 409 を返すことを求める。self-host の HTTP remote cache から取得した成果物の展開先を制限しない欠陥（CVE-2026-71476）は、22.7.7 と 23.0.2 で直った。
 - Ultracache は Nx Cloud の Workers で実行した task だけを記録する。手元と Workers 以外の CI の実行は宣言した inputs に戻るので、そこでは宣言の漏れを観測で見つけられない。
 - sync generator はファイルを書き換えるので、affected の選択より前に終える。選択の後に入力を書き換えると、選ばれなかった task の入力が変わる。
