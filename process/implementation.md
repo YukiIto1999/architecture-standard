@@ -1,6 +1,6 @@
 # 実装の順序
 
-実装は、作業単位を決め、テストリストから振る舞いを一つずつ選んで red、green、refactor で進める。
+実装は、作業単位を決め、期待値を先に決めたテストリストから、検査が正しい理由で落ちることを見てから実装して緑にし、緑の間に構造を直す。
 合意した成果が複数の段をまたぐ一つの流れなら、各段を厚くする前に、流れの端から端までを最も薄く通す。
 
 ## 順序
@@ -11,15 +11,15 @@
 3. 変更がどのアクターのどの use-case に属するかを決める（[split-by-change-reason](../principles/separation/split-by-change-reason.md)）。
    処理を起こす操作から結果までを辿り、新しい判断をどこが引き受け、どの呼び出し元に同じ判断が要るかを決める。
    状態を変える場合は、その値を読む経路と書く経路を辿り、保存しなければ失われる事実と、そこから導ける結果を分ける（[derive-state-from-facts](../principles/data/derive-state-from-facts.md)）。
-4. テストリストを作る。各項目に、仕様上の根拠、入力、期待結果、観測する公開面を対応付け、意味の異なる空入力、境界値、拒否、操作列、途中で失敗した後の状態を含める（[input-domain](../principles/verification/input-domain.md)）。
-5. リストから振る舞いを一つ選ぶ。初回は、公開面を通して確かめられる最小の振る舞いにする。満たす手段は [reuse-before-new](../principles/construction/reuse-before-new.md) の段の順に探す。
-6. 最初の赤を確かめてから緑にする（[tests-as-design](../principles/verification/tests-as-design.md)、[test-reliability](../principles/verification/test-reliability.md)）。
-   赤にならなければ、既に仕様を満たしているのか検査が足りないのかを分け、検査の不足は直す。
-7. 段 3 で決めた箇所に、選んだ振る舞いを満たす最小の実装を書いて緑にする。同じ判断が要る呼び出し元を切り替え、不要になった判定を取り除く。
-8. 緑の間に、現在の目的に要る構造改善を [refactoring](./refactoring.md) の順序で行う。
-9. 緑になった項目を外し、同じ目的の残りの振る舞いについて段 5 から繰り返す。作業中に気づいた振る舞いは、その場で実装せずリストへ足す。
-10. 利用者面か公開 API の振る舞いを変えた単位では、探索的にテストする（[exploratory-testing](../principles/verification/exploratory-testing.md)）。見つけた欠陥はリストへ足して段 5 へ、仕様の漏れは design へ戻す。探索の記録は作業の記録として扱う（[separate-document-types](../principles/documentation/separate-document-types.md)）。
-11. この単位が触れた性質の検査が通った内容で、この単位に属する差分だけを選んで Git のコミットにする（[commit-purpose](../principles/documentation/commit-purpose.md)）。受入の入口全体は Git のコミットごとに待たない。
+4. テストリストを作る。各項目に、期待値の出所（要求、合意した例、契約）、入力、期待結果、観測する公開面を対応付け、意味の異なる空入力、境界値、拒否、操作列、途中で失敗した後の状態を含める（[input-domain](../principles/verification/input-domain.md)）。
+   期待結果は、変える箇所の実装の本体を読む前に決める。実装から読んでよいのは観測点の形までにする（[independent-oracle](../principles/verification/independent-oracle.md)）。既存の検査の期待値を変える項目は、要求の変更として出所を添える（[protected-judges](../principles/verification/protected-judges.md)）。
+5. リストから検査を書き、振る舞いの無い状態で、期待した理由で落ちることを確かめる（[tests-as-design](../principles/verification/tests-as-design.md)、[test-reliability](../principles/verification/test-reliability.md)）。一度に書く項目の数は、失敗の原因を切り分けられる範囲で選び、初回は公開面を通して確かめられる最小の振る舞いにする。
+   落ちなければ、既に仕様を満たしているのか検査が足りないのかを分け、検査の不足は直す。
+6. 段 3 で決めた箇所に、書いた検査を満たす最小の実装を書いて緑にする。満たす手段は [reuse-before-new](../principles/construction/reuse-before-new.md) の段の順に探す。同じ判断が要る呼び出し元を切り替え、不要になった判定を取り除く。
+7. 緑の間に、現在の目的に要る構造改善を [refactoring](./refactoring.md) の順序で行う。
+8. 残りの項目について段 5 から繰り返す。作業中に気づいた振る舞いは、その場で実装せずリストへ足す。
+9. 利用者面か公開 API の振る舞いを変えた単位では、目的を定めた探索で欠陥を探す（[exploratory-testing](../principles/verification/exploratory-testing.md)）。見つけた欠陥は、直していない版で落ちる検査としてリストへ足して段 5 へ、仕様の漏れは design へ戻す。探索の記録は作業の記録として扱う（[separate-document-types](../principles/documentation/separate-document-types.md)）。
+10. この単位が触れた性質の検査が通った内容で、この単位に属する差分だけを選んで Git のコミットにする（[commit-purpose](../principles/documentation/commit-purpose.md)）。受入の入口全体は Git のコミットごとに待たない。
     終えた単位を design の段 4 の対応へ戻し、未達の項目から、独立に進められる次の単位を選ぶ。依頼の成果が揃ったら、送る内容に対して [verification](./verification.md) の受入を行う。
 
 ## 止める条件

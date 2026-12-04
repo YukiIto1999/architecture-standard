@@ -9,10 +9,12 @@
 1. 範囲を決める。
    差分がどの root と単位に属するかを [skeleton](../structure/skeleton.md) で特定し、差分の外にある影響先（変更されていない利用側、生成物、設定）を加える。
    読む規律は、その単位の layout と、変更が触れる規範と手段のうち系の性質で前提が成り立つものに限る。
+   照合の基準として、変更の要求（依頼の目的、受入条件、合意した例）を受け取る。要求が無いと、レビューは変更をそれ自身と照らすだけになる。
    認証、認可、資格情報、保護する入口を変える変更では、信頼境界ごとの abuse case、保護の迂回、許可と拒否の対応を加える（[security](../concerns/security/README.md) の規範）。
 2. 検証の結果を確かめる。
    [verification](./verification.md) の条件で成立した判定を使い、実行者の成功の報告だけを根拠にしない（[no-vacuous-pass](../principles/verification/no-vacuous-pass.md)）。
    受入に要るのに成立した判定の無い検査だけを走らせる。反証の検査を足すのは、具体的な疑い（観測した兆候、既存の検査が覆わない入力）がある箇所に限る。
+   変更が判定器（assertion、期待値、snapshot、skip、除外）を変えていれば、その出所を確かめる（[protected-judges](../principles/verification/protected-judges.md)）。
 3. 照合する。
    追加された型、関数、ファイル、抽象、設定、依存を変更の要求に対応付け、既存の要素で足りなかったかを確かめる（[reuse-before-new](../principles/construction/reuse-before-new.md)）。
    既定からの逸脱は、決定の記録に理由と見直しの契機があるかを確かめ、契機が成立していれば標準へ戻す指摘を返す。
