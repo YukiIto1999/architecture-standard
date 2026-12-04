@@ -29,7 +29,7 @@ TypeScript が担う役割（viewer、extension、web の entry と bundler、ID
 |---|---|---|
 | [axe-core-playwright](./axe-core-playwright.md) | 実ブラウザの描画で、機械判定できる accessibility の違反を検出する | Playwright で利用者面を検査する |
 | [chromium](./chromium.md) | browser-extension の host | browser-extension を配る |
-| [cucumber-js](./cucumber-js.md) | 業務語彙の executable spec を実行する | 検証される公開面 を TypeScript の実装単位が所有する |
+| [cucumber-js](./cucumber-js.md) | 業務語彙の executable spec を実行する（Gherkin） | 業務の例を Gherkin で書く系で、検証される公開面 を TypeScript の実装単位が所有する |
 | [eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) | 関数の cognitive complexity を lint で測る | oxlint で lint する |
 | [fast-check](./fast-check.md) | property-based testing | 性質で確かめる対象がある |
 | [knip](./knip.md) | 到達可能性で未使用のファイル、export、依存を見つける | entry を宣言できるパッケージ |

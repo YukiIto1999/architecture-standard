@@ -33,7 +33,7 @@ Rust の版と、ecosystem の採用を置く。
 | [cargo-nextest](./cargo-nextest.md) | テストの実行 | Rust のテストを持つ |
 | [clap](./clap.md) | CLI の引数の parse | Rust で console の surface を持つ |
 | [clippy](./clippy.md) | lint | すべての Rust のコード |
-| [cucumber](./cucumber.md) | 業務語彙の実行可能な仕様 | Rust の公開 interface を業務語彙の仕様で検証する |
+| [cucumber](./cucumber.md) | 業務語彙の実行可能な仕様（Gherkin） | 業務の例を Gherkin で書く系で、Rust の公開 interface を仕様で検証する |
 | [jsonwebtoken](./jsonwebtoken.md) | back-channel logout token の検証 | back-channel logout を受ける BFF |
 | [openidconnect](./openidconnect.md) | OIDC のクライアント | Rust の BFF が OIDC を終端する |
 | [proptest](./proptest.md) | property-based testing | 性質で検証する対象がある |

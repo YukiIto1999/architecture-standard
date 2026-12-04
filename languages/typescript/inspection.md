@@ -69,7 +69,7 @@ oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 [cucumber-js](./cucumber-js.md) を使い、feature の step、step binding、それが呼ぶ公開面の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証入口に置く。公開面を他の言語（core の Rust など）が所有するなら、Vitest を使っていても cucumber-js は要らない。
 
 - 実現する: [executable-specification](../../principles/verification/executable-specification.md)、[enforce-existence](../../principles/verification/enforce-existence.md)
-- 前提: TypeScript の実装単位が、業務語彙の scenario で検証される公開面を所有する。
+- 前提: TypeScript の実装単位が、業務語彙の scenario で検証される公開面を所有し、[executable-specification](../../principles/verification/executable-specification.md) が Gherkin を選ぶ系である。
 - 判定:
   - 他の言語の実行系で実行する scenario を、cucumber-js でも実行している。
   - feature、step binding、公開面の対応の欠落か余剰を、突き合わせの検査が失敗にしない。

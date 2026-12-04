@@ -63,9 +63,9 @@ tests/
   - 経過時間を測るテストが、機能の合否を判定する e2e か integration の中にある。
   - 依存の向きの検査が、機能のテストと同じ区画に置かれている。
 
-## 業務の受入の仕様は conformance に置き、公開の入口越しに実行する
+## 業務の受入の例は conformance に置き、公開の入口越しに実行する
 
-業務の語彙で書いた受入の仕様（既定の記法は Gherkin）を `conformance/` に置き、仕様の記述と公開の入口との対応は採用したランナーの binding が持つ。
+業務の語彙で書いた受入の例（表のデータと実行器、Gherkin を選んだ系では feature と binding）を `conformance/` に置き、例と公開の入口との対応は実行器か binding が持つ。
 
 - 実現する: [executable-specification](../../principles/verification/executable-specification.md)
 - 判定: 受入の仕様が、公開の入口でなく内部のモジュールを直接呼んでいる。

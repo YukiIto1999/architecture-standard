@@ -39,7 +39,7 @@ C# で実装する単位が使う、言語の版と ecosystem の採用を置く
 | [stackexchange-redis](./stackexchange-redis.md) | Valkey のクライアント | セッション、cache、一時データを Valkey に置く |
 | [tunit](./tunit.md) | テストの実行系 | C# の実装単位がテストを持つ |
 | [cscheck](./cscheck.md) | property-based testing | 性質で表せる不変量か状態の遷移を持つ |
-| [reqnroll](./reqnroll.md) | 業務語彙の実行可能な仕様 | 業務語彙の仕様を C# の公開面に対して実行する |
+| [reqnroll](./reqnroll.md) | 業務語彙の実行可能な仕様（Gherkin） | 業務の例を Gherkin で書く系で、仕様を C# の公開面に対して実行する |
 | [testcontainers](./testcontainers.md) | 実依存のコンテナを使うテスト | 実依存で確かめる結合テストを持つ |
 | [coverlet-mtp](./coverlet-mtp.md) | カバレッジの計測 | TUnit の実行基盤でテストを走らせる |
 | [mutation-dotnet](./mutation-dotnet.md) | mutation 分析（標準の所有者の自作） | C# の実装単位で mutation 分析を行う |
