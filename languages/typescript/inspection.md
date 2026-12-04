@@ -119,6 +119,7 @@ baseline 画像（または同じ環境を使う画像の集合）は、実行 i
   - metadata の無い baseline 画像があるか、metadata が上の項目のどれかを欠く。
   - 指紋が一致しないまま screenshot を比較している。
   - 画像か metadata の片方だけを更新しているか、その更新をレビューせずに取り込んでいる。
+  - baseline を新しく作っただけの実行（`--update-snapshots=missing` など）を、visual の合格に数えている。
 
 ## accessibility は、axe の機械判定と Playwright の実測を描画の状態ごとに行う
 
