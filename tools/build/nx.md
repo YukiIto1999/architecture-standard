@@ -49,14 +49,15 @@ task の実処理には各言語の道具や script を使ってよいが、そ�
 
 ### 受入の入口は nx affected にし、task が読む入力を inputs に宣言して、選択と cache の鍵の両方に使う
 
-affected は、変更が task の inputs に届くかで選び、cache は同じ inputs を鍵にする。task が読むもの（自分の source、依存する project の source か成果物、言語の lock ファイル、toolchain、ビルドの設定、生成物、環境変数と `.env`）は、`^` 付きの inputs、`dependentTasksOutputFiles`、`namedInputs`、`env` の input で inputs に宣言する。別プロセスで起動した対象を観測する task（e2e）は、対象の source を continuous な依存の inputs に宣言する（Ultracache で記録する task では、その input に `"always": true` を付けて記録に置き換えられないようにする）。affected が選ぶのは Git の差分が inputs に届いた task だけなので、repository の全体を読む検査のように読み取りを宣言で表せない task と、Git の外の入力（環境変数、外部の版）だけが変わった検査は、選択の外の入口で明示して起動する。読み取りを宣言で表せない task は、その走行で cache も使わない。どの project にも属さず多くの project へ届く入力は、`namedInputs` に宣言して各 target の inputs に含め、project の単位の選択（`affected.legacy`）を続ける workspace では、その入力を持つ project を置いて依存させる。
-inputs の宣言が選ぶべき task を選ぶかは、その入力を変えた差分で確かめる（task の単位の選択では `--explain`）。`--skip-nx-cache` は鍵の欠落を疑う具体的な根拠があるときの照合に使い、欠落が分かれば inputs を直す。受入の走行の既定にしない。
+affected は、変更が task の inputs に届くかで選び、cache は同じ inputs を鍵にする。project の単位で選ぶ版と設定（Nx 23 の既定、`affected.legacy`）では、選択は変更が project とその依存に届くかで決まり、inputs は cache の鍵にだけ効く。task が読むもの（自分の source、依存する project の source か成果物、言語の lock ファイル、toolchain、ビルドの設定、生成物、環境変数と `.env`）は、`^` 付きの inputs、`dependentTasksOutputFiles`、`namedInputs`、`env` の input で inputs に宣言する。別プロセスで起動した対象を観測する task（e2e）は、対象の source を continuous な依存の inputs に宣言する（Ultracache で記録する task では、その input に `"always": true` を付けて記録に置き換えられないようにする）。affected が選ぶのは Git の差分が inputs に届いた task だけなので、repository の全体を読む検査のように読み取りを宣言で表せない task と、Git の外の入力（環境変数、外部の版）だけが変わった検査は、選択の外の入口で明示して起動する。読み取りを宣言で表せない task は、その走行で cache も使わない。どの project にも属さず多くの project へ届く入力は、`namedInputs` に宣言して各 target の inputs に含め、project の単位の選択を続ける workspace では、その入力を持つ project を置いて依存させる。
+inputs の宣言は、その入力を変えた差分で、その入力を読む task が選ばれ、cache から外れて実行されることで確かめる。task の単位の選択が使える版では `--explain` でも確かめられる。Nx 23.3.3 の task の単位の選択は workspace の root の入力を持つ task を選ばないので、その版の `--explain` の「Nothing affected」は、宣言の欠落の証拠にも宣言が正しい証拠にもしない。`--skip-nx-cache` は鍵の欠落を疑う具体的な根拠があるときの照合に使い、欠落が分かれば inputs を直す。受入の走行の既定にしない。
 
 - 実現する: [proportional-verification](../../principles/verification/proportional-verification.md)
 - 判定:
   - 受入の入口が、`run-many` で全量を待たせている。
   - 多くの project へ届く入力を変えても、影響を受ける target が affected に選ばれないか、古い cache が再利用される。
   - task が読む環境変数か `.env` が inputs に無いか、読み取りを宣言で表せない task と Git の外の入力だけが変わった検査が、明示の起動なしに affected で省かれる。
+  - Nx 23 の task の単位の `--explain` の結果だけで、workspace の root の入力の宣言を確かめたとしている。
   - 同じ内容の受入を、`--skip-nx-cache` を付けて繰り返している。
 
 ### remote cache は、既存の鍵に 409 を返すサーバーで、書き込みの資格情報を保護された branch の CI だけに渡す
