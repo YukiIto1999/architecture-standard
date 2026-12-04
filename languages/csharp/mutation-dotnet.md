@@ -2,7 +2,7 @@
 
 ## 用途
 
-テストの検出力を評価し改善する mutation 分析。結果の使い方は [coverage-and-mutation-as-hints](../../principles/verification/coverage-and-mutation-as-hints.md)、分析する範囲の選び方と証跡の再利用は [process/verification](../../process/verification.md) が持つ。
+テストの検出力を評価し改善する mutation 分析。結果の使い方は [coverage-and-mutation-as-hints](../../principles/verification/coverage-and-mutation-as-hints.md)、分析する範囲の選び方と判定の再利用は [process/verification](../../process/verification.md) が持つ。
 
 ## 採用
 

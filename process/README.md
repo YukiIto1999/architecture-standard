@@ -13,7 +13,7 @@ process は、作業の種類ごとの順序、各段で決めること、止め
 | [implementation](./implementation.md) | 実装 | 振る舞いを足す、直す |
 | [refactoring](./refactoring.md) | 構造改善 | 振る舞いを変えずに内部の構造を直す |
 | [migration](./migration.md) | 移行 | 動いている系を、壊さずに別の形（標準、基盤、契約、スキーマ）へ揃える |
-| [verification](./verification.md) | 検証の実行 | 他の作業の中で変更を確かめる。どの作業からも使う |
+| [verification](./verification.md) | 検証 | 変更が触れる性質を確かめて受け入れる。どの作業からも使う |
 | [review](./review.md) | レビュー | 他の実行者の変更を、独立に確かめる |
 | [audit](./audit.md) | 監査 | 指定した範囲が標準からどれだけ離れているかを測る |
 | [release](./release.md) | リリースと配備 | 成果物を作って配備先へ反映するか、主体の外へ配る |

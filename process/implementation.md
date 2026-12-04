@@ -19,8 +19,8 @@
 8. 緑の間に、現在の目的に要る構造改善を [refactoring](./refactoring.md) の順序で行う。
 9. 緑になった項目を外し、同じ目的の残りの振る舞いについて段 5 から繰り返す。作業中に気づいた振る舞いは、その場で実装せずリストへ足す。
 10. 利用者面か公開 API の振る舞いを変えた単位では、探索的にテストする（[exploratory-testing](../principles/verification/exploratory-testing.md)）。見つけた欠陥はリストへ足して段 5 へ、仕様の漏れは design へ戻す。探索の記録は作業の記録として扱う（[separate-document-types](../principles/documentation/separate-document-types.md)）。
-11. [verification](./verification.md) の T1 を通し、この単位に属する差分だけを選んで Git のコミットにする（[commit-purpose](../principles/documentation/commit-purpose.md)）。
-    終えた単位の受入の証拠を design の段 4 の対応へ戻し、未達の項目から、独立に進められる次の単位を選ぶ。
+11. この単位が触れた性質の検査が通った内容で、この単位に属する差分だけを選んで Git のコミットにする（[commit-purpose](../principles/documentation/commit-purpose.md)）。受入の入口全体は Git のコミットごとに待たない。
+    終えた単位を design の段 4 の対応へ戻し、未達の項目から、独立に進められる次の単位を選ぶ。依頼の成果が揃ったら、送る内容に対して [verification](./verification.md) の受入を行う。
 
 ## 止める条件
 

@@ -10,11 +10,14 @@ Nx を既定とする。
 前提は、言語が二つ以上かパッケージが二つ以上あること（[skeleton](../../structure/skeleton.md) の契機）。
 単一の言語の単一のパッケージには非適用で、同じ task 名で言語の native な task 実行を使う。
 
-開発者の計算機と CI の間で証跡を再利用する（[process/verification](../../process/verification.md) の段 3）には、両者が共有する remote cache が要る。
+開発者の計算機と CI の間で判定を再利用する（[process/verification](../../process/verification.md) の段 4）には、両者が共有する remote cache が要る。
 remote cache は採用に含めず、使う場合の選び方は下の手段に置く。
-remote cache を持たない系では、各実行者は自分の local cache の証跡だけを再利用し、開発者の計算機の結果を CI の受入の証跡にしない。
+remote cache を持たない系では、各実行者は自分の local cache の判定だけを再利用し、開発者の計算機の結果を CI の受入の判定にしない。
 
-現行の設定（2026-12-02 確認、Nx 24.1.0）: bucket を使う公式の self-host パッケージ（`@nx/s3-cache`、`@nx/gcs-cache`、`@nx/azure-cache`、`@nx/shared-fs-cache`）は、cache の汚染（CVE-2025-36852）のため 2026-05-21 に非推奨になった。remote cache の OpenAPI 仕様は、既存の鍵への書き込みに 409 を返すことを求める。
+現行の設定（2026-12-04 確認、Nx 24.1.1）:
+
+- affected は task の単位で選ぶ。変更が task の inputs に届くかで選び、`dependsOn` だけでは影響を運ばない（e2e が依存する serve のような continuous な依存は、その inputs が依存する側の hash に入る）。Ultracache の記録から hash を作る task では、宣言した fileset が task の読んだファイルに置き換わり、`"always": true` を付けた input だけが残る。Nx 23 以前から `nx migrate` した workspace には `affected.legacy: true` が置かれ、project の単位の選択が続く。task の単位の選択では、`nx affected -t <target> --explain` が、実行せずに、変更から選ばれる task とその理由を示す（`affected.legacy` では使えない）。
+- bucket を使う公式の self-host パッケージ（`@nx/s3-cache`、`@nx/gcs-cache`、`@nx/azure-cache`、`@nx/shared-fs-cache`）は、cache の汚染（CVE-2025-36852）のため 2026-05-21 に非推奨になった。remote cache の OpenAPI 仕様は、既存の鍵への書き込みに 409 を返すことを求める。self-host の HTTP remote cache から取得した成果物の展開先を制限しない欠陥（CVE-2026-71476）は、22.7.7 と 23.0.2 で直った。
 
 ## 判断基準
 
@@ -40,14 +43,16 @@ task の実処理には各言語の道具や script を使ってよいが、そ�
   - CI か hook が正本の task を経ずに実処理を直接呼んでいる。
   - script か外部サービスの定義の中に、task の依存か順序の別の定義がある。
 
-### 変更ごとの入口は nx affected にし、どの project にも属さない入力を affected と cache の鍵の両方に入れる
+### 受入の入口は nx affected にし、task が読む入力を inputs に宣言して、選択と cache の鍵の両方に使う
 
-affected は変更したファイルを持つ project から選ぶので、どの project にも属さず多くの project へ届く入力（言語の lock ファイル、toolchain、ビルドの設定など）は、その入力を持つ project を置いて依存させる。cache の鍵には、同じ入力を `namedInputs` に宣言して各 target の inputs に含める。
+affected は、変更が task の inputs に届くかで選び、cache は同じ inputs を鍵にする。task が読むもの（自分の source、依存する project の source か成果物、言語の lock ファイル、toolchain、ビルドの設定、生成物）は、`^` 付きの inputs、`dependentTasksOutputFiles`、`namedInputs` で inputs に宣言する。別プロセスで起動した対象を観測する task（e2e）は、対象の source を continuous な依存の inputs か `"always": true` の input に宣言する。どの project にも属さず多くの project へ届く入力は、`namedInputs` に宣言して各 target の inputs に含め、project の単位の選択（`affected.legacy`）を続ける workspace では、その入力を持つ project を置いて依存させる。
+inputs の宣言が選ぶべき task を選ぶかは、その入力を変えた差分で確かめる（task の単位の選択では `--explain`）。`--skip-nx-cache` は鍵の欠落を疑う具体的な根拠があるときの照合に使い、欠落が分かれば inputs を直す。受入の走行の既定にしない。
 
 - 実現する: [change-verification-latency](../../principles/verification/change-verification-latency.md)
 - 判定:
-  - 変更ごとの入口が、`run-many` で全量を待たせている。
+  - 受入の入口が、`run-many` で全量を待たせている。
   - 多くの project へ届く入力を変えても、影響を受ける target が affected に選ばれないか、古い cache が再利用される。
+  - 同じ内容の受入を、`--skip-nx-cache` を付けて繰り返している。
 
 ### remote cache は、既存の鍵に 409 を返すサーバーで、書き込みの資格情報を保護された branch の CI だけに渡す
 

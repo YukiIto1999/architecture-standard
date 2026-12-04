@@ -56,7 +56,7 @@ tests/
 
 ## 性能の計測と構造の静的検査は、機能の合否のテストと別の区画に置く
 
-性能の計測（SLO の確認、操作ごとの経過時間、変更前後の比較）は `performance/` に、依存の向きと参照の禁止の検査は `arch/` に置く。どちらも size の分類はそのまま使い、機能の合否を判定するテストの区画に混ぜない。実行する段は [process/verification](../../process/verification.md) が持つ。
+性能の計測（SLO の確認、操作ごとの経過時間、変更前後の比較）は `performance/` に、依存の向きと参照の禁止の検査は `arch/` に置く。どちらも size の分類はそのまま使い、機能の合否を判定するテストの区画に混ぜない。受入と分析のどちらで走らせるかは [process/verification](../../process/verification.md) が持つ。
 
 - 実現する: [test-size-allocation](../../principles/verification/test-size-allocation.md)、[service-level-objectives](../../concerns/observability/service-level-objectives.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 判定:

@@ -10,7 +10,7 @@
 3. 実装単位と言語の対応を決め、[languages](../languages/) の採用に合わせる。
 4. 開発環境を再現できるようにする（[devenv](../tools/build/devenv.md)）。server か worker を置くなら、実行基盤とアプリケーションの分担を [worker](../structure/surfaces/worker/layout.md) の手段で決める。
 5. 要る機構を [libs](../structure/libs/layout.md) の手段で置く。独立したリポジトリから共有する機構は [vendoring](../tools/build/vendoring.md) で取り込む。
-6. 骨格だけの最も薄い一本の経路を、合意した流れの端から端まで作り、[verification](./verification.md) の T1 の入口を合格の状態にする。
+6. 骨格だけの最も薄い一本の経路を、合意した流れの端から端まで作り、[verification](./verification.md) の受入の入口を合格の状態にする。
 7. 置いた単位ごとに、その layout の手段で内部を組み、実装は [implementation](./implementation.md) の順序で進める。
 
 ## 止める条件

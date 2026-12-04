@@ -5,7 +5,7 @@
 
 ## 順序
 
-1. リリースする Git のコミットの受入の証拠を、[verification](./verification.md) の条件で照合する。有効な証跡を再利用し、リリースの直前に全量の検証を走らせ直すことや、mutation の分析の完了を待つことを条件にしない。
+1. リリースする Git のコミットの受入の判定を、[verification](./verification.md) の条件で照合する。成立した判定を再利用し、リリースの直前に全量の検証を走らせ直すことや、mutation の分析の完了を待つことを条件にしない。
 2. 成果物を版として固定する（[immutable-published-versions](../concerns/security/immutable-published-versions.md)）。依存の一覧から既知の脆弱性を検査する（[known-vulnerabilities](../concerns/security/known-vulnerabilities.md)）。
 3. 前提が成り立つ系では、成果物と同じビルドで署名（[supply-chain-assurance](../concerns/security/supply-chain-assurance.md)）と SBOM と provenance（[distributed-artifact-provenance](../concerns/security/distributed-artifact-provenance.md)）を作り、配備か更新の前に受け取る側で検証する。
 4. スキーマの移行があれば、[migration](./migration.md) で決めた方式と段の順で、反映の手順の一部として適用する。
