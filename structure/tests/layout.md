@@ -65,7 +65,7 @@ tests/
 
 ## 業務の受入の例は conformance に置き、公開の入口越しに実行する
 
-業務の語彙で書いた受入の例（表のデータと実行器、Gherkin を選んだ系では feature と binding）を `conformance/` に置き、例と公開の入口との対応は実行器か binding が持つ。
+業務の語彙で書いた受入の例（言語のテストの例か表、分けた系では表のデータと実行器、Gherkin を選んだ系では feature と binding）を `conformance/` に置き、例と公開の入口との対応はテストか実行器か binding が持つ。
 
 - 実現する: [executable-specification](../../principles/verification/executable-specification.md)
 - 判定: 受入の例が、公開の入口でなく内部のモジュールを直接呼んでいる。

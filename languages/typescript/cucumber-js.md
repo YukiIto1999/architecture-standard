@@ -6,7 +6,7 @@ TypeScript の実装単位が所有する公開面 を、業務語彙の executa
 
 ## 採用
 
-cucumber-js。TypeScript の実装単位が、業務語彙の scenario で検証される公開面 を所有し、[executable-specification](../../principles/verification/executable-specification.md) が Gherkin を選ぶ系（コードを読まない利害関係者が例を読み書きする）に効く。公開面 を他の言語（core の Rust など）が所有し、その言語の実行系で scenario を実行するプロジェクトでは非適用である。手段は [inspection](./inspection.md) にある。
+cucumber-js。TypeScript の実装単位が、業務語彙の scenario で検証される公開面 を所有し、[executable-specification](../../principles/verification/executable-specification.md) が Gherkin を選ぶ系（コードを読まない利害関係者が例を実際に読み書きしている）に効く。公開面 を他の言語（core の Rust など）が所有し、その言語の実行系で scenario を実行するプロジェクトでは非適用である。手段は [inspection](./inspection.md) にある。
 
 ## 判断基準
 
