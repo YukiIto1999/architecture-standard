@@ -127,7 +127,7 @@ editor や shell への一時的な引き渡しは最終の終了と分け、入
 代表的な呼び出し（正常、入力の拒否、空の結果、競合、再実行、取り消しのうち、そのコマンドにある経路）について、stdout、stderr、終了 status、状態の変化を別々に観測するテストを置く。
 terminal の所有は、実際の PTY とプロセスで確かめる。
 
-- 実現する: [test-size-allocation](../../../principles/verification/test-size-allocation.md)
+- 実現する: [behavioral-safety-net](../../../principles/verification/behavioral-safety-net.md)
 - 判定:
   - CLI のテストが stdout だけを照合し、終了 status か stderr を見ていない。
   - terminal の復元を、状態の遷移のテストか描画の snapshot だけで確かめている。

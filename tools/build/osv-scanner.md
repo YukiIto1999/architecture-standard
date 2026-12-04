@@ -38,7 +38,7 @@ OSV-Scanner を既定とする。
 lock ファイルを変える変更ごとと、リリースの前に動かす。
 新しい advisory はコードを変えなくても公開されるので、配備中か配布中の版の依存の一覧も、定期の CI で照合する。定期の検査は変更を止めず、検出を修正の作業へ返す。
 
-- 実現する: [known-vulnerabilities](../../concerns/security/known-vulnerabilities.md)、[change-verification-latency](../../principles/verification/change-verification-latency.md)
+- 実現する: [known-vulnerabilities](../../concerns/security/known-vulnerabilities.md)、[proportional-verification](../../principles/verification/proportional-verification.md)
 - 判定:
   - 検査がリリースの時にしか動かず、配備中の版に後から公開された脆弱性を照合していない。
   - 依存を変えない変更ごとにも全量の検査を待たせている。

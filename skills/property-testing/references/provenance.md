@@ -11,7 +11,7 @@ Skill 本文と標準本文は独自に記述し、外部パッケージの本�
 
 確認日は 2026-10-06 である。
 取得した方法は採否の材料として扱い、フレームワークの具体的な仕様や経験的な改善量は採用していない。
-契約から入力領域と oracle、操作列、縮小、分類へ進む方法の規範は `principles/verification/` の各規律（input-domain、independent-oracle、stateful-sequences、defects-as-property-tests）に置き、Skill は実作業への適用を所有する。
+契約から入力領域と oracle、操作列、縮小、分類へ進む方法の規範は `principles/verification/` の各規律（choose-technique-by-property、independent-oracle、exploratory-testing）に置き、Skill は実作業への適用を所有する。
 強制的な assertion の赤と検証対象の保証の違反を検出した赤を区別する規範は、`principles/verification/test-reliability.md` に置いた。
 検証の反復と判定の再利用は `process/verification.md` の現行規律を使い、検出の証拠は特定の性質と故障の対応に置き、変更全体や全量の mutation 分析の完了は求めない。
 

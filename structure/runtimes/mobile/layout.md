@@ -23,7 +23,7 @@ offline の要件があるなら、ネットワークを使わずに必要な業
 
 OS の store を配布の経路に選ぶなら、その提出と更新の条件を満たす。手元での利用でも、OS の署名と実行権限の条件を免れない。対象の OS と CPU ごとに、開発環境の無い端末で起動、業務操作、取り消し、中断からの復帰、強制終了の後の再起動を確かめる。配る場合の署名と更新は [deploy](../../deploy/layout.md) の配布の節による。
 
-- 実現する: [test-size-allocation](../../../principles/verification/test-size-allocation.md)、[least-privilege](../../../concerns/security/least-privilege.md)
+- 実現する: [behavioral-safety-net](../../../principles/verification/behavioral-safety-net.md)、[least-privilege](../../../concerns/security/least-privilege.md)
 - 判定:
   - 配る成果物の起動と回復を、開発環境のある端末でだけ確かめている。
   - 手元で使うために、OS の署名か実行権限の条件を外している。

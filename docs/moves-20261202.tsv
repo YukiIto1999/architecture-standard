@@ -75,7 +75,7 @@ concerns/transaction/single-commit-point.md	concerns/transaction/state-event-ato
 concerns/transaction/conflict-detection.md	concerns/transaction/single-write-path.md	統合	前提（同時に書く主体: 複数）と守るもの（正しさ）が同じで、競合制御を一つにすることと同時の更新を失わせず競合として返すことは一つの判断なので、判定を合わせた
 concerns/caching/cache-aside.md	concerns/caching/bounded-staleness.md	統合	cache-aside、期限の幅、不在の記録はモデルが既に知る手段で、規範に固有の判断は「cache に無いときと届かないときの正本の読み取りは試していない代替経路に当たらない」だけだったので、それを bounded-staleness へ移した。手段は tools/platforms/valkey と structure/core/infrastructure が持つ
 principles/naming/per-kind-naming.md	principles/legibility/code-as-documentation.md	統合	問い合わせの名前で業務の状態を変えない判断は code-as-documentation の「名前が示さない副作用を持たせない」と同じ。真偽値の肯定形と集合の複数形は一般的な知識で、エージェントが誤る判断を含まないので消した
-principles/verification/test-reliability.md	principles/verification/coverage-and-mutation-as-hints.md	分割	頼る前に違反で失敗することを確かめる判断は test-reliability に残し、カバレッジと mutation を承認の条件や数値の目標にしない判断は前提（それらを使う系）が違うので分けた（cq-014）
+principles/verification/test-reliability.md	principles/verification/test-reliability.md	分割	頼る前に違反で失敗することを確かめる判断は test-reliability に残し、カバレッジと mutation を承認の条件や数値の目標にしない判断は前提（それらを使う系）が違うので分けた（cq-014）。分けた coverage-and-mutation-as-hints は 2026-12-04 に test-reliability へ戻した（moves-20261204.tsv）
 concerns/experience/primary-action-defaults.md	concerns/experience/predictable-defaults.md	分割	主操作を際立たせる判断（visual UI）と既定値を選ぶ判断（値の入力を受ける面）は前提が違うので分けた。旧い識別子は主操作の判断を持ち続ける
 skills/standard-update/references/principles.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
 skills/standard-update/references/concerns.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した

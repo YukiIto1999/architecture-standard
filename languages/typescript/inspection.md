@@ -68,7 +68,7 @@ oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [cucumber-js](./cucumber-js.md) を使い、feature の step、step binding、それが呼ぶ公開面の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証入口に置く。公開面を他の言語（core の Rust など）が所有するなら、Vitest を使っていても cucumber-js は要らない。
 
-- 実現する: [executable-specification](../../principles/verification/executable-specification.md)、[enforce-existence](../../principles/verification/enforce-existence.md)
+- 実現する: [executable-specification](../../principles/verification/executable-specification.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: TypeScript の実装単位が、業務語彙の scenario で検証される公開面を所有し、[executable-specification](../../principles/verification/executable-specification.md) が Gherkin を選ぶ系である。
 - 判定:
   - 他の言語の実行系で実行する scenario を、cucumber-js でも実行している。
@@ -78,7 +78,7 @@ oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [vitest](./vitest.md) のカバレッジを使う。
 
-- 実現する: [coverage-and-mutation-as-hints](../../principles/verification/coverage-and-mutation-as-hints.md)
+- 実現する: [test-reliability](../../principles/verification/test-reliability.md)
 - 判定:
   - カバレッジの下限で検証入口かリリースを止めている。
   - line だけを数え、実行した行の中の未実行の分岐が見えない。
@@ -87,7 +87,7 @@ oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [mutator](./mutator.md) の report の `Survived` と `NoCoverage` には、テストの不足のほか、分析が成り立たなかった変異、型として成立しない変異、等価な変異が混ざりうる。被覆するテストが実行されたことと、変異が型として成立することを確かめたものだけを未検出として扱い、report、要約、log、終了 status は生のまま残す。
 
-- 実現する: [coverage-and-mutation-as-hints](../../principles/verification/coverage-and-mutation-as-hints.md)
+- 実現する: [test-reliability](../../principles/verification/test-reliability.md)
 - 判定:
   - 変異の型検査を無効にした実行の結果を使っているか、`Survived` と `NoCoverage` の件数をそのまま未検出として数えている。
   - 道具の承認機能で status を書き換えているか、品質 gate（score や生存数のしきい値）で終了 status を失敗にしている。
@@ -96,7 +96,7 @@ oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [playwright](./playwright.md) の Playwright Test に操作と assertion を直接書き、Gherkin から変換する層を置かない。locator は role、label、text で一意に決める。
 
-- 実現する: [deterministic-tests](../../principles/verification/deterministic-tests.md)
+- 実現する: [no-vacuous-pass](../../principles/verification/no-vacuous-pass.md)
 - 前提: 継続して守る UI の経路がある viewer。
 - 判定: 固定の待機（`waitForTimeout` など）で結果を待っているか、CSS の構造に依存した locator で要素を選んでいる。
 
@@ -113,7 +113,7 @@ Playwright でブラウザに入力し、状態や feedback が表示された�
 
 baseline 画像（または同じ環境を使う画像の集合）は、実行 image の digest、OS、arch、hardware rendering の分類、Playwright とブラウザの版、headless mode、font manifest の digest、viewport の metadata と組で版管理する。metadata と現在の環境を同じ canonical serialization から指紋にし、`toHaveScreenshot` の前に照合する。指紋が無いと、baseline との差が環境の差か退行かを判別できない。
 
-- 実現する: [deterministic-tests](../../principles/verification/deterministic-tests.md)
+- 実現する: [no-vacuous-pass](../../principles/verification/no-vacuous-pass.md)
 - 前提: visual の差分を継続して検査する場合。
 - 判定:
   - metadata の無い baseline 画像があるか、metadata が上の項目のどれかを欠く。
@@ -123,7 +123,7 @@ baseline 画像（または同じ環境を使う画像の集合）は、実行 i
 
 ## accessibility は、axe の機械判定と Playwright の実測を描画の状態ごとに行う
 
-実ブラウザの描画で [axe-core-playwright](./axe-core-playwright.md) を操作の後の各状態に適用し、axe が判定し切れないもの（keyboard の到達性、pointer target の大きさ、例外を含む contrast）を Playwright の操作と表示後の値の実測で確かめる。コンポーネントと page の描画は integration、route と実際の応答を通す性質は e2e に置く（[test-size-allocation](../../principles/verification/test-size-allocation.md)）。
+実ブラウザの描画で [axe-core-playwright](./axe-core-playwright.md) を操作の後の各状態に適用し、axe が判定し切れないもの（keyboard の到達性、pointer target の大きさ、例外を含む contrast）を Playwright の操作と表示後の値の実測で確かめる。コンポーネントと page の描画は integration、route と実際の応答を通す性質は e2e に置く（[behavioral-safety-net](../../principles/verification/behavioral-safety-net.md)）。
 
 - 実現する: [wcag-conformance](../../concerns/accessibility/wcag-conformance.md)、[keyboard-operation](../../concerns/accessibility/keyboard-operation.md)
 - 判定:

@@ -14,7 +14,7 @@
 2. 検証の結果を確かめる。
    [verification](./verification.md) の条件で成立した判定を使い、実行者の成功の報告だけを根拠にしない（[no-vacuous-pass](../principles/verification/no-vacuous-pass.md)）。
    受入に要るのに成立した判定の無い検査だけを走らせる。反証の検査を足すのは、具体的な疑い（観測した兆候、既存の検査が覆わない入力）がある箇所に限る。
-   変更が判定器（assertion、期待値、snapshot、skip、除外）を変えていれば、その出所を確かめる（[protected-judges](../principles/verification/protected-judges.md)）。
+   変更が判定器を変えていれば、[protected-judges](../principles/verification/protected-judges.md) が求める判定器の一覧と出所が報告に揃っているかを確かめる。
 3. 照合する。
    追加された型、関数、ファイル、抽象、設定、依存を変更の要求に対応付け、既存の要素で足りなかったかを確かめる（[reuse-before-new](../principles/construction/reuse-before-new.md)）。
    既定からの逸脱は、決定の記録に理由と見直しの契機があるかを確かめ、契機が成立していれば標準へ戻す指摘を返す。

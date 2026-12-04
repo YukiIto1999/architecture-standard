@@ -128,7 +128,7 @@ arch テストは、ソースの依存を runtime、ビルド、テストの pha
 検査の対象の単位（コンテキスト、機構、surface、runtime）は実際のフォルダから導き、単位を足しても検査から漏れないようにする。
 言語ごとの検査は [languages](../languages/) の inspection が実現する。
 
-- 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)、[enforce-existence](../principles/verification/enforce-existence.md)
+- 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)
 - 前提: root が二つ以上のパッケージに分かれている。
 - 判定:
   - 依存の表に無い辺が、検査に落ちずに入っている。

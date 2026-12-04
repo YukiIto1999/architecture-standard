@@ -26,7 +26,7 @@ cargo-llvm-cov を [cargo-nextest](./cargo-nextest.md) と組み合わせて既�
 
 `cargo llvm-cov nextest --json` で region と line の report を残し、未実行の region を読んで検証の不足を探す。
 
-- 実現する: [coverage-and-mutation-as-hints](../../principles/verification/coverage-and-mutation-as-hints.md)
+- 実現する: [test-reliability](../../principles/verification/test-reliability.md)
 - 判定:
   - 検証入口が `--fail-under-regions`、`--fail-under-lines` の終了値で、Git のコミット、push、リリースを止めている。
   - nightly を要する branch の計測を、stable の toolchain の検証入口に組み込んでいる。

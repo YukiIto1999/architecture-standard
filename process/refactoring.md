@@ -7,7 +7,7 @@
 ## 順序
 
 1. 対象の意味、外から見た契約、状態の正本と不変条件が分かっていることを確かめる。
-2. 安全網を確かめる。足りない範囲は、現在の振る舞いを観測して固定するテストで埋める（[behavioral-safety-net](../principles/verification/behavioral-safety-net.md)、[characterize-before-change](../principles/verification/characterize-before-change.md)）。固定した振る舞いを、意図した仕様とみなさない。
+2. 安全網を確かめる。足りない範囲は、現在の振る舞いを観測して固定するテストで埋める（[behavioral-safety-net](../principles/verification/behavioral-safety-net.md)）。固定した振る舞いを、意図した仕様とみなさない。
    安全網の検出力は、[test-reliability](../principles/verification/test-reliability.md) の方法で確かめる。
 3. 一つの use-case、pipeline、状態遷移のように意味が閉じた単位へ変更を分け、コンテキストや単位の公開面をまたぐ変更は、公開面ごとに区切りを置く。
 4. 直す。

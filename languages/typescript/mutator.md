@@ -14,7 +14,7 @@
 - weak mutation は、到達するテストが値を変えない変異を、実行せずに `Survived` と判定する。
 - テストが子プロセスで実行する source の変異は観測されず、`possibly reached in a child process` として別に報告される。
 - `--since` は diff に触れる変異だけを選び、テストの編集で検出しなくなった変異に気付かない。`--include-test-changes` を付けると、変えたテストが被覆する変異も選ぶ。
-- `thresholds.break`、`--fail-on-survived`、critical region は終了 status 2 で品質 gate を作るので、設定しない（[coverage-and-mutation-as-hints](../../principles/verification/coverage-and-mutation-as-hints.md)）。
+- `thresholds.break`、`--fail-on-survived`、critical region は終了 status 2 で品質 gate を作るので、設定しない（[test-reliability](../../principles/verification/test-reliability.md)）。
 
 ## 判断基準
 
