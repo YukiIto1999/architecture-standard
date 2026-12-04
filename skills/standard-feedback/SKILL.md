@@ -18,7 +18,7 @@ description: architecture-standard の適用中に実測した規律の矛盾、
 
 1. 証拠を固定する: 規律のファイルのパス、当たる「判定」、対象の系の性質、file:line、コンパイルやテストの出力などの観測を記録する。
 2. 重複を探す: `YukiIto1999/architecture-standard` の open の Issue を、同じ規律のパスと同じ判断で探す。あれば新しく起票せず、その Issue に今回の事例と証拠をコメントで足し、独立した事例の数を書く。
-3. 起票する: 下の書式で書く。GitHub の操作は github-operations の手順を使う。
+3. 起票する: 下の書式で書く。GitHub の操作は、host の環境が案内する手段（`gh`、GitHub の MCP など）を使う。
 
 ## Issue の書式
 

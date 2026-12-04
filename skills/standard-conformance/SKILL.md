@@ -31,7 +31,7 @@ description: 対象プロジェクトを指定した architecture-standard の�
 2. 範囲の規範ごとに、「前提」が性質で成り立つかを決める。
    - 成り立たない: `not-applicable`。前提の値と、対象の性質の値を残す。
    - 成り立つ: 規範の「判定」と、その規範を実現する手段のうち対象が使う構成、道具、言語の節の「判定」を対象で確かめ、`checked` にする。
-   - 確かめられない: 必須の規範は成り立つものとして照合し、`checked` に足りない性質を添える。既定の規範と手段だけを `unresolved` にし、足りない性質か根拠を残す。
+   - 確かめられない: 必須の規範は成り立つものとして照合し、`checked` にして `assumed` に確かめられなかった性質を書く。既定の規範と手段だけを `unresolved` にし、足りない性質か根拠を残す。
 3. 手段の判定に当たる違反は、その手段が実現する規範の違反として `rule` に規範のパス、`means` に手段のファイルを書く。同じ規範を別のやり方で満たしていれば違反にせず、決定の記録に逸脱が無ければ `deviation` に書く。
 4. 照合の止め方は、範囲を照合し終えた、依頼の時間に達した、`process/README.md` の委譲の上限に達した、判断を左右する事実を確かめられない、のどれかである。止めたときは、照合した規範と残りを `scope` と結論に書く。
 
@@ -69,7 +69,8 @@ description: 対象プロジェクトを指定した architecture-standard の�
       "rule": "<規範の path>",
       "disposition": "checked | not-applicable | unresolved",
       "evidence": ["<性質の値、対象の file:line、コマンドと結果、レビューの記録>"],
-      "reason": "<not-applicable と unresolved の理由。前提を確かめられずに照合した必須の規範（checked）では、確かめられなかった性質>"
+      "reason": "<not-applicable と unresolved の理由>",
+      "assumed": ["<前提を確かめられずに成り立つものとして照合した必須の規範で、確かめられなかった性質。それ以外は空>"]
     }
   ],
   "baseline": {
@@ -77,18 +78,19 @@ description: 対象プロジェクトを指定した architecture-standard の�
     "status": "matched | new-violations-found | baseline-unresolved | baseline-not-found",
     "newCount": 0,
     "baselineCount": 0,
-    "resolvedCount": 0
+    "resolvedCount": 0,
+    "unverifiedCount": 0
   }
 }
 ```
 
 `baseline` は基線台帳と比べたときだけ置く。
-結論は、範囲の中について「違反なし」「既存の違反だけ」「台帳に無い違反あり」のどれかを書き、`unresolved` の数と規範を添える。`unresolved` が残っても報告は返し、照合した規範についての結論であって範囲の全体の適合ではないと書く。
+結論は、範囲の中について「違反なし」「既存の違反だけ」「台帳に無い違反あり」のどれかを書き、`unresolved` の数と規範、`assumed` を持つ `checked` の数と規範を添える。`unresolved` が残っても報告は返し、照合した規範についての結論であって範囲の全体の適合ではないと書く。
 実行しなかった検査と読めなかった資料は、合格として扱わない。
 
 ## 基線台帳との比較
 
 - 既存の違反と認めるのは、台帳の項目の規範のパスと該当箇所が、報告の違反と一致する場合だけにする。推測で一致させない。
 - 旧い形式の項目（`<path>#<見出し>`）はパスの部分で比べる。今の標準に無いパスは、`docs/moves-*.tsv` か Git 履歴で行き先を確かめ、移った先の規範で照合し直す。確かめられなければ照合できない項目として報告する。
-- `newCount` は台帳に一致しない違反の数、`baselineCount` は台帳に一致した違反の数、`resolvedCount` は範囲の規範を指すのに今の報告に一致しない項目の数である。
+- `newCount` は台帳に一致しない違反の数、`baselineCount` は台帳に一致した違反の数である。`resolvedCount` は、台帳の項目の規範を `checked` で照合し終え、項目の該当箇所を今の内容で確かめて違反が無かった数であり、`unverifiedCount` は、項目の規範が範囲の外、`unresolved`、該当箇所を確かめていない、のどれかで解消を確かめられなかった数である。報告に載らないことだけで解消に数えない。
 - 台帳への記録と版の更新は、この skill ではなく、プロジェクトが更新を取り込む作業で行う。
