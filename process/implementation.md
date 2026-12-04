@@ -12,7 +12,7 @@
    処理を起こす操作から結果までを辿り、新しい判断をどこが引き受け、どの呼び出し元に同じ判断が要るかを決める。
    状態を変える場合は、その値を読む経路と書く経路を辿り、保存しなければ失われる事実と、そこから導ける結果を分ける（[derive-state-from-facts](../principles/data/derive-state-from-facts.md)）。
 4. テストリストを作る。各項目に、期待値の出所（要求、合意した例、契約）、入力、期待結果、観測する公開面を対応付け、意味の異なる空入力、境界値、拒否、操作列、途中で失敗した後の状態を含める（[input-domain](../principles/verification/input-domain.md)）。
-   期待結果は、変える箇所の実装の本体を読む前に決める。実装から読んでよいのは観測点の形までにする（[independent-oracle](../principles/verification/independent-oracle.md)）。既存の検査の期待値を変える項目は、要求の変更として出所を添える（[protected-judges](../principles/verification/protected-judges.md)）。
+   期待結果は、決められるなら変える箇所の実装の本体を読む前に決め、先に読んだときも読んだ計算や分岐からでなく出所から導く（[independent-oracle](../principles/verification/independent-oracle.md)）。既存の検査の期待値を変える項目は、要求の変更か検査の誤りとして出所を添える（[protected-judges](../principles/verification/protected-judges.md)）。
 5. リストから検査を書き、振る舞いの無い状態で、期待した理由で落ちることを確かめる（[tests-as-design](../principles/verification/tests-as-design.md)、[test-reliability](../principles/verification/test-reliability.md)）。一度に書く項目の数は、失敗の原因を切り分けられる範囲で選び、初回は公開面を通して確かめられる最小の振る舞いにする。
    落ちなければ、既に仕様を満たしているのか検査が足りないのかを分け、検査の不足は直す。
 6. 段 3 で決めた箇所に、書いた検査を満たす最小の実装を書いて緑にする。満たす手段は [reuse-before-new](../principles/construction/reuse-before-new.md) の段の順に探す。同じ判断が要る呼び出し元を切り替え、不要になった判定を取り除く。
