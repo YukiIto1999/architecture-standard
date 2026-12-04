@@ -18,7 +18,7 @@
    利用者面に届く性質と、実依存でしか成り立たない性質は、[user-facing-acceptance](../principles/verification/user-facing-acceptance.md) と [behavioral-safety-net](../principles/verification/behavioral-safety-net.md) が定める検査を、その性質の義務にする。
    複数の機能や状態を組み合わせる変更では、利用者の入口からの組合せの場面を実装の前に決めて受入に含める。作業中に反復して通した個々の検査の合格だけで受入を閉じない。
    技法と重さは [choose-technique-by-property](../principles/verification/choose-technique-by-property.md) と [proportional-verification](../principles/verification/proportional-verification.md) で選ぶ。期待値の出所が決まらない性質は、実装から逆算せず [design](./design.md) へ返す。
-   新しく足すか置き換えて頼る判定器と、減らすか外す検査に代わる判定器は、その性質の違反で落ちることの確認も義務に含める（[test-reliability](../principles/verification/test-reliability.md)）。比較元にあった判定器を変えたか消した変更は、比較元の版の判定器での判定も義務に含める（[protected-judges](../principles/verification/protected-judges.md)）。
+   新しく足すか置き換えて頼る判定器と、減らすか外す検査に代わる判定器は、その性質の違反で落ちることの確認も義務に含める（[test-reliability](../principles/verification/test-reliability.md)）。比較元にあった判定器を変えたか消した変更は、比較元の版の判定器で候補を判定し、落ちた項目を出所に照らすことを義務に含める。旧い判定器の合格は求めず、走らせられなければ変えた assertion と期待値を差分から挙げて照らす（[protected-judges](../principles/verification/protected-judges.md)）。
 2. 作業中は、触れた性質の検査（型、lint、選んだテスト）だけを回し、編集のたびに受入の入口全体を起動しない。量は固定せず、一度で通る見込みが高い変更では作業中の検査を最小にして受入の一回に集める。判断に実 DB や画面の観測が要るなら、その時点で使う。
    反復や入力を絞った性質ベースのテストの結果は、絞った範囲の証拠であり、受入に要る入力領域の検査を代えない。確率的な選択（学習した予測、意味の近さ、model による選択）は作業中に走らせる順の決定にだけ使う。
 3. Git のコミットは、その単位が触れた性質の検査が通った内容で作る。受入の入口全体を Git のコミットごとに待たない。

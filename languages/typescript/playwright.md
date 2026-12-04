@@ -12,6 +12,7 @@ Playwright Test。継続して守る UI の E2E smoke と visual、表示まで�
 現行の設定（2026-12-04 確認、Playwright 1.65.2）:
 
 - `--update-snapshots=missing` は baseline の無い snapshot を作り、その test を合格にする。
+- 既定の設定では、baseline の無い snapshot は test を失敗させると同時に実際の画像を書き出し、次の走行からその画像が基準になる。受入の設定は `updateSnapshots: 'none'` にし、baseline の作成は `--update-snapshots=missing` を明示した別の操作にする（[protected-judges](../../principles/verification/protected-judges.md)）。
 - Test Agents（planner、generator、healer）は 1.56 から。healer の定義文は修正の対象に「assertions and expected values」を含む。
 
 ## 判断基準

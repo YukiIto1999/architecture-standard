@@ -2,7 +2,7 @@
 principles/verification/reduce-tests-by-property.md	principles/verification/protected-judges.md	統合	テストを減らすか緩める判断は判定器を守る規律と同じ性質を判定する。緩和を確かめる性質を弱める変更に限り、出所を示した期待値の更新を緩和から外した
 principles/verification/coverage-and-mutation-as-hints.md	principles/verification/test-reliability.md	統合	カバレッジと mutation は判定器の弱さを見つける手掛かりで、判定器の検出力を確かめる規律の一部。数値を門や目標にしない判定はすべて残した
 principles/verification/deterministic-tests.md	principles/verification/no-vacuous-pass.md	統合	揺れるテストの結果を判定にしないことは、判定が成立し再現することの一部
-principles/verification/input-domain.md	principles/verification/choose-technique-by-property.md	統合	入力の領域の定め方は技法の選択と同じ性質と領域の判断。0 件の実行の判定は no-vacuous-pass と重複するので除いた
+principles/verification/input-domain.md	principles/verification/choose-technique-by-property.md	統合	入力の領域の定め方は技法の選択と同じ性質と領域の判断。判定まで至った生成の入力が 0 件の実行を未確認とする判定は no-vacuous-pass に移した
 principles/verification/stateful-sequences.md	principles/verification/choose-technique-by-property.md	統合	状態遷移の技法は技法の選択が既に名指していた
 principles/verification/tests-as-design.md	principles/verification/behavioral-safety-net.md	統合	テストの形（先に書く、公開の振る舞い、範囲、ダブル、入力、変える前の固定）を一つの規範にした
 principles/verification/test-size-allocation.md	principles/verification/behavioral-safety-net.md	統合	テストの範囲はテストの形の一部。利用者面の e2e の置き方は user-facing-acceptance に一度だけ書いた

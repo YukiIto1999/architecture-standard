@@ -18,7 +18,7 @@
 6. 段 3 で決めた箇所に、書いた検査を満たす最小の実装を書いて緑にする。満たす手段は [reuse-before-new](../principles/construction/reuse-before-new.md) の段の順に探す。同じ判断が要る呼び出し元を切り替え、不要になった判定を取り除く。
 7. 緑の間に、現在の目的に要る構造改善を [refactoring](./refactoring.md) の順序で行う。
 8. 残りの項目について段 5 から繰り返す。作業中に気づいた振る舞いは、その場で実装せずリストへ足す。
-9. 変更が、自動の検査が観測しない性質（使い勝手、想定外の組み合わせ、仕様の漏れ）を含む単位では、目的を定めた探索で欠陥を探す（[exploratory-testing](../principles/verification/exploratory-testing.md)）。自動の検査が変更の性質をすべて観測するなら、この段を行わない。見つけた欠陥は、直していない版で落ちる検査としてリストへ足して段 5 へ、仕様の漏れは design へ戻す。探索の記録は作業の記録として扱う（[separate-document-types](../principles/documentation/separate-document-types.md)）。
+9. 変更が、自動の検査も受入条件の観測も確かめない性質（使い勝手、想定外の組み合わせ、仕様の漏れ）を含む単位では、目的を定めた探索で欠陥を探す（[exploratory-testing](../principles/verification/exploratory-testing.md)）。探索は発見のためのもので完了の条件にせず、行わなかったときはその性質を未確認として報告する。見つけた欠陥は、直していない版で落ちる検査としてリストへ足して段 5 へ、仕様の漏れは design へ戻す。探索の記録は作業の記録として扱う（[separate-document-types](../principles/documentation/separate-document-types.md)）。
 10. この単位が触れた性質の検査が通った内容で、この単位に属する差分だけを選んで Git のコミットにする（[commit-purpose](../principles/documentation/commit-purpose.md)）。受入の入口全体は Git のコミットごとに待たない。
     終えた単位を design の段 4 の対応へ戻し、未達の項目から、独立に進められる次の単位を選ぶ。依頼の成果が揃ったら、送る内容に対して [verification](./verification.md) の受入を行う。
 

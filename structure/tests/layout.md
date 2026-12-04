@@ -80,7 +80,7 @@ libs の機構が提供するダブル（testing のパッケージ）は [libs]
 ## テストの置き場の外にある判定器は、root の `.gitattributes` に `judge` 属性で宣言する
 
 テストの規約の置き場の外にある判定器（依存の規則の設定、baseline、既知の違反や抑止の一覧、判定の script、テストランナーの設定）は、リポジトリの root の `.gitattributes` に `judge` 属性で宣言する。テストの置き場の中にあって判定器でないもの（期待値を持たない入力の生データなど）は `-judge` で外す。
-Git の属性は版管理の中にあり、`git diff -- ':(attr:judge)'` で差分から判定器だけを選べる。宣言は `--attr-source=<比較元>` で比較元の版のものを使うので、宣言を外す変更もそれ自体が判定器の変更として挙がる。新しい様式や registry は作らない。
+Git の属性は版管理の中にあり、`git diff -- ':(attr:judge)'` で差分から宣言した判定器を選べる。宣言は `--attr-source=<比較元>` で比較元の版のものを使うので、同じ変更で宣言を外しても、比較元で宣言していた判定器の変更は挙がる。変えた判定器の全体は、宣言した判定器、規約の置き場の判定器（比較元で `-judge` としたものを除く）、`.gitattributes` 自体の変更を合わせたものであり、属性で絞った差分だけを全体にしない。宣言する file は判定器だけを含むものにし、製品のコードと同じ file にある判定器（Rust の `#[cfg(test)]` など）は差分の assertion で確かめる。新しい様式や registry は作らない。
 
 - 実現する: [protected-judges](../../principles/verification/protected-judges.md)
 - 判定:
@@ -97,6 +97,7 @@ tests/**/raw-input/** -judge
 ```
 
 ```sh
+# 宣言した判定器（規約の置き場の判定器と .gitattributes の変更は別に挙げる）
 git --attr-source="$BASE" diff --name-status "$BASE" -- ':(attr:judge)'
 ```
 
