@@ -9,7 +9,7 @@ root の `tests/` は、複数のパッケージかプロセスをまたぐテ�
 tests/
 ├─ integration/     複数の実装単位やプロセスを組み合わせるテスト
 ├─ contract/        契約と生成物の drift、実際の binding を通した両端の往復
-├─ conformance/     業務の語彙で書いた受入の仕様を公開の入口越しに実行する
+├─ conformance/     業務の語彙で書いた受入の例を公開の入口越しに実行する
 ├─ arch/            依存の向きと参照の禁止の機械検査
 ├─ e2e/             公開の入口から実際の構成を通して初めて成り立つ性質
 └─ performance/     固定した workload と環境での計測と、変更前後の比較
@@ -68,7 +68,7 @@ tests/
 業務の語彙で書いた受入の例（表のデータと実行器、Gherkin を選んだ系では feature と binding）を `conformance/` に置き、例と公開の入口との対応は実行器か binding が持つ。
 
 - 実現する: [executable-specification](../../principles/verification/executable-specification.md)
-- 判定: 受入の仕様が、公開の入口でなく内部のモジュールを直接呼んでいる。
+- 判定: 受入の例が、公開の入口でなく内部のモジュールを直接呼んでいる。
 
 ## 一つの対象に閉じるダブルとフィクスチャはそのテストの近くに置き、共有するものは root の tests に置く
 
