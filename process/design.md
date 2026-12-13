@@ -19,6 +19,7 @@
 7. 責務を決める（[split-by-change-reason](../principles/separation/split-by-change-reason.md)）。
 8. コンテキストの境界、置く単位、依存の向きを決める（[separation](../principles/separation/README.md)、[context-relationships](../principles/separation/context-relationships.md)）。
    単位は [skeleton](../structure/skeleton.md) の最小の形から始め、段 1 の性質で前提が成り立つ契機の単位だけを足す（[proportional-mechanisms](../principles/construction/proportional-mechanisms.md)）。
+   [実装言語の選択](../languages/selection.md) で各単位の言語を決め、言語をまたぐ箇所を確かめてから、パッケージの分け方と [host から core への接続](../structure/runtimes/README.md) を決める。
    現行を残す案に加え、責務や工程をなくす、統合する、実行時の検査を型や静的検査へ移す、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行の費用である。
    公開契約の置き方は [contracts](../structure/contracts/layout.md)、信頼境界と認証と認可を強制する入口は [authentication](../concerns/authentication/README.md) と [authorization](../concerns/authorization/README.md) の規範のうち、前提が成り立つものに従って決める。
    切り替えまでの併存や復旧にだけ要る構造は、目標の構造と分けて [migration](./migration.md) へ渡す。

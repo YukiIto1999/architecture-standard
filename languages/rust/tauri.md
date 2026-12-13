@@ -7,7 +7,7 @@
 ## 採用
 
 Tauri を既定にする。前提は、利用者の端末で動く desktop か mobile の viewer を持つこと。
-core の言語は問わない。core を host に組み込む、別の process（sidecar）として同梱する、native ライブラリとして link する、remote の core へ接続する、のどれを選ぶかは [desktop](../../structure/runtimes/desktop/layout.md) と [mobile](../../structure/runtimes/mobile/layout.md) が決める。
+core の言語は host と独立に [実装言語の選択](../selection.md) で決める。core の組み込み方や remote への接続は [desktop](../../structure/runtimes/desktop/layout.md) と [mobile](../../structure/runtimes/mobile/layout.md) が定める。
 IPC のコマンドの認証境界と自動更新は [publication](./publication.md)、native ライブラリとの接続は [connection](./connection.md) の FFI の規律が扱う。
 webview の runtime は wry の runtime crate を組立点で一つだけ選ぶ。
 IPC の入出力は [structure/contracts/protocol](../../structure/contracts/protocol.md) に従い、両端で同じ正本から生成した型と codec を使う。

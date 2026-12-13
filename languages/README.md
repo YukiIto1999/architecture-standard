@@ -1,21 +1,15 @@
 # languages
 
-languages は、採用した言語ごとに、上位の保証と原則をどの言語機構で満たし、どの検査で確かめ、どこで誤りやすいかと、その言語の ecosystem の採用物を定める。
-上位の規律（[principles](../principles/README.md)、[concerns](../concerns/README.md)、[structure](../structure/README.md)）を言い直さず、各規律の最初の文で実現する上位の規律にリンクし、言語固有の差分だけを書く。
+どの実装単位にどの言語を使うかは [実装言語の選択](./selection.md) で決める。言語を選んだ後に、その言語の機構、検査、ecosystem の採用物を読む。
+手段には、[structure](../structure/README.md) が定める単位での実現方法を書き、[principles](../principles/README.md) と [concerns](../concerns/README.md) の規範は言い直さず「実現する」の欄からリンクする。
 言語に依らない道具、基盤、外部サービスの採用は [tools](../tools/README.md) が持つ。
 
-## 言語
+## 言語ごとの実現方法
 
-| 言語 | 既定の役割 |
-|---|---|
-| [rust](./rust/README.md) | server、console、worker、core、desktop と mobile の host（[tauri](./rust/tauri.md)）、埋め込みの surface |
-| [csharp](./csharp/README.md) | server、console、worker、core、埋め込みの surface |
-| [typescript](./typescript/README.md) | viewer、extension、web、IDE とブラウザ extension の host |
+[C#](./csharp/README.md)、[TypeScript](./typescript/README.md)、[Rust](./rust/README.md) には、言語ごとの手段と採用物がある。採用物の一覧は、その言語を選ぶ用途を定めるものではない。
+Python の版や道具の採用はプロジェクトが決める。言語別の手段がない場合も、前提が成り立つ規範の満たし方と確かめ方を決める。
 
-役割は既定であり、プロジェクトは用途に合う言語を選ぶ。core を持つプロジェクトでは、自己ホストの surface と埋め込みの surface は core の言語で書くのが既定である。
-desktop や mobile を足すために、既存の core と server の言語を変えない。
-
-言語の間で揃えるのは保証（満たす性質とその検証）であり、実装の形や内部構造の双子性ではない。同じ目的の機構は、一つの言語の中では一つに揃えるのが既定である。
+言語の間では、実装の形や内部構造ではなく、満たす性質とその検証を揃える。同じ目的の機構は、一つの言語の中では一つに揃えるのが既定である。
 
 ## 各言語のファイル
 

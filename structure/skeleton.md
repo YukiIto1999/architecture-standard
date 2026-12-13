@@ -126,7 +126,7 @@ surfaces には抽象の対話様式（viewer、extension）を、runtimes に�
 
 arch テストは、ソースの依存を runtime、ビルド、テストの phase ごとに、成果物の消費と区別して検査し、ビルドかテストの依存が production の成果物へ混入したら失敗する。
 検査の対象の単位（コンテキスト、機構、surface、runtime）は実際のフォルダから導き、単位を足しても検査から漏れないようにする。
-言語ごとの検査は [languages](../languages/) の inspection が実現する。
+言語ごとの検査は [languages](../languages/) の inspection に従う。該当する inspection がなければ、同じ依存の表を検査する手段をプロジェクトが選ぶ。
 
 - 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)
 - 前提: root が二つ以上のパッケージに分かれている。

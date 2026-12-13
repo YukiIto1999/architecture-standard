@@ -1,11 +1,11 @@
 # typescript
 
-TypeScript が担う役割（viewer、extension、web の entry と bundler、IDE と browser-extension の host）で、上位の保証と原則をどの機構と検査で満たすかと、採用物を置く。
+TypeScript で実装する単位が使う、言語の版、実現の軸、採用物を置く。
 
 ## 言語の採用
 
 - 採用: TypeScript の上流が現に開発する最新の系を既定にする。型検査は compiler の実行用パッケージで行い、構文木と型を読む構造検査は安定した compiler API を提供する別のパッケージで行う。
-- 前提: TypeScript で書くと決めた実装単位。どの部分を TypeScript で書くかは [structure](../../structure/README.md) とプロジェクトが決める。
+- 前提: [実装言語の選択](../selection.md) で TypeScript を選んだ単位。
 - 判断基準: 型検査と JSX を手段に使え、構造検査に要る compiler API を言語の版と別に固定できること。
 - 撤回の契機: 上流の最新の系へ追随できなくなること。TypeScript 本体が安定した compiler API を再び同梱したときは、構造検査のパッケージの分離を見直す。
 - 現行の設定（2026-12-02 確認、typescript 7.0.2）: 型検査は TypeScript 7、構造検査は `@typescript/typescript6` の compiler API。両者の解決は [typescript-compiler-api](./typescript-compiler-api.md) にある。

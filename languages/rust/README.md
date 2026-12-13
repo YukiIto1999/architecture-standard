@@ -5,7 +5,7 @@ Rust の版と、ecosystem の採用を置く。
 ## 言語の採用
 
 - 言語: Rust の最新の stable toolchain と edition 2024（2026-12-02 確認）。
-- 前提: Rust で書くと決めた実装単位。どの部分を Rust で書くかは [structure](../../structure/README.md) とプロジェクトが決める。
+- 前提: [実装言語の選択](../selection.md) で Rust を選んだ単位。
 - 撤回の契機: 新しい edition の安定化。採用物が最新の stable toolchain で動かなくなること。
 
 ## 実現の軸
@@ -50,7 +50,7 @@ Rust の版と、ecosystem の採用を置く。
 | [tokio](./tokio.md) | 非同期の runtime | 非同期の処理を持つ |
 | [tokio-util](./tokio-util.md) | 取り消しの token | 取り消しを伝える非同期の処理を持つ |
 | [tower](./tower.md) | HTTP の横断処理の層 | axum の server を持つ |
-| [tower-lsp-server](./tower-lsp-server.md) | LSP と extension 向けの JSON-RPC | editor の extension が core に接続する |
+| [tower-lsp-server](./tower-lsp-server.md) | LSP と extension 向けの JSON-RPC | editor の extension が Rust の core のプロセスに接続する |
 | [tower-sessions](./tower-sessions.md) | BFF のセッション | Rust の BFF がセッションを持つ |
 
 ## 採用を持たない用途

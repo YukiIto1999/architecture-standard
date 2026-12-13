@@ -5,7 +5,7 @@ C# で実装する単位が使う、言語の版と ecosystem の採用を置く
 ## 版
 
 - 言語: .NET と C# の最新の GA 版を既定にする。ecosystem の採用物がその版を target できる限り、版を上げる。
-- 前提: C# で書くと決めた実装単位。どの部分を C# で書くかは [structure](../../structure/README.md) とプロジェクトが決める。
+- 前提: [実装言語の選択](../selection.md) で C# を選んだ単位。
 - 撤回の契機: 次の .NET の GA、使っている版の保守の終了、採用物が新しい版を target しないこと。
 - 現行の設定（2026-12-02 確認、.NET 10.0.15）: .NET 10（LTS）と C# 14。.NET 11（C# 15）は 2026-11-10 に GA したが、[EffectSystem](./effectsystem.md) と [TypeModeling](./typemodeling.md) の v0.4.0 が net10.0 を target するので、それらが net11.0 を target するまで上げない。
 
@@ -49,4 +49,4 @@ C# で実装する単位が使う、言語の版と ecosystem の採用を置く
 | [roslyn-documentation-comment-analyzer](./roslyn-documentation-comment-analyzer.md) | ドキュメントコメントの検査 | ドキュメントコメントを書く |
 | [csharpier](./csharpier.md) | formatter | C# の実装単位がある |
 
-採用物を持たず言語機構で満たす用途: 非同期の runtime と取り消し（Task と CancellationToken。[coordination](./coordination.md)）、直列化（System.Text.Json と生成 codec。[translation](./translation.md)）、未使用コードの検出（コンパイラと analyzer の診断。[inspection](./inspection.md)）。desktop と mobile の shell は C# で持たず、[tauri](../rust/tauri.md) の host から公開契約で接続する。
+採用物を持たず言語機構で満たす用途: 非同期の runtime と取り消し（Task と CancellationToken。[coordination](./coordination.md)）、直列化（System.Text.Json と生成 codec。[translation](./translation.md)）、未使用コードの検出（コンパイラと analyzer の診断。[inspection](./inspection.md)）。

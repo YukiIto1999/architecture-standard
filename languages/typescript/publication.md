@@ -10,12 +10,13 @@ TypeScript のパッケージの公開面と、host（Chromium、VSCode、viewer
 - 前提: 他のパッケージから import されるパッケージ。
 - 判定: `exports` に無いパスへの import を、構造検査が拒否しない。
 
-## surface は host の API を import も参照もせず、port で受ける
+## 被ホストの surface は host の API を import も参照もせず、port で受ける
 
 host 固有の API は adapter が port へ写し、各 entry の composition が注入する。import は構造検査、global は oxlint の `no-restricted-globals` で拒む。
 
 - 実現する: [stable-abstract-dependencies](../../principles/separation/stable-abstract-dependencies.md)
-- 判定: surface のコードに、`vscode` の import、`chrome` などの host の global の参照、host の型がある。
+- 前提: [被ホストの surface](../../structure/surfaces/README.md) を持つ場合。
+- 判定: 被ホストの surface のコードに、`vscode` の import、`chrome` などの host の global の参照、host の型がある。
 
 ## viewer は composition が ui port を注入してから mount する
 
