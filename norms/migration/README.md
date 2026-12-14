@@ -21,7 +21,7 @@ migration は、保存の形と置き場（スキーマとデータストア）�
 ### 手段
 
 - [migration-applier](./migration-applier.md)
-  - [同じ DB に適用する migration の集合ごとに、適用履歴の表を分ける](../../languages/rust/sqlx-cli.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける)（languages/rust/sqlx-cli.md）
+  - [同じ DB に適用する migration の集合ごとに、適用履歴の表を分ける](../../languages/rust/connection.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける)（languages/rust/connection.md）
   - [スキーマの移行はその所有者の置き場に集合ごとに置き、採用したライブラリの移行は別の集合にする](../../structure/core/infrastructure.md#スキーマの移行はその所有者の置き場に集合ごとに置き採用したライブラリの移行は別の集合にする)（structure/core/infrastructure.md）
   - [delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す](../../structure/deploy/layout.md#delivery-は版を付けた不変の成果物を-desired-state-として反映し戻すときは前の版の宣言へ戻す)（structure/deploy/layout.md）
 

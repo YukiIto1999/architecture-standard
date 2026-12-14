@@ -34,7 +34,7 @@ resilience は、遠隔の依存の障害と過負荷にどう耐えるかを決
 - [dependency-call-control](./dependency-call-control.md)
   - [呼び出しごとの上限は adapter が設け、呼び出し側の取り消し、自分の上限、それ以外の順に原因を決める](../../languages/csharp/coordination.md#呼び出しごとの上限は-adapter-が設け呼び出し側の取り消し自分の上限それ以外の順に原因を決める)（languages/csharp/coordination.md）
 - [retry-budget](./retry-budget.md)
-  - [handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/apalis.md#handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/apalis.md）
+  - [apalis の handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/connection.md#apalis-の-handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/connection.md）
   - [外部の副作用は port を通し、停止をまたぐ再試行の状態は進行の状態として port から永続化する](../../structure/core/application.md#外部の副作用は-port-を通し停止をまたぐ再試行の状態は進行の状態として-port-から永続化する)（structure/core/application.md）
 
 <!-- generated:end -->

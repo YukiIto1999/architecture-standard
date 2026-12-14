@@ -29,6 +29,8 @@ effects は、副作用をどこに置き、どう表すかを決める規範の
 - [effect-system](./effect-system.md)
   - [副作用を Effect で記述し、実行境界の EffectRuntime.Run でだけ実行する](../../languages/csharp/connection.md#副作用を-effect-で記述し実行境界の-effectruntimerun-でだけ実行する)（languages/csharp/connection.md）
   - [依存は constructor か能力の interface で受け、プロジェクトの中で一つの形に揃える](../../languages/csharp/connection.md#依存は-constructor-か能力の-interface-で受けプロジェクトの中で一つの形に揃える)（languages/csharp/connection.md）
+  - [効果は Future、Result、環境への trait bound で表し、自前の効果の型を重ねない](../../languages/rust/connection.md#効果は-futureresult環境への-trait-bound-で表し自前の効果の型を重ねない)（languages/rust/connection.md）
+  - [use-case は依存を環境への trait bound か、port を持つ struct への構成子で受け取る](../../languages/rust/connection.md#use-case-は依存を環境への-trait-bound-かport-を持つ-struct-への構成子で受け取る)（languages/rust/connection.md）
   - [効果の型は、Effect の関数として遅延させ、deferEffect だけで作る](../../languages/typescript/connection.md#効果の型はeffect-の関数として遅延させdefereffect-だけで作る)（languages/typescript/connection.md）
   - [Effect は実行境界で、期限の wrapper を通してだけ実行する](../../languages/typescript/connection.md#effect-は実行境界で期限の-wrapper-を通してだけ実行する)（languages/typescript/connection.md）
 - [effects-at-boundaries](./effects-at-boundaries.md)

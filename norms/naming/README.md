@@ -28,7 +28,7 @@ naming は、識別子をどう名付けるかを決める規範の群である�
 - [restrict-generic-names](./restrict-generic-names.md)
   - [汎用名は denylist の analyzer かレビューで止める](../../languages/csharp/conventions.md#汎用名は-denylist-の-analyzer-かレビューで止める)（languages/csharp/conventions.md）
   - [汎用名を clippy の disallowed-names で拒む](../../languages/rust/inspection.md#汎用名を-clippy-の-disallowed-names-で拒む)（languages/rust/inspection.md）
-  - [識別子と呼び出しの形で判定できる規範は、oxlint の規則で止める](../../languages/typescript/inspection.md#識別子と呼び出しの形で判定できる規範はoxlint-の規則で止める)（languages/typescript/inspection.md）
+  - [汎用名を oxlint の id-denylist で拒む](../../languages/typescript/inspection.md#汎用名を-oxlint-の-id-denylist-で拒む)（languages/typescript/inspection.md）
 - [test-names-as-specs](./test-names-as-specs.md)
   - [テストの entry method だけを、検証する仕様を表す英語の snake_case の文にする](../../languages/csharp/conventions.md#テストの-entry-method-だけを検証する仕様を表す英語の-snake_case-の文にする)（languages/csharp/conventions.md）
 - [unified-vocabulary](./unified-vocabulary.md)

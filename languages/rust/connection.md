@@ -1,7 +1,36 @@
 # connection
 
 Rust で副作用、依存、失敗、データベースのトランザクション、FFI を扱う手段を置く。
-効果をどこで実行し、何を型に出すかは [norms/effects](../../norms/effects/README.md) と [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md) が決める。Rust は効果のライブラリを採用しないので、[effect-system](../../norms/effects/effect-system.md) は非適用である。並行と取り消しの手段は [coordination](./coordination.md) にある。
+効果をどこで実行し、何を型に出すかは [norms/effects](../../norms/effects/README.md) が決める。Rust では効果のライブラリを重ねず、言語が持つ `Future`、`Result`、環境への trait bound を効果の型として使い、型に現れない効果を検査で補って [effect-system](../../norms/effects/effect-system.md) を満たす。並行と取り消しの手段は [coordination](./coordination.md) にある。
+
+## 効果は Future、Result、環境への trait bound で表し、自前の効果の型を重ねない
+
+非同期の効果は `async fn` が返す `Future` で表す。`Future` は poll されるまで本体を実行しないので、組んで渡しても効果は起きず、runtime が実行境界で poll して初めて起きる。想定内の失敗は `Result` で、計算が要求する依存は環境の型引数への trait bound で型に出す。自前の効果モナドや、tokio の他に実行を駆動する runtime を重ねない。
+`async fn` でない関数が `Future` を返すときは、戻り型を `impl Future` か `Pin<Box<dyn Future>>` にし、本体を async block の式（`Box::pin` で包んだものを含む）だけにする。async block より前の文は呼んだ時点で実行され、遅延が崩れる。`Future` を手で実装した型は設定に列挙したものに限り、その構築では効果を起こさない。
+これらの型は、同期の関数の中の時刻、乱数、入出力、panic による欠陥、future の drop による取り消しを表さない。欠陥と取り消しは次の節と [coordination](./coordination.md) で、同期の効果は disallowed_methods の節の検査で補う。
+
+- 実現する: [effect-system](../../norms/effects/effect-system.md)
+- 判定:
+  - `async fn` でない関数が `Future` を返し、async block より前の文で効果を起こしている。
+  - 設定に列挙していない型に `impl Future for` がある。
+  - 効果の記述のために、自前のモナドか独自の実行器を作っている。
+
+### 例
+
+前者は呼んだ時点でファイルを読む。後者は poll されるまで読まない。
+
+```rust
+fn load(path: PathBuf) -> impl Future<Output = io::Result<String>> {
+    let text = std::fs::read_to_string(&path);
+    async move { text }
+}
+```
+
+```rust
+fn load(path: PathBuf) -> impl Future<Output = io::Result<String>> {
+    async move { tokio::fs::read_to_string(path).await }
+}
+```
 
 ## 想定内の失敗は operation ごとの enum で返し、取り消しは外側の Result の Canceled で返し、欠陥は panic にする
 
@@ -38,7 +67,6 @@ workspace の lint では `disallowed_methods = "allow"` にし、検証入口�
 - 判定:
   - 検証入口の `--force-warn` の診断が、core の domain か application のファイルに出ている。
   - domain の関数が `Future` を返している。
-  - `async fn` でない関数が `Future` を返し、async block より前の文で効果を起こしている（呼んだ時点で実行され、await の前に効果が起きる）。
 
 ### 例
 
@@ -62,7 +90,7 @@ use-case と workflow が依存を受け取る形は、二つのどちらでも�
 
 port は trait で宣言し、単一の実装で静的に決まる所は generics で、実行時に差し替える所は `Arc<dyn Port>` で渡す。dyn で差し替える非同期の port は [async-trait](./async-trait.md) で書く。
 
-- 実現する: [composition-root](../../norms/modularity/composition-root.md)、[purpose-driven-ports](../../norms/modularity/purpose-driven-ports.md)、[stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)
+- 実現する: [effect-system](../../norms/effects/effect-system.md)、[composition-root](../../norms/modularity/composition-root.md)、[purpose-driven-ports](../../norms/modularity/purpose-driven-ports.md)、[stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)
 - 判定:
   - 依存を global な `static`、`thread_local!`、`lazy_static!`、`tokio::task_local!` から引いている。task-local を入口で `scope` に入れて核で `with` で引く形もこれに当たる。
   - 全部入りの一つの環境の trait を、すべての計算に要求している。
@@ -120,6 +148,46 @@ port の `commit` と `abort` は、sqlx の `commit(self)`・`rollback(self)` �
   - 条件付きの `UPDATE` の結果の `rows_affected()` を見ずに成功を返している。
   - `is_unique_violation()` だけで競合と判定し、`constraint()` の名前を見ていない。
   - 取り消しの経路で、`Transaction` を drop するだけで中止を済ませている。
+
+## apalis の handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする
+
+handler は、意図の識別子（event の識別子と消費の契約の範囲、業務の同一性）を鍵にした処理済みの記録を、業務の結果と同じ sqlx の `Transaction` に挿入する。push で指定しない task の識別子は push ごとに振られ、上流が同じ意図を再び push すると別の値になるので鍵にしない。
+業務の事実から導く予約と push には、意図の識別子を `idempotency_key` に付ける。
+実行をまたぐ再実行の回数は retry の層と job の表が数え、port の層の再試行の回数はその内訳として数える。
+
+- 実現する: [durable-inbox](../../norms/idempotency/durable-inbox.md)、[idempotent-operations](../../norms/idempotency/idempotent-operations.md)、[retry-budget](../../norms/resilience/retry-budget.md)
+- 判定:
+  - 処理済みの記録の鍵が、push ごとに振られる apalis の task の識別子になっている。
+  - 同じ業務の事実から導く予約を、`idempotency_key` を付けずに push している。
+  - 処理済みの記録を、業務の結果と別の `Transaction` か、結果の後に書いている。
+  - retry の層と port の層の再試行が、全体の上限の外でそれぞれ独立に数えている。
+## 重複の判定は、一意制約への INSERT ... ON CONFLICT DO NOTHING の rows_affected で行う
+
+適用済みの記録は、`INSERT ... ON CONFLICT DO NOTHING` を業務の書き込みと同じ `Transaction` で実行し、`rows_affected()` が 0 なら重複として初回の結果を返す。
+
+- 実現する: [idempotent-operations](../../norms/idempotency/idempotent-operations.md)
+- 判定:
+  - `SELECT` で記録の有無を確かめてから `INSERT` する、二つの文で重複を判定している。
+  - 重複を一意違反の `Err` として呼び出し側へ失敗で返している。
+
+## tenant は repository の引数で受け、すべての query! の条件に含める
+
+repository の関数は、検証した資格情報から作った tenant の型を引数に取り、`query!`・`query_as!` の `WHERE` と一意制約に含める。tenant を省ける関数を作らない。
+
+- 実現する: [tenant-isolation](../../norms/authorization/tenant-isolation.md)
+- 判定:
+  - tenant を持つ表への `query!` に、tenant の条件が無い。
+  - repository の関数が tenant を引数に取らず、内側で別の値から決めている。
+## 同じ DB に適用する migration の集合ごとに、適用履歴の表を分ける
+
+アプリの集合と、[apalis](./apalis.md) などの依存が公開する集合を同じ DB に適用するときは、集合ごとに適用履歴の表を分ける。sqlx の migrator は、自分の source に無い適用済みの版（`VersionMissing`）と、同じ版で checksum の違う SQL を拒否するので、集合を一つの表に混ぜると片方の適用が止まる。
+同じ集合に CLI とライブラリ（`migrate!`）の両方を使うときは、source、履歴の表、設定を揃える。適用は配備の task から行い、source と設定も配備の成果物として届ける。
+
+- 実現する: [migration-applier](../../norms/migration/migration-applier.md)
+- 判定:
+  - 依存の公開する集合とアプリの集合が、同じ `_sqlx_migrations` の表に記録されている。
+  - 衝突を消すために、`ignore_missing` を有効にしているか、依存の migration を改番して自分の集合へ混ぜているか、適用済みの版か checksum を書き換えている。
+  - 履歴を移すために、空の履歴の表へ切り替えている（適用済みの SQL が再実行される）。
 
 ## unsafe と FFI は専用のモジュールの safe な wrapper に閉じ、各 unsafe block に // SAFETY: で前提を書く
 

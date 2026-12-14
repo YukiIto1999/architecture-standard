@@ -36,7 +36,6 @@ unreachable_pub = "warn"
 [workspace.lints.clippy]
 unwrap_used = "deny"
 expect_used = "deny"
-missing_errors_doc = "deny"
 missing_panics_doc = "deny"
 missing_safety_doc = "deny"
 undocumented_unsafe_blocks = "deny"
@@ -80,3 +79,24 @@ clippy.toml の `disallowed-methods` に `std::env::var` と `std::env::var_os` 
 
 - 実現する: [restrict-generic-names](../../norms/naming/restrict-generic-names.md)
 - 判定: 列挙した汎用名が、`#[allow(clippy::disallowed_names)]` で回避されている。
+
+## 未実行の region を検証の見直しの手掛かりに読み、--fail-under を門にしない
+
+`cargo llvm-cov nextest --json` で region と line の report を残し、未実行の region を読んで検証の不足を探す。
+
+- 実現する: [test-reliability](../../norms/verification/test-reliability.md)
+- 判定:
+  - 検証入口が `--fail-under-regions`、`--fail-under-lines` の終了値で、Git のコミット、push、リリースを止めている。
+  - nightly を要する branch の計測を、stable の toolchain の検証入口に組み込んでいる。
+
+## report の status を分けて読み、未検出の件数を門にしない
+
+変更した箇所は、`git diff` をファイルに保存して `--in-diff` に渡して選ぶ。`--in-diff` は変更した行だけを選び、変更していない影響先を選ばない。テストだけを変えた差分では何も選ばないので、変えたテストが覆うパッケージを `--package` で別に選ぶ。影響先のパッケージは `--package` の別の実行で選び、道具で選べない影響先は未分析として残す。
+終了コードは生の値のまま保存し、report で、検出されなかった mutant、compile できない mutant、timeout、baseline の失敗を分ける。baseline の失敗や実行したテストの 0 件は分析の不成立である。
+
+- 実現する: [test-reliability](../../norms/verification/test-reliability.md)
+- 判定:
+  - cargo-mutants の非ゼロの終了か未検出の件数で、Git のコミット、push、リリースを止めている。
+  - baseline の失敗、compile できない mutant、timeout を、検出されなかった mutant として数えている。
+  - `--in-diff` の結果を、変更していない影響先の分析の代わりにしている。
+  - テストだけを変えた差分で `--in-diff` が何も選ばなかった実行を、分析の完了としている。

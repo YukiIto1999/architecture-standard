@@ -6,7 +6,7 @@ TypeScript のビルド、dev server、lint、format、テストを、一つの�
 
 ## 採用
 
-`vite-plus` をプロジェクトの devDependency に置き、その `vp` の built-in コマンド（`vp build`、`vp dev`、`vp check`、`vp test`）を検証入口と Nx の target から呼ぶ。部品の手段は [vite](./vite.md)、[oxlint](./oxlint.md)、[tsrs](./tsrs.md)、[oxfmt](./oxfmt.md)、[vitest](./vitest.md) にある。task の定義、依存の順序、cache は [nx](../../tools/build/nx.md) が持ち、`vp run` と `vite.config.ts` の `run` block を task の編成に使わない（task の正本が二つになる）。部品の設定は `vite.config.ts` の `lint`、`fmt`、`test` の block に置き、部品ごとの設定ファイル（`.oxlintrc.json`、`.oxfmtrc.json`、`vitest.config.ts` など）を置かない。global の `vp` CLI と `vp env` を前提にしない。
+`vite-plus` をプロジェクトの devDependency に置き、その `vp` の built-in コマンド（`vp build`、`vp dev`、`vp check`、`vp test`）を検証入口と Nx の target から呼ぶ。部品の手段は [vite](./vite.md)、[oxlint](./oxlint.md)、[tsrs](./tsrs.md)、[oxfmt](./oxfmt.md)、[vitest](./vitest.md) に、task の編成と設定の置き場の手段は [inspection](./inspection.md) にある。
 
 現行の設定（2026-12-02 確認、vite-plus 1.8.0）:
 

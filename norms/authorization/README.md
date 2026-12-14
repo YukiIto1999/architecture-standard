@@ -36,7 +36,7 @@ authorization は、認証主体と資格情報のスコープに対して、操
   - [一覧は許された識別子を問い合わせの条件へ渡すか、関係を問い合わせの側に写して絞る](../../tools/platforms/openfga.md#一覧は許された識別子を問い合わせの条件へ渡すか関係を問い合わせの側に写して絞る)（tools/platforms/openfga.md）
 - [tenant-isolation](./tenant-isolation.md)
   - [tenant は問い合わせの引数として受け、すべての SQL の条件と一意制約に含める](../../languages/csharp/connection.md#tenant-は問い合わせの引数として受けすべての-sql-の条件と一意制約に含める)（languages/csharp/connection.md）
-  - [tenant は repository の引数で受け、すべての query! の条件に含める](../../languages/rust/sqlx.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める)（languages/rust/sqlx.md）
+  - [tenant は repository の引数で受け、すべての query! の条件に含める](../../languages/rust/connection.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める)（languages/rust/connection.md）
   - [tenant の行を持つ関係は、tenant を含む一意制約と複合外部キーで、他の tenant の行との衝突と参照を拒む](../persistence/tenant-scoped-rows.md)（norms/persistence/tenant-scoped-rows.md）
   - [顧客ごとに配備を分けて tenant を分けるなら、一つの配備に一つの顧客のシステムとデータストアを立てる](../../structure/deploy/layout.md#顧客ごとに配備を分けて-tenant-を分けるなら一つの配備に一つの顧客のシステムとデータストアを立てる)（structure/deploy/layout.md）
   - [非同期の仕事は、投入した要求で検証した tenant を payload に運び、実行時に別の値から決めない](../../structure/surfaces/worker/layout.md#非同期の仕事は投入した要求で検証した-tenant-を-payload-に運び実行時に別の値から決めない)（structure/surfaces/worker/layout.md）

@@ -12,15 +12,17 @@ Rust の整形、命名、ドキュメントコメントの約束を置く。
   - 検証入口の `cargo fmt --check` が失敗する。
   - rustc の `non_snake_case`・`non_camel_case_types` の警告が出る。
 
-## /// の契約は rustdoc の節で書き、Errors、Panics、Safety の節の欠落だけを lint で止める
+## /// の契約は rustdoc の節で書き、Panics と Safety の節の欠落だけを lint で止める
 
-`Result` を返す公開の関数に `# Errors`、panic しうるものに `# Panics`、`unsafe fn` に `# Safety` を書き、clippy の `missing_errors_doc`・`missing_panics_doc`・`missing_safety_doc` で欠落を止める。`missing_docs` と `missing_docs_in_private_items` で、名前と型で契約が尽きる宣言にまで存在を強制しない。
+panic しうる公開の関数に `# Panics`、`unsafe fn` に `# Safety` を書き、clippy の `missing_panics_doc`・`missing_safety_doc` で欠落を止める。どちらの契約も型に現れない。
+想定内の失敗は operation ごとのエラーの enum が型で表すので（[connection](./connection.md)）、`# Errors` は、variant がどの条件で返るかが variant の名前と doc から読めないときだけ書き、`missing_errors_doc` で全件に強制しない。強制すると variant の名前の言い換えが並ぶ。同じ理由で、`missing_docs` と `missing_docs_in_private_items` で、名前と型で契約が尽きる宣言にまで存在を強制しない。
 rustdoc は引数と戻り値の記法を持たないので、型と名前が表さない前提がある引数と戻り値だけを、本文で名前を挙げて述べる。本文の markup は、節の見出し、コード、リンク、空行、列挙に限る。
 
 - 実現する: [declaration-contracts](../../norms/code/declaration-contracts.md)
 - 判定:
-  - clippy の `missing_errors_doc`・`missing_panics_doc`・`missing_safety_doc` の警告が出る。
-  - `missing_docs` か `missing_docs_in_private_items` を deny にし、名前の言い換えだけのコメントが並んでいる。
+  - clippy の `missing_panics_doc`・`missing_safety_doc` の警告が出る。
+  - variant の名前から返る条件が読めないエラーの enum を返す公開の関数に、`# Errors` も variant の doc も無い。
+  - `missing_errors_doc`、`missing_docs`、`missing_docs_in_private_items` を deny にし、名前の言い換えだけのコメントが並んでいる。
 
 ### 例
 
@@ -28,7 +30,7 @@ rustdoc は引数と戻り値の記法を持たないので、型と名前が表
 /// 在庫引当を伴う注文の受付
 ///
 /// # Errors
-/// 在庫不足のとき `OrderError::OutOfStock`
+/// 引当の途中で他の注文が同じ在庫を取ったときも `OrderError::OutOfStock` を返し、引当は残さない。
 pub fn place(cart: ValidCart) -> Result<Order, OrderError> { /* ... */ }
 ```
 

@@ -14,9 +14,7 @@ TypeScript で信頼境界とプロセスの境界の外の値を内側の型へ
 
 ## JSON の本文は、標準の decode と JSON.parse を経ずに、拒否できる入口へ渡す
 
-`JSON.parse`、`response.json()`、`response.text()`、既定の `TextDecoder` は、重複した項目名、先頭の BOM、不正な UTF-8、孤立した surrogate のどれかを黙って通すか置換し、parse した後の object ではそれが見えない。
-
-公開契約の本文は、受信した文字列かバイト列をそのまま生成した codec の decode に渡す（contract-generator の TypeScript 出力は、重複した項目名、先頭の BOM、不正な Unicode を拒む）。公開契約の外の JSON は、`new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })` で decode して先頭の U+FEFF を拒み、重複した項目名を報告するパーサーで parse してから valibot に渡す。
+公開契約の本文は、受信した文字列かバイト列をそのまま生成した codec の decode に渡す（contract-generator の TypeScript 出力は、重複した項目名、先頭の BOM、不正な Unicode を拒む）。公開契約の外の JSON は、`new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })` で decode して先頭の U+FEFF を拒み、重複した項目名を報告するパーサーで parse してから valibot に渡す。`JSON.parse`、`response.json()`、`response.text()`、既定の `TextDecoder` は、重複した項目名、先頭の BOM、不正な UTF-8、孤立した surrogate のどれかを黙って通すか置換し、parse した後ではそれが見えないからである。
 
 - 実現する: [parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 判定:

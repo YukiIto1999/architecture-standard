@@ -24,7 +24,7 @@ observability は、何をどの形で観測し、観測を業務とどう切り
 - [structured-events](./structured-events.md)
   - [環境変数の直読と常駐するプロセスの自由文の出力を、BannedApiAnalyzers で解決の一箇所と出力層の外で止める](../../languages/csharp/inspection.md#環境変数の直読と常駐するプロセスの自由文の出力をbannedapianalyzers-で解決の一箇所と出力層の外で止める)（languages/csharp/inspection.md）
   - [常駐する server と worker の crate では、print 系のマクロを lint で止めて観測を構造化した事象で出す](../../languages/rust/inspection.md#常駐する-server-と-worker-の-crate-ではprint-系のマクロを-lint-で止めて観測を構造化した事象で出す)（languages/rust/inspection.md）
-  - [識別子と呼び出しの形で判定できる規範は、oxlint の規則で止める](../../languages/typescript/inspection.md#識別子と呼び出しの形で判定できる規範はoxlint-の規則で止める)（languages/typescript/inspection.md）
+  - [viewer と extension では、console の出力を oxlint で止めて観測を telemetry の port から出す](../../languages/typescript/inspection.md#viewer-と-extension-ではconsole-の出力を-oxlint-で止めて観測を-telemetry-の-port-から出す)（languages/typescript/inspection.md）
   - [観測は OpenTelemetry の SDK で、semantic conventions の属性と trace の文脈を付けて出す](../../tools/platforms/opentelemetry.md#観測は-opentelemetry-の-sdk-でsemantic-conventions-の属性と-trace-の文脈を付けて出す)（tools/platforms/opentelemetry.md）
 - [unified-request-context](./unified-request-context.md)
   - [保護を宣言した操作は、宣言を適用する入口だけを surface と host へ渡す](../../structure/contracts/adapters.md#保護を宣言した操作は宣言を適用する入口だけを-surface-と-host-へ渡す)（structure/contracts/adapters.md）

@@ -2,6 +2,17 @@
 
 TypeScript の検査の手段を置く。個々の規範の破れを見つける検査は、その手段の判定に書く。
 
+## Vite+ は built-in のコマンドだけを Nx の target から呼び、部品の設定を vite.config.ts に集める
+
+task の定義、依存の順序、cache は [nx](../../tools/build/nx.md) が持ち、[vite-plus](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` block を task の編成に使わない。使うと task の正本が二つになる。
+部品の設定は `vite.config.ts` の `lint`、`fmt`、`test` の block に置き、部品ごとの設定ファイルを置かない。プロジェクトの devDependency の `vp` を呼び、global の `vp` CLI と `vp env` を前提にしない。
+
+- 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)
+- 判定:
+  - `vp run` か `vite.config.ts` の `run` block に、task の依存か順序が定義されている。
+  - `.oxlintrc.json`、`.oxfmtrc.json`、`vitest.config.ts` などの部品ごとの設定ファイルがある。
+  - 検証入口か Nx の target が、global の `vp` か `vp env` に依っている。
+
 ## 型検査は TypeScript の tsc で行い、型検査と lint の警告を検証入口でエラーにする
 
 検証入口は TypeScript の `tsc --noEmit` を実行する。`vp check` の型検査は TypeScript の移植（[tsrs](./tsrs.md)）が行うので、型検査の正本にはしない。
@@ -47,14 +58,19 @@ oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
   - ファイル単位の抑止か、理由の無い `oxlint-disable-next-line` がある。`reportUnusedDisableDirectives` がエラーになっていない。
   - 既定から緩めたしきい値に、理由と見直しの契機が無い。
 
-## 識別子と呼び出しの形で判定できる規範は、oxlint の規則で止める
+## 汎用名を oxlint の id-denylist で拒む
 
-汎用名は `id-denylist` の一覧で止める。`no-console` は viewer と extension で有効にし、telemetry の port の adapter だけを外す。人が読む CLI の出力層は対象にしない。
+汎用名は [oxlint](./oxlint.md) の `id-denylist` の一覧で止める。
 
-- 実現する: [restrict-generic-names](../../norms/naming/restrict-generic-names.md)、[structured-events](../../norms/observability/structured-events.md)
-- 判定:
-  - `id-denylist` の一覧が空である。
-  - viewer か extension のコードで、telemetry の port の外から `console` に出力している。
+- 実現する: [restrict-generic-names](../../norms/naming/restrict-generic-names.md)
+- 判定: `id-denylist` の一覧が空である。
+
+## viewer と extension では、console の出力を oxlint で止めて観測を telemetry の port から出す
+
+`no-console` は viewer と extension で有効にし、telemetry の port の adapter だけを外す。人が読む CLI の出力層は対象にしない。
+
+- 実現する: [structured-events](../../norms/observability/structured-events.md)
+- 判定: viewer か extension のコードで、telemetry の port の外から `console` に出力している。
 
 ## 未使用のファイル、export、依存を、entry からの到達可能性で止める
 

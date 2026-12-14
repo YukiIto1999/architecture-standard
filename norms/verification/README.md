@@ -65,8 +65,8 @@ verification は、何をどの技法とどの期待値で確かめ、何を受�
   - [受入の入口は nx affected にし、task が読む入力を inputs に宣言して、選択と cache の鍵の両方に使う](../../tools/build/nx.md#受入の入口は-nx-affected-にしtask-が読む入力を-inputs-に宣言して選択と-cache-の鍵の両方に使う)（tools/build/nx.md）
   - [検査は依存を変えたとき、リリースの前、定期の三つの時点で動かす](../../tools/build/osv-scanner.md#検査は依存を変えたときリリースの前定期の三つの時点で動かす)（tools/build/osv-scanner.md）
 - [test-reliability](./test-reliability.md)
-  - [未実行の region を検証の見直しの手掛かりに読み、--fail-under を門にしない](../../languages/rust/cargo-llvm-cov.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない)（languages/rust/cargo-llvm-cov.md）
-  - [report の status を分けて読み、未検出の件数を門にしない](../../languages/rust/cargo-mutants.md#report-の-status-を分けて読み未検出の件数を門にしない)（languages/rust/cargo-mutants.md）
+  - [未実行の region を検証の見直しの手掛かりに読み、--fail-under を門にしない](../../languages/rust/inspection.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない)（languages/rust/inspection.md）
+  - [report の status を分けて読み、未検出の件数を門にしない](../../languages/rust/inspection.md#report-の-status-を分けて読み未検出の件数を門にしない)（languages/rust/inspection.md）
   - [カバレッジは branch まで数え、未実行の箇所を探すために読む](../../languages/typescript/inspection.md#カバレッジは-branch-まで数え未実行の箇所を探すために読む)（languages/typescript/inspection.md）
   - [mutation の report は、原因を確かめてから未検出として扱う](../../languages/typescript/inspection.md#mutation-の-report-は原因を確かめてから未検出として扱う)（languages/typescript/inspection.md）
 

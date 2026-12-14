@@ -34,6 +34,7 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [表現の役割の接尾辞は、型名を UpperCamelCase で、変換の関数とモジュールを snake_case で綴る](../../languages/rust/conventions.md#表現の役割の接尾辞は型名を-uppercamelcase-で変換の関数とモジュールを-snake_case-で綴る)（languages/rust/conventions.md）
   - [実装単位の役割と接続の要件で言語を選ぶ](../../languages/selection.md#実装単位の役割と接続の要件で言語を選ぶ)（languages/selection.md）
   - [型は PascalCase、値と関数は camelCase、ファイル名は kebab-case にし、整形は oxfmt の既定に任せる](../../languages/typescript/conventions.md#型は-pascalcase値と関数は-camelcaseファイル名は-kebab-case-にし整形は-oxfmt-の既定に任せる)（languages/typescript/conventions.md）
+  - [Vite+ は built-in のコマンドだけを Nx の target から呼び、部品の設定を vite.config.ts に集める](../../languages/typescript/inspection.md#vite-は-built-in-のコマンドだけを-nx-の-target-から呼び部品の設定を-viteconfigts-に集める)（languages/typescript/inspection.md）
   - [テストのファイルの集合を一つに定め、製品のコードの検査から外す](../../languages/typescript/inspection.md#テストのファイルの集合を一つに定め製品のコードの検査から外す)（languages/typescript/inspection.md）
   - [Git のコミットの件名には、変更の対象と、そこで成り立つ結果を書く](../documentation/commit-purpose.md)（norms/documentation/commit-purpose.md）
   - [日本語のラベルは体言止めで句読点を付けず、文書の文は句点で終わる一文一行で書く](../documentation/sentence-endings.md)（norms/documentation/sentence-endings.md）
@@ -64,7 +65,7 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [検証とリリースの手順の正本を root の task 定義に一つにする](../../tools/build/nx.md#検証とリリースの手順の正本を-root-の-task-定義に一つにする)（tools/build/nx.md）
 - [declaration-contracts](./declaration-contracts.md)
   - [ドキュメントコメントの要否はレビューで決め、存在を一律に強制せず、書いたコメントの形を analyzer で検査する](../../languages/csharp/conventions.md#ドキュメントコメントの要否はレビューで決め存在を一律に強制せず書いたコメントの形を-analyzer-で検査する)（languages/csharp/conventions.md）
-  - [/// の契約は rustdoc の節で書き、Errors、Panics、Safety の節の欠落だけを lint で止める](../../languages/rust/conventions.md#-の契約は-rustdoc-の節で書きerrorspanicssafety-の節の欠落だけを-lint-で止める)（languages/rust/conventions.md）
+  - [/// の契約は rustdoc の節で書き、Panics と Safety の節の欠落だけを lint で止める](../../languages/rust/conventions.md#-の契約は-rustdoc-の節で書きpanics-と-safety-の節の欠落だけを-lint-で止める)（languages/rust/conventions.md）
   - [ドキュメントコメントは TSDoc で書き、@throws は欠陥だけを link で示す](../../languages/typescript/conventions.md#ドキュメントコメントは-tsdoc-で書きthrows-は欠陥だけを-link-で示す)（languages/typescript/conventions.md）
 - [readability-and-scannability](./readability-and-scannability.md)
   - [大きさと複雑さのしきい値を lint で止め、緩めるときは理由を残す](../../languages/typescript/inspection.md#大きさと複雑さのしきい値を-lint-で止め緩めるときは理由を残す)（languages/typescript/inspection.md）

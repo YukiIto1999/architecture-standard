@@ -100,3 +100,10 @@ sidecar を同梱する場合は shell と一組で更新し、sidecar に独立
   - 更新の endpoint が HTTPS でないか、非 HTTPS を許す設定がある。
   - sidecar が shell と別に自分を更新する。
   - 配布の経路が更新を届けるのに、updater plugin を重ねている。
+
+## 上流の再配送に頼れない受信は、apalis-postgres へ push してコミットしてから受領を返す
+
+- 実現する: [durable-receipt](../../norms/messaging/durable-receipt.md)
+- 判定:
+  - push の完了を待たずに、上流へ 2xx か ack を返している。
+  - 受領を返した仕事を `MemoryStorage` に置いている。

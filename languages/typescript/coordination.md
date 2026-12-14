@@ -24,7 +24,8 @@ abort しても、走り出した Promise とその先の通信やコミット�
 
 ## 期限は実行境界の wrapper で一度だけ作り、絶対時刻のまま下流へ渡す
 
-期限は epoch ミリ秒の `deadlineAt` と、wrapper が合成する signal で渡す。`withDeadlineEffect` は親の signal、残り時間の `AbortSignal.timeout`、期限用の `AbortController` を `AbortSignal.any` で合成し、合成した signal と `deadlineAt` を Effect へ渡す。Effect の内側は、期限による abort を取り消しの rejection として終える。`AbortSignal.timeout` は活動時間を数え、suspend 中は進まないので、wrapper は開始の直前と host の再開の通知（ブラウザは `pageshow` と表示の再開の `visibilitychange`、extension と IDE は host の通知）で wall-clock の期限を確かめ、超えていれば開始せず、実行中なら期限用の controller を abort する。再開の通知は注入した capability で受ける。依存先の呼び出しに adapter が設ける上限は期限でなく、受け取った signal と `AbortSignal.any` で合成して短い方を採る。
+期限は epoch ミリ秒の `deadlineAt` と、wrapper が合成する signal で渡す。`withDeadlineEffect` は親の signal、残り時間の `AbortSignal.timeout`、期限用の `AbortController` を `AbortSignal.any` で合成し、合成した signal と `deadlineAt` を Effect へ渡す。Effect の内側は、期限による abort を取り消しの rejection として終える。
+`AbortSignal.timeout` は文書が活動している間しか数えないので、wrapper は開始の直前と host の再開の通知（ブラウザは `pageshow` と表示の再開の `visibilitychange`、extension と IDE は host の通知）で `deadlineAt` を確かめ直し、超えていれば開始せず、実行中なら期限用の controller を abort する。再開の通知は注入した capability で受ける。adapter が依存先の呼び出しに設ける上限は期限でなく、受け取った signal と `AbortSignal.any` で合成して短い方を採る。
 
 - 実現する: [deadline-propagation](../../norms/concurrency/deadline-propagation.md)、[cooperative-cancellation](../../norms/concurrency/cooperative-cancellation.md)
 - 判定:
@@ -50,7 +51,7 @@ const loadStatus = (url: URL): Effect<HasHttp, RequestError, number> =>
 
 ## 中断の原因は、rejection の name でなく、どの signal が aborted かで決める
 
-rejection が中断かは、渡した signal が aborted で、`name` が `AbortError` か `TimeoutError` であることで識別する。原因（親の取り消し、期限、自身の上限）は、判定の時点でどの signal が aborted かで決める。既定の reason では `AbortSignal.timeout` が `TimeoutError`、引数なしの `abort()` が `AbortError` だが、親の signal が期限から来ていれば親の取り消しも `TimeoutError` になり、`AbortSignal.any` は先に abort した源の reason を引き継ぐので、`name` は原因を表さない。transport は自身の timeout や内部の取り消しで終えた要求を、`AbortError` と `TimeoutError` 以外の `name` を持つ自身のエラーで reject する。上限を設けない層の mapper は中断をそのまま再送出し、上限を設ける adapter の mapper は、受け取った signal が aborted なら再送出し、そうでなく自身の上限の signal が aborted なら自身の想定内の失敗へ写す。
+rejection が中断かは、渡した signal が aborted で、`name` が `AbortError` か `TimeoutError` であることで識別する。原因（親の取り消し、期限、自身の上限）は、判定の時点でどの signal が aborted かで決め、`name` や reason から決めない。`AbortSignal.any` は先に abort した源の reason を引き継ぐので、期限から来た親の取り消しも `TimeoutError` になる。transport は自身の timeout や内部の取り消しで終えた要求を、`AbortError` と `TimeoutError` 以外の `name` を持つ自身のエラーで reject する。上限を設けない層の mapper は中断をそのまま再送出し、上限を設ける adapter の mapper は、受け取った signal が aborted なら再送出し、そうでなく自身の上限の signal が aborted なら自身の想定内の失敗へ写す。
 
 - 実現する: [deadline-propagation](../../norms/concurrency/deadline-propagation.md)、[single-termination](../../norms/concurrency/single-termination.md)
 - 判定:

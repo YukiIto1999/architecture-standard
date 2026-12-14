@@ -43,7 +43,7 @@ messaging は、非同期の連携（event、受信、配送、行き止まり�
   - [domain event は遷移の結果の値にとどめ、保持と配送は application と infrastructure に置く](../../structure/core/domain.md#domain-event-は遷移の結果の値にとどめ保持と配送は-application-と-infrastructure-に置く)（structure/core/domain.md）
 - [durable-receipt](./durable-receipt.md)
   - [Wolverine の受信は durable な inbox にコミットしてから受領を返し、decode と検証を handler の業務処理より前に置く](../../languages/csharp/publication.md#wolverine-の受信は-durable-な-inbox-にコミットしてから受領を返しdecode-と検証を-handler-の業務処理より前に置く)（languages/csharp/publication.md）
-  - [上流の再配送に頼れない受信は、apalis-postgres へ push してコミットしてから受領を返す](../../languages/rust/apalis.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す)（languages/rust/apalis.md）
+  - [上流の再配送に頼れない受信は、apalis-postgres へ push してコミットしてから受領を返す](../../languages/rust/publication.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す)（languages/rust/publication.md）
 - [transactional-outbox](./transactional-outbox.md)
   - [業務の更新に伴う送信は、use-case が開いたトランザクションに Wolverine の outbox を参加させて積む](../../languages/csharp/publication.md#業務の更新に伴う送信はuse-case-が開いたトランザクションに-wolverine-の-outbox-を参加させて積む)（languages/csharp/publication.md）
   - [sqlx の Transaction はスコープの port の実装に閉じ、一つの業務動作を同じ Transaction に書く](../../languages/rust/connection.md#sqlx-の-transaction-はスコープの-port-の実装に閉じ一つの業務動作を同じ-transaction-に書く)（languages/rust/connection.md）

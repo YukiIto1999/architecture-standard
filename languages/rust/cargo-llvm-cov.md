@@ -21,12 +21,3 @@ cargo-llvm-cov を [cargo-nextest](./cargo-nextest.md) と組み合わせて既�
 
 - 保守の停止。
 - branch の計測が stable の toolchain で使えるようになること。
-
-## 未実行の region を検証の見直しの手掛かりに読み、--fail-under を門にしない
-
-`cargo llvm-cov nextest --json` で region と line の report を残し、未実行の region を読んで検証の不足を探す。
-
-- 実現する: [test-reliability](../../norms/verification/test-reliability.md)
-- 判定:
-  - 検証入口が `--fail-under-regions`、`--fail-under-lines` の終了値で、Git のコミット、push、リリースを止めている。
-  - nightly を要する branch の計測を、stable の toolchain の検証入口に組み込んでいる。

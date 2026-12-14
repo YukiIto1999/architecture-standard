@@ -25,8 +25,8 @@ idempotency は、重複した要求と再実行をどう見分け、効果を�
   - [冪等の鍵の範囲の列はすべて NOT NULL にし、範囲と鍵の組を一意制約にする](../../tools/platforms/postgresql.md#冪等の鍵の範囲の列はすべて-not-null-にし範囲と鍵の組を一意制約にする)（tools/platforms/postgresql.md）
 - [idempotent-operations](./idempotent-operations.md)
   - [重複の判定は、意図の鍵への一意制約付きの挿入の影響行数で行う](../../languages/csharp/connection.md#重複の判定は意図の鍵への一意制約付きの挿入の影響行数で行う)（languages/csharp/connection.md）
-  - [handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/apalis.md#handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/apalis.md）
-  - [重複の判定は、一意制約への INSERT ... ON CONFLICT DO NOTHING の rows_affected で行う](../../languages/rust/sqlx.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う)（languages/rust/sqlx.md）
+  - [apalis の handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/connection.md#apalis-の-handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/connection.md）
+  - [重複の判定は、一意制約への INSERT ... ON CONFLICT DO NOTHING の rows_affected で行う](../../languages/rust/connection.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う)（languages/rust/connection.md）
   - [消費の重複は、consumer のデータストアに置く処理済みの記録の挿入で見分ける](./durable-inbox.md)（norms/idempotency/durable-inbox.md）
   - [呼び出し側が意図を識別する冪等の鍵は、コマンドの項目にする](../../structure/core/application.md#呼び出し側が意図を識別する冪等の鍵はコマンドの項目にする)（structure/core/application.md）
   - [再実行と取り消しの結果は、業務の確定の前か後かを区別して表示する](../../structure/surfaces/console/layout.md#再実行と取り消しの結果は業務の確定の前か後かを区別して表示する)（structure/surfaces/console/layout.md）
@@ -36,6 +36,6 @@ idempotency は、重複した要求と再実行をどう見分け、効果を�
   - [重複の判定は一意制約への INSERT ... ON CONFLICT DO NOTHING で行う](../../tools/platforms/postgresql.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-で行う)（tools/platforms/postgresql.md）
 - [durable-inbox](./durable-inbox.md)
   - [消費の重複は、業務の結果と同じトランザクションに書く処理済みの記録で見分ける](../../languages/csharp/publication.md#消費の重複は業務の結果と同じトランザクションに書く処理済みの記録で見分ける)（languages/csharp/publication.md）
-  - [handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/apalis.md#handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/apalis.md）
+  - [apalis の handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/connection.md#apalis-の-handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/connection.md）
 
 <!-- generated:end -->
