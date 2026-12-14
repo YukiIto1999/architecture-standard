@@ -51,7 +51,7 @@
 
 ### コンテキストの境界と置く単位を決める
 
-コンテキストの境界、置く単位、依存の向きを決める（[modularity](../norms/modularity/README.md)、[architecture](../norms/architecture/README.md)、[context-relationships](../norms/architecture/context-relationships.md)）。
+コンテキストの境界、置く単位、依存の向きを決める（[modularity](../norms/modularity/README.md)、[architecture](../norms/architecture/README.md)、[context-relationships](../norms/architecture/context-relationships.md)）。`tenant: 複数` なら、tenant を分ける層ごとの形と、受け入れから退去までの操作を決める（[tenancy](../norms/tenancy/README.md)）。
 単位は [skeleton](../structure/skeleton.md) の最小の形から始め、[系の性質を確かめる](#系の性質を確かめる) で確かめた性質で前提が成り立つ契機の単位だけを足す（[proportional-mechanisms](../norms/scope/proportional-mechanisms.md)）。
 [実装言語の選択](../languages/selection.md) で各単位の言語を決め、言語をまたぐ箇所を確かめてから、パッケージの分け方と [host から core への接続](../structure/runtimes/README.md) を決める。
 現行を残す案に加え、責務や工程をなくす、統合する、実行時の検査を型や静的検査へ移す、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行の費用である。

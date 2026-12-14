@@ -140,7 +140,7 @@ concerns/security/immutable-published-versions.md	norms/supply-chain/immutable-p
 concerns/security/pinned-dependencies.md	norms/supply-chain/pinned-dependencies.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
 concerns/security/supply-chain-assurance.md	norms/supply-chain/supply-chain-assurance.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
 concerns/security/known-vulnerabilities.md	norms/supply-chain/known-vulnerabilities.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/authentication/browser-session.md	norms/authentication/browser-session.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
+concerns/authentication/browser-session.md	norms/authentication/browser-session.md、norms/authentication/session-lifetime.md、norms/security/page-script-sources.md	分割	領域 concerns を廃し、判断の主題の群 authentication に置いた。セッションの期限は cookie と CSRF の扱いと別の判断なので、session-lifetime に分けた。CSP の判定は page-script-sources へ移し、強さを必須から既定に、前提を cookie で認証する系からブラウザの画面を組織のネットワークかインターネットへ配る系に変え、ヘッダーの有無でなく出所の限定の中身で判定する
 concerns/authentication/credential-to-subject.md	norms/authentication/credential-to-subject.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
 concerns/authentication/idp-logout-bounds-session.md	norms/authentication/idp-logout-bounds-session.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
 concerns/authentication/oidc-client.md	norms/authentication/oidc-client.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
@@ -151,8 +151,8 @@ concerns/authorization/declarative-access-guards.md	norms/authorization/declarat
 concerns/authorization/default-deny.md	norms/authorization/default-deny.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
 concerns/authorization/evaluate-at-entry.md	norms/authorization/evaluate-at-entry.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
 concerns/authorization/filter-collections.md	norms/authorization/filter-collections.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/opaque-denial.md	norms/authorization/opaque-denial.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/tenant-isolation.md	norms/authorization/tenant-isolation.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
+concerns/authorization/opaque-denial.md	norms/authorization/opaque-denial.md、norms/apis/public-error-shape.md	分割	領域 concerns を廃し、判断の主題の群 authorization に置いた。外へ返す応答から内部の詳細を除き、詳細をサーバー側の記録に残すことは拒否に限らないので、public-error-shape へ移した
+concerns/authorization/tenant-isolation.md	norms/tenancy/tenant-isolation.md	移動	領域 concerns を廃し、tenant を分ける形と受け入れから退去までの規範とともに、判断の主題の群 tenancy に置いた
 concerns/secrets/credential-issuance.md	norms/secrets/credential-issuance.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
 concerns/secrets/sealed-secret-type.md	norms/secrets/sealed-secret-type.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
 concerns/secrets/secret-lifecycle.md	norms/secrets/secret-lifecycle.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
@@ -216,7 +216,7 @@ concerns/README.md	norms/README.md	統合	領域 principles と concerns の索�
 concerns/accessibility/README.md	norms/accessibility/README.md	移動	群を norms へ移した
 concerns/audit-trail/README.md	norms/audit-trail/README.md	移動	群を norms へ移した
 concerns/authentication/README.md	norms/authentication/README.md	移動	群を norms へ移した
-concerns/authorization/README.md	norms/authorization/README.md	移動	群を norms へ移した
+concerns/authorization/README.md	norms/authorization/README.md、norms/tenancy/README.md	分割	群を norms へ移し、tenant の分離の規範を群 tenancy に分けた
 concerns/caching/README.md	norms/caching/README.md	移動	群を norms へ移した
 concerns/concurrency/README.md	norms/concurrency/README.md、norms/resilience/README.md	分割	規範を判断の主題ごとの群（concurrency、resilience）に分けた
 concerns/configuration/README.md	norms/configuration/README.md	統合	principles/construction の規範とともに群 configuration にまとめた

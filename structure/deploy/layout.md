@@ -51,8 +51,8 @@ hardware、計算機の利用者、接続の経路、共有する listener、計
 
 ## 顧客ごとに配備を分けて tenant を分けるなら、一つの配備に一つの顧客のシステムとデータストアを立てる
 
-- 実現する: [tenant-isolation](../../norms/authorization/tenant-isolation.md)
-- 前提: `tenant: 複数` で、顧客ごとに専有の配備を提供する業務モデル。複数の顧客が一つの配備を共有する系は、[tenant-isolation](../../norms/authorization/tenant-isolation.md) と [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md) を行で実現する。
+- 実現する: [tenant-isolation](../../norms/tenancy/tenant-isolation.md)
+- 前提: `tenant: 複数` で、顧客ごとに専有の配備を提供する業務モデル。複数の顧客が一つの配備を共有する系は、[tenant-isolation](../../norms/tenancy/tenant-isolation.md) と [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md) を行で実現する。
 - 判定: 顧客ごとに専有とした配備のデータストアに、別の顧客の行がある。
 
 ## サービスの起動、監督、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない

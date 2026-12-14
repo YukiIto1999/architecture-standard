@@ -62,7 +62,7 @@ let app = Router::new()
 
 token をセッションに持つか破棄するかは [oidc-client](../../norms/authentication/oidc-client.md)、BFF の配置は [structure/surfaces/server](../../structure/surfaces/server/layout.md) にある。
 
-- 実現する: [browser-session](../../norms/authentication/browser-session.md)
+- 実現する: [browser-session](../../norms/authentication/browser-session.md)、[session-lifetime](../../norms/authentication/session-lifetime.md)
 - 判定:
   - `SessionManagerLayer` の builder に、`with_secure(true)`、`with_http_only(true)`、`with_same_site`、`__Host-` で始まる `with_name` のどれかが無いか、`with_domain` がある。
   - 外部のサイトからの遷移を要しないのに、`SameSite::Lax` か `None` にしている。

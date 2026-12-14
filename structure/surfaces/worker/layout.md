@@ -67,7 +67,7 @@ schedule は job の要求に予定時刻から導いた鍵を付け、鍵と処
 
 ## 非同期の仕事は、投入した要求で検証した tenant を payload に運び、実行時に別の値から決めない
 
-- 実現する: [tenant-isolation](../../../norms/authorization/tenant-isolation.md)
+- 実現する: [tenant-isolation](../../../norms/tenancy/tenant-isolation.md)
 - 判定: job が、payload の tenant でなく設定や既定値や別の照会から tenant を決めている。
 
 ## 組み立てと起動

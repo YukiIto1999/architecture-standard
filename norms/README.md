@@ -23,6 +23,7 @@ norms は、設計、実装、運用で下す判断の基準と既定（規範�
 | 型と契約 | [apis](./apis/README.md) | 呼び出しの面（HTTP、RPC、機械が読む出力）で、誤り、頁、要求の上限、再試行の意味をどう決めるか |
 | 構造 | [modularity](./modularity/README.md) | コードの単位をどう分け、依存をどの向きにするか |
 | 構造 | [architecture](./architecture/README.md) | コンテキストと配備の単位をどう切り、単位の間をどうつなぐか |
+| 構造 | [tenancy](./tenancy/README.md) | 顧客（tenant）をどの層でどう分け、受け入れてから外すまでをどう扱うか |
 | 効果と失敗 | [effects](./effects/README.md) | 副作用をどこに置き、どう表すか |
 | 効果と失敗 | [failures](./failures/README.md) | 失敗と欠陥と取り消しをどう分けて表すか |
 | 効果と失敗 | [concurrency](./concurrency/README.md) | 並行の実行の所有、終了、取り消し、共有をどう決めるか |

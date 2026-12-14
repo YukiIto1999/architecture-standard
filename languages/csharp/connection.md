@@ -107,7 +107,7 @@ application がスコープの port を宣言し、infrastructure が `NpgsqlCon
 
 `tenant: 複数` の系では、store の操作が検証済みの `TenantId` を引数に取り、Dapper に渡す SQL の `WHERE` と、一意制約、cache の鍵に含める。store が要求の文脈から tenant を探して取得しない。
 
-- 実現する: [tenant-isolation](../../norms/authorization/tenant-isolation.md)
+- 実現する: [tenant-isolation](../../norms/tenancy/tenant-isolation.md)
 - 判定:
   - tenant の条件を持たない `SELECT`、`UPDATE`、`DELETE` が、tenant を持つ関係に対してある。
   - store が `HttpContext` や static の文脈から tenant を読んでいる。

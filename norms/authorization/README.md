@@ -1,7 +1,8 @@
 # authorization
 
 authorization は、認証主体と資格情報のスコープに対して、操作と対象へのアクセスを誰に許し、どこで判定するかを決める規範の群である。
-[security](../security/README.md) の下位にあり、既定の拒否と tenant の分離はここに置く。
+[security](../security/README.md) の下位にあり、既定の拒否、代理の操作、管理の操作の承認と権限の見直しはここに置く。
+tenant の分離は [tenancy](../tenancy/README.md) が持つ。
 
 主体の特定は [authentication](../authentication/README.md) が持つ。
 拒否のうち、説明責任のために記録が要るものは [audit-trail](../audit-trail/README.md) が持つ。
@@ -14,11 +15,13 @@ authorization は、認証主体と資格情報のスコープに対して、操
 |---|---|---|
 | [業務の不変条件を、認可のポリシーだけに置かない](./business-rule-separation.md) | 必須 | `権限の差: あり` の系で、主体の識別子を参照する業務の規則（自己承認の禁止、担当者だけが完了できる遷移など）を要件に持つもの。 |
 | [判定できない要求と、保護の定めのない入口は拒否する](./default-deny.md) | 必須 | `到達範囲: 組織のネットワーク / インターネット` か `呼び出し元: 別のプロセスか計算機がある` の系で、保護する操作を持つもの。 |
+| [他の主体に代わる操作は、行為者と本人を両方持つ代理として表し、許す操作を絞る](./delegated-operations.md) | 必須 | `権限の差: あり` の系で、運用者、エージェント、別のサービスが利用者に代わって操作する経路を持つもの。 |
 | [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./evaluate-at-entry.md) | 必須 | `権限の差: あり` か `tenant: 複数` か、資格情報にスコープがある系。 |
 | [一覧と検索は、許された行だけを問い合わせの条件で絞る](./filter-collections.md) | 必須 | `権限の差: あり` か `tenant: 複数` の系で、主体ごとに見える行が異なる一覧と検索（tenant、所有者、共有の関係）。 |
-| [拒否の応答に、内部の情報と対象の存在を漏らさない](./opaque-denial.md) | 必須 | `到達範囲: 組織のネットワーク / インターネット` か `外の利用側: いる` の系で、認可の拒否を返すもの。 |
-| [tenant は検証した資格情報から作り、全ての読み書きと非同期の仕事に含める](./tenant-isolation.md) | 必須 | `tenant: 複数` で、tenant が一つの配備かデータストアを共有する系。 |
+| [拒否と認証の入口の応答で、他人の対象とアカウントの存在を区別させない](./opaque-denial.md) | 必須 | `到達範囲: 組織のネットワーク / インターネット` か `外の利用側: いる` の系で、認可の拒否か認証の入口の応答を返すもの。 |
+| [付与した権限は所有者を決めて定期に見直し、所属の変化で外す](./access-review.md) | 既定 | `利用者: 限られた組織の人` か、`権限の差: あり` の系で組織の人に管理の権限を与えるもの。 |
 | [認可は入口ごとの宣言として表し、保護入口で強制する](./declarative-access-guards.md) | 既定 | `権限の差: あり` の系で、公開する入口か呼び出し元の種類が複数あるもの。 |
+| [取り返せない管理の操作は、内容を示して別の人の承認を経てから実行する](./multi-party-approval.md) | 既定 | `利用者: 限られた組織の人 / 不特定` の系で、運用者か管理者が取り返せない影響を生む管理の操作（権限の付与、本番の変更、一括の削除）を行うもの。 |
 
 ### 手段
 
@@ -38,12 +41,8 @@ authorization は、認証主体と資格情報のスコープに対して、操
   - [即時に効かせる取り消しは、関係の削除を engine へ書き終えてから完了を返し、保護する操作を HIGHER_CONSISTENCY で確かめる](../../tools/platforms/openfga.md#即時に効かせる取り消しは関係の削除を-engine-へ書き終えてから完了を返し保護する操作を-higher_consistency-で確かめる)（tools/platforms/openfga.md）
 - [filter-collections](./filter-collections.md)
   - [一覧は許された識別子を問い合わせの条件へ渡すか、関係を問い合わせの側に写して絞る](../../tools/platforms/openfga.md#一覧は許された識別子を問い合わせの条件へ渡すか関係を問い合わせの側に写して絞る)（tools/platforms/openfga.md）
-- [tenant-isolation](./tenant-isolation.md)
-  - [tenant は問い合わせの引数として受け、すべての SQL の条件と一意制約に含める](../../languages/csharp/connection.md#tenant-は問い合わせの引数として受けすべての-sql-の条件と一意制約に含める)（languages/csharp/connection.md）
-  - [tenant は repository の引数で受け、すべての query! の条件に含める](../../languages/rust/connection.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める)（languages/rust/connection.md）
-  - [tenant の行を持つ関係は、tenant を含む一意制約と複合外部キーで、他の tenant の行との衝突と参照を拒む](../persistence/tenant-scoped-rows.md)（norms/persistence/tenant-scoped-rows.md）
-  - [顧客ごとに配備を分けて tenant を分けるなら、一つの配備に一つの顧客のシステムとデータストアを立てる](../../structure/deploy/layout.md#顧客ごとに配備を分けて-tenant-を分けるなら一つの配備に一つの顧客のシステムとデータストアを立てる)（structure/deploy/layout.md）
-  - [非同期の仕事は、投入した要求で検証した tenant を payload に運び、実行時に別の値から決めない](../../structure/surfaces/worker/layout.md#非同期の仕事は投入した要求で検証した-tenant-を-payload-に運び実行時に別の値から決めない)（structure/surfaces/worker/layout.md）
+- [opaque-denial](./opaque-denial.md)
+  - [認証の失敗は 401、許されない操作は 403、読めない対象は 404 で返す](../../structure/contracts/http.md#認証の失敗は-401許されない操作は-403読めない対象は-404-で返す)（structure/contracts/http.md）
 - [declarative-access-guards](./declarative-access-guards.md)
   - [axum は認証の middleware で主体を特定し、handler は認証主体と生成 DTO を保護を適用する入口へ渡す](../../languages/rust/publication.md#axum-は認証の-middleware-で主体を特定しhandler-は認証主体と生成-dto-を保護を適用する入口へ渡す)（languages/rust/publication.md）
   - [保護を宣言した操作は、宣言を適用する入口だけを surface と host へ渡す](../../structure/contracts/adapters.md#保護を宣言した操作は宣言を適用する入口だけを-surface-と-host-へ渡す)（structure/contracts/adapters.md）

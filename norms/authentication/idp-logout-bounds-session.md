@@ -1,7 +1,7 @@
 ## identity provider での logout の後にセッションが使える期間を限る
 
 identity provider（IdP）で利用者が logout するか無効にされた後も、クライアントのセッションは独立に生きている。その期間を限る。
-IdP が back-channel logout を提供し、受信先を登録するなら、受信した logout token を検証してから該当するセッションを失効させる。登録しないなら受信先を公開せず、IdP での logout の後もセッションが使える上限を、セッションの絶対の期限として定める。
+IdP が back-channel logout を提供し、受信先を登録するなら、受信した logout token を検証してから該当するセッションを失効させる。登録しないなら受信先を公開せず、IdP での logout の後もセッションが使える上限を、セッションの絶対の期限（[session-lifetime](./session-lifetime.md)）として定める。
 logout token の `typ`（`logout+jwt`）の確認は、仕様では推奨だが、この標準では求める。他の JWT を logout token と取り違えて受理させないためである。`jti` の一度だけの受理は求めない（再送は同じセッションの失効を繰り返すだけ）。
 
 - 強さ: 必須

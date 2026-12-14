@@ -5,7 +5,7 @@ persistence は、保存の形をどう決めるかの規範の群である。
 [facts](../facts/README.md) の判断を保存の形に詳細化し、関係の意図はデータ層が拒める形にし、消すべき値を残さない分け方にする。
 データを分ける語（リソース、業務事実、可変属性、定義、期間、控え）は facts が定める。
 
-一つのコミットに何を含め、書き込みの経路をどう閉じるかは [consistency](../consistency/README.md)、稼働中の構造の切替は [migration](../migration/README.md)、短命な控えは [caching](../caching/README.md)、個人情報の保持と消去の契約は [privacy](../privacy/README.md)、tenant の分離は [tenant-isolation](../authorization/tenant-isolation.md) が持つ。
+一つのコミットに何を含め、書き込みの経路をどう閉じるかは [consistency](../consistency/README.md)、稼働中の構造の切替は [migration](../migration/README.md)、短命な控えは [caching](../caching/README.md)、個人情報の保持と消去の契約は [privacy](../privacy/README.md)、tenant の分離は [tenant-isolation](../tenancy/tenant-isolation.md) が持つ。
 データストアの採用とその製品での実現は [tools/platforms/postgresql](../../tools/platforms/postgresql.md) と [tools/platforms/valkey](../../tools/platforms/valkey.md) が持つ。
 
 ## 規範

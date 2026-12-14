@@ -12,7 +12,15 @@
 |---|---|---|
 | [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [アカウントの回復は認証と同じ強さで確かめ、回復したことを本人へ知らせる](./authentication/account-recovery.md) | 必須 | [authentication](./authentication/README.md) |
+| [利用者の認証は identity provider に任せ、自前で持つなら資格情報の全寿命を引き受ける](./authentication/delegate-authentication.md) | 既定 | [authentication](./authentication/README.md) |
+| [推測できる値の失敗はアカウントの認証器ごとに数えて上限でその認証器を止め、上限の手前は遅延と追加の確認で抑える](./authentication/guessing-limits.md) | 必須 | [authentication](./authentication/README.md) |
+| [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](./authentication/multi-factor.md) | 既定 | [authentication](./authentication/README.md) |
+| [パスワードは長さの下限と漏洩した値の照合で受け、文字種の規則と定期の変更を課さない](./authentication/password-rules.md) | 必須 | [authentication](./authentication/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [セッションには無操作の期限と絶対の期限を置き、長さは操作の影響と端末の共有で決める](./authentication/session-lifetime.md) | 必須 | [authentication](./authentication/README.md) |
+| [付与した権限は所有者を決めて定期に見直し、所属の変化で外す](./authorization/access-review.md) | 既定 | [authorization](./authorization/README.md) |
+| [取り返せない管理の操作は、内容を示して別の人の承認を経てから実行する](./authorization/multi-party-approval.md) | 既定 | [authorization](./authorization/README.md) |
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
@@ -25,7 +33,14 @@
 |---|---|---|
 | [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [アカウントの回復は認証と同じ強さで確かめ、回復したことを本人へ知らせる](./authentication/account-recovery.md) | 必須 | [authentication](./authentication/README.md) |
+| [利用者の認証は identity provider に任せ、自前で持つなら資格情報の全寿命を引き受ける](./authentication/delegate-authentication.md) | 既定 | [authentication](./authentication/README.md) |
+| [推測できる値の失敗はアカウントの認証器ごとに数えて上限でその認証器を止め、上限の手前は遅延と追加の確認で抑える](./authentication/guessing-limits.md) | 必須 | [authentication](./authentication/README.md) |
+| [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](./authentication/multi-factor.md) | 既定 | [authentication](./authentication/README.md) |
+| [パスワードは長さの下限と漏洩した値の照合で受け、文字種の規則と定期の変更を課さない](./authentication/password-rules.md) | 必須 | [authentication](./authentication/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [セッションには無操作の期限と絶対の期限を置き、長さは操作の影響と端末の共有で決める](./authentication/session-lifetime.md) | 必須 | [authentication](./authentication/README.md) |
+| [取り返せない管理の操作は、内容を示して別の人の承認を経てから実行する](./authorization/multi-party-approval.md) | 既定 | [authorization](./authorization/README.md) |
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
@@ -40,8 +55,10 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [付与した権限は所有者を決めて定期に見直し、所属の変化で外す](./authorization/access-review.md) | 既定 | [authorization](./authorization/README.md) |
 | [業務の不変条件を、認可のポリシーだけに置かない](./authorization/business-rule-separation.md) | 必須 | [authorization](./authorization/README.md) |
 | [認可は入口ごとの宣言として表し、保護入口で強制する](./authorization/declarative-access-guards.md) | 既定 | [authorization](./authorization/README.md) |
+| [他の主体に代わる操作は、行為者と本人を両方持つ代理として表し、許す操作を絞る](./authorization/delegated-operations.md) | 必須 | [authorization](./authorization/README.md) |
 | [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./authorization/evaluate-at-entry.md) | 必須 | [authorization](./authorization/README.md) |
 | [一覧と検索は、許された行だけを問い合わせの条件で絞る](./authorization/filter-collections.md) | 必須 | [authorization](./authorization/README.md) |
 
@@ -51,6 +68,7 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [配る系は、どの配置でも同じ初期の資格情報で認証できる状態を作らず、最初の管理者を配置ごとに確立する](./authentication/no-shared-initial-credentials.md) | 必須 | [authentication](./authentication/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
 | [信頼境界の外へ開く入口は要るものだけにする](./security/minimal-attack-surface.md) | 必須 | [security](./security/README.md) |
 | [守る資産、想定する攻撃者、信頼境界を脅威モデルに書き、境界を変える変更で更新する](./security/threat-model.md) | 既定 | [security](./security/README.md) |
@@ -70,8 +88,9 @@
 | [公開の操作が受ける要求と返す集合の大きさを、契約に書いた上限と許す条件に限る](./apis/bounded-operations.md) | 既定 | [apis](./apis/README.md) |
 | [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [要求から受け取るリダイレクトの先は、同じ origin の相対パスか許す先の一覧に限る](./authentication/redirect-destinations.md) | 必須 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
-| [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [拒否と認証の入口の応答で、他人の対象とアカウントの存在を区別させない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
 | [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
 | [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
@@ -86,8 +105,9 @@
 | [公開の操作が受ける要求と返す集合の大きさを、契約に書いた上限と許す条件に限る](./apis/bounded-operations.md) | 既定 | [apis](./apis/README.md) |
 | [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [要求から受け取るリダイレクトの先は、同じ origin の相対パスか許す先の一覧に限る](./authentication/redirect-destinations.md) | 必須 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
-| [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [拒否と認証の入口の応答で、他人の対象とアカウントの存在を区別させない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
 | [公開の入口からの自動の大量取得は、取れる量と範囲を限って抑え、表明を防御とみなさない](./security/automated-access-defense.md) | 既定 | [security](./security/README.md) |
 | [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
@@ -104,6 +124,7 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [サービス間の呼び出しは、基盤が発行する短命の workload の識別子で呼び出し元を特定する](./authentication/workload-identity.md) | 既定 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
 | [伝播する文脈に secret と個人情報を載せず、要る処理へ引数で渡す](./observability/carrier-contents.md) | 必須 | [observability](./observability/README.md) |
 
@@ -247,7 +268,7 @@
 | [公開の操作が受ける要求と返す集合の大きさを、契約に書いた上限と許す条件に限る](./apis/bounded-operations.md) | 既定 | [apis](./apis/README.md) |
 | [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
 | [頁を辿って全体を処理される読み取りは、一意の鍵で終わる並びと並びの値を指す続きで、要素を重複も欠落もさせない](./apis/stable-pagination.md) | 必須 | [apis](./apis/README.md) |
-| [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [拒否と認証の入口の応答で、他人の対象とアカウントの存在を区別させない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
 | [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./change/incremental-reversible-change.md) | 既定 | [change](./change/README.md) |
 | [公開した契約、版、機能を止めるときは、利用側が移れる期間と経路を先に示し、残る利用を測ってから止める](./compatibility/announced-retirement.md) | 既定 | [compatibility](./compatibility/README.md) |
 | [契約の互換を壊す変更は、配る前に機械の照合で見つける](./compatibility/check-contract-changes.md) | 既定 | [compatibility](./compatibility/README.md) |
@@ -289,9 +310,11 @@
 |---|---|---|
 | [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./authorization/evaluate-at-entry.md) | 必須 | [authorization](./authorization/README.md) |
 | [一覧と検索は、許された行だけを問い合わせの条件で絞る](./authorization/filter-collections.md) | 必須 | [authorization](./authorization/README.md) |
-| [tenant は検証した資格情報から作り、全ての読み書きと非同期の仕事に含める](./authorization/tenant-isolation.md) | 必須 | [authorization](./authorization/README.md) |
 | [顧客ごとの工程と機能の差は、用意した部品の入り切りと値を顧客の設定として持ち、一つのコードで全ての顧客に応える](./configuration/per-customer-settings.md) | 既定 | [configuration](./configuration/README.md) |
 | [tenant の行を持つ関係は、tenant を含む一意制約と複合外部キーで、他の tenant の行との衝突と参照を拒む](./persistence/tenant-scoped-rows.md) | 既定 | [persistence](./persistence/README.md) |
+| [tenant を分ける単位は、層ごとに分離の要求と費用で選び、選んだ形を tenant ごとに記録する](./tenancy/tenancy-model.md) | 既定 | [tenancy](./tenancy/README.md) |
+| [tenant は検証した資格情報から作り、全ての読み書きと非同期の仕事に含める](./tenancy/tenant-isolation.md) | 必須 | [tenancy](./tenancy/README.md) |
+| [tenant の受け入れ、停止、退去は、手作業でなく製品の操作として作る](./tenancy/tenant-lifecycle.md) | 既定 | [tenancy](./tenancy/README.md) |
 
 ## 寿命
 

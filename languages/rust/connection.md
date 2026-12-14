@@ -174,7 +174,7 @@ handler は、意図の識別子（event の識別子と消費の契約の範囲
 
 repository の関数は、検証した資格情報から作った tenant の型を引数に取り、`query!`・`query_as!` の `WHERE` と一意制約に含める。tenant を省ける関数を作らない。
 
-- 実現する: [tenant-isolation](../../norms/authorization/tenant-isolation.md)
+- 実現する: [tenant-isolation](../../norms/tenancy/tenant-isolation.md)
 - 判定:
   - tenant を持つ表への `query!` に、tenant の条件が無い。
   - repository の関数が tenant を引数に取らず、内側で別の値から決めている。
