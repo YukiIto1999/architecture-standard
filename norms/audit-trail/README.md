@@ -8,5 +8,11 @@ audit-trail は、説明責任のための証跡をどう残すかを決める�
 
 ## 規範
 
-- [説明責任を負う操作は、消えない証跡として追記する](./append-accountable-operations.md) — 必須
-- [状態を変える操作の証跡は、その操作と同じコミットに含める](./commit-with-operation.md) — 必須
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [説明責任を負う操作は、消えない証跡として追記する](./append-accountable-operations.md) | 必須 | `法令や契約の要求: あり` の系で、その要求が操作の記録（誰が、何に、いつ、何をしたか）を求めるもの。 |
+| [状態を変える操作の証跡は、その操作と同じコミットに含める](./commit-with-operation.md) | 必須 | [append-accountable-operations](./append-accountable-operations.md) の前提が成り立つ系で、記録を求められた操作のうち状態を変えるもの。 |
+
+<!-- generated:end -->

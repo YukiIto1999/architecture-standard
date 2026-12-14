@@ -10,8 +10,34 @@ failures は、処理の結末を呼び出し側が取り違えない形で表�
 
 ## 規範
 
-- [想定内の失敗は戻り値の型に現し、欠陥とは分ける](./total-functions.md) — 既定
-- [想定内の失敗は、その operation で起きうるものだけを型に現す](./typed-expected-failures.md) — 既定
-- [失敗の種類で後の処理を決める operation では、欠陥と取り消しを失敗の型に混ぜず、別の結果として返す](./failure-defect-cancellation.md) — 必須
-- [失敗と欠陥は、値の出所で分ける](./value-origin-classification.md) — 既定
-- [独立した検証の失敗はすべて返し、依存する段は先の失敗で止める](./validation-accumulation.md) — 既定
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [失敗の種類で後の処理を決める operation では、欠陥と取り消しを失敗の型に混ぜず、別の結果として返す](./failure-defect-cancellation.md) | 必須 | 失敗の種類で、再試行、補償、利用者への応答、記録を決める operation。 |
+| [想定内の失敗は戻り値の型に現し、欠陥とは分ける](./total-functions.md) | 既定 | 想定内の失敗を持つ関数。 |
+| [想定内の失敗は、その operation で起きうるものだけを型に現す](./typed-expected-failures.md) | 既定 | 失敗を値として返せる言語の、利用側へ公開する operation と業務の operation。 |
+| [独立した検証の失敗はすべて返し、依存する段は先の失敗で止める](./validation-accumulation.md) | 既定 | 複数の検証や段を合成する処理。 |
+| [失敗と欠陥は、値の出所で分ける](./value-origin-classification.md) | 既定 | エラーを失敗と欠陥に振り分ける箇所。 |
+
+### 手段
+
+- [failure-defect-cancellation](./failure-defect-cancellation.md)
+  - [想定内の失敗は閉じた型の Failed か Result で返し、取り消しは OperationCanceledException のまま通す](../../languages/csharp/connection.md#想定内の失敗は閉じた型の-failed-か-result-で返し取り消しは-operationcanceledexception-のまま通す)（languages/csharp/connection.md）
+  - [mobile へ埋め込む core は Native AOT の共有ライブラリにし、blittable な C ABI だけを公開する](../../languages/csharp/publication.md#mobile-へ埋め込む-core-は-native-aot-の共有ライブラリにしblittable-な-c-abi-だけを公開する)（languages/csharp/publication.md）
+  - [生成した契約の型と通信処理を手書きの型で補わず、そのまま使う](../../languages/csharp/translation.md#生成した契約の型と通信処理を手書きの型で補わずそのまま使う)（languages/csharp/translation.md）
+  - [想定内の失敗は operation ごとの enum で返し、取り消しは外側の Result の Canceled で返し、欠陥は panic にする](../../languages/rust/connection.md#想定内の失敗は-operation-ごとの-enum-で返し取り消しは外側の-result-の-canceled-で返し欠陥は-panic-にする)（languages/rust/connection.md）
+  - [取り消しは Err にせず、signal の reason の rejection のまま返す](../../languages/typescript/connection.md#取り消しは-err-にせずsignal-の-reason-の-rejection-のまま返す)（languages/typescript/connection.md）
+  - [throw しうる API は、Result.wrap と Result.wrapAsync に渡す関数の中で呼ぶ](../../languages/typescript/connection.md#throw-しうる-api-はresultwrap-と-resultwrapasync-に渡す関数の中で呼ぶ)（languages/typescript/connection.md）
+  - [生成した通信処理は host の adapter だけが使い、結果の分類を作り直さない](../../languages/typescript/translation.md#生成した通信処理は-host-の-adapter-だけが使い結果の分類を作り直さない)（languages/typescript/translation.md）
+  - [生成したクライアントの結果の区別を、失敗の分類へそのまま写す](../../structure/contracts/generated.md#生成したクライアントの結果の区別を失敗の分類へそのまま写す)（structure/contracts/generated.md）
+  - [失敗は非ゼロの終了 status で返し、失敗の種類ごとの値を決める](../../structure/surfaces/console/layout.md#失敗は非ゼロの終了-status-で返し失敗の種類ごとの値を決める)（structure/surfaces/console/layout.md）
+- [typed-expected-failures](./typed-expected-failures.md)
+  - [想定内の失敗は閉じた型の Failed か Result で返し、取り消しは OperationCanceledException のまま通す](../../languages/csharp/connection.md#想定内の失敗は閉じた型の-failed-か-result-で返し取り消しは-operationcanceledexception-のまま通す)（languages/csharp/connection.md）
+  - [想定内の失敗は operation ごとの enum で返し、取り消しは外側の Result の Canceled で返し、欠陥は panic にする](../../languages/rust/connection.md#想定内の失敗は-operation-ごとの-enum-で返し取り消しは外側の-result-の-canceled-で返し欠陥は-panic-にする)（languages/rust/connection.md）
+  - [想定内の失敗は Result と判別子つき union で返し、unwrap をテストの外で使わない](../../languages/typescript/connection.md#想定内の失敗は-result-と判別子つき-union-で返しunwrap-をテストの外で使わない)（languages/typescript/connection.md）
+  - [失敗は非ゼロの終了 status で返し、失敗の種類ごとの値を決める](../../structure/surfaces/console/layout.md#失敗は非ゼロの終了-status-で返し失敗の種類ごとの値を決める)（structure/surfaces/console/layout.md）
+- [value-origin-classification](./value-origin-classification.md)
+  - [想定内の失敗は閉じた型の Failed か Result で返し、取り消しは OperationCanceledException のまま通す](../../languages/csharp/connection.md#想定内の失敗は閉じた型の-failed-か-result-で返し取り消しは-operationcanceledexception-のまま通す)（languages/csharp/connection.md）
+
+<!-- generated:end -->

@@ -5,14 +5,27 @@
 
 ## 順序
 
-1. 演習の対象、シナリオ、時間枠、影響を許す範囲を決める。突く規範は、[security](../norms/security/README.md) と [authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
-2. 自己ペネトレーション: 信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。
-3. 運用のロールプレイ: 障害からの復旧、権限の剥奪、secret の失効、backup からの復元を演じ、runbook、観測、回復の経路の穴を確かめる。
-4. 発見を、[finding-reports](./rules/finding-reports.md) の形で列挙する。
+### 対象とシナリオを決める
+
+演習の対象、シナリオ、時間枠、影響を許す範囲を決める。突く規範は、[security](../norms/security/README.md) と [authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
+
+### 攻撃者の視点で突く
+
+自己ペネトレーションとして、信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。
+
+### 運用を演じる
+
+運用のロールプレイとして、障害からの復旧、権限の剥奪、secret の失効、backup からの復元を演じ、runbook、観測、回復の経路の穴を確かめる。
+
+### 発見を列挙する
+
+発見を、[finding-reports](./rules/finding-reports.md) の形で列挙する。
 
 ## 止める条件
 
-- 段 1 で決めた時間枠か、影響を許す範囲を超えそうになったら止める。
+- 隔離した環境で確かめられるのに、稼働する系で突くか注入しようとしている: 稼働する系では行わない。
+- 稼働する系で行うのに、対象、許す影響、時間枠、止める条件、止める人を所有者と書面で決めていない: 始めない。
+- [対象とシナリオを決める](#対象とシナリオを決める) で決めた時間枠か、影響を許す範囲を超えそうになったら止める。
 - 実在する利用者のデータや稼働中の受付に、許していない影響の兆候が出たら、直ちに止めて回復を優先する。
 
 ## 戻り先

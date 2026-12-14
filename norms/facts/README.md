@@ -27,13 +27,38 @@ facts は、事実の正本、導出、保持、訂正、期間をどう決め�
 
 ## 規範
 
-- [一つの事実の正本を一箇所に置き、他の場所からは識別子で指す](./one-source-per-fact.md) — 既定
-- [導ける値は既定では導き、持つなら正本から作り直せる控えにする](./derive-state-from-facts.md) — 既定
-- [正本が系の外の既存の置き場にあるなら、そこを直接読み書きし、系の中に正本を作らない](./source-stays-in-place.md) — 既定
-- [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./preserve-facts-and-current-state.md) — 必須
-- [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./append-only-facts.md) — 必須
-- [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./fact-state-time-relations.md) — 既定
-- [期間の閉じ方は一箇所に定義し、すべての読み書きがその定義から今の状態を導く](./period-state-views.md) — 既定
-- [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./deterministic-rebuild.md) — 必須
-- [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./precedence.md) — 既定
-- [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./retention-deletion.md) — 必須
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./append-only-facts.md) | 必須 | `永続データ: 作り直せない`、`保持の義務: あり`。 |
+| [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./deterministic-rebuild.md) | 必須 | `永続データ: 作り直せる / 作り直せない`。 |
+| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./preserve-facts-and-current-state.md) | 必須 | `永続データ: 作り直せない`、`保持の義務: あり`。 |
+| [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./retention-deletion.md) | 必須 | `保持の義務: あり` で、さらに `個人情報: 含む` か `法令や契約の要求: あり`（記録を保存してよい期間の上限を定める法令や契約）。 |
+| [導ける値は既定では導き、持つなら正本から作り直せる控えにする](./derive-state-from-facts.md) | 既定 | 系が導出値を持つ。 |
+| [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./fact-state-time-relations.md) | 既定 | `永続データ: 作り直せない`、`保持の義務: あり`。 |
+| [一つの事実の正本を一箇所に置き、他の場所からは識別子で指す](./one-source-per-fact.md) | 既定 | 系が設定、利用者のデータ、業務の記録のような状態を持つ。 |
+| [期間の閉じ方は一箇所に定義し、すべての読み書きがその定義から今の状態を導く](./period-state-views.md) | 既定 | [fact-state-time-relations](./fact-state-time-relations.md) の期間で状態を表す対象。 |
+| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./precedence.md) | 既定 | `永続データ: 作り直せる / 作り直せない`。 |
+| [正本が系の外の既存の置き場にあるなら、そこを直接読み書きし、系の中に正本を作らない](./source-stays-in-place.md) | 既定 | `正本の所在: 系の外の既存の置き場`。 |
+
+### 手段
+
+- [append-only-facts](./append-only-facts.md)
+  - [事実の関係には、業務の role へ追記の権限だけを与える](../../tools/platforms/postgresql.md#事実の関係には業務の-role-へ追記の権限だけを与える)（tools/platforms/postgresql.md）
+- [deterministic-rebuild](./deterministic-rebuild.md)
+  - [状態を扱う管理操作は application が制御し、この層は port の I/O だけを実装する](../../structure/core/infrastructure.md#状態を扱う管理操作は-application-が制御しこの層は-port-の-io-だけを実装する)（structure/core/infrastructure.md）
+- [retention-deletion](./retention-deletion.md)
+  - [保持期限の削除は、消せる行だけを示すビューと、そのビューへの削除だけを許す role で行う](../../tools/platforms/postgresql.md#保持期限の削除は消せる行だけを示すビューとそのビューへの削除だけを許す-role-で行う)（tools/platforms/postgresql.md）
+- [one-source-per-fact](./one-source-per-fact.md)
+  - [remote の値は async の createMemo で読み、store へ写さない](../../languages/typescript/viewer.md#remote-の値は-async-の-creatememo-で読みstore-へ写さない)（languages/typescript/viewer.md）
+  - [共有する配備先そのものの事実は、その配備先を所有する一か所に置き、各プロジェクトは参照する](../../structure/deploy/layout.md#共有する配備先そのものの事実はその配備先を所有する一か所に置き各プロジェクトは参照する)（structure/deploy/layout.md）
+  - [配備先は宣言で定義し、同じ宣言から同じ配備先を再現する](../../structure/deploy/layout.md#配備先は宣言で定義し同じ宣言から同じ配備先を再現する)（structure/deploy/layout.md）
+  - [共有する計算機の配備の一覧は各配備の宣言から作り、反映は自分の配備の面で確かめる](../../tools/platforms/nixos.md#共有する計算機の配備の一覧は各配備の宣言から作り反映は自分の配備の面で確かめる)（tools/platforms/nixos.md）
+- [period-state-views](./period-state-views.md)
+  - [domain は値と純粋な関数だけで書き、record、wire の型、公開契約の型を参照しない](../../structure/core/domain.md#domain-は値と純粋な関数だけで書きrecordwire-の型公開契約の型を参照しない)（structure/core/domain.md）
+  - [期間の閉じた時刻はビューに置き、到来の判定は statement_timestamp() で行う](../../tools/platforms/postgresql.md#期間の閉じた時刻はビューに置き到来の判定は-statement_timestamp-で行う)（tools/platforms/postgresql.md）
+- [source-stays-in-place](./source-stays-in-place.md)
+  - [正本が系の外の既存の置き場にあれば、core の adapter がそこを直接読み書きする](../../structure/skeleton.md#正本が系の外の既存の置き場にあればcore-の-adapter-がそこを直接読み書きする)（structure/skeleton.md）
+
+<!-- generated:end -->

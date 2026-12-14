@@ -7,7 +7,7 @@ event と永続した仕事の形は版で変え、新旧が一時的に並ん�
 内部の仕事だけが旧い形で残る経路では、版を並べる代わりに、旧版の発行を止めて未完了の仕事を処理し切ってから、新しい形だけを受ける配備に切り替えてよい。
 
 - 強さ: 必須
-- 前提: 外の利用側: いる の公開 event か、配備をまたいで queue、outbox、行き止まりに旧い形で残る内部の仕事。非適用: 配備の前に処理し切って空にしてから切り替える内部の経路（[compatibility-only-for-real-consumers](./compatibility-only-for-real-consumers.md)）。保存した事実の replay に要る版の解釈は [fact-preserving-migrations](../migration/fact-preserving-migrations.md) が持つ。
+- 前提: `外の利用側: いる` の公開 event か、配備をまたいで queue、outbox、行き止まりに旧い形で残る内部の仕事。非適用: 配備の前に処理し切って空にしてから切り替える内部の経路（[compatibility-only-for-real-consumers](./compatibility-only-for-real-consumers.md)）。保存した事実の replay に要る版の解釈は [fact-preserving-migrations](../migration/fact-preserving-migrations.md) が持つ。
 - 守るもの: 契約、正しさ。旧い形の未処理の仕事や公開済みの event が読めずに失われるか、欠けた値が既定値に置き換わって誤った業務の処理になる。
 - 詳細化する: [keep-contracts-for-real-consumers](./keep-contracts-for-real-consumers.md)
 - 判定:

@@ -7,9 +7,49 @@ authentication は、信頼境界で資格情報を検証して要求してい�
 
 ## 規範
 
-- [ブラウザのセッションは推測できない cookie で持ち、状態の変更は偽造を拒む](./browser-session.md) — 必須
-- [資格情報は信頼境界ごとに一箇所で検証してから主体を特定する](./credential-to-subject.md) — 必須
-- [identity provider での logout の後にセッションが使える期間を限る](./idp-logout-bounds-session.md) — 必須
-- [OIDC のクライアントは、認可コードと PKCE で token を得て ID Token を検証し、使う token だけを持つ](./oidc-client.md) — 必須
-- [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./reconfirm-high-impact-operations.md) — 既定
-- [業務の処理へは認証の型でなく、操作に要る業務の識別子を渡す](./subject-as-business-input.md) — 既定
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [ブラウザのセッションは推測できない cookie で持ち、状態の変更は偽造を拒む](./browser-session.md) | 必須 | サーバーが配るページ（Web の frontend）の利用者を、サーバーが認証する系。 |
+| [資格情報は信頼境界ごとに一箇所で検証してから主体を特定する](./credential-to-subject.md) | 必須 | 資格情報を受け取る系（HTTP の要求、CLI が受け取る token、worker が受け取るメッセージの署名など）。 |
+| [identity provider での logout の後にセッションが使える期間を限る](./idp-logout-bounds-session.md) | 必須 | OIDC のクライアントが自分のセッションを持つ系。 |
+| [OIDC のクライアントは、認可コードと PKCE で token を得て ID Token を検証し、使う token だけを持つ](./oidc-client.md) | 必須 | OIDC か OAuth 2.0 のクライアントになる系。 |
+| [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./reconfirm-high-impact-operations.md) | 既定 | `利用者: 限られた組織の人 / 不特定` か `到達範囲: 組織のネットワーク / インターネット` の系で、認証済みのセッションが上のような操作を受け付けるもの。 |
+| [業務の処理へは認証の型でなく、操作に要る業務の識別子を渡す](./subject-as-business-input.md) | 既定 | 資格情報を受け取る系で、業務の処理を認証と別の部品に置くもの。 |
+
+### 手段
+
+- [browser-session](./browser-session.md)
+  - [BFF は SessionStore の ITicketStore に token を置き、cookie にはセッションの識別子だけを載せる](../../languages/csharp/publication.md#bff-は-sessionstore-の-iticketstore-に-token-を置きcookie-にはセッションの識別子だけを載せる)（languages/csharp/publication.md）
+  - [tower-sessions は cookie の属性を builder で明示し、absolute の期限と失効を自前で補う](../../languages/rust/publication.md#tower-sessions-は-cookie-の属性を-builder-で明示しabsolute-の期限と失効を自前で補う)（languages/rust/publication.md）
+  - [Web BFF の frontend は認証の token を受け取らず、セッション cookie と CSRF のヘッダーで呼ぶ](../../languages/typescript/connection.md#web-bff-の-frontend-は認証の-token-を受け取らずセッション-cookie-と-csrf-のヘッダーで呼ぶ)（languages/typescript/connection.md）
+  - [server が配るページの利用者を認証するなら、server に token を持つ BFF を置く](../../structure/skeleton.md#server-が配るページの利用者を認証するならserver-に-token-を持つ-bff-を置く)（structure/skeleton.md）
+  - [BFF は token を server 側に置き、token broker は代理で API を呼ぶときだけ置く](../../structure/surfaces/server/layout.md#bff-は-token-を-server-側に置きtoken-broker-は代理で-api-を呼ぶときだけ置く)（structure/surfaces/server/layout.md）
+- [credential-to-subject](./credential-to-subject.md)
+  - [認証の middleware が ClaimsPrincipal から業務の識別子を一度だけ作り、route は識別子だけを adapter へ渡す](../../languages/csharp/publication.md#認証の-middleware-が-claimsprincipal-から業務の識別子を一度だけ作りroute-は識別子だけを-adapter-へ渡す)（languages/csharp/publication.md）
+  - [axum は認証の middleware で主体を特定し、handler は認証主体と生成 DTO を保護を適用する入口へ渡す](../../languages/rust/publication.md#axum-は認証の-middleware-で主体を特定しhandler-は認証主体と生成-dto-を保護を適用する入口へ渡す)（languages/rust/publication.md）
+  - [Tauri の IPC のコマンドは、認証主体と資格情報を引数に取らない](../../languages/rust/publication.md#tauri-の-ipc-のコマンドは認証主体と資格情報を引数に取らない)（languages/rust/publication.md）
+  - [起動主体の資格情報は、console が触れるデータの持ち主によって検証の場所を決める](../../structure/surfaces/console/layout.md#起動主体の資格情報はconsole-が触れるデータの持ち主によって検証の場所を決める)（structure/surfaces/console/layout.md）
+  - [host の信頼するコードでない側から届く要求は、同じプロセスでも composition の認証の境界と生成した dispatch の検証を通す](../../structure/surfaces/embedded/layout.md#host-の信頼するコードでない側から届く要求は同じプロセスでも-composition-の認証の境界と生成した-dispatch-の検証を通す)（structure/surfaces/embedded/layout.md）
+  - [セッション cookie と access token は、authentication の一つの境界で検証する](../../structure/surfaces/server/layout.md#セッション-cookie-と-access-token-はauthentication-の一つの境界で検証する)（structure/surfaces/server/layout.md）
+- [idp-logout-bounds-session](./idp-logout-bounds-session.md)
+  - [back-channel logout token は jsonwebtoken で検証し、Validation が見ない claim は claim の型で要求する](../../languages/rust/publication.md#back-channel-logout-token-は-jsonwebtoken-で検証しvalidation-が見ない-claim-は-claim-の型で要求する)（languages/rust/publication.md）
+  - [BFF は token を server 側に置き、token broker は代理で API を呼ぶときだけ置く](../../structure/surfaces/server/layout.md#bff-は-token-を-server-側に置きtoken-broker-は代理で-api-を呼ぶときだけ置く)（structure/surfaces/server/layout.md）
+- [oidc-client](./oidc-client.md)
+  - [BFF は SessionStore の ITicketStore に token を置き、cookie にはセッションの識別子だけを載せる](../../languages/csharp/publication.md#bff-は-sessionstore-の-iticketstore-に-token-を置きcookie-にはセッションの識別子だけを載せる)（languages/csharp/publication.md）
+  - [Chromium の拡張の認証は、配布物に secret を持たず、認可コードと PKCE と redirect の照合で受ける](../../languages/typescript/publication.md#chromium-の拡張の認証は配布物に-secret-を持たず認可コードと-pkce-と-redirect-の照合で受ける)（languages/typescript/publication.md）
+  - [BFF は token を server 側に置き、token broker は代理で API を呼ぶときだけ置く](../../structure/surfaces/server/layout.md#bff-は-token-を-server-側に置きtoken-broker-は代理で-api-を呼ぶときだけ置く)（structure/surfaces/server/layout.md）
+  - [認証のプロトコルの入口は、業務の操作でない匿名の入口として routes に宣言する](../../structure/surfaces/server/layout.md#認証のプロトコルの入口は業務の操作でない匿名の入口として-routes-に宣言する)（structure/surfaces/server/layout.md）
+- [reconfirm-high-impact-operations](./reconfirm-high-impact-operations.md)
+  - [影響の大きい操作は、auth_time を見る認可の policy で守り、古ければ MaxAge か Prompt で再認証させる](../../languages/csharp/publication.md#影響の大きい操作はauth_time-を見る認可の-policy-で守り古ければ-maxage-か-prompt-で再認証させる)（languages/csharp/publication.md）
+  - [確かめ直す操作は保護の宣言に印を付け、セッションに保存した認証時刻を middleware で照らす](../../languages/rust/publication.md#確かめ直す操作は保護の宣言に印を付けセッションに保存した認証時刻を-middleware-で照らす)（languages/rust/publication.md）
+  - [影響の大きい操作は、認可の宣言と同じ場所で確かめ直しを印し、認証の時刻で確かめる](../../structure/surfaces/server/layout.md#影響の大きい操作は認可の宣言と同じ場所で確かめ直しを印し認証の時刻で確かめる)（structure/surfaces/server/layout.md）
+- [subject-as-business-input](./subject-as-business-input.md)
+  - [認証の middleware が ClaimsPrincipal から業務の識別子を一度だけ作り、route は識別子だけを adapter へ渡す](../../languages/csharp/publication.md#認証の-middleware-が-claimsprincipal-から業務の識別子を一度だけ作りroute-は識別子だけを-adapter-へ渡す)（languages/csharp/publication.md）
+  - [axum は認証の middleware で主体を特定し、handler は認証主体と生成 DTO を保護を適用する入口へ渡す](../../languages/rust/publication.md#axum-は認証の-middleware-で主体を特定しhandler-は認証主体と生成-dto-を保護を適用する入口へ渡す)（languages/rust/publication.md）
+  - [Tauri の IPC のコマンドは、認証主体と資格情報を引数に取らない](../../languages/rust/publication.md#tauri-の-ipc-のコマンドは認証主体と資格情報を引数に取らない)（languages/rust/publication.md）
+  - [保護を宣言した操作は、宣言を適用する入口だけを surface と host へ渡す](../../structure/contracts/adapters.md#保護を宣言した操作は宣言を適用する入口だけを-surface-と-host-へ渡す)（structure/contracts/adapters.md）
+  - [認証の型は core の外で業務の識別子へ写し、core の公開面には業務の識別子だけを渡す](../../structure/core/layout.md#認証の型は-core-の外で業務の識別子へ写しcore-の公開面には業務の識別子だけを渡す)（structure/core/layout.md）
+
+<!-- generated:end -->

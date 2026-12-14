@@ -5,8 +5,8 @@ description: architecture-standard 自体の本文と運用 skill を改訂す�
 
 # standard-update
 
-architecture-standard の本文（root README、CONTRIBUTING.md、六領域）と運用 skill を改訂する作業の順序と、標準そのものを監査する作業の順序を持つ。
-改訂の判断の規律は CONTRIBUTING.md の「改訂の規律」に、主張の種類、強さ、前提の語彙、欄、関係は root README の「規範の読み方」「領域と関係」「規律の書式」にある。この skill はそれらを言い直さず、作業の順に並べる。
+architecture-standard の本文（root README、CONTRIBUTING.md、norms、process、structure、tools、languages）と運用 skill を改訂する作業の順序と、標準そのものを監査する作業の順序を持つ。
+改訂の判断の規律は CONTRIBUTING.md の「改訂の規律」に、主張の種類、強さ、前提の語彙、欄、関係、索引は root README の「規律の読み方」「置き場」「規律の関係」「規律の型」「索引」にある。この skill はそれらを言い直さず、作業の順に並べる。
 
 依頼の種類で進み方を分ける。
 
@@ -24,18 +24,22 @@ subagent の上限、独立したレビュー、再レビューの止め方は `
 | script | 使い方 |
 |---|---|
 | `verify.sh` | `bash "<skill>/scripts/verify.sh" --standard-root "<root>"`。`--only` で検査を絞る（下の表の名前をカンマで並べる）。本体は `verify.mjs` |
+| `index.mjs` | `node "<skill>/scripts/index.mjs" --standard-root "<root>" --write`。群の README の `## 規範` の節の、code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間（規範の一覧と手段）と `norms/premises.md` を、規範と手段から書き直す。`--write` なしなら書かずに、生成と違うファイルを `STALE` で示して exit 1 |
 | `skill-package-check.sh` | `bash "<skill>/scripts/skill-package-check.sh" --standard-root "<root>"`。skill の frontmatter と、`skills/` の script の構文 |
 | `verify-test.sh` | 引数なし（root の `npm test`）。検査器の回帰テスト |
 
 | 検査 | 見るもの |
 |---|---|
-| `links` | 相対リンクの解決と、規範の識別子（ファイル名）の一意 |
-| `norms` | 規範と作業の規律の欄（強さ、前提、判定。必須の守るもの、既定の引き換え） |
+| `links` | 相対リンクの先と、リンクの anchor（`#…`）の先の見出し（GitHub 式の slug） |
+| `norms` | 規範と作業の規律の欄（強さ、前提、判定。必須の守るもの、既定の引き換え）、H2 は主張の一つで H1 なし、H3 は `誤りやすい点`・`依る事実`・`例` の順に各一回まで、依る事実の各項の `（<出典>、YYYY-MM-DD 確認）`、規範の識別子（ファイル名）の一意 |
+| `premises` | 逆引用符の `性質: 値` の性質と値が root README の前提の語彙にあること（前提の欄では語彙にない性質も拒否）、語彙の性質がどれも使われること |
 | `means` | 手段の欄（実現する。強さと守るものを持たない） |
 | `relations` | 実現する、詳細化する、対立するの先が規範であること、詳細化の循環、対立の両側 |
-| `ledgers` | norms の README から群へのリンク、群の README と process の README の一覧と、規律のファイルと強さの一致 |
+| `ledgers` | norms の README の `## 群` の一覧が群のフォルダを一度ずつ、process の README が作業の規律を一覧に載せ、作業の規律の強さが一致すること |
+| `indexes` | 群の README の `## 規範` の節の、code fence の外の marker の間と `norms/premises.md` が `index.mjs` の生成と一致すること |
+| `reach` | norms のどの群にも、process の手順の `## 順序` の段（`### <段の名>`）から群の README へのリンクがあること |
 | `adoptions` | 採用ファイルの四つの見出しと、現行の設定の日付と版 |
-| `processes` | process の見出し、作業の規律を process/rules の外に置かないこと、改訂の規律の欄 |
+| `processes` | process の見出し、`## 順序` を段ごとの `### <段の名>` で書くこと、作業の規律を process/rules の外に置かないこと、改訂の規律の欄 |
 | `moves` | `docs/moves-*.tsv` の四列と、旧いパスが無く新しいパスがあること |
 | `skills` | skill の frontmatter（name、100 字以内の description） |
 
@@ -62,14 +66,15 @@ subagent の上限、独立したレビュー、再レビューの止め方は `
 
 ### 4. 書く
 
-主張の種類を root README の表で決め、置き場と欄を次で選ぶ。欄の意味は root README の「規律の書式」にある。
+主張の種類を root README の表で決め、置き場と欄を次で選ぶ。欄と見出しの意味は root README の「規律の型」にある。
 
 | 種類 | 置き場 | 書くもの |
 |---|---|---|
-| 規範 | norms の群の一ファイル | 見出しは主張。強さ、前提、判定。必須は守るもの（目的の語で書けなければ既定にする）、既定は引き換え。関係は欄に書き、対立するは両側に書く。群の README の一覧に主張、リンク、強さを足す |
-| 手段 | structure、tools、languages の節 | 実現する（最も具体的な規範）、判定。前提は規範より狭いときだけ。規範の主張と理由を言い直さない。合う規範が無ければ手段に判断を足さず、規範の欠落として扱う |
-| 知識 | tools、languages の採用ファイル | `## 用途`、`## 採用`、`## 判断基準`、`## 撤回の契機`。版に依存する事実は「現行の設定（日付 確認、版）」 |
-| 手順 | process の文書 | `## 順序`、`## 止める条件`、`## 戻り先`、`## 範囲外`。作業の規律は process/rules の一ファイルに規範と同じ欄で書き、process/README の一覧に足す |
+| 規範 | norms の群の一ファイル | 見出しは主張。強さ、前提（最初の文に効く条件の要約と語彙の項）、判定。必須は守るもの（目的の語で書けなければ既定にする）、既定は引き換え。関係は欄に書き、対立するは両側に書く。任意の H3（誤りやすい点、依る事実、例）はこの順に一度ずつ。群の README の一覧と `norms/premises.md` は手で直さず `index.mjs --write` で書き直す |
+| 手段 | structure、tools、languages の節 | 実現する（最も具体的な規範。作業の規律を実現する手段なら process/rules のその規律）、判定。前提は規範より狭いときだけ。規範の主張と理由を言い直さない。合う規範が無ければ手段に判断を足さず、規範の欠落として扱う |
+| 採用 | tools、languages の採用ファイル | `## 用途`、`## 採用`、`## 判断基準`、`## 撤回の契機`。版に依存する事実は「現行の設定（日付 確認、版）」 |
+| 手順 | process の文書 | `## 順序`、`## 止める条件`、`## 戻り先`、`## 範囲外`。`## 順序` は段ごとの `### <段の名>` で書き、段はそこで決める群の README をリンクする。段は番号でなく anchor のリンクで指す |
+| 作業の規律 | process/rules の一ファイル | 規範と同じ型。前提に作業の状況、守るものに作業を誤ったときに壊れる目的。process/README の一覧に足す |
 | 改訂の規律 | CONTRIBUTING.md の「改訂の規律」 | 規範と同じ欄。強さは既定 |
 
 - 前提は root README の前提の語彙で「性質: 値」と書き、値と性質の組み合わせ方（「/」「、」「か」）も README に従う。語彙で言えない条件だけを文で足す。

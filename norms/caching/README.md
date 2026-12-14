@@ -12,5 +12,19 @@ HTTP の cache の適用は [structure/contracts/http](../../structure/contracts
 
 ## 規範
 
-- [取得 cache は、依存する正本、許す古さ、無効化の対象を決めてから置き、古さをその範囲に閉じる](./bounded-staleness.md) — 必須
-- [memo は、結果を決めるすべての入力と依存が同一だと確かめたときだけ再利用し、期限には頼らない](./deterministic-memo.md) — 必須
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [取得 cache は、依存する正本、許す古さ、無効化の対象を決めてから置き、古さをその範囲に閉じる](./bounded-staleness.md) | 必須 | 系が、正本の今の値を確かめずに結果を再利用する cache を持つ。 |
+| [memo は、結果を決めるすべての入力と依存が同一だと確かめたときだけ再利用し、期限には頼らない](./deterministic-memo.md) | 必須 | 系が、古さを許さずに計算の結果を再利用する。 |
+
+### 手段
+
+- [bounded-staleness](./bounded-staleness.md)
+  - [応答の cache の扱いは HTTP の cache の指示で示し、共有の cache を状態の置き場にしない](../../structure/contracts/http.md#応答の-cache-の扱いは-http-の-cache-の指示で示し共有の-cache-を状態の置き場にしない)（structure/contracts/http.md）
+  - [可変な正本を取得する cache は、port の背後の adapter に置く](../../structure/core/infrastructure.md#可変な正本を取得する-cache-はport-の背後の-adapter-に置く)（structure/core/infrastructure.md）
+  - [状態は正本の所在と寿命で分けて置く](../../structure/surfaces/viewer/layout.md#状態は正本の所在と寿命で分けて置く)（structure/surfaces/viewer/layout.md）
+  - [取得 cache は cache-aside で置き、許す古さを超えない期限と書き込みでの無効化を付ける](../../tools/platforms/valkey.md#取得-cache-は-cache-aside-で置き許す古さを超えない期限と書き込みでの無効化を付ける)（tools/platforms/valkey.md）
+
+<!-- generated:end -->

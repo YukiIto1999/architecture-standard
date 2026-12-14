@@ -3,14 +3,9 @@
 norms は、設計、実装、運用で下す判断の基準と既定（規範）を、判断の主題ごとの群に分けて持つ。
 規範は、前提が成り立つ系が持つべき性質（必須）か、判断の基準と技術に依らない既定のやり方（既定）で、言語や製品に依らない。
 [structure](../structure/README.md)、[tools](../tools/README.md)、[languages](../languages/README.md) の手段は「実現する」で規範を指す。
-規律の書式、強さ、前提の語彙は root の [README](../README.md) が定める。
-群の README を読み、作業で触れる規範だけを読む。
+規律の型、強さ、前提の語彙、関係と衝突の扱いは root の [README](../README.md) が定める。
+群の README を読み、作業で触れる規範だけを読む。系の性質から効く規範を引くときは [前提の索引](./premises.md) を使う。
 ここに書かない判断は、目的と規範に照らしてプロジェクトが決める。
-
-## 目的
-
-規範は root [README](../README.md) の目的（守るものと最適化するもの）の手段である。
-規範を形式的に当てはめた結果、守るものが壊れるか、最適化するものが悪くなるなら、その当てはめは誤りである。
 
 ## 群
 
@@ -66,18 +61,3 @@ norms は、設計、実装、運用で下す判断の基準と既定（規範�
 - データ: [persistence](./persistence/README.md) は facts の判断を関係データベースの形に詳細化する。[consistency](./consistency/README.md) は書き込みの判断とコミットを、[migration](./migration/README.md) は保存の形と置き場の移し方を、[caching](./caching/README.md) は正本と同じコミットで更新しない短命な控えを扱う。migration は [change](./change/README.md) の段階的で戻せる変更を詳細化する。
 - 効果の一度化: 少なくとも一度の実行を前提にして効果を一度分にするモデルは [idempotency](./idempotency/README.md) が中心に持つ。consistency は記録を同じコミットに含める点を、[messaging](./messaging/README.md) はコミットの後の効果と行き止まりを、[resilience](./resilience/README.md) は再試行の階層と上限を、[workflow](./workflow/README.md) は進行の状態と補償を持ち、そのモデルを当てる点だけを書く。
 - 対立: 観測は業務を止めない（observability）が、証跡は観測ではなく業務と同じコミットで確定する（audit-trail）。観測に載せる文脈の豊かさと個人情報の最小化がぶつかるときは privacy を優先する。
-
-## 衝突の扱い
-
-既定の規範どうしの既知の対立は「対立する」の欄に、既定の優先は「引き換え」に書く。必須の規範は既定の規範に勝つ。
-そこに書いていない衝突は、次の順で判断する。
-
-1. 守るものと最適化するものがぶつかれば、守るものを先にする。
-   守るものどうしの衝突は設計の規範では解かず、要件として決める（[requirements](./requirements/README.md)）。
-2. 最適化するものどうしは、変更の容易さを既定で優先する。
-   ただし、仕組みの重さは [proportional-mechanisms](./scope/proportional-mechanisms.md) が対象の大きさと寿命で決め、性能が変更の容易さに勝つのは [optimize-after-measurement](./scope/optimize-after-measurement.md) の計測が根拠を示した箇所に限る。
-3. データの最適化どうしの衝突は、[precedence](./facts/precedence.md) の順で判断する。
-
-この順でも決まらなければ、どちらかに読み替えずに報告する。
-
-既定の優先から外れる選択をしたときは、その理由と見直しの契機を決定の記録に残す。

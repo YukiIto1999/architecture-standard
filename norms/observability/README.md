@@ -8,8 +8,31 @@ observability は、何をどの形で観測し、観測を業務とどう切り
 
 ## 規範
 
-- [業務は業務の値だけで判断し、観測の出力は業務から切り離して、その成否を業務へ伝えない](./non-invasive-observation.md) — 必須
-- [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./structured-events.md) — 既定
-- [ログと計測の呼び出しは殻に置き、核は判断と途中の事実を値で返す](./shell-instrumentation.md) — 既定
-- [伝播する文脈に secret と個人情報を載せず、要る処理へ引数で渡す](./carrier-contents.md) — 必須
-- [実行のメタデータだけを入口で一度作り、由来と寿命を保って伝える](./unified-request-context.md) — 既定
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [伝播する文脈に secret と個人情報を載せず、要る処理へ引数で渡す](./carrier-contents.md) | 必須 | `呼び出し元: 別のプロセスか計算機がある` か、外部のサービスを呼ぶ系。 |
+| [業務は業務の値だけで判断し、観測の出力は業務から切り離して、その成否を業務へ伝えない](./non-invasive-observation.md) | 必須 | 観測（ログ、計測、トレース、エラー報告）を出す系。 |
+| [ログと計測の呼び出しは殻に置き、核は判断と途中の事実を値で返す](./shell-instrumentation.md) | 既定 | 業務の判断を核に集めている系（[effects-at-boundaries](../effects/effects-at-boundaries.md) が効く系）。 |
+| [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./structured-events.md) | 既定 | `動き方: 常駐する`、`寿命: 継続する`。 |
+| [実行のメタデータだけを入口で一度作り、由来と寿命を保って伝える](./unified-request-context.md) | 既定 | 実行が層、プロセス、ネットワークの hop を越える場合。 |
+
+### 手段
+
+- [non-invasive-observation](./non-invasive-observation.md)
+  - [viewer の telemetry は ui port の背後で収集し、SDK を host の adapter に閉じる](../../languages/typescript/viewer.md#viewer-の-telemetry-は-ui-port-の背後で収集しsdk-を-host-の-adapter-に閉じる)（languages/typescript/viewer.md）
+- [shell-instrumentation](./shell-instrumentation.md)
+  - [viewer の telemetry は ui port の背後で収集し、SDK を host の adapter に閉じる](../../languages/typescript/viewer.md#viewer-の-telemetry-は-ui-port-の背後で収集しsdk-を-host-の-adapter-に閉じる)（languages/typescript/viewer.md）
+  - [観測の仕込みは composition と infrastructure の殻に置く](../../structure/core/composition.md#観測の仕込みは-composition-と-infrastructure-の殻に置く)（structure/core/composition.md）
+- [structured-events](./structured-events.md)
+  - [環境変数の直読と常駐するプロセスの自由文の出力を、BannedApiAnalyzers で解決の一箇所と出力層の外で止める](../../languages/csharp/inspection.md#環境変数の直読と常駐するプロセスの自由文の出力をbannedapianalyzers-で解決の一箇所と出力層の外で止める)（languages/csharp/inspection.md）
+  - [常駐する server と worker の crate では、print 系のマクロを lint で止めて観測を構造化した事象で出す](../../languages/rust/inspection.md#常駐する-server-と-worker-の-crate-ではprint-系のマクロを-lint-で止めて観測を構造化した事象で出す)（languages/rust/inspection.md）
+  - [識別子と呼び出しの形で判定できる規範は、oxlint の規則で止める](../../languages/typescript/inspection.md#識別子と呼び出しの形で判定できる規範はoxlint-の規則で止める)（languages/typescript/inspection.md）
+  - [観測は OpenTelemetry の SDK で、semantic conventions の属性と trace の文脈を付けて出す](../../tools/platforms/opentelemetry.md#観測は-opentelemetry-の-sdk-でsemantic-conventions-の属性と-trace-の文脈を付けて出す)（tools/platforms/opentelemetry.md）
+- [unified-request-context](./unified-request-context.md)
+  - [保護を宣言した操作は、宣言を適用する入口だけを surface と host へ渡す](../../structure/contracts/adapters.md#保護を宣言した操作は宣言を適用する入口だけを-surface-と-host-へ渡す)（structure/contracts/adapters.md）
+  - [公開入力の構築は受け取った項目を domain の検証付きの constructor へ通し、保護の適用点を公開入口に持つ](../../structure/core/application.md#公開入力の構築は受け取った項目を-domain-の検証付きの-constructor-へ通し保護の適用点を公開入口に持つ)（structure/core/application.md）
+  - [host は要求を振り分けるだけで、業務判断と写像を複製しない](../../structure/surfaces/embedded/layout.md#host-は要求を振り分けるだけで業務判断と写像を複製しない)（structure/surfaces/embedded/layout.md）
+
+<!-- generated:end -->

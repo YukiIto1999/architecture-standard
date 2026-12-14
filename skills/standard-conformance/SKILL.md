@@ -6,7 +6,7 @@ description: 対象プロジェクトを指定した architecture-standard の�
 # standard-conformance
 
 対象プロジェクトを、指定した規律の集合に照らして読み取り専用で照合し、違反、非適用、未確認を JSON で返す作業の機構である。
-照合の順序は `process/audit.md`、指摘の形、委譲の上限、基線台帳は `process/rules/` の作業の規律（finding-reports、delegation-limits、baseline-ledger）、前提と非適用と逸脱は root `README.md` の「規範の読み方」に従う。この skill は範囲の決め方と JSON の形だけを持つ。
+照合の順序は `process/audit.md`、指摘の形、委譲の上限、基線台帳は `process/rules/` の作業の規律（finding-reports、delegation-limits、baseline-ledger）、前提と非適用と逸脱は root `README.md` の「規律の読み方」に従う。この skill は範囲の決め方と JSON の形だけを持つ。
 コード、基線台帳、標準の本文は編集しない。修正は standard-apply、標準の不備は standard-feedback へ渡す。JSON も台帳との比較も要らない監査は standard-apply で足りる。
 
 ## 前提

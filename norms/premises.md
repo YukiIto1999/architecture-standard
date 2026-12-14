@@ -1,0 +1,268 @@
+# 前提の語彙から規範へ
+
+この索引は [index.mjs](../skills/standard-update/scripts/index.mjs) が、規範と作業の規律の前提の欄から生成する。手で直さない。
+規律は、前提の最初の文に書いた語彙の項の値の下に載る。効くかどうかは、規律の前提の欄の全体で確かめる。
+前提の最初の文に語彙の項を持たない規律はここに載らない。作業の種類から [process](../process/README.md) の段で引く。
+
+## 利用者
+
+### 限られた組織の人
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
+
+### 不特定
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
+
+## 権限の差
+
+### あり
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [業務の不変条件を、認可のポリシーだけに置かない](./authorization/business-rule-separation.md) | 必須 | [authorization](./authorization/README.md) |
+| [認可は入口ごとの宣言として表し、保護入口で強制する](./authorization/declarative-access-guards.md) | 既定 | [authorization](./authorization/README.md) |
+| [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./authorization/evaluate-at-entry.md) | 必須 | [authorization](./authorization/README.md) |
+| [一覧と検索は、許された行だけを問い合わせの条件で絞る](./authorization/filter-collections.md) | 必須 | [authorization](./authorization/README.md) |
+
+## 成果物の流通
+
+### 主体の外へ配る
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
+| [信頼境界の外へ開く入口は要るものだけにする](./security/minimal-attack-surface.md) | 必須 | [security](./security/README.md) |
+| [主体の外へ配るバイナリとイメージには、SBOM と provenance を添える](./supply-chain/distributed-artifact-provenance.md) | 既定 | [supply-chain](./supply-chain/README.md) |
+| [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |
+| [主体の外へ配った版は付け直さず、変えるときは新しい版を出す](./supply-chain/immutable-published-versions.md) | 必須 | [supply-chain](./supply-chain/README.md) |
+| [主体の外へ配る成果物は、受け取る側が使う前に出所と改竄の無さを検証できる形で渡す](./supply-chain/supply-chain-assurance.md) | 必須 | [supply-chain](./supply-chain/README.md) |
+
+## 到達範囲
+
+### 組織のネットワーク
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
+| [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
+| [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
+| [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
+
+### インターネット
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
+| [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
+| [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
+| [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
+| [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
+
+## 呼び出し元
+
+### 別のプロセスか計算機がある
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
+| [伝播する文脈に secret と個人情報を載せず、要る処理へ引数で渡す](./observability/carrier-contents.md) | 必須 | [observability](./observability/README.md) |
+
+## 動き方
+
+### 常駐する
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [起動時に設定と前提の全体を検証し、失敗したら処理を受ける前に止める](./lifecycle/fast-validated-startup.md) | 既定 | [lifecycle](./lifecycle/README.md) |
+| [停止の合図で受付をやめ、仕事をコミット済みか再実行できる状態にして終える](./lifecycle/graceful-shutdown.md) | 必須 | [lifecycle](./lifecycle/README.md) |
+| [生存は自身の状態だけで判定し、外部依存は準備で示す](./lifecycle/liveness-vs-readiness.md) | 既定 | [lifecycle](./lifecycle/README.md) |
+| [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./observability/structured-events.md) | 既定 | [observability](./observability/README.md) |
+| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+
+### 呼ばれて終わる
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [起動時に設定と前提の全体を検証し、失敗したら処理を受ける前に止める](./lifecycle/fast-validated-startup.md) | 既定 | [lifecycle](./lifecycle/README.md) |
+
+## 永続データ
+
+### 作り直せる
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [一つの業務動作の書き込みと、それに伴う記録を一つのコミットにまとめ、コミットの前の状態を成功として返さない](./consistency/state-event-atomicity.md) | 必須 | [consistency](./consistency/README.md) |
+| [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./facts/deterministic-rebuild.md) | 必須 | [facts](./facts/README.md) |
+| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/precedence.md) | 既定 | [facts](./facts/README.md) |
+| [スキーマの移行は所有者ごとの前進だけの集合にし、各集合を一つの適用者が直列に適用する](./migration/migration-applier.md) | 既定 | [migration](./migration/README.md) |
+| [一つの読み取りとコミットの問い合わせ数を件数によらない上限に収め、関連する値はまとめて読む](./persistence/bounded-query-count.md) | 既定 | [persistence](./persistence/README.md) |
+| [外部キーと判定の索引は設計の時点で置き、論理設計を崩す物理の最適化は計測した箇所にだけ入れる](./persistence/measured-physical-optimization.md) | 既定 | [persistence](./persistence/README.md) |
+| [書き込みの振る舞いはアプリケーションに置き、データストアには宣言だけを置く](./persistence/no-datastore-procedures.md) | 既定 | [persistence](./persistence/README.md) |
+| [可変属性は変更、保持、消去の単位ごとに関係へ分け、業務事実の行には正本を指す識別子だけを持たせる](./persistence/normalization.md) | 既定 | [persistence](./persistence/README.md) |
+| [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./persistence/relational-constraints.md) | 既定 | [persistence](./persistence/README.md) |
+| [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./persistence/resource-identity.md) | 既定 | [persistence](./persistence/README.md) |
+
+### 作り直せない
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./change/incremental-reversible-change.md) | 既定 | [change](./change/README.md) |
+| [移行で戻れなくなる段の前に、戻る先を用意し、新旧の意味と値を照合してから進む](./change/verify-before-no-return.md) | 必須 | [change](./change/README.md) |
+| [実在する利用側が依存する形は、互換を保つか、利用側を移行してから変える](./compatibility/keep-contracts-for-real-consumers.md) | 必須 | [compatibility](./compatibility/README.md) |
+| [一つの業務動作の書き込みと、それに伴う記録を一つのコミットにまとめ、コミットの前の状態を成功として返さない](./consistency/state-event-atomicity.md) | 必須 | [consistency](./consistency/README.md) |
+| [書き込みの判断が読む控えは、事実と同じコミットで更新し、反映した事実の版を確かめてから使う](./consistency/versioned-state-copy.md) | 必須 | [consistency](./consistency/README.md) |
+| [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
+| [利用者のデータを消す、上書きする、外へ送る操作には、実行の後の取り消しか、実行の前の確認を備える](./experience/error-prevention-recovery.md) | 必須 | [experience](./experience/README.md) |
+| [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./facts/append-only-facts.md) | 必須 | [facts](./facts/README.md) |
+| [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./facts/deterministic-rebuild.md) | 必須 | [facts](./facts/README.md) |
+| [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./facts/fact-state-time-relations.md) | 既定 | [facts](./facts/README.md) |
+| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/precedence.md) | 既定 | [facts](./facts/README.md) |
+| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./facts/preserve-facts-and-current-state.md) | 必須 | [facts](./facts/README.md) |
+| [合図のない停止の後も、コミット済みの状態と冪等な再実行で回復できる](./lifecycle/crash-tolerance.md) | 必須 | [lifecycle](./lifecycle/README.md) |
+| [別のデータストアへの切替は、書き込みを止めた同じ時点で新旧を照合し、通った後に読み書きを一度に移す](./migration/datastore-cutover.md) | 必須 | [migration](./migration/README.md) |
+| [保存形式を変える移行は、事実の意味と値を照合で確かめて保ち、記録の無い値は不明として表す](./migration/fact-preserving-migrations.md) | 必須 | [migration](./migration/README.md) |
+| [スキーマの移行は所有者ごとの前進だけの集合にし、各集合を一つの適用者が直列に適用する](./migration/migration-applier.md) | 既定 | [migration](./migration/README.md) |
+| [旧い構造を使う経路が動いている間は互換のない変更を一度で適用せず、止めて切り替えるか互換を保つ段に分ける](./migration/schema-change-cutover.md) | 必須 | [migration](./migration/README.md) |
+| [一つの読み取りとコミットの問い合わせ数を件数によらない上限に収め、関連する値はまとめて読む](./persistence/bounded-query-count.md) | 既定 | [persistence](./persistence/README.md) |
+| [定義は移行だけが変え、業務の書き込みには参照させるだけにする](./persistence/definitions-by-migration.md) | 既定 | [persistence](./persistence/README.md) |
+| [外部キーと判定の索引は設計の時点で置き、論理設計を崩す物理の最適化は計測した箇所にだけ入れる](./persistence/measured-physical-optimization.md) | 既定 | [persistence](./persistence/README.md) |
+| [書き込みの振る舞いはアプリケーションに置き、データストアには宣言だけを置く](./persistence/no-datastore-procedures.md) | 既定 | [persistence](./persistence/README.md) |
+| [可変属性は変更、保持、消去の単位ごとに関係へ分け、業務事実の行には正本を指す識別子だけを持たせる](./persistence/normalization.md) | 既定 | [persistence](./persistence/README.md) |
+| [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./persistence/relational-constraints.md) | 既定 | [persistence](./persistence/README.md) |
+| [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./persistence/resource-identity.md) | 既定 | [persistence](./persistence/README.md) |
+| [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
+| [作り直せない正本は、別の故障の範囲に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
+| [活動の時刻、記録の時刻、適用の始まりを別の値にし、業務事実には活動の時刻を一つだけ持たせる](./time/time-axes.md) | 既定 | [time](./time/README.md) |
+
+## 正本の所在
+
+### 系の中
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [作り直せない正本は、別の故障の範囲に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
+
+### 系の外の既存の置き場
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [正本が系の外の既存の置き場にあるなら、そこを直接読み書きし、系の中に正本を作らない](./facts/source-stays-in-place.md) | 既定 | [facts](./facts/README.md) |
+
+## 保持の義務
+
+### あり
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./facts/append-only-facts.md) | 必須 | [facts](./facts/README.md) |
+| [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./facts/fact-state-time-relations.md) | 既定 | [facts](./facts/README.md) |
+| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./facts/preserve-facts-and-current-state.md) | 必須 | [facts](./facts/README.md) |
+| [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
+| [保存形式を変える移行は、事実の意味と値を照合で確かめて保ち、記録の無い値は不明として表す](./migration/fact-preserving-migrations.md) | 必須 | [migration](./migration/README.md) |
+| [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
+| [活動の時刻、記録の時刻、適用の始まりを別の値にし、業務事実には活動の時刻を一つだけ持たせる](./time/time-axes.md) | 既定 | [time](./time/README.md) |
+
+## 個人情報
+
+### 含む
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
+| [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
+| [個人情報は目的に要る項目だけを持ち、観測には識別子で載せる](./privacy/minimize-personal-data.md) | 必須 | [privacy](./privacy/README.md) |
+| [個人情報には保持の期限を定め、全ての写しから消せる形に置く](./privacy/retention-and-erasure.md) | 必須 | [privacy](./privacy/README.md) |
+
+## 法令や契約の要求
+
+### あり
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [法令や契約が適合を求める利用者面は、求められた基準を満たしてから提供する](./accessibility/mandated-conformance.md) | 必須 | [accessibility](./accessibility/README.md) |
+| [説明責任を負う操作は、消えない証跡として追記する](./audit-trail/append-accountable-operations.md) | 必須 | [audit-trail](./audit-trail/README.md) |
+| [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
+
+## 外の利用側
+
+### いる
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
+| [頁を辿って全体を処理される読み取りは、一意の鍵で終わる並びと並びの値を指す続きで、要素を重複も欠落もさせない](./apis/stable-pagination.md) | 必須 | [apis](./apis/README.md) |
+| [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./change/incremental-reversible-change.md) | 既定 | [change](./change/README.md) |
+| [互換の処理は契約の境界に閉じ、正本のモデルを現在の意味だけで保つ](./compatibility/compatibility-isolation.md) | 既定 | [compatibility](./compatibility/README.md) |
+| [event と永続した仕事の形は、新旧が並んで届く間も消費側を壊さずに変える](./compatibility/event-contract-versioning.md) | 必須 | [compatibility](./compatibility/README.md) |
+| [実在する利用側が依存する形は、互換を保つか、利用側を移行してから変える](./compatibility/keep-contracts-for-real-consumers.md) | 必須 | [compatibility](./compatibility/README.md) |
+| [外の利用側との契約の型は業務モデルの型と別に持ち、境界で写す](./contracts/contract-model-separation.md) | 既定 | [contracts](./contracts/README.md) |
+| [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
+| [外の利用側に出る名前は出す前に決め、それ以外の名前は理解が深まるたびに直す](./naming/rename-cost-by-scope.md) | 既定 | [naming](./naming/README.md) |
+
+## 停止
+
+前提の最初の文でこの性質を使う規律はない。
+
+## 同時に書く主体
+
+前提の最初の文でこの性質を使う規律はない。
+
+## tenant
+
+### 複数
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./authorization/evaluate-at-entry.md) | 必須 | [authorization](./authorization/README.md) |
+| [一覧と検索は、許された行だけを問い合わせの条件で絞る](./authorization/filter-collections.md) | 必須 | [authorization](./authorization/README.md) |
+| [tenant は検証した資格情報から作り、全ての読み書きと非同期の仕事に含める](./authorization/tenant-isolation.md) | 必須 | [authorization](./authorization/README.md) |
+| [顧客ごとの工程と機能の差は、用意した部品の入り切りと値を顧客の設定として持ち、一つのコードで全ての顧客に応える](./configuration/per-customer-settings.md) | 既定 | [configuration](./configuration/README.md) |
+| [tenant の行を持つ関係は、tenant を含む一意制約と複合外部キーで、他の tenant の行との衝突と参照を拒む](./persistence/tenant-scoped-rows.md) | 既定 | [persistence](./persistence/README.md) |
+
+## 寿命
+
+### 使い捨て
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [使い捨ての実験は根拠を得るためだけに使い、採る案は設計へ戻して検証し、実験でも承認と信頼境界を緩めない](./change/throwaway-experiments.md) | 必須 | [change](./change/README.md) |
+
+### 期限つき
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
+| [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./code/declaration-contracts.md) | 既定 | [code](./code/README.md) |
+| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/readability-and-scannability.md) | 既定 | [code](./code/README.md) |
+| [判断の理由は Git のコミットとコードの注釈に置き、今も効く既定からの逸脱だけを、系の性質と同じ一か所に現在の一覧として保つ](./documentation/decision-records.md) | 既定 | [documentation](./documentation/README.md) |
+| [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](./documentation/separate-document-types.md) | 既定 | [documentation](./documentation/README.md) |
+
+### 継続する
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
+| [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./code/declaration-contracts.md) | 既定 | [code](./code/README.md) |
+| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/readability-and-scannability.md) | 既定 | [code](./code/README.md) |
+| [判断の理由は Git のコミットとコードの注釈に置き、今も効く既定からの逸脱だけを、系の性質と同じ一か所に現在の一覧として保つ](./documentation/decision-records.md) | 既定 | [documentation](./documentation/README.md) |
+| [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](./documentation/separate-document-types.md) | 既定 | [documentation](./documentation/README.md) |
+| [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./observability/structured-events.md) | 既定 | [observability](./observability/README.md) |
+| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |

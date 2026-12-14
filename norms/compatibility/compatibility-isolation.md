@@ -5,7 +5,7 @@
 互換を作るかどうかと撤去の条件は [compatibility-only-for-real-consumers](./compatibility-only-for-real-consumers.md) が決め、この規範は作った互換の置き場を決める。
 
 - 強さ: 既定
-- 前提: 外の利用側: いる。互換の仕組みを作ると決めた場合。
+- 前提: `外の利用側: いる`。互換の仕組みを作ると決めた場合。
 - 引き換え: 互換が残る間は、契約の境界の変換を保守する。
 - 実現する: [keep-contracts-for-real-consumers](./keep-contracts-for-real-consumers.md)
 - 判定:

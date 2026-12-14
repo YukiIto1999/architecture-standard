@@ -9,9 +9,23 @@ secret の値と参照は [secrets](../secrets/README.md)、検証に失敗し�
 
 ## 規範
 
-- [起動時に決まる設定と、一時の切り替えの flag を分け、flag は役目を終えたら除く](./config-vs-flags.md) — 既定
-- [環境の差は個別の設定値で表し、コードで環境を判定しない](./environment-as-values.md) — 既定
-- [顧客ごとの工程と機能の差は、用意した部品の入り切りと値を顧客の設定として持ち、一つのコードで全ての顧客に応える](./per-customer-settings.md) — 既定
-- [設定の源と優先順位を一箇所で決め、環境変数を既定の源にしない](./single-config-source.md) — 既定
-- [設定は起動時に全体を検証し、型付きの値として内側へ渡す](./typed-config.md) — 既定
-- [顧客や対象ごとに違う知識は宣言に置き、実装は宣言をどの対象にも同じ規則で解釈する](./instance-knowledge-in-declarations.md) — 既定
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [起動時に決まる設定と、一時の切り替えの flag を分け、flag は役目を終えたら除く](./config-vs-flags.md) | 既定 | 実行中に振る舞いを切り替える仕組みを持つ系。 |
+| [環境の差は個別の設定値で表し、コードで環境を判定しない](./environment-as-values.md) | 既定 | 複数の環境へ配備する系。 |
+| [顧客や対象ごとに違う知識は宣言に置き、実装は宣言をどの対象にも同じ規則で解釈する](./instance-knowledge-in-declarations.md) | 既定 | 一つの実装を複数の顧客か対象に使うか、利用者が対象の定義を作る系。 |
+| [顧客ごとの工程と機能の差は、用意した部品の入り切りと値を顧客の設定として持ち、一つのコードで全ての顧客に応える](./per-customer-settings.md) | 既定 | 一つの製品を複数の顧客が使い（`tenant: 複数` か、顧客ごとの別々の配備）、顧客ごとに工程か機能が違う系。 |
+| [設定の源と優先順位を一箇所で決め、環境変数を既定の源にしない](./single-config-source.md) | 既定 | 設定を外から受け取るプロセス。 |
+| [設定は起動時に全体を検証し、型付きの値として内側へ渡す](./typed-config.md) | 既定 | 設定を外から受け取るプロセス。 |
+
+### 手段
+
+- [single-config-source](./single-config-source.md)
+  - [環境変数の直読と常駐するプロセスの自由文の出力を、BannedApiAnalyzers で解決の一箇所と出力層の外で止める](../../languages/csharp/inspection.md#環境変数の直読と常駐するプロセスの自由文の出力をbannedapianalyzers-で解決の一箇所と出力層の外で止める)（languages/csharp/inspection.md）
+  - [設定を解決する一箇所の外での環境変数の直接の読み取りを、disallowed-methods で拒む](../../languages/rust/inspection.md#設定を解決する一箇所の外での環境変数の直接の読み取りをdisallowed-methods-で拒む)（languages/rust/inspection.md）
+  - [環境変数は設定を解決する一つのモジュールでだけ読む](../../languages/typescript/inspection.md#環境変数は設定を解決する一つのモジュールでだけ読む)（languages/typescript/inspection.md）
+  - [引数、stdin、ファイル、設定は一つの解決で受理し、コマンドの入力と起動時の設定を分ける](../../structure/surfaces/console/layout.md#引数stdinファイル設定は一つの解決で受理しコマンドの入力と起動時の設定を分ける)（structure/surfaces/console/layout.md）
+
+<!-- generated:end -->

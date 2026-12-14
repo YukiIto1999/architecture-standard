@@ -9,9 +9,23 @@ change は、既にあるものを変えるとき、変更をどの順でどの�
 
 ## 規範
 
-- [戻せる決定は速く下し、戻せない決定は、それを固定する実装の直前まで根拠を集めて決める](./defer-decisions.md) — 既定
-- [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./incremental-reversible-change.md) — 既定
-- [方針の変更は同じ知識を持つ全箇所へ波及させ、旧い方式を残さない](./consistent-propagation.md) — 既定
-- [触れた範囲は来たときより良くし、目的と因果のない改善は別の変更に分ける](./improve-touched-scope.md) — 既定
-- [使い捨ての実験は根拠を得るためだけに使い、採る案は設計へ戻して検証し、実験でも承認と信頼境界を緩めない](./throwaway-experiments.md) — 必須
-- [移行で戻れなくなる段の前に、戻る先を用意し、新旧の意味と値を照合してから進む](./verify-before-no-return.md) — 必須
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [使い捨ての実験は根拠を得るためだけに使い、採る案は設計へ戻して検証し、実験でも承認と信頼境界を緩めない](./throwaway-experiments.md) | 必須 | `寿命: 使い捨て` の実験を行うとき。 |
+| [移行で戻れなくなる段の前に、戻る先を用意し、新旧の意味と値を照合してから進む](./verify-before-no-return.md) | 必須 | `永続データ: 作り直せない`。 |
+| [方針の変更は同じ知識を持つ全箇所へ波及させ、旧い方式を残さない](./consistent-propagation.md) | 既定 | 方針を変える変更。 |
+| [戻せる決定は速く下し、戻せない決定は、それを固定する実装の直前まで根拠を集めて決める](./defer-decisions.md) | 既定 | 設計の判断を下す場面。 |
+| [触れた範囲は来たときより良くし、目的と因果のない改善は別の変更に分ける](./improve-touched-scope.md) | 既定 | コードに触れる変更。 |
+| [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./incremental-reversible-change.md) | 既定 | 稼働中の系か、`永続データ: 作り直せない` の系か、`外の利用側: いる` の系に触れる変更。 |
+
+### 手段
+
+- [defer-decisions](./defer-decisions.md)
+  - [増えうる集合を返す公開操作は、最初の版で頁を持たせる](../../structure/contracts/canonical.md#増えうる集合を返す公開操作は最初の版で頁を持たせる)（structure/contracts/canonical.md）
+- [incremental-reversible-change](./incremental-reversible-change.md)
+  - [テストは使う側から実装より先に書き、公開の振る舞いを単位にして、性質を壊しうる原因を含む最も小さい範囲で確かめ、安全網の無い範囲は変える前に現行の振る舞いを固定する](../verification/behavioral-safety-net.md)（norms/verification/behavioral-safety-net.md）
+  - [delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す](../../structure/deploy/layout.md#delivery-は版を付けた不変の成果物を-desired-state-として反映し戻すときは前の版の宣言へ戻す)（structure/deploy/layout.md）
+
+<!-- generated:end -->

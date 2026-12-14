@@ -10,7 +10,7 @@ Nx を既定とする。
 前提は、言語が二つ以上かパッケージが二つ以上あること（[skeleton](../../structure/skeleton.md) の契機）。
 単一の言語の単一のパッケージには非適用で、同じ task 名で言語の native な task 実行を使う。
 
-開発者の計算機と CI の間で判定を再利用する（[process/verification](../../process/verification.md) の段 4）には、両者が共有する remote cache が要る。
+開発者の計算機と CI の間で判定を再利用する（[process/verification の「受入を一度行う」](../../process/verification.md#受入を一度行う)）には、両者が共有する remote cache が要る。
 remote cache は採用に含めず、使う場合の選び方は下の手段に置く。
 remote cache を持たない系では、各実行者は自分の local cache の判定だけを再利用し、開発者の計算機の結果を CI の受入の判定にしない。
 

@@ -13,8 +13,23 @@ event の契約と配送は [messaging](../messaging/README.md) が持つ。
 
 ## 規範
 
-- [先行する段の結果で分岐する連携は、一つの調整役が手順を持つ](./orchestration-choreography.md) — 既定
-- [連鎖の中間の状態は型に持ち、通常の面には連鎖として成立した状態だけを出す](./intermediate-state-exposure.md) — 既定
-- [停止の後に途中から続ける進行は、進行の状態を段の完了と同じコミットで永続化する](./resumable-progress.md) — 必須
-- [コミットを分けた連鎖の失敗は、完了した段を逆順に補償して収め、打ち消せない段は最後に置く](./compensation.md) — 必須
-- [定時の仕事は、停止中に過ぎた予定時刻を再開の後に数え上げ、要る分を実行するか、捨ててよいと決めた分だけを捨てる](./missed-schedule-recovery.md) — 必須
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [コミットを分けた連鎖の失敗は、完了した段を逆順に補償して収め、打ち消せない段は最後に置く](./compensation.md) | 必須 | コミットを分けた連鎖。 |
+| [定時の仕事は、停止中に過ぎた予定時刻を再開の後に数え上げ、要る分を実行するか、捨ててよいと決めた分だけを捨てる](./missed-schedule-recovery.md) | 必須 | 定時の実行を持ち、過ぎた予定時刻の実行が業務上要る仕事（締めの集計、期限の通知、定期の請求）がある系。 |
+| [停止の後に途中から続ける進行は、進行の状態を段の完了と同じコミットで永続化する](./resumable-progress.md) | 必須 | 複数のコミットにまたがり、停止の後に最初からやり直すと効果が重複するか、やり直しの費用が許容を超える進行。 |
+| [連鎖の中間の状態は型に持ち、通常の面には連鎖として成立した状態だけを出す](./intermediate-state-exposure.md) | 既定 | コミットを分けた連鎖の状態を読み取る面。 |
+| [先行する段の結果で分岐する連携は、一つの調整役が手順を持つ](./orchestration-choreography.md) | 既定 | 複数の段にまたがる連携。 |
+
+### 手段
+
+- [missed-schedule-recovery](./missed-schedule-recovery.md)
+  - [schedule は、起動の宣言が持つ周期の式から予定時刻を得て、予定時刻の鍵と処理済みの予定時刻を冪等の記録の store に置く](../../structure/surfaces/worker/layout.md#schedule-は起動の宣言が持つ周期の式から予定時刻を得て予定時刻の鍵と処理済みの予定時刻を冪等の記録の-store-に置く)（structure/surfaces/worker/layout.md）
+- [resumable-progress](./resumable-progress.md)
+  - [外部の副作用は port を通し、停止をまたぐ再試行の状態は進行の状態として port から永続化する](../../structure/core/application.md#外部の副作用は-port-を通し停止をまたぐ再試行の状態は進行の状態として-port-から永続化する)（structure/core/application.md）
+- [orchestration-choreography](./orchestration-choreography.md)
+  - [workflow は独立した進行の責務があるときだけ置き、use-case の公開入口を呼ぶ](../../structure/core/application.md#workflow-は独立した進行の責務があるときだけ置きuse-case-の公開入口を呼ぶ)（structure/core/application.md）
+
+<!-- generated:end -->

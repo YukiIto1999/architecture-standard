@@ -6,7 +6,7 @@
 説明を別に持つとコードと同期させ続けることになり、名前が副作用を隠すと呼び出し側が誤って使う。
 
 - 強さ: 既定
-- 前提: 寿命: 期限つき / 継続する。宣言の契約、採らない理由、未実装の要件と入力の契約は、この規範の外にある（置き場は information-owners）。
+- 前提: `寿命: 期限つき / 継続する`。宣言の契約、採らない理由、未実装の要件と入力の契約は、この規範の外にある（置き場は information-owners）。
 - 引き換え: 名前と構造を直す手間は、コメントを一行足すより大きい。言語や道具の制約で構造に表せないときは、その制約を [rejected-alternatives](./rejected-alternatives.md) の形で書く。
 - 詳細化する: [information-owners](../documentation/information-owners.md)
 - 判定:

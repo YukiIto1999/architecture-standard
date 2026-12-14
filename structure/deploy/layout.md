@@ -133,7 +133,8 @@ deploy は core の業務型や operation を参照しない。スキーマの�
 
 ## delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す
 
-動いている配備先を手続きで書き換えない。戻すか前進の修正かの判断は [process/release](../../process/release.md) の段 6 による。
+動いている配備先を手続きで書き換えない。戻すか前進の修正かの判断は [process/release の「戻すか前進の修正かを決める」](../../process/release.md#戻すか前進の修正かを決める) による。
+戻せる間は、戻す先の版の成果物（イメージ、パッケージ）と配備の宣言を置き場の保持の規則で消さず、反映の前にそれらを取得できることを確かめる。
 独立した移行の集合を適用する計画は delivery の反映定義に含め、各所有者の成果物を入力にして順に適用し、移行の SQL を delivery へ写して一つの原本にしない。
 
 - 実現する: [incremental-reversible-change](../../norms/change/incremental-reversible-change.md)、[migration-applier](../../norms/migration/migration-applier.md)

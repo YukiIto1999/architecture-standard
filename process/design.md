@@ -5,42 +5,100 @@
 
 ## 順序
 
-1. 系の性質を確かめる（[scoped-reading](./rules/scoped-reading.md)）。状態の正本が系の外の既存の置き場にあるかも、ここで確かめる（[source-stays-in-place](../norms/facts/source-stays-in-place.md)）。
-   以降の段は、この性質で前提が成り立つ規範と手段だけを読む。
-2. 問題を定める。判断を左右する主張の根拠と決定の状態を分ける（[evidence-decision-separation](./rules/evidence-decision-separation.md)）。
-   どの段でも、判断の根拠が資料、契約、現行の観測で足りなければ、その判断に絞った使い捨ての実験で根拠を得る（[throwaway-experiments](../norms/change/throwaway-experiments.md)）。戻せない判断を下す時点は [defer-decisions](../norms/change/defer-decisions.md) による。
-3. 目的と必須の要件を言葉にし（[purpose-driven-requirements](../norms/requirements/purpose-driven-requirements.md)）、作る前に、既製のものと既にあるもので満たせるかを目的の具体例で試す（[reuse-before-new](../norms/scope/reuse-before-new.md) の段 1）。満たせれば、この後の段は使い方と足りない部分の設計だけにする。
-4. 要件と受入条件を定める（[verifiable-requirements](../norms/requirements/verifiable-requirements.md)、[executable-specification](../norms/verification/executable-specification.md)、[specification-quality](../norms/requirements/specification-quality.md)）。
-   受入の語（完了、成功、失敗、状態）の意味は、依頼の文面でなく、契約、状態の正本、既存のテストで確かめてから使う。
-   依頼の必須の成果ごとに、受入条件、実現する作業単位、検証の経路を対応させる。成果が複数の段をまたぐ一つの流れなら、流れの端から端までを一つの受入条件として持つ。分割や再計画のたびにこの対応を更新し、抜けた成果を未達として戻す。
-5. 語彙と単位を決める（[unified-vocabulary](../norms/naming/unified-vocabulary.md)）。系に永続データがあれば、リソースの単位、同一性、範囲を、キーと表より前に決める（[resource-identity](../norms/persistence/resource-identity.md)）。
-6. 型と操作を決める（[types](../norms/types/README.md)、[decisions-as-types](../norms/types/decisions-as-types.md)）。
-   暗黙の制約があれば、合理的な小さい変更を一つ仮定し、破れる不変条件、利用者が観測する失敗、それを検出する手段までを辿る。
-7. 責務を決める（[split-by-change-reason](../norms/modularity/split-by-change-reason.md)）。
-8. コンテキストの境界、置く単位、依存の向きを決める（[modularity](../norms/modularity/README.md)、[context-relationships](../norms/architecture/context-relationships.md)）。
-   単位は [skeleton](../structure/skeleton.md) の最小の形から始め、段 1 の性質で前提が成り立つ契機の単位だけを足す（[proportional-mechanisms](../norms/scope/proportional-mechanisms.md)）。
-   [実装言語の選択](../languages/selection.md) で各単位の言語を決め、言語をまたぐ箇所を確かめてから、パッケージの分け方と [host から core への接続](../structure/runtimes/README.md) を決める。
-   現行を残す案に加え、責務や工程をなくす、統合する、実行時の検査を型や静的検査へ移す、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行の費用である。
-   公開契約の置き方は [contracts](../structure/contracts/layout.md)、信頼境界と認証と認可を強制する入口は [authentication](../norms/authentication/README.md) と [authorization](../norms/authorization/README.md) の規範のうち、前提が成り立つものに従って決める。
-   切り替えまでの併存や復旧にだけ要る構造は、目標の構造と分けて [migration](./migration.md) へ渡す。
-9. 実現の機構を選ぶ。[reuse-before-new](../norms/scope/reuse-before-new.md) の段の順に選び、[languages](../languages/) と [tools](../tools/) の採用を使う。
-   事実と現在の情報の正本を定める（[one-source-per-fact](../norms/facts/one-source-per-fact.md)、[derive-state-from-facts](../norms/facts/derive-state-from-facts.md)）。
-10. 既定から外した判断は逸脱の一覧に、判断が割れる選択の理由は Git のコミットとコードの注釈に書く（[decision-records](../norms/documentation/decision-records.md)）。前提が成り立たずに置かなかった単位と、利用者に確かめていない判断の扱いは同じ規範による。
+### 系の性質を確かめる
+
+系の性質を確かめる（[scoped-reading](./rules/scoped-reading.md)）。状態の正本が系の外の既存の置き場にあるかも、ここで確かめる（[source-stays-in-place](../norms/facts/source-stays-in-place.md)）。
+以降の段は、この性質で前提が成り立つ規範と手段だけを読む。
+
+### 問題を定める
+
+問題を定める。判断を左右する主張の根拠と決定の状態を分ける（[evidence-decision-separation](./rules/evidence-decision-separation.md)）。
+どの段でも、判断の根拠が資料、契約、現行の観測で足りなければ、その判断に絞った使い捨ての実験で根拠を得る（[throwaway-experiments](../norms/change/throwaway-experiments.md)）。戻せない判断を下す時点は [defer-decisions](../norms/change/defer-decisions.md) による。変更の刻み方と決定の時点は [change](../norms/change/README.md) の規範で決める。
+
+### 目的と必須の要件を言葉にする
+
+目的と必須の要件を言葉にし（[requirements](../norms/requirements/README.md)、[purpose-driven-requirements](../norms/requirements/purpose-driven-requirements.md)）、作る前に、既製のものと既にあるもので満たせるかを目的の具体例で試す（[reuse-before-new](../norms/scope/reuse-before-new.md) の段 1）。満たせれば、この後の段は使い方と足りない部分の設計だけにする。
+何を作り何を作らないか、作るものをどの形と重さにするかは [scope](../norms/scope/README.md) の規範で決める。
+
+### 要件と受入条件を定める
+
+要件と受入条件を定める（[verifiable-requirements](../norms/requirements/verifiable-requirements.md)、[executable-specification](../norms/verification/executable-specification.md)、[specification-quality](../norms/requirements/specification-quality.md)）。何をどの技法と期待値で確かめるかは [verification](../norms/verification/README.md) の規範で決める。
+受入の語（完了、成功、失敗、状態）の意味は、依頼の文面でなく、契約、状態の正本、既存のテストで確かめてから使う。
+依頼の必須の成果ごとに、受入条件、実現する作業単位、検証の経路を対応させる。成果が複数の段をまたぐ一つの流れなら、流れの端から端までを一つの受入条件として持つ。分割や再計画のたびにこの対応を更新し、抜けた成果を未達として戻す。
+
+### 語彙と単位を決める
+
+語彙と単位を決める（[naming](../norms/naming/README.md)、[unified-vocabulary](../norms/naming/unified-vocabulary.md)）。系に永続データがあれば、リソースの単位、同一性、範囲を、キーと表より前に決める（[resource-identity](../norms/persistence/resource-identity.md)）。
+
+### 型と操作を決める
+
+型と操作を決める（[types](../norms/types/README.md)、[decisions-as-types](../norms/types/decisions-as-types.md)）。
+暗黙の制約があれば、合理的な小さい変更を一つ仮定し、破れる不変条件、利用者が観測する失敗、それを検出する手段までを辿る。
+
+### 効果、失敗、並行の扱いを決める
+
+副作用の置き場と表し方（[effects](../norms/effects/README.md)）、失敗と欠陥と取り消しの分け方（[failures](../norms/failures/README.md)）、並行の実行の所有、終了、取り消し、共有（[concurrency](../norms/concurrency/README.md)）を決める。
+
+### データの正本と保存を決める
+
+事実の正本、導出、保持、訂正、期間（[facts](../norms/facts/README.md)）、書き込みの判断と不変条件を確定する単位（[consistency](../norms/consistency/README.md)）、保存の形（[persistence](../norms/persistence/README.md)）、時刻と暦の持ち方（[time](../norms/time/README.md)）、写しを置くかと古さの閉じ方（[caching](../norms/caching/README.md)）を決める。
+事実と現在の情報の正本を定める（[one-source-per-fact](../norms/facts/one-source-per-fact.md)、[derive-state-from-facts](../norms/facts/derive-state-from-facts.md)）。
+
+### 責務を決める
+
+責務を決める（[split-by-change-reason](../norms/modularity/split-by-change-reason.md)）。
+
+### コンテキストの境界と置く単位を決める
+
+コンテキストの境界、置く単位、依存の向きを決める（[modularity](../norms/modularity/README.md)、[architecture](../norms/architecture/README.md)、[context-relationships](../norms/architecture/context-relationships.md)）。
+単位は [skeleton](../structure/skeleton.md) の最小の形から始め、[系の性質を確かめる](#系の性質を確かめる) で確かめた性質で前提が成り立つ契機の単位だけを足す（[proportional-mechanisms](../norms/scope/proportional-mechanisms.md)）。
+[実装言語の選択](../languages/selection.md) で各単位の言語を決め、言語をまたぐ箇所を確かめてから、パッケージの分け方と [host から core への接続](../structure/runtimes/README.md) を決める。
+現行を残す案に加え、責務や工程をなくす、統合する、実行時の検査を型や静的検査へ移す、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行の費用である。
+公開契約の置き方は [contracts](../structure/contracts/layout.md)、信頼境界と認証と認可を強制する入口は [authentication](../norms/authentication/README.md) と [authorization](../norms/authorization/README.md) の規範のうち、前提が成り立つものに従って決める。
+切り替えまでの併存や復旧にだけ要る構造は、目標の構造と分けて [migration](./migration.md) へ渡す。
+
+### 単位の間の連携を決める
+
+非同期の連携（[messaging](../norms/messaging/README.md)）、重複した要求と再実行の見分け方（[idempotency](../norms/idempotency/README.md)）、複数の段にまたがる進行の調整と再開（[workflow](../norms/workflow/README.md)）、遠隔の依存の障害と過負荷への耐え方（[resilience](../norms/resilience/README.md)）を決める。
+
+### 外との契約を決める
+
+外との契約の表し方と導き方（[contracts](../norms/contracts/README.md)）、呼び出しの面の誤り、頁、要求の上限、再試行の意味（[apis](../norms/apis/README.md)）、契約を変えるときに誰のために何を保つか（[compatibility](../norms/compatibility/README.md)）を決める。
+
+### 信頼境界と保護を決める
+
+攻撃面、伝送、権限、暗号、解釈系への入力の守り方（[security](../norms/security/README.md)）、主体の確かめ方とセッション（[authentication](../norms/authentication/README.md)）、許可と判定の場所（[authorization](../norms/authorization/README.md)）、秘密の保存、受け渡し、失効（[secrets](../norms/secrets/README.md)）、個人情報の保持と消去（[privacy](../norms/privacy/README.md)）、説明責任のための証跡（[audit-trail](../norms/audit-trail/README.md)）、依存と成果物の出所（[supply-chain](../norms/supply-chain/README.md)）を決める。
+
+### 利用者面を組む
+
+利用者が判断し操作する面の組み方（[experience](../norms/experience/README.md)）と、誰もが使える面にするために満たすこと（[accessibility](../norms/accessibility/README.md)）を決める。
+
+### 運用の形を決める
+
+起動、停止、生存と準備の扱い（[lifecycle](../norms/lifecycle/README.md)）、環境、顧客、時期で変わる値と知識の置き場と渡し方（[configuration](../norms/configuration/README.md)）、観測するものとその形（[observability](../norms/observability/README.md)）、可用性と復旧の目標（[reliability](../norms/reliability/README.md)）を決める。
+
+### 実現の機構を選ぶ
+
+実現の機構を選ぶ。[reuse-before-new](../norms/scope/reuse-before-new.md) の段の順に選び、[languages](../languages/) と [tools](../tools/) の採用を使う。
+
+### 決定を記録する
+
+既定から外した判断は逸脱の一覧に、判断が割れる選択の理由は Git のコミットとコードの注釈に書く（[documentation](../norms/documentation/README.md)、[decision-records](../norms/documentation/decision-records.md)）。前提が成り立たずに置かなかった単位と、利用者に確かめていない判断の扱いは同じ規範による。
 
 ## 止める条件
 
-- 段 1 の性質のうち段 8 の単位を左右するものが確かめられない間は、段 8 の単位を決めない。依頼者に確かめる。
-- 段 3 で既製のものが目的を満たすなら、作る設計へ進まない。
+- [系の性質を確かめる](#系の性質を確かめる) で確かめる性質のうち、[コンテキストの境界と置く単位を決める](#コンテキストの境界と置く単位を決める) の単位を左右するものが確かめられない間は、その単位を決めない。依頼者に確かめる。
+- [目的と必須の要件を言葉にする](#目的と必須の要件を言葉にする) で既製のものが目的を満たすなら、作る設計へ進まない。
 - 根拠が足りない判断を、システムに固定しない。実験で根拠を得るか、未決として残し、未決の判断に依存する実現を決めない。
 - 依頼の必須の成果が受入条件に対応していない間は、実装へ渡さない。
 - 比べる案は採否を分けるものに限り、それ以上の候補を並べない。
-- 段 1 の性質で前提が成り立たない段（永続データの無い系の段 5 のキーと表、外の利用側のいない系の公開契約、利用者が所有者だけの系の認証と認可の入口など）は行わない。
+- 系の性質で前提が成り立たない段（永続データの無い系の [データの正本と保存を決める](#データの正本と保存を決める) のキーと表、外の利用側のいない系の公開契約、利用者が所有者だけの系の認証と認可の入口など）は行わない。
 
 ## 戻り先
 
 - 既存のシステムの意味が確立していない: [recovery](./recovery.md)。
-- 実装で仕様の矛盾や期待値の未決が見つかった: 段 4。
-- 系の性質が変わった（配布を始めた、利用者を招いた）: 段 1 から、変わった性質が前提を左右する段だけ。
+- 実装で仕様の矛盾や期待値の未決が見つかった: [要件と受入条件を定める](#要件と受入条件を定める)。
+- 系の性質が変わった（配布を始めた、利用者を招いた）: [系の性質を確かめる](#系の性質を確かめる) から、変わった性質が前提を左右する段だけ。
 - 実験で案の採否を決めた: 採る案は影響する段へ戻って定め直し、退ける案は残す意味がある場合だけ、その理由を Git のコミットかコードの注釈に残す。
 
 ## 範囲外

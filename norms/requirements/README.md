@@ -8,6 +8,17 @@ requirements は、何を作るかを決める規範の群である。
 
 ## 規範
 
-- [要件は、候補の手段からでなく目的から具体例を挙げて導く](./purpose-driven-requirements.md) — 既定
-- [仕様の欠陥は、実装の合否と別に確かめる](./specification-quality.md) — 既定
-- [要件と受入条件は、観測できる尺度と判定の基準で書く](./verifiable-requirements.md) — 既定
+<!-- generated:begin -->
+
+| 規範 | 強さ | 前提 |
+|---|---|---|
+| [要件は、候補の手段からでなく目的から具体例を挙げて導く](./purpose-driven-requirements.md) | 既定 | 要件を定めるか見直す場面。 |
+| [仕様の欠陥は、実装の合否と別に確かめる](./specification-quality.md) | 既定 | 受入条件や契約を定めるとき、実装が仕様に合格しても目的に合わないとき、どう実装しても受入条件を満たせないときに効く。 |
+| [要件と受入条件は、観測できる尺度と判定の基準で書く](./verifiable-requirements.md) | 既定 | 受入の判定に使う要件。 |
+
+### 手段
+
+- [verifiable-requirements](./verifiable-requirements.md)
+  - [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](../verification/executable-specification.md)（norms/verification/executable-specification.md）
+
+<!-- generated:end -->
