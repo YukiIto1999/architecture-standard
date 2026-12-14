@@ -451,6 +451,7 @@
 | [人を呼ぶ警報は利用者に見える症状と目標を消費する速さで出し、すぐ動かなくてよい兆候は作業票へ回す](./reliability/symptom-based-alerts.md) | 既定 | [reliability](./reliability/README.md) |
 | [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
 | [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |
+| [エージェントが作った変更は、意図と触れた境界を添え、受け入れる人が意図と影響を説明できるときだけ受け入れる](../process/rules/understood-changes.md) | 既定 | [作業の規律](../process/README.md) |
 
 ## 確率的な部品
 

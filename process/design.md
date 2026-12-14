@@ -32,6 +32,7 @@
 ### 語彙と単位を決める
 
 語彙と単位を決める（[naming](../norms/naming/README.md)、[unified-vocabulary](../norms/naming/unified-vocabulary.md)）。系に永続データがあれば、リソースの単位、同一性、範囲を、キーと表より前に決める（[resource-identity](../norms/persistence/resource-identity.md)）。
+業務の専門家がいる系では、専門家と作る人が同じ場で、業務で起きる出来事を時間の順に並べるか、業務の筋を具体の物語として語り、語、規則、境界の候補を出してから決める。稼働中の系を置き換えるなら、現行の業務をこの形で取り戻すことを最初に行う（[legacy-replacement](../norms/change/legacy-replacement.md) の回収）。
 
 ### 型と操作を決める
 
@@ -59,6 +60,7 @@
 単位は [skeleton](../structure/skeleton.md) の最小の形から始め、[系の性質を確かめる](#系の性質を確かめる) で確かめた性質で前提が成り立つ契機の単位だけを足す（[proportional-mechanisms](../norms/scope/proportional-mechanisms.md)）。
 [実装言語の選択](../languages/selection.md) で各単位の言語を決め、言語をまたぐ箇所を確かめてから、パッケージの分け方と [host から core への接続](../structure/runtimes/README.md) を決める。
 現行を残す案に加え、責務や工程をなくす、統合する、実行時の検査を型や静的検査へ移す、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行の費用である。
+新しい系か、構造を大きく変える設計では、決める前に、順を付けた品質特性の場面（[verifiable-requirements](../norms/requirements/verifiable-requirements.md)）ごとに案を当てる。場面を満たせなくする判断（危険）、少し変えると応答が大きく変わる判断（敏感な点）、ある場面を良くすると別の場面を悪くする判断（引き換え）を書き出し、危険は影響と起こりやすさで重さを付ける。危険は書いた本人だけでなく、別の実行者にも挙げさせる。
 公開契約の置き方は [contracts](../structure/contracts/layout.md)、信頼境界と認証と認可を強制する入口は [authentication](../norms/authentication/README.md) と [authorization](../norms/authorization/README.md) の規範のうち、前提が成り立つものに従って決める。
 切り替えまでの併存や復旧にだけ要る構造は、目標の構造と分けて [migration](./migration.md) へ渡す。稼働中の系を置き換える設計なら、旧系の振る舞いの回収、忠実さの線、機能ごとの切り替えの順を決める（[legacy-replacement](../norms/change/legacy-replacement.md)）。
 
