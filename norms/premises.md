@@ -61,6 +61,7 @@
 | [他の主体に代わる操作は、行為者と本人を両方持つ代理として表し、許す操作を絞る](./authorization/delegated-operations.md) | 必須 | [authorization](./authorization/README.md) |
 | [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./authorization/evaluate-at-entry.md) | 必須 | [authorization](./authorization/README.md) |
 | [一覧と検索は、許された行だけを問い合わせの条件で絞る](./authorization/filter-collections.md) | 必須 | [authorization](./authorization/README.md) |
+| [本人以外の個人情報を読む経路は、誰がどの本人のどの項目をいつ読んだかを、漏洩の調査に使える形で前もって記録する](./privacy/personal-data-access-records.md) | 既定 | [privacy](./privacy/README.md) |
 
 ## 成果物の流通
 
@@ -243,9 +244,18 @@
 | 規律 | 強さ | 群 |
 |---|---|---|
 | [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
+| [個人に由来するデータを匿名として外へ出す前に、受け手が使える補助の情報と出した物の組み合わせで本人を識別できないことを判定する](./privacy/anonymity-before-release.md) | 必須 | [privacy](./privacy/README.md) |
+| [個人情報の漏洩に備え、報告の要否の判定、当局への報告、本人への通知の期限と担当を前もって決める](./privacy/breach-response.md) | 必須 | [privacy](./privacy/README.md) |
+| [本人の識別子から全ての置き場を引けるようにし、開示、訂正、消去、利用の停止の請求に期限内に応える](./privacy/data-subject-requests.md) | 必須 | [privacy](./privacy/README.md) |
+| [利用者の端末から第三者へ送らせる処理は、送信の目的ごとに、表示で足りるか、同意を得るまで止めるかを決め、拒否と撤回で以後の送信を止める](./privacy/device-transmission-choice.md) | 必須 | [privacy](./privacy/README.md) |
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
 | [個人情報は目的に要る項目だけを持ち、観測には識別子で載せる](./privacy/minimize-personal-data.md) | 必須 | [privacy](./privacy/README.md) |
+| [本人以外の個人情報を読む経路は、誰がどの本人のどの項目をいつ読んだかを、漏洩の調査に使える形で前もって記録する](./privacy/personal-data-access-records.md) | 既定 | [privacy](./privacy/README.md) |
+| [本人への危険が高い処理は、作る前に影響を評価し、危険と対策を記録する](./privacy/privacy-impact-assessment.md) | 既定 | [privacy](./privacy/README.md) |
+| [個人情報の処理ごとに、目的、根拠、項目、渡す先、期限、適用する法令を要求の段で記録する](./privacy/processing-register.md) | 必須 | [privacy](./privacy/README.md) |
 | [個人情報には保持の期限を定め、全ての写しから消せる形に置く](./privacy/retention-and-erasure.md) | 必須 | [privacy](./privacy/README.md) |
+| [法令が影響の評価を求める処理は評価を終えてから始め、対策の後も高い危険が残るなら当局との事前の協議を経て始める](./privacy/statutory-impact-assessment.md) | 必須 | [privacy](./privacy/README.md) |
+| [個人情報を外部へ渡す先ごとに、委託か提供か、所在の国、保持と二次利用の条件を確かめてから送る](./privacy/third-party-processing.md) | 必須 | [privacy](./privacy/README.md) |
 | [保存の暗号化は守る脅威に合う層で行い、鍵は暗号文と別の場所と権限で持つ](./security/encryption-at-rest.md) | 既定 | [security](./security/README.md) |
 
 ## 法令や契約の要求
@@ -257,6 +267,8 @@
 | [法令や契約が適合を求める利用者面は、求められた基準を満たしてから提供する](./accessibility/mandated-conformance.md) | 必須 | [accessibility](./accessibility/README.md) |
 | [説明責任を負う操作は、消えない証跡として追記する](./audit-trail/append-accountable-operations.md) | 必須 | [audit-trail](./audit-trail/README.md) |
 | [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
+| [利用者の端末から第三者へ送らせる処理は、送信の目的ごとに、表示で足りるか、同意を得るまで止めるかを決め、拒否と撤回で以後の送信を止める](./privacy/device-transmission-choice.md) | 必須 | [privacy](./privacy/README.md) |
+| [法令が影響の評価を求める処理は評価を終えてから始め、対策の後も高い危険が残るなら当局との事前の協議を経て始める](./privacy/statutory-impact-assessment.md) | 必須 | [privacy](./privacy/README.md) |
 
 ## 外の利用側
 
