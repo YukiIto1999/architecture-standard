@@ -20,6 +20,22 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 最適化するものを悪くする当てはめも、上の優先に照らして見合う改善（守るものか、優先する最適化するもの）が得られないなら誤りです。一つの指標が悪くなることだけでは誤りとしません。
 規律どうしの衝突の扱いは「[衝突の扱い](#衝突の扱い)」が定めます。
 
+## 扱う範囲
+
+標準は、一人か一つのチーム（[主体](#前提の語彙)）が作り運用する系について、系と成果物の性質を決める判断と、作業者が作業中に下す判断を扱います。
+製品の発見と要求、業種をまたぐ業務の型、確率的な部品（LLM と学習した model）、運用と障害への対応も含みます。
+
+次の分野は扱いません。系と成果物の性質を変えないか、標準が既定を置いても正しさを長く保てないからです。
+これらの分野でも、系の側に効く部分は右の列の置き場が持ちます。
+
+| 扱わない分野 | 例 | 系の側を持つ置き場 |
+|---|---|---|
+| 組織とチームの運営 | 体制、オンコールの交代、人事と評価、見積もり、費用の配分、生産性の指標 | 警報は [reliability](./norms/reliability/README.md)、障害への対応は [incident](./process/incident.md)、作業者への委任は [作業の規律](./process/README.md) |
+| 事業と製品の企画 | 主な利用者の絞り方、集客、ブランドの口調、市場への参入 | 利用者の範囲は前提の語彙 `利用者`、仮説と実験は [requirements](./norms/requirements/README.md) と [change](./norms/change/README.md) |
+| 業種ごとの業務の方式 | 補充の発注、部品表と所要量、原価の計算の方式、取引の条件 | 業種をまたぐ型は [business](./norms/business/README.md)、指図と実績の消し込みは [reconciliation](./norms/business/reconciliation.md)、原価を集める単位の受け渡しは [accounting-handoff](./norms/business/accounting-handoff.md) |
+| 法令と会計の方針そのもの | 収益を計上する時点、請求書の記載事項、帳簿の保存年数 | 前提の語彙 `法令や契約の要求` で受け、記録と保持は [facts](./norms/facts/README.md)、法令の一覧と改正の追跡は [statutory-change-tracking](./norms/business/statutory-change-tracking.md) |
+| 選択に無い言語の手段と採用 | Go、C++ | 規範は言語に依らず効く。言語の選択は [languages](./languages/README.md) |
+
 ## 規律の読み方
 
 ### 主張の種類
