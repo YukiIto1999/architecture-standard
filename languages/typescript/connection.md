@@ -57,6 +57,18 @@ TypeScript の host では実行境界が一つに集まらず、UI の event ha
   - 想定内の失敗を throw で表している。
   - ts-results-es の `unwrap`、`expect`、`unwrapErr`、`expectErr` の呼び出しが、テストのファイルの外にある（Err や Ok のときに送出し、型に現れた失敗を欠陥へ変える）。構造検査で見る。
 
+## 型で表せない前提は、asserts の型を持つ確かめの関数で確かめ、外れた分岐は never で止める
+
+型で表せない前提は、依る地点で、`asserts condition` を戻り値の型に持つプロジェクトの一つの確かめの関数で確かめる。確かめの関数は条件を満たさないとき、破れた条件と実際の値を文に入れた `Error` を throw する。secret を持ちうる値は、封じた型（[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)）のまま文に入れ、中身を取り出して入れない。網羅した分岐の外れは、値を `never` で受ける関数で throw する。
+Node の `node:assert` はブラウザの実行環境に無いので、viewer と extension と共有するコードでは使わない。
+
+- 実現する: [runtime-invariant-checks](../../norms/failures/runtime-invariant-checks.md)
+- 判定:
+  - 型で表せない前提を、非 null assertion か型 assertion で消して確かめずに進んでいる。
+  - 確かめの関数がプロジェクトに複数あるか、throw する文に実際の値が無い。
+  - throw する文に、封じた型から取り出した secret の値を入れている。
+  - 到達しないはずの分岐が、既定の値を返すか何もせずに続けている。
+
 ## 取り消しは Err にせず、signal の reason の rejection のまま返す
 
 TypeScript では、取り消しを `AbortSignal` の reason で reject された Promise として返し、`E` の一つの種類にしない。欠陥は throw のまま伝える。どこで取り消しと識別するかは [coordination](./coordination.md) にある。生成したクライアントも同じ形で返す。

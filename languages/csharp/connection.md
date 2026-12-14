@@ -41,6 +41,18 @@ return Result.Succeeded(new Order(cart, price));
 
 前者は欠陥と取り消しまで `OrderError` にする。後者は想定内の失敗だけを型で返す。
 
+## 型で表せない前提は throw helper と UnreachableException で確かめ、Debug.Assert だけに頼らない
+
+型で表せない前提は、依る地点で確かめる。引数の前提は `ArgumentOutOfRangeException.ThrowIfNegative` などの throw helper で、状態の前提は条件を満たさないときの `InvalidOperationException` の送出で確かめ、到達しないはずの分岐は `UnreachableException` を送出する。例外の文には、破れた条件と実際の値を入れる。secret を持ちうる値は、封じた型（[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)）のまま文に入れ、中身を取り出して入れない。
+`Debug.Assert` は `Conditional("DEBUG")` の付いた method で、`DEBUG` を定義しない build では呼び出しごと消える。製品の版で前提を守る確かめには使わず、計測で費用が問題になった確かめにだけ使う。
+
+- 実現する: [runtime-invariant-checks](../../norms/failures/runtime-invariant-checks.md)
+- 判定:
+  - 製品のコードの前提の確かめが `Debug.Assert` だけで、計測の根拠が無い。
+  - 到達しないはずの分岐が、既定の値を返すか何もせずに続けている。
+  - 前提の破れを送出する例外の文に、実際の値が無い。
+  - 例外の文に、封じた型から取り出した secret の値を入れている。
+
 ## 依存は constructor か能力の interface で受け、プロジェクトの中で一つの形に揃える
 
 構成要素は依存を constructor の引数で受けるか、EffectSystem を採る単位では `IEffectRequirements` を継承した能力の interface（`IRequireClock` など）を generic constraint で要求する。どちらも依存が型に現れる形で、違反ではない。一つのプロジェクトの use-case はどちらかに揃え、能力の interface では計算ごとに要る能力だけを要求する。テストは同じ能力や port を固定値か in-memory の実装で満たす。

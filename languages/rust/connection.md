@@ -57,6 +57,18 @@ pub struct Canceled;
 async fn subscribe(token: &CancellationToken, deadline: Deadline, input: SubscribeInput) -> Result<Result<Subscribed, SubscribeError>, Canceled>
 ```
 
+## 型で表せない前提は assert! と unreachable! で確かめ、debug_assert! は計測した費用のあるものに限る
+
+型で表せない前提は、依る地点で `assert!` で確かめ、到達しないはずの分岐は `unreachable!` で止める。message には破れた条件と実際の値を書式で入れる。secret を持ちうる値は、封じた型（[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)）のまま書式に入れ、中身を取り出して入れない。`Option` や `Result` の値に依る前提は、前の節のとおり `unwrap`・`expect` を使わず、`let ... else` か `match` で値を取り出し、外れた枝を `unreachable!` にする。
+`assert!` は最適化した build でも動き、`debug_assert!` は `-C debug-assertions` を渡さない最適化した build では動かない。`debug_assert!` は、計測で費用が問題になった確かめにだけ使う。panic しうる公開の関数の `# Panics` は [conventions](./conventions.md) にある。
+
+- 実現する: [runtime-invariant-checks](../../norms/failures/runtime-invariant-checks.md)
+- 判定:
+  - 製品のコードの前提の確かめが `debug_assert!` だけで、計測の根拠が無い。
+  - 到達しないはずの枝が、既定の値を返すか何もせずに続けている。
+  - `assert!` か `unreachable!` の message に、実際の値が無い。
+  - message に、封じた型から取り出した secret の値を入れている。
+
 ## core の domain と application が呼ぶ原始効果を clippy の disallowed_methods で位置ごとに拒む
 
 型に現れない効果（同期関数の中の時刻、乱数、ID の生成、入出力、外部通信）は、clippy.toml の `disallowed-methods` に関数ごとに列挙して検出する。
