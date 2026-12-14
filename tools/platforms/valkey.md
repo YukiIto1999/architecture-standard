@@ -10,7 +10,7 @@ Valkey を既定とする。
 前提は、一時データを複数のプロセスかインスタンスで共有すること。
 一つのプロセスの中で閉じる cache には非適用で、プロセスのメモリで足りる。
 
-一時データの store はプロジェクトで一つにし、用途ごとに増やさない。
+一時データの store を一つの製品にすることは [one-datastore-per-role](../../norms/persistence/one-datastore-per-role.md) が持つ。
 
 ## 判断基準
 

@@ -136,10 +136,14 @@
 | [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/data-optimization-order.md) | 既定 | [facts](./facts/README.md) |
 | [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./facts/deterministic-rebuild.md) | 必須 | [facts](./facts/README.md) |
 | [スキーマの移行は所有者ごとの前進だけの集合にし、各集合を一つの適用者が直列に適用する](./migration/migration-applier.md) | 既定 | [migration](./migration/README.md) |
+| [版ごとに形が違いうる保存のデータは版を記録自身に書き、読む側は版で読み方を選んで知らない版を拒む](./migration/self-describing-versions.md) | 既定 | [migration](./migration/README.md) |
 | [一つの読み取りとコミットの問い合わせ数を件数によらない上限に収め、関連する値はまとめて読む](./persistence/bounded-query-count.md) | 既定 | [persistence](./persistence/README.md) |
 | [外部キーと判定の索引は設計の時点で置き、論理設計を崩す物理の最適化は計測した箇所にだけ入れる](./persistence/measured-physical-optimization.md) | 既定 | [persistence](./persistence/README.md) |
 | [書き込みの振る舞いはアプリケーションに置き、データストアには宣言だけを置く](./persistence/no-datastore-procedures.md) | 既定 | [persistence](./persistence/README.md) |
 | [可変属性は変更、保持、消去の単位ごとに関係へ分け、業務事実の行には正本を指す識別子だけを持たせる](./persistence/normalization.md) | 既定 | [persistence](./persistence/README.md) |
+| [NULL を許す列は「値が無い」の一つの意味にだけ使い、無い理由を区別するなら理由を値か行の有無で持つ](./persistence/null-meaning.md) | 既定 | [persistence](./persistence/README.md) |
+| [正本のデータストアと共有する一時データの store は役割ごとに一つの製品にし、用途ごとに製品を足さない](./persistence/one-datastore-per-role.md) | 既定 | [persistence](./persistence/README.md) |
+| [データの分割は計測で一つの置き場の限界を示してから入れ、分割キーは主な問い合わせと一つのコミットが一つの区画に閉じる値から選ぶ](./persistence/partition-key-choice.md) | 既定 | [persistence](./persistence/README.md) |
 | [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./persistence/relational-constraints.md) | 既定 | [persistence](./persistence/README.md) |
 | [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./persistence/resource-identity.md) | 既定 | [persistence](./persistence/README.md) |
 
@@ -164,12 +168,17 @@
 | [別のデータストアへの切替は、書き込みを止めた同じ時点で新旧を照合し、通った後に読み書きを一度に移す](./migration/datastore-cutover.md) | 必須 | [migration](./migration/README.md) |
 | [保存形式を変える移行は、事実の意味と値を照合で確かめて保ち、記録の無い値は不明として表す](./migration/fact-preserving-migrations.md) | 必須 | [migration](./migration/README.md) |
 | [スキーマの移行は所有者ごとの前進だけの集合にし、各集合を一つの適用者が直列に適用する](./migration/migration-applier.md) | 既定 | [migration](./migration/README.md) |
+| [保存の形か置き場を移すときは、照合の基準を移す前に決め、同じ時点の新旧を全件で比べてから戻れなくなる段へ進む](./migration/migration-reconciliation.md) | 必須 | [migration](./migration/README.md) |
 | [旧い構造を使う経路が動いている間は互換のない変更を一度で適用せず、止めて切り替えるか互換を保つ段に分ける](./migration/schema-change-cutover.md) | 必須 | [migration](./migration/README.md) |
+| [版ごとに形が違いうる保存のデータは版を記録自身に書き、読む側は版で読み方を選んで知らない版を拒む](./migration/self-describing-versions.md) | 既定 | [migration](./migration/README.md) |
 | [一つの読み取りとコミットの問い合わせ数を件数によらない上限に収め、関連する値はまとめて読む](./persistence/bounded-query-count.md) | 既定 | [persistence](./persistence/README.md) |
 | [定義は移行だけが変え、業務の書き込みには参照させるだけにする](./persistence/definitions-by-migration.md) | 既定 | [persistence](./persistence/README.md) |
 | [外部キーと判定の索引は設計の時点で置き、論理設計を崩す物理の最適化は計測した箇所にだけ入れる](./persistence/measured-physical-optimization.md) | 既定 | [persistence](./persistence/README.md) |
 | [書き込みの振る舞いはアプリケーションに置き、データストアには宣言だけを置く](./persistence/no-datastore-procedures.md) | 既定 | [persistence](./persistence/README.md) |
 | [可変属性は変更、保持、消去の単位ごとに関係へ分け、業務事実の行には正本を指す識別子だけを持たせる](./persistence/normalization.md) | 既定 | [persistence](./persistence/README.md) |
+| [NULL を許す列は「値が無い」の一つの意味にだけ使い、無い理由を区別するなら理由を値か行の有無で持つ](./persistence/null-meaning.md) | 既定 | [persistence](./persistence/README.md) |
+| [正本のデータストアと共有する一時データの store は役割ごとに一つの製品にし、用途ごとに製品を足さない](./persistence/one-datastore-per-role.md) | 既定 | [persistence](./persistence/README.md) |
+| [データの分割は計測で一つの置き場の限界を示してから入れ、分割キーは主な問い合わせと一つのコミットが一つの区画に閉じる値から選ぶ](./persistence/partition-key-choice.md) | 既定 | [persistence](./persistence/README.md) |
 | [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./persistence/relational-constraints.md) | 既定 | [persistence](./persistence/README.md) |
 | [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./persistence/resource-identity.md) | 既定 | [persistence](./persistence/README.md) |
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |

@@ -42,7 +42,7 @@
 
 ### データの正本と保存を決める
 
-事実の正本、導出、保持、訂正、期間（[facts](../norms/facts/README.md)）、書き込みの判断と不変条件を確定する単位（[consistency](../norms/consistency/README.md)）、保存の形（[persistence](../norms/persistence/README.md)）、時刻と暦の持ち方（[time](../norms/time/README.md)）、写しを置くかと古さの閉じ方（[caching](../norms/caching/README.md)）を決める。
+事実の正本、導出、保持、訂正、期間（[facts](../norms/facts/README.md)）、書き込みの判断と不変条件を確定する単位（[consistency](../norms/consistency/README.md)）、保存の形（[persistence](../norms/persistence/README.md)）、時刻と暦の持ち方（[time](../norms/time/README.md)）、写しを置くかと古さの閉じ方（[caching](../norms/caching/README.md)）、データを取り込んで範囲ごとに処理し他者へ公開する流れ（[pipelines](../norms/pipelines/README.md)）を決める。
 事実と現在の情報の正本を定める（[one-source-per-fact](../norms/facts/one-source-per-fact.md)、[derive-state-from-facts](../norms/facts/derive-state-from-facts.md)）。
 
 ### 責務を決める

@@ -28,10 +28,11 @@ norms は、設計、実装、運用で下す判断の基準と既定（規範�
 | 効果と失敗 | [concurrency](./concurrency/README.md) | 並行の実行の所有、終了、取り消し、共有をどう決めるか |
 | データ | [facts](./facts/README.md) | 事実の正本、導出、保持、訂正、期間をどう決めるか |
 | データ | [consistency](./consistency/README.md) | 書き込みの判断と不変条件と結果を、何の上でどの単位で確定するか |
-| データ | [persistence](./persistence/README.md) | 保存の形（関係、制約、キー、問い合わせの数、物理の最適化）をどう決めるか |
+| データ | [persistence](./persistence/README.md) | 保存の形（関係とファイル、キー、制約、物理の最適化）と、データストアの製品の数をどう決めるか |
 | データ | [migration](./migration/README.md) | 保存の形と置き場をどう移すか |
 | データ | [caching](./caching/README.md) | 写しをいつ置き、古さと無効化をどう閉じるか |
 | データ | [time](./time/README.md) | 時刻、日付、時刻帯、暦をどう持ち、どう計算するか |
+| データ | [pipelines](./pipelines/README.md) | データを取り込み、範囲ごとに処理し、検査して他者へ公開する流れをどう組むか |
 | 連携 | [messaging](./messaging/README.md) | 非同期の連携（event、受信、配送、行き止まり）をどう作るか |
 | 連携 | [idempotency](./idempotency/README.md) | 重複した要求と再実行をどう見分け、効果を一度分にするか |
 | 連携 | [workflow](./workflow/README.md) | 複数の段にまたがる進行をどう調整し、止まった後にどう続けるか |
@@ -60,6 +61,6 @@ norms は、設計、実装、運用で下す判断の基準と既定（規範�
 
 - 包含: [security](./security/README.md) は、[authentication](./authentication/README.md)、[authorization](./authorization/README.md)、[secrets](./secrets/README.md)、[privacy](./privacy/README.md)、[supply-chain](./supply-chain/README.md) の上位の枠である。[audit-trail](./audit-trail/README.md) は security と接するが下位ではない。[accessibility](./accessibility/README.md) は [experience](./experience/README.md) の最低保証であり、experience の規範はその上に足す。
 - 語彙の正本: 取り消し、期限、合流、終了、資源の語は [concurrency](./concurrency/README.md) が定め、[effects](./effects/README.md)、[failures](./failures/README.md)、[observability](./observability/README.md)、[lifecycle](./lifecycle/README.md) はそれを参照する。データを分ける語（リソース、業務事実、期間、控えなど）は [facts](./facts/README.md) が定める。
-- データ: [persistence](./persistence/README.md) は facts の判断を関係データベースの形に詳細化する。[consistency](./consistency/README.md) は書き込みの判断とコミットを、[migration](./migration/README.md) は保存の形と置き場の移し方を、[caching](./caching/README.md) は正本と同じコミットで更新しない短命な控えを扱う。migration は [change](./change/README.md) の段階的で戻せる変更を詳細化する。
+- データ: [persistence](./persistence/README.md) は facts の判断を保存の形に詳細化する。[consistency](./consistency/README.md) は書き込みの判断とコミットを、[migration](./migration/README.md) は保存の形と置き場の移し方を、[caching](./caching/README.md) は正本と同じコミットで更新しない短命な控えを扱う。migration は [change](./change/README.md) の段階的で戻せる変更を詳細化する。[pipelines](./pipelines/README.md) は、他者が使うデータセットを作る流れを扱い、その再実行の一度化を idempotency から、定時の起動を workflow から受ける。
 - 効果の一度化: 少なくとも一度の実行を前提にして効果を一度分にするモデルは [idempotency](./idempotency/README.md) が中心に持つ。consistency は記録を同じコミットに含める点を、[messaging](./messaging/README.md) はコミットの後の効果と行き止まりを、[resilience](./resilience/README.md) は再試行の階層と上限を、[workflow](./workflow/README.md) は進行の状態と補償を持ち、そのモデルを当てる点だけを書く。鍵も照会も無い効果の結果不明で重複と欠落のどちらを許すかは [unverifiable-effect-outcome](./idempotency/unverifiable-effect-outcome.md) が効果ごとに一か所で決め、再試行、コミットの後の配送、行き止まりからの再投入はその決定に従う。
 - 対立: 観測は業務を止めない（observability）が、証跡は観測ではなく業務と同じコミットで確定する（audit-trail）。観測に載せる文脈の豊かさと個人情報の最小化がぶつかるときは privacy を優先する。

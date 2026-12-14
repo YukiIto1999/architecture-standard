@@ -10,9 +10,10 @@ PostgreSQL を既定とする。
 前提は `同時に書く主体: 複数`、`正本の所在: 系の中`。
 同時に書く主体が一つの系（個人用の CLI や desktop が一つのプロセスで開く状態）には非適用で、ローカルのファイルか組み込みのデータストア（SQLite など）で足りる。
 
-事実の正本のデータストアはプロジェクトで一つにし、コンテキストや用途ごとに別の製品を足さない。
-正本から作り直せる派生のデータ（検索の index など）は正本ではないので、この限りでない。
+正本の製品を一つにすることと、別の製品を足す条件は [one-datastore-per-role](../../norms/persistence/one-datastore-per-role.md) が持つ。
 driver の API（トランザクションの型、エラーの分類）は languages の採用ファイル（[sqlx](../../languages/rust/sqlx.md)、[Npgsql](../../languages/csharp/npgsql.md)）が持つ。
+
+現行の設定（2026-12-15 確認、PostgreSQL 19、SQLx 0.9.1、grate 2.3.0）: 夏時間の遷移で存在しない現地の時刻には遷移の前の offset を、二回ある時刻には遷移の後の offset を当てる（文書の付録 B.2）。`uuidv7()` は 18 で加わり、`uuid_extract_timestamp()` は UUIDv7 から時刻を取り出す。`CREATE INDEX CONCURRENTLY` はトランザクションの中で実行できず、パーティションの親には使えず、失敗すると INVALID の索引を残す（推奨の復旧は消して作り直すことか `REINDEX INDEX CONCURRENTLY`）。一つの Query のメッセージに並べた複数の文は暗黙のトランザクションで実行される。SQLx は先頭が `-- no-transaction` の移行をトランザクションの外で実行し、grate の `--transaction` の既定は false である。論理デコードの slot をストリーミング複製の接続の `CREATE_REPLICATION_SLOT` で作ると、以後のすべての変更が流れに入る時点のスナップショットを書き出し、`SET TRANSACTION SNAPSHOT` でその時点の状態を読める（文書の 47.2.5）。slot の位置はチェックポイントでだけ永続化されるので、クラッシュの後は前の位置へ戻って最近の変更を送り直しうる。slot は消費者がいなくても、要る WAL とカタログの行の削除を止める（文書の 47.2.2）。分割の表の一意制約と主キーは、分割キーに式を含まず、分割キーの列をすべて含むときだけ作れる。各区分の索引は区分の中の一意しか守らないからである（文書の 5.13.2.3）。
 
 ## 判断基準
 
@@ -20,6 +21,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 - トランザクション単位の advisory lock は、表の権限なしに取れる（行ロックの `SELECT ... FOR UPDATE` は、選んだ各表の少なくとも一列への `UPDATE` 権限を要する）。
 - 制約の違反は SQLSTATE と違反した制約の名前を返し、driver はそれを取り出せる。
 - worker の queue の backend を同じデータストアで賄い、外部の broker を置かずに済む。
+- 文書の形の値は `jsonb` の列で、木と階層は `WITH RECURSIVE` の問い合わせで、全文検索は `tsvector` の索引で同じデータストアに持てるので、データの形を理由に文書、グラフ、検索の製品を足さずに済む。これは製品の数の判断であり、どの値を関係と列に分け、どの値を `jsonb` の一列に置くかは別に決める。独立に検索、更新、制約する値は関係と列に置いて制約で守り、一体に検証して一体に読み書きする値だけを `jsonb` に置く（[normalization](../../norms/persistence/normalization.md)）。関係の探索そのものが主な操作で、再帰の問い合わせでは足りないと計測で示したときだけ、正本から作り直せる導出として別の製品を足す（[one-datastore-per-role](../../norms/persistence/one-datastore-per-role.md)）。
 
 ## 撤回の契機
 
@@ -160,6 +162,36 @@ CREATE TABLE applied_requests (
 - 判定:
   - 一意制約に入る範囲の列が NULL を許す。
 
+### 代理キーは identity の列で採番し、外に見せるか外で採番するキーは uuidv7() を既定値にし、作成の時刻を隠す対象には別の乱数の公開の識別子を置く
+
+代理キーの既定は `bigint GENERATED ALWAYS AS IDENTITY` の列にする。
+系の外に見せるキーと、保存先の外で採番するキーは `uuid` の列にし、データストアで採番するなら既定値を `uuidv7()` にする（PostgreSQL 18 から）。
+`gen_random_uuid()` は乱数だけの UUID（版 4）を返すので、主キーの既定値にしない。
+`uuid_extract_timestamp()` が UUIDv7 から作成の時刻を取り出すように、外に見せた UUIDv7 は誰にでも作成の時刻を伝える。作成の時刻を見せてはならない対象は、主キーを identity の列にして外に見せず、外に見せる識別子を `gen_random_uuid()` を既定値にした別の `uuid` の列に一意制約付きで置く。外部キーは主キーを指し、公開の識別子は入口で主キーへ引き直す。
+
+- 実現する: [resource-identity](../../norms/persistence/resource-identity.md)
+- 判定:
+  - 主キーの既定値が `gen_random_uuid()` である。
+  - 作成の時刻を隠す対象を除き、系の外に見せる主キーが identity の連番である。
+  - 作成の時刻を見せてはならない対象の、外に見せる識別子が UUIDv7 か連番である。
+
+### 稼働中の表を変える文は lock_timeout を付け、制約は NOT VALID で足してから VALIDATE し、索引は CONCURRENTLY で作って失敗の後は INVALID の索引を消してから作り直す
+
+稼働中の表を変える移行の文は、`SET lock_timeout` で鍵を待つ時間に上限を付け、超えたら中止して後で再試行する。表の鍵を待つ文の後ろに、その表を読み書きするすべての文が並ぶからである。
+既存の行がある表へ外部キーと検査の制約を足すときは、`ADD CONSTRAINT ... NOT VALID` で新しい行にだけ効かせて直ちにコミットし、既存の行の検査を別の文の `VALIDATE CONSTRAINT` で行う。`VALIDATE CONSTRAINT` は表に `SHARE UPDATE EXCLUSIVE` の鍵だけを取り、並行の更新を止めない。
+索引は `CREATE INDEX CONCURRENTLY` で作る。この文はトランザクションの中で実行できず、一つの問い合わせの文字列に並べた複数の文も暗黙のトランザクションで実行されるので、トランザクションを張らない移行に一文だけで置く。SQLx はファイルの先頭の `-- no-transaction` で、grate は `--transaction` を付けない実行（既定）で、その移行をトランザクションの外で実行する。
+パーティションの親には `CONCURRENTLY` を使えない。親に `CREATE INDEX ... ON ONLY` で索引を作り（INVALID のまま作られる）、各パーティションに `CREATE INDEX CONCURRENTLY` で索引を作り、`ALTER INDEX ... ATTACH PARTITION` で親の索引へ結ぶ。すべてのパーティションを結ぶと親の索引が有効になる。
+`CONCURRENTLY` が途中で失敗（鍵の待ちの打ち切り、デッドロック、一意の違反）すると、問い合わせに使われないのに更新の費用だけを負う INVALID の索引が残り、一意の索引なら一意も強制し続ける。同じ移行を再実行する前に `pg_index.indisvalid` で索引の状態を調べ、INVALID なら `DROP INDEX CONCURRENTLY` で消してから作り直す。`CREATE INDEX CONCURRENTLY IF NOT EXISTS` は INVALID の索引も既存として飛ばすので、再試行の手段にしない。
+
+- 実現する: [schema-change-cutover](../../norms/migration/schema-change-cutover.md)
+- 判定:
+  - 稼働中の表への `ALTER TABLE` と `CREATE INDEX` が、`lock_timeout` なしに実行される。
+  - 既存の行がある表への制約の追加が、一つの文で全件を検査している。
+  - 稼働中の表の索引を、`CONCURRENTLY` なしに作っている（パーティションの親に `ON ONLY` で作る索引を除く）。
+  - `CREATE INDEX CONCURRENTLY` が、トランザクションを張る移行か、ほかの文と同じ移行に置かれている。
+  - パーティションの親へ、`ON ONLY` と子ごとの索引を使わずに索引を作っている。
+  - `indisvalid` が false の索引が残ったまま、移行を完了としている。
+
 ### tenant の行を持つ関係は、一意制約と外部キーに tenant の列を含める
 
 一意制約は `UNIQUE (tenant_id, ...)`、外部キーは `FOREIGN KEY (tenant_id, parent_id) REFERENCES parent (tenant_id, id)` の形にし、参照先にも `(tenant_id, id)` の一意制約を置く。
@@ -167,3 +199,24 @@ CREATE TABLE applied_requests (
 - 実現する: [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md)
 - 判定:
   - tenant の行を持つ関係の一意制約か外部キーに、tenant の列が無い。
+
+### 分割の表で一意を守る値は、分割キーの列をすべて含める
+
+宣言的な分割の表には、分割キーの列をすべて含む一意制約と主キーだけを置ける。
+分割キーを選ぶ前に、一意を守る値（主キー、外に見せる識別子、冪等の鍵）が分割キーを含むかを確かめる。含まない値の一意を守るなら、その値を一意制約に持つ分割しない表へ同じトランザクションで書き、アプリケーションの検査だけで守らない。
+
+- 実現する: [partition-key-choice](../../norms/persistence/partition-key-choice.md)
+- 判定:
+  - 分割の表で、分割キーを含まない値の一意を、アプリケーションの検査だけで守っている。
+
+### 論理デコードの取り込みは、slot の作成で書き出したスナップショットで既存の行を読み、適用した位置を写しと同じトランザクションで記録する
+
+論理デコードで変更を取り込むときは、slot をストリーミング複製の接続の `CREATE_REPLICATION_SLOT` で作り、書き出されたスナップショットを `SET TRANSACTION SNAPSHOT` で使って既存の行を読む。これで既存の行の読み取りと、slot が流す変更の始まりが同じ時点に揃う。
+取り込み先は、適用した変更の LSN を写しへの適用と同じトランザクションで記録し、再開ではその LSN からの開始を要求して、記録より前の変更を飛ばす。slot はクラッシュの後に前の位置から送り直しうるからである。
+使わなくなった slot は消し、slot が止めている WAL の量を監視する。slot が無効になって要る WAL を失ったら、既存の行の読み取りからやり直す。
+
+- 実現する: [change-capturing-ingestion](../../norms/pipelines/change-capturing-ingestion.md)
+- 判定:
+  - 既存の行の読み取りが、slot の作成で書き出したスナップショットを使っていない。
+  - 適用した LSN を記録していないか、写しへの適用と別のトランザクションで記録している。
+  - 消費者のいない slot が残っている。
