@@ -6,7 +6,7 @@
 不正な値を入力できない形は、後から出すエラーより確実に誤りを防ぐ。
 
 - 強さ: 既定
-- 前提: 利用者面の対話の入力。CLI の引数や stdin の値は非適用（[parse-at-boundary](../types/parse-at-boundary.md) が扱う）。
+- 前提: `利用者面: console / 画面` の対話の入力。CLI の引数や stdin の値は非適用（[parse-at-boundary](../types/parse-at-boundary.md) が扱う）。
 - 引き換え: 候補の多い値には、検索できる選択の部品が要る。候補の連動を、画面と業務の検証の両方に持つ。
 - 詳細化する: [illegal-states-unrepresentable](../types/illegal-states-unrepresentable.md)
 - 判定:

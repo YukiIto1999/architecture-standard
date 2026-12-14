@@ -164,7 +164,7 @@ concerns/audit-trail/append-accountable-operations.md	norms/audit-trail/append-a
 concerns/audit-trail/commit-with-operation.md	norms/audit-trail/commit-with-operation.md	移動	領域 concerns を廃し、判断の主題の群 audit-trail に置いた
 concerns/experience/consistent-components.md	norms/experience/consistent-components.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
 concerns/experience/constrained-input.md	norms/experience/constrained-input.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/decision-simplicity.md	norms/experience/decision-simplicity.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
+concerns/experience/decision-simplicity.md	norms/experience/decision-context-colocation.md、norms/experience/presentation-priority.md	分割	領域 concerns を廃して群 experience に置き、判断の材料と操作を同じ場所に置く判断と、表示の強さを判断への寄与で決める判断が一つの規範に混ざっていたので分けた
 concerns/experience/error-prevention-recovery.md	norms/experience/error-prevention-recovery.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
 concerns/experience/honest-capability-display.md	norms/experience/honest-capability-display.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
 concerns/experience/immediate-feedback.md	norms/experience/immediate-feedback.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた

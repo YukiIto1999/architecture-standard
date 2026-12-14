@@ -10,8 +10,9 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
-| [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
-| [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [利用者に配る文書は、系が画面を持つかによらず、構造と代替テキストと読み順を付けて支援技術で読めることを確かめる](./accessibility/accessible-documents.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [すべての操作に keyboard で届かせてフォーカスを抜けられない場所に閉じ込めず、自前の部品の keyboard の操作は慣習の型に合わせ、閉じたフォーカスは起点へ戻す](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [他者が使う画面は WCAG 2.2 の適合レベル AA を満たし、自動の検査に手と支援技術での確認を足して確かめる](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [アカウントの回復は認証と同じ強さで確かめ、回復したことを本人へ知らせる](./authentication/account-recovery.md) | 必須 | [authentication](./authentication/README.md) |
 | [利用者の認証は identity provider に任せ、自前で持つなら資格情報の全寿命を引き受ける](./authentication/delegate-authentication.md) | 既定 | [authentication](./authentication/README.md) |
 | [推測できる値の失敗はアカウントの認証器ごとに数えて上限でその認証器を止め、上限の手前は遅延と追加の確認で抑える](./authentication/guessing-limits.md) | 必須 | [authentication](./authentication/README.md) |
@@ -22,6 +23,7 @@
 | [付与した権限は所有者を決めて定期に見直し、所属の変化で外す](./authorization/access-review.md) | 既定 | [authorization](./authorization/README.md) |
 | [取り返せない管理の操作は、内容を示して別の人の承認を経てから実行する](./authorization/multi-party-approval.md) | 既定 | [authorization](./authorization/README.md) |
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
+| [使い勝手は利用者の代表に実際の作業をさせて観察し、少人数の観察を開発の周期ごとに繰り返す](./experience/usability-evaluation.md) | 既定 | [experience](./experience/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
 | [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
@@ -31,8 +33,9 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
-| [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
-| [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [利用者に配る文書は、系が画面を持つかによらず、構造と代替テキストと読み順を付けて支援技術で読めることを確かめる](./accessibility/accessible-documents.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [すべての操作に keyboard で届かせてフォーカスを抜けられない場所に閉じ込めず、自前の部品の keyboard の操作は慣習の型に合わせ、閉じたフォーカスは起点へ戻す](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [他者が使う画面は WCAG 2.2 の適合レベル AA を満たし、自動の検査に手と支援技術での確認を足して確かめる](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [アカウントの回復は認証と同じ強さで確かめ、回復したことを本人へ知らせる](./authentication/account-recovery.md) | 必須 | [authentication](./authentication/README.md) |
 | [利用者の認証は identity provider に任せ、自前で持つなら資格情報の全寿命を引き受ける](./authentication/delegate-authentication.md) | 既定 | [authentication](./authentication/README.md) |
 | [推測できる値の失敗はアカウントの認証器ごとに数えて上限でその認証器を止め、上限の手前は遅延と追加の確認で抑える](./authentication/guessing-limits.md) | 必須 | [authentication](./authentication/README.md) |
@@ -42,6 +45,7 @@
 | [セッションには無操作の期限と絶対の期限を置き、長さは操作の影響と端末の共有で決める](./authentication/session-lifetime.md) | 必須 | [authentication](./authentication/README.md) |
 | [取り返せない管理の操作は、内容を示して別の人の承認を経てから実行する](./authorization/multi-party-approval.md) | 既定 | [authorization](./authorization/README.md) |
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
+| [使い勝手は利用者の代表に実際の作業をさせて観察し、少人数の観察を開発の周期ごとに繰り返す](./experience/usability-evaluation.md) | 既定 | [experience](./experience/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
 | [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
@@ -62,6 +66,81 @@
 | [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](./authorization/evaluate-at-entry.md) | 必須 | [authorization](./authorization/README.md) |
 | [一覧と検索は、許された行だけを問い合わせの条件で絞る](./authorization/filter-collections.md) | 必須 | [authorization](./authorization/README.md) |
 | [本人以外の個人情報を読む経路は、誰がどの本人のどの項目をいつ読んだかを、漏洩の調査に使える形で前もって記録する](./privacy/personal-data-access-records.md) | 既定 | [privacy](./privacy/README.md) |
+
+## 利用者面
+
+### console
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [すべての操作に keyboard で届かせてフォーカスを抜けられない場所に閉じ込めず、自前の部品の keyboard の操作は慣習の型に合わせ、閉じたフォーカスは起点へ戻す](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [同じ目的の入力、表示、操作の後の遷移は、どの画面でも同じ部品と同じ振る舞いにする](./experience/consistent-components.md) | 既定 | [experience](./experience/README.md) |
+| [候補が決まっている値は自由入力でなく選択で受け、連動する選択肢は成り立つ組だけを出す](./experience/constrained-input.md) | 既定 | [experience](./experience/README.md) |
+| [その場の判断に要る材料と操作を同じ場所に置き、面は判断の境目で分ける](./experience/decision-context-colocation.md) | 既定 | [experience](./experience/README.md) |
+| [利用者のデータを消す、上書きする、外へ送る操作には、実行の後の取り消しか、実行の前の確認を備える](./experience/error-prevention-recovery.md) | 必須 | [experience](./experience/README.md) |
+| [自由入力の書き方の揺れは系の側で正規化し、検証の結果は入力を終えた時点で項目の近くに直し方と一緒に示す](./experience/forgiving-free-input.md) | 既定 | [experience](./experience/README.md) |
+| [効かない操作を効くように見せず、権限や前提の欠けた操作は非活性にして理由を示す](./experience/honest-capability-display.md) | 既定 | [experience](./experience/README.md) |
+| [操作に即時に反応し、系の現状と結果を示す](./experience/immediate-feedback.md) | 既定 | [experience](./experience/README.md) |
+| [項目と機能を並べる体系は、利用者が対象の何を知っているかと、決まった対象を取りに来るか見て回るかで選ぶ](./experience/item-ordering.md) | 既定 | [experience](./experience/README.md) |
+| [利用者を利益に反する選択へ誘導する表示を置かず、始めることと同じ手間で止められるようにする](./experience/non-deceptive-design.md) | 必須 | [experience](./experience/README.md) |
+| [対話できない呼び出しでは入力を待たず、要る入力が無ければ効果を起こす前に理由を返して失敗する](./experience/non-interactive-callers.md) | 既定 | [experience](./experience/README.md) |
+| [多くの利用者がそのまま受け入れる値だけを選択済みにし、利用者の不利になる値と予測できない項目は選択済みにしない](./experience/predictable-defaults.md) | 既定 | [experience](./experience/README.md) |
+| [今の判断に無関係なものを主な判断と同じ強さで並べず、文言は結論と操作を先に書く](./experience/presentation-priority.md) | 既定 | [experience](./experience/README.md) |
+| [推定、予測、生成の出力は確かな値と区別して見せ、不確かさと根拠と確かめる手段を添える](./experience/uncertain-output-display.md) | 既定 | [experience](./experience/README.md) |
+| [使い勝手は利用者の代表に実際の作業をさせて観察し、少人数の観察を開発の周期ごとに繰り返す](./experience/usability-evaluation.md) | 既定 | [experience](./experience/README.md) |
+| [利用者向けの手順書とヘルプは一段に一つの操作で番号を振り、注意は危険の重さで段階を分けて該当の段の前に置く](./experience/user-procedure-docs.md) | 既定 | [experience](./experience/README.md) |
+| [画面の語を利用者の業務の語にし、操作名から効果を予測できるようにする](./experience/user-vocabulary-affordance.md) | 既定 | [experience](./experience/README.md) |
+| [同じ操作の意味を状態で変えるモードは減らし、残すなら今のモードを常に見せて抜けた先を一つにそろえ、modal は続ける前に答えが要る判断に限る](./experience/visible-modes.md) | 既定 | [experience](./experience/README.md) |
+| [日付、時刻、数、通貨は値のまま持ち、表示の時点で利用者の地域の規則で書式にし、手で書式を組まない](./localization/locale-formatting.md) | 既定 | [localization](./localization/README.md) |
+| [表示の言語と書式の地域は利用者が明示的に選べるようにし、ブラウザや端末の設定は初期値にだけ使う](./localization/locale-selection.md) | 既定 | [localization](./localization/README.md) |
+| [利用者面の文言は部品のコードから分けて一つの資源に集め、文言の変更を部品の変更と別に直して確かめられるようにする](./localization/message-resources.md) | 既定 | [localization](./localization/README.md) |
+| [人名、読み、住所、電話番号の入力の形は利用者の地域の範囲で選び、別の地域の形を当てはめない](./localization/personal-name-address-forms.md) | 既定 | [localization](./localization/README.md) |
+| [変数を含む文言は連結でなく一文のメッセージの書式で書き、翻訳者に文脈を渡し、擬似翻訳で未抽出とはみ出しを先に見つける](./localization/translatable-messages.md) | 既定 | [localization](./localization/README.md) |
+
+### 画面
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [CJK の文字の対比は、大きな文字の値でなく通常の文字の値を既定で満たす](./accessibility/cjk-text-contrast.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [すべての操作に keyboard で届かせてフォーカスを抜けられない場所に閉じ込めず、自前の部品の keyboard の操作は慣習の型に合わせ、閉じたフォーカスは起点へ戻す](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [他者が使う画面は WCAG 2.2 の適合レベル AA を満たし、自動の検査に手と支援技術での確認を足して確かめる](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
+| [同じ目的の入力、表示、操作の後の遷移は、どの画面でも同じ部品と同じ振る舞いにする](./experience/consistent-components.md) | 既定 | [experience](./experience/README.md) |
+| [候補が決まっている値は自由入力でなく選択で受け、連動する選択肢は成り立つ組だけを出す](./experience/constrained-input.md) | 既定 | [experience](./experience/README.md) |
+| [その場の判断に要る材料と操作を同じ場所に置き、面は判断の境目で分ける](./experience/decision-context-colocation.md) | 既定 | [experience](./experience/README.md) |
+| [利用者のデータを消す、上書きする、外へ送る操作には、実行の後の取り消しか、実行の前の確認を備える](./experience/error-prevention-recovery.md) | 必須 | [experience](./experience/README.md) |
+| [通信販売の最終確認の画面に、法定の表示事項と申込みになることを示し、その画面から申込みの内容を確かめて訂正できるようにする](./experience/final-confirmation-display.md) | 必須 | [experience](./experience/README.md) |
+| [表示する文字の字形が対象の端末で出るかを実機で確かめ、出ないときの書体の供給を言語の宣言とは別に決める](./experience/font-glyph-supply.md) | 既定 | [experience](./experience/README.md) |
+| [自由入力の書き方の揺れは系の側で正規化し、検証の結果は入力を終えた時点で項目の近くに直し方と一緒に示す](./experience/forgiving-free-input.md) | 既定 | [experience](./experience/README.md) |
+| [効かない操作を効くように見せず、権限や前提の欠けた操作は非活性にして理由を示す](./experience/honest-capability-display.md) | 既定 | [experience](./experience/README.md) |
+| [操作に即時に反応し、系の現状と結果を示す](./experience/immediate-feedback.md) | 既定 | [experience](./experience/README.md) |
+| [項目と機能を並べる体系は、利用者が対象の何を知っているかと、決まった対象を取りに来るか見て回るかで選ぶ](./experience/item-ordering.md) | 既定 | [experience](./experience/README.md) |
+| [利用者を利益に反する選択へ誘導する表示を置かず、始めることと同じ手間で止められるようにする](./experience/non-deceptive-design.md) | 必須 | [experience](./experience/README.md) |
+| [多くの利用者がそのまま受け入れる値だけを選択済みにし、利用者の不利になる値と予測できない項目は選択済みにしない](./experience/predictable-defaults.md) | 既定 | [experience](./experience/README.md) |
+| [今の判断に無関係なものを主な判断と同じ強さで並べず、文言は結論と操作を先に書く](./experience/presentation-priority.md) | 既定 | [experience](./experience/README.md) |
+| [完了へ進む操作が定まる面では、その操作を際立たせる](./experience/primary-action-defaults.md) | 既定 | [experience](./experience/README.md) |
+| [数量の図は比べさせたい関係で種類を選び、長さと面積を値に比例させ、色だけに意味を持たせない](./experience/quantitative-charts.md) | 既定 | [experience](./experience/README.md) |
+| [見渡せない量の項目には検索と絞り込みを置き、0 件の結果に次の手を示す](./experience/searchable-collections.md) | 既定 | [experience](./experience/README.md) |
+| [状態が変わっても、操作と主な領域の位置を動かさない](./experience/stable-layout.md) | 既定 | [experience](./experience/README.md) |
+| [推定、予測、生成の出力は確かな値と区別して見せ、不確かさと根拠と確かめる手段を添える](./experience/uncertain-output-display.md) | 既定 | [experience](./experience/README.md) |
+| [使い勝手は利用者の代表に実際の作業をさせて観察し、少人数の観察を開発の周期ごとに繰り返す](./experience/usability-evaluation.md) | 既定 | [experience](./experience/README.md) |
+| [利用者向けの手順書とヘルプは一段に一つの操作で番号を振り、注意は危険の重さで段階を分けて該当の段の前に置く](./experience/user-procedure-docs.md) | 既定 | [experience](./experience/README.md) |
+| [画面の語を利用者の業務の語にし、操作名から効果を予測できるようにする](./experience/user-vocabulary-affordance.md) | 既定 | [experience](./experience/README.md) |
+| [同じ操作の意味を状態で変えるモードは減らし、残すなら今のモードを常に見せて抜けた先を一つにそろえ、modal は続ける前に答えが要る判断に限る](./experience/visible-modes.md) | 既定 | [experience](./experience/README.md) |
+| [画面の構成と遷移を作業の流れに沿わせ、戻っても作業の文脈を失わせない](./experience/workflow-aligned-navigation.md) | 既定 | [experience](./experience/README.md) |
+| [日付、時刻、数、通貨は値のまま持ち、表示の時点で利用者の地域の規則で書式にし、手で書式を組まない](./localization/locale-formatting.md) | 既定 | [localization](./localization/README.md) |
+| [表示の言語と書式の地域は利用者が明示的に選べるようにし、ブラウザや端末の設定は初期値にだけ使う](./localization/locale-selection.md) | 既定 | [localization](./localization/README.md) |
+| [利用者面の文言は部品のコードから分けて一つの資源に集め、文言の変更を部品の変更と別に直して確かめられるようにする](./localization/message-resources.md) | 既定 | [localization](./localization/README.md) |
+| [人名、読み、住所、電話番号の入力の形は利用者の地域の範囲で選び、別の地域の形を当てはめない](./localization/personal-name-address-forms.md) | 既定 | [localization](./localization/README.md) |
+| [変数を含む文言は連結でなく一文のメッセージの書式で書き、翻訳者に文脈を渡し、擬似翻訳で未抽出とはみ出しを先に見つける](./localization/translatable-messages.md) | 既定 | [localization](./localization/README.md) |
+
+## 利用者の言語と地域
+
+### 複数
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [表示の言語と書式の地域は利用者が明示的に選べるようにし、ブラウザや端末の設定は初期値にだけ使う](./localization/locale-selection.md) | 既定 | [localization](./localization/README.md) |
+| [変数を含む文言は連結でなく一文のメッセージの書式で書き、翻訳者に文脈を渡し、擬似翻訳で未抽出とはみ出しを先に見つける](./localization/translatable-messages.md) | 既定 | [localization](./localization/README.md) |
 
 ## 成果物の流通
 
@@ -264,9 +343,12 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
-| [法令や契約が適合を求める利用者面は、求められた基準を満たしてから提供する](./accessibility/mandated-conformance.md) | 必須 | [accessibility](./accessibility/README.md) |
+| [障害のある人の個別の求めを受ける窓口と、面で行えない手続きを別の手段で行う手順を、基準への適合とは別に備える](./accessibility/accommodation-requests.md) | 必須 | [accessibility](./accessibility/README.md) |
+| [法令や契約の accessibility の要求は、市場と対象と立場と適用日から効く要求と版を先に判定して記録し、その要求を満たしてから提供する](./accessibility/mandated-conformance.md) | 必須 | [accessibility](./accessibility/README.md) |
 | [説明責任を負う操作は、消えない証跡として追記する](./audit-trail/append-accountable-operations.md) | 必須 | [audit-trail](./audit-trail/README.md) |
+| [通信販売の最終確認の画面に、法定の表示事項と申込みになることを示し、その画面から申込みの内容を確かめて訂正できるようにする](./experience/final-confirmation-display.md) | 必須 | [experience](./experience/README.md) |
 | [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
+| [広告のメールと SMS は事前に同意した相手にだけ送り、同意の記録を残し、送り先の法域が定める表示と停止の手段を載せて、停止の求めの後は送らない](./notifications/promotional-consent.md) | 必須 | [notifications](./notifications/README.md) |
 | [利用者の端末から第三者へ送らせる処理は、送信の目的ごとに、表示で足りるか、同意を得るまで止めるかを決め、拒否と撤回で以後の送信を止める](./privacy/device-transmission-choice.md) | 必須 | [privacy](./privacy/README.md) |
 | [法令が影響の評価を求める処理は評価を終えてから始め、対策の後も高い危険が残るなら当局との事前の協議を経て始める](./privacy/statutory-impact-assessment.md) | 必須 | [privacy](./privacy/README.md) |
 
@@ -351,6 +433,7 @@
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [判断の理由は Git のコミットとコードの注釈に置き、今も効く既定からの逸脱だけを、系の性質と同じ一か所に現在の一覧として保つ](./documentation/decision-records.md) | 既定 | [documentation](./documentation/README.md) |
 | [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](./documentation/separate-document-types.md) | 既定 | [documentation](./documentation/README.md) |
+| [利用者面の文言は部品のコードから分けて一つの資源に集め、文言の変更を部品の変更と別に直して確かめられるようにする](./localization/message-resources.md) | 既定 | [localization](./localization/README.md) |
 | [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./observability/structured-events.md) | 既定 | [observability](./observability/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [性能は目標の指標で、本番に近い負荷の形と状態で測り、目標を外れ始める負荷を知る](./performance/performance-measurement.md) | 既定 | [performance](./performance/README.md) |

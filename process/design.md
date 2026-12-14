@@ -72,7 +72,10 @@
 
 ### 利用者面を組む
 
-利用者が判断し操作する面の組み方（[experience](../norms/experience/README.md)）と、誰もが使える面にするために満たすこと（[accessibility](../norms/accessibility/README.md)）を決める。
+業務の流れの一部を置き換える面は、画面の一覧からでなく、利用者の作業の端から端までの流れと各段の困りごとを並べ、作る範囲をその流れの中に置いてから組む。
+流れには、置き換える範囲の前と後にある既存の道具（帳票、表計算、別の系、紙、連絡の手段）も置き、誰が何をどの形で受け取り、誰へ渡すかを書く。作る範囲は、その受け渡しを残すか置き換えるかを決めてから選ぶ。前の道具から入力を受け取れないか、次の担当へ結果を渡せない範囲は、画面の中で操作が完結しても仕事を終えられない。
+利用者が判断し操作する面の組み方（[experience](../norms/experience/README.md)）と、誰もが使える面にするために満たすこと（[accessibility](../norms/accessibility/README.md)。法令や契約が求める基準は [mandated-conformance](../norms/accessibility/mandated-conformance.md)、日本語の文字の対比は [cjk-text-contrast](../norms/accessibility/cjk-text-contrast.md)）を決める。
+文言の言語と地域の書式（[localization](../norms/localization/README.md)）と、利用者の作業の外から送る通知（[notifications](../norms/notifications/README.md)）を決める。
 
 ### 運用の形を決める
 

@@ -5,7 +5,7 @@ WCAG 2.2 は大きな文字を Roman の文字の 18pt、または 14pt の太�
 その言語で大きな文字に当たる大きさをプロジェクトが根拠をもって決めた場合は、その大きさ以上の文字に 3:1 を使ってよい。
 
 - 強さ: 既定
-- 前提: CJK の文字を表示する visual UI で、[wcag-conformance](./wcag-conformance.md) が効く系。
+- 前提: `利用者面: 画面` で CJK の文字を表示し、[wcag-conformance](./wcag-conformance.md) が効く系。
 - 引き換え: 大きな見出しでも、使える色の組が狭まる。
 - 詳細化する: [wcag-conformance](./wcag-conformance.md)
 - 判定:

@@ -99,7 +99,10 @@ route を分ける組み方では、一覧の page と詳細の page を分け�
 
 ## 文言は単一の locale で作り、多言語化は要求が現れたときに足す
 
-viewer は単一の locale で作り、文言は業務の語彙で書く。
+viewer は単一の locale で作り、文言は shared の一つの文言の資源に置いて、コンポーネントは識別子で引く。
 
-- 実現する: [no-speculation](../../../norms/scope/no-speculation.md)、[user-vocabulary-affordance](../../../norms/experience/user-vocabulary-affordance.md)
-- 判定: 多言語の要求が無いのに、文言の翻訳の仕組みと複数の locale の資源がある。
+- 実現する: [no-speculation](../../../norms/scope/no-speculation.md)、[message-resources](../../../norms/localization/message-resources.md)
+- 前提: `利用者の言語と地域: 一つ`。
+- 判定:
+  - 多言語の要求が無いのに、文言の翻訳の仕組みと複数の locale の資源がある。
+  - コンポーネントに、画面に出す文言が直に書かれている。
