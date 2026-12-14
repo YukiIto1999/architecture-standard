@@ -32,7 +32,7 @@ domain は I/O、現在時刻、乱数、ログ、外部 SDK、非同期の実�
 
 ## domain event は遷移の結果の値にとどめ、保持と配送は application と infrastructure に置く
 
-domain event を返すことは、業務事実の保持、outbox への記録、外部への公開、event の列からの復元のどれも意味しない。保持するかは契約から決め（[preserve-facts-and-current-state](../../norms/facts/preserve-facts-and-current-state.md)）、integration event への写像は application が持つ。
+domain event を返すことは、業務事実の保持、outbox への記録、外部への公開、event の列からの復元のどれも意味しない。保持するかは契約から決め（[retained-facts-unchanged](../../norms/facts/retained-facts-unchanged.md)）、integration event への写像は application が持つ。
 
 - 実現する: [domain-integration-events](../../norms/messaging/domain-integration-events.md)、[proportional-mechanisms](../../norms/scope/proportional-mechanisms.md)
 - 判定:

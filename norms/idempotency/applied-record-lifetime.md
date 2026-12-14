@@ -6,7 +6,7 @@
 それより後に届く再実行（無期限に置いた行き止まりからの再投入を含む）は、記録ではなく業務の状態（対象が既に遷移したか）で重複を確かめる。
 
 - 強さ: 必須
-- 前提: [idempotent-operations](./idempotent-operations.md) の適用済みの記録か、消費の処理済みの記録を刈り取る系。非適用: 刈り取らない記録と、効果そのものを記録にした場合。業務の事実として保持の契約を負う記録の保持は [preserve-facts-and-current-state](../facts/preserve-facts-and-current-state.md) が決める。
+- 前提: [idempotent-operations](./idempotent-operations.md) の適用済みの記録か、消費の処理済みの記録を刈り取る系。非適用: 刈り取らない記録と、効果そのものを記録にした場合。業務の事実として保持の契約を負う記録の保持は [retained-facts-unchanged](../facts/retained-facts-unchanged.md) が決める。
 - 守るもの: 正しさ。記録を刈った後に届いた再実行が未適用と判定され、効果が二度分になる。
 - 引き換え: 経路の上限を長く取るほど記録が増える。刈り取るかどうかは保管の費用の判断で、この規範は刈り取る時点だけを決める。
 - 詳細化する: [idempotent-operations](./idempotent-operations.md)

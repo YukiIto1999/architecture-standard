@@ -57,12 +57,12 @@ concerns/concurrency/structured-concurrency.md	norms/concurrency/structured-conc
 principles/data/one-source-per-fact.md	norms/facts/one-source-per-fact.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
 principles/data/derive-state-from-facts.md	norms/facts/derive-state-from-facts.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
 principles/data/source-stays-in-place.md	norms/facts/source-stays-in-place.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
-principles/data/preserve-facts-and-current-state.md	norms/facts/preserve-facts-and-current-state.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
+principles/data/preserve-facts-and-current-state.md	norms/facts/retained-facts-unchanged.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた。名が「事実と現在値を残す」を指し主張と合わなかったので、保持の義務がある事実を変えないことを名にした
 concerns/persistence/append-only-facts.md	norms/facts/append-only-facts.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
 concerns/persistence/fact-state-time-relations.md	norms/facts/fact-state-time-relations.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
 concerns/persistence/period-state-views.md	norms/facts/period-state-views.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
 concerns/persistence/deterministic-rebuild.md	norms/facts/deterministic-rebuild.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
-principles/data/precedence.md	norms/facts/precedence.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
+principles/data/precedence.md	norms/facts/data-optimization-order.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた。何の優先かが名から読めなかったので、データの最適化どうしの順であることを名にした
 concerns/persistence/retention-deletion.md	norms/facts/retention-deletion.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
 principles/data/aggregate-integrity.md	norms/consistency/aggregate-integrity.md	移動	領域 principles を廃し、判断の主題の群 consistency に置いた
 concerns/transaction/single-write-path.md	norms/consistency/single-write-path.md	移動	領域 concerns を廃し、判断の主題の群 consistency に置いた

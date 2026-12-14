@@ -135,7 +135,7 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 
 - 守るものどうしの衝突は設計の規範では解かず、要件として決めます（[requirements](./norms/requirements/README.md)）。
 - 仕組みの重さは、[proportional-mechanisms](./norms/scope/proportional-mechanisms.md) が対象の大きさと寿命で決めます。性能が変更の容易さに勝つのは、[optimize-after-measurement](./norms/scope/optimize-after-measurement.md) の計測が根拠を示した箇所だけです。
-- データの最適化どうしの衝突は、[precedence](./norms/facts/precedence.md) の順で決めます。
+- データの最適化どうしの衝突は、[data-optimization-order](./norms/facts/data-optimization-order.md) の順で決めます。
 
 これでも決まらなければ、どちらかに読み替えずに報告します。
 既定の優先から外れる選択をしたときは、その理由と見直しの契機を決定の記録に残します（[decision-records](./norms/documentation/decision-records.md)）。

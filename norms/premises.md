@@ -110,8 +110,8 @@
 | 規律 | 強さ | 群 |
 |---|---|---|
 | [一つの業務動作の書き込みと、それに伴う記録を一つのコミットにまとめ、コミットの前の状態を成功として返さない](./consistency/state-event-atomicity.md) | 必須 | [consistency](./consistency/README.md) |
+| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/data-optimization-order.md) | 既定 | [facts](./facts/README.md) |
 | [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./facts/deterministic-rebuild.md) | 必須 | [facts](./facts/README.md) |
-| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/precedence.md) | 既定 | [facts](./facts/README.md) |
 | [スキーマの移行は所有者ごとの前進だけの集合にし、各集合を一つの適用者が直列に適用する](./migration/migration-applier.md) | 既定 | [migration](./migration/README.md) |
 | [一つの読み取りとコミットの問い合わせ数を件数によらない上限に収め、関連する値はまとめて読む](./persistence/bounded-query-count.md) | 既定 | [persistence](./persistence/README.md) |
 | [外部キーと判定の索引は設計の時点で置き、論理設計を崩す物理の最適化は計測した箇所にだけ入れる](./persistence/measured-physical-optimization.md) | 既定 | [persistence](./persistence/README.md) |
@@ -131,11 +131,11 @@
 | [書き込みの判断が読む控えは、事実と同じコミットで更新し、反映した事実の版を確かめてから使う](./consistency/versioned-state-copy.md) | 必須 | [consistency](./consistency/README.md) |
 | [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
 | [利用者のデータを消す、上書きする、外へ送る操作には、実行の後の取り消しか、実行の前の確認を備える](./experience/error-prevention-recovery.md) | 必須 | [experience](./experience/README.md) |
-| [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./facts/append-only-facts.md) | 必須 | [facts](./facts/README.md) |
+| [保持期間の事実の行への更新と削除は、業務の書き込みの経路から権限か経路の検査で拒む](./facts/append-only-facts.md) | 必須 | [facts](./facts/README.md) |
+| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/data-optimization-order.md) | 既定 | [facts](./facts/README.md) |
 | [派生の再構築は、正本に記録された値だけから、外部への効果を起こさずに行う](./facts/deterministic-rebuild.md) | 必須 | [facts](./facts/README.md) |
 | [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./facts/fact-state-time-relations.md) | 既定 | [facts](./facts/README.md) |
-| [データの最適化どうしがぶつかるときは、正本を一つに保つことを先にし、宣言で守ること、読む件数の順に譲る](./facts/precedence.md) | 既定 | [facts](./facts/README.md) |
-| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./facts/preserve-facts-and-current-state.md) | 必須 | [facts](./facts/README.md) |
+| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./facts/retained-facts-unchanged.md) | 必須 | [facts](./facts/README.md) |
 | [合図のない停止の後も、コミット済みの状態と冪等な再実行で回復できる](./lifecycle/crash-tolerance.md) | 必須 | [lifecycle](./lifecycle/README.md) |
 | [別のデータストアへの切替は、書き込みを止めた同じ時点で新旧を照合し、通った後に読み書きを一度に移す](./migration/datastore-cutover.md) | 必須 | [migration](./migration/README.md) |
 | [保存形式を変える移行は、事実の意味と値を照合で確かめて保ち、記録の無い値は不明として表す](./migration/fact-preserving-migrations.md) | 必須 | [migration](./migration/README.md) |
@@ -172,9 +172,10 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
-| [保持期間の事実の行は追記だけで変え、取り消しと訂正は元の行を指す行を足して表す](./facts/append-only-facts.md) | 必須 | [facts](./facts/README.md) |
+| [保持期間の事実の行への更新と削除は、業務の書き込みの経路から権限か経路の検査で拒む](./facts/append-only-facts.md) | 必須 | [facts](./facts/README.md) |
+| [締めた期間に属する事実は書き込みを拒み、締めの後に見つかった誤りは、訂正を記す期間の事実として元を指して足す](./facts/closed-period-corrections.md) | 既定 | [facts](./facts/README.md) |
 | [状態の行き来の履歴が要る対象は、状態の列を更新せず、始まりと終わりの事実の対で表す](./facts/fact-state-time-relations.md) | 既定 | [facts](./facts/README.md) |
-| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./facts/preserve-facts-and-current-state.md) | 必須 | [facts](./facts/README.md) |
+| [保持の義務がある事実は意味と値を変えず、取り消しと訂正は元の事実を指す事実を足して表す](./facts/retained-facts-unchanged.md) | 必須 | [facts](./facts/README.md) |
 | [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
 | [保存形式を変える移行は、事実の意味と値を照合で確かめて保ち、記録の無い値は不明として表す](./migration/fact-preserving-migrations.md) | 必須 | [migration](./migration/README.md) |
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
