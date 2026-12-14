@@ -50,11 +50,11 @@ fn create_user_mapper(input: generated::CreateUserCommand) -> Result<users::Crea
 
 ## 契約に無い項目は deny_unknown_fields で拒まず、受けて記録する
 
-生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉して入口で記録する。旧版の構造は入口の互換の型に閉じ、内側へは現在の型だけを渡す。
+生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉して入口で記録する。未知の項目を拒むと契約に書いた入口の型だけは、`deny_unknown_fields` を付けてよい。event と durable な queue の job の payload の型は、契約に書いてもこの例外に入れない。新旧の送り手が混ざる間に、古い consumer が項目を足しただけの event か job を拒むからである（[event-contract-versioning](../../norms/compatibility/event-contract-versioning.md)）。旧版の構造は入口の互換の型に閉じ、内側へは現在の型だけを渡す。
 
-- 実現する: [event-contract-versioning](../../norms/compatibility/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md)
+- 実現する: [unknown-fields-ignored-and-recorded](../../norms/compatibility/unknown-fields-ignored-and-recorded.md)、[event-contract-versioning](../../norms/compatibility/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md)
 - 判定:
-  - 契約の型に `#[serde(deny_unknown_fields)]` が付いている。
+  - 未知の項目を拒むと契約に書いていない入口の契約の型か、event か durable な queue の job の payload の型に、`#[serde(deny_unknown_fields)]` が付いている。
   - 旧版の互換の型が、入口の外の内側の関数の引数に現れている。
 
 ## 契約の HTTP 表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で写す

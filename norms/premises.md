@@ -56,6 +56,7 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [公開の操作が受ける要求と返す集合の大きさを、契約に書いた上限と許す条件に限る](./apis/bounded-operations.md) | 既定 | [apis](./apis/README.md) |
 | [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
@@ -67,6 +68,7 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [公開の操作が受ける要求と返す集合の大きさを、契約に書いた上限と許す条件に限る](./apis/bounded-operations.md) | 既定 | [apis](./apis/README.md) |
 | [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
@@ -205,10 +207,14 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [外へ返す失敗は、利用側の次の行動を機械で選べる分類で返し、入力の誤りは位置を添えてまとめて返す](./apis/actionable-errors.md) | 既定 | [apis](./apis/README.md) |
+| [公開の操作が受ける要求と返す集合の大きさを、契約に書いた上限と許す条件に限る](./apis/bounded-operations.md) | 既定 | [apis](./apis/README.md) |
 | [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](./apis/public-error-shape.md) | 必須 | [apis](./apis/README.md) |
 | [頁を辿って全体を処理される読み取りは、一意の鍵で終わる並びと並びの値を指す続きで、要素を重複も欠落もさせない](./apis/stable-pagination.md) | 必須 | [apis](./apis/README.md) |
 | [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
 | [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./change/incremental-reversible-change.md) | 既定 | [change](./change/README.md) |
+| [公開した契約、版、機能を止めるときは、利用側が移れる期間と経路を先に示し、残る利用を測ってから止める](./compatibility/announced-retirement.md) | 既定 | [compatibility](./compatibility/README.md) |
+| [契約の互換を壊す変更は、配る前に機械の照合で見つける](./compatibility/check-contract-changes.md) | 既定 | [compatibility](./compatibility/README.md) |
 | [互換の処理は契約の境界に閉じ、正本のモデルを現在の意味だけで保つ](./compatibility/compatibility-isolation.md) | 既定 | [compatibility](./compatibility/README.md) |
 | [event と永続した仕事の形は、新旧が並んで届く間も消費側を壊さずに変える](./compatibility/event-contract-versioning.md) | 必須 | [compatibility](./compatibility/README.md) |
 | [実在する利用側が依存する形は、互換を保つか、利用側を移行してから変える](./compatibility/keep-contracts-for-real-consumers.md) | 必須 | [compatibility](./compatibility/README.md) |
