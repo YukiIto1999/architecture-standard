@@ -53,6 +53,7 @@ security は、資産（個人情報、資格情報と鍵、金銭や権利の�
   - [unsafe と P/Invoke は一つの interop のプロジェクトに閉じ、SafeHandle と範囲を検証する安全な API の裏に置く](../../languages/csharp/connection.md#unsafe-と-pinvoke-は一つの-interop-のプロジェクトに閉じsafehandle-と範囲を検証する安全な-api-の裏に置く)（languages/csharp/connection.md）
   - [mobile へ埋め込む core は Native AOT の共有ライブラリにし、blittable な C ABI だけを公開する](../../languages/csharp/publication.md#mobile-へ埋め込む-core-は-native-aot-の共有ライブラリにしblittable-な-c-abi-だけを公開する)（languages/csharp/publication.md）
   - [unsafe と FFI は専用のモジュールの safe な wrapper に閉じ、各 unsafe block に // SAFETY: で前提を書く](../../languages/rust/connection.md#unsafe-と-ffi-は専用のモジュールの-safe-な-wrapper-に閉じ各-unsafe-block-に--safety-で前提を書く)（languages/rust/connection.md）
+  - [言語の違う単位は既定で別のプロセスと protocol でつなぎ、同じプロセスの native の ABI は別のプロセスを置けない host か計測の根拠があるときに限る](../../languages/selection.md#言語の違う単位は既定で別のプロセスと-protocol-でつなぎ同じプロセスの-native-の-abi-は別のプロセスを置けない-host-か計測の根拠があるときに限る)（languages/selection.md）
 - [minimal-attack-surface](./minimal-attack-surface.md)
   - [Tauri の IPC のコマンドは、認証主体と資格情報を引数に取らない](../../languages/rust/publication.md#tauri-の-ipc-のコマンドは認証主体と資格情報を引数に取らない)（languages/rust/publication.md）
   - [Chromium の権限は操作に要るものに限り、メッセージは sender と内容の両方を検証する](../../languages/typescript/publication.md#chromium-の権限は操作に要るものに限りメッセージは-sender-と内容の両方を検証する)（languages/typescript/publication.md）

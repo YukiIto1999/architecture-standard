@@ -41,6 +41,7 @@ HTTP での実現は [structure/contracts/http](../../structure/contracts/http.m
   - [生成した契約の型と通信処理を手書きの型で補わず、そのまま使う](../../languages/csharp/translation.md#生成した契約の型と通信処理を手書きの型で補わずそのまま使う)（languages/csharp/translation.md）
   - [公開契約の型、codec、接続は contract-generator が生成した crate を使い、手書きで補わない](../../languages/rust/translation.md#公開契約の型codec接続は-contract-generator-が生成した-crate-を使い手書きで補わない)（languages/rust/translation.md）
   - [契約の HTTP 表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で写す](../../languages/rust/translation.md#契約の-http-表現は生成した提供側の接続に任せsurface-固有の表現だけを-surface-の型への-from-で写す)（languages/rust/translation.md）
+  - [model の学習と推論で言語を分けるなら、model と前処理と後処理を一つの版の包みにして受け渡す](../../languages/selection.md#model-の学習と推論で言語を分けるならmodel-と前処理と後処理を一つの版の包みにして受け渡す)（languages/selection.md）
   - [公開契約は生成した型と codec で扱い、手書きで写さない](../../languages/typescript/translation.md#公開契約は生成した型と-codec-で扱い手書きで写さない)（languages/typescript/translation.md）
   - [契約の両端のコードが分かれるときは契約から生成する](../../structure/contracts/generated.md#契約の両端のコードが分かれるときは契約から生成する)（structure/contracts/generated.md）
   - [契約の形は canonical と binding だけで保守し、generated は再生成だけで作る](../../structure/contracts/generated.md#契約の形は-canonical-と-binding-だけで保守しgenerated-は再生成だけで作る)（structure/contracts/generated.md）

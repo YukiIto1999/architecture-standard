@@ -83,7 +83,7 @@ core は composition を含め、公開契約の定義と生成物を参照し�
 
 ## 同じコンテキストの集約を同時に変える業務動作はその use-case に置き、複数のコンテキストの判断を要する操作は分割を見直す
 
-同じコンテキストの中の別々の集約を同時に変える業務動作は、そのコンテキストの application の use-case が各集約の判断を組み、一つのコミットに含める（[application](./application.md)）。
+同じコンテキストの中の別々の集約を同時に変える業務動作は、そのコンテキストの application の use-case が各集約の判断を組み、一つのコミットに含める（[application](./application.md)）。use-case が決めるのはコミットの範囲と手順で、どの集約にも属さない業務の規則は [domain](./domain.md#一つの集約に属さない業務の規則はdomain-の純粋な関数に置きuse-case-はその結果で手順を進める) の関数が持つ。
 一つの業務操作の成功に複数のコンテキストの判断が揃う必要が出たら、port、integration event、workflow、composition で調整せず、コンテキストの分割を見直す。
 
 - 実現する: [aggregate-integrity](../../norms/consistency/aggregate-integrity.md)、[context-relationships](../../norms/architecture/context-relationships.md)

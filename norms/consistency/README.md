@@ -34,6 +34,7 @@ consistency は、書き込みの判断と不変条件と結果を、何の上�
   - [コミットの範囲と条件は use-case が持ち、domain と store はトランザクションを扱わない](./application-owned-transactions.md)（norms/consistency/application-owned-transactions.md）
   - [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](../persistence/relational-constraints.md)（norms/persistence/relational-constraints.md）
   - [集約ごとに一つのファイルを置き、他の集約は識別子で指す](../../structure/core/domain.md#集約ごとに一つのファイルを置き他の集約は識別子で指す)（structure/core/domain.md）
+  - [一つの集約に属さない業務の規則は、domain の純粋な関数に置き、use-case はその結果で手順を進める](../../structure/core/domain.md#一つの集約に属さない業務の規則はdomain-の純粋な関数に置きuse-case-はその結果で手順を進める)（structure/core/domain.md）
   - [同じコンテキストの集約を同時に変える業務動作はその use-case に置き、複数のコンテキストの判断を要する操作は分割を見直す](../../structure/core/layout.md#同じコンテキストの集約を同時に変える業務動作はその-use-case-に置き複数のコンテキストの判断を要する操作は分割を見直す)（structure/core/layout.md）
 - [commit-outcome](./commit-outcome.md)
   - [CommitAsync の失敗は、PostgresException であることだけで未コミットにしない](../../languages/csharp/connection.md#commitasync-の失敗はpostgresexception-であることだけで未コミットにしない)（languages/csharp/connection.md）

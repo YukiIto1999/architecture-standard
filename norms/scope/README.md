@@ -31,11 +31,13 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [文言は単一の locale で作り、多言語化は要求が現れたときに足す](../../structure/surfaces/viewer/layout.md#文言は単一の-locale-で作り多言語化は要求が現れたときに足す)（structure/surfaces/viewer/layout.md）
 - [optimize-after-measurement](./optimize-after-measurement.md)
   - [host が求めない Native AOT と trimming は、起動と大きさの計測と依存の互換を確かめてから、出荷する設定の解析と合わせて採る](../../languages/csharp/publication.md#host-が求めない-native-aot-と-trimming-は起動と大きさの計測と依存の互換を確かめてから出荷する設定の解析と合わせて採る)（languages/csharp/publication.md）
+  - [言語の違う単位は既定で別のプロセスと protocol でつなぎ、同じプロセスの native の ABI は別のプロセスを置けない host か計測の根拠があるときに限る](../../languages/selection.md#言語の違う単位は既定で別のプロセスと-protocol-でつなぎ同じプロセスの-native-の-abi-は別のプロセスを置けない-host-か計測の根拠があるときに限る)（languages/selection.md）
   - [一つの操作が返す範囲は、利用側の一つの仕事を少ない往復で済ませる大きさにし、返す項目の選択で大きさを絞らせる](../../structure/contracts/canonical.md#一つの操作が返す範囲は利用側の一つの仕事を少ない往復で済ませる大きさにし返す項目の選択で大きさを絞らせる)（structure/contracts/canonical.md）
 - [proportional-mechanisms](./proportional-mechanisms.md)
   - [契約の両端のコードが分かれるときは契約から生成する](../../structure/contracts/generated.md#契約の両端のコードが分かれるときは契約から生成する)（structure/contracts/generated.md）
   - [contracts と各層は、その層の契機があるときだけ置く](../../structure/contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く)（structure/contracts/layout.md）
   - [更新と参照の use-case を分け、書き込みの判断はコミットの範囲の正本か同じコミットで更新する控えだけを読む](../../structure/core/application.md#更新と参照の-use-case-を分け書き込みの判断はコミットの範囲の正本か同じコミットで更新する控えだけを読む)（structure/core/application.md）
+  - [集約は業務の不変条件を持つコンテキストに置き、同じ不変条件の確かめが use-case に重なったら集約へ移す](../../structure/core/domain.md#集約は業務の不変条件を持つコンテキストに置き同じ不変条件の確かめが-use-case-に重なったら集約へ移す)（structure/core/domain.md）
   - [domain event は遷移の結果の値にとどめ、保持と配送は application と infrastructure に置く](../../structure/core/domain.md#domain-event-は遷移の結果の値にとどめ保持と配送は-application-と-infrastructure-に置く)（structure/core/domain.md）
   - [core の層は要るものだけ置き、コンテキストが二つ以上になったらコンテキストごとに分けて composition を足す](../../structure/core/layout.md#core-の層は要るものだけ置きコンテキストが二つ以上になったらコンテキストごとに分けて-composition-を足す)（structure/core/layout.md）
   - [区画は前提が成り立つものだけ置く](../../structure/deploy/layout.md#区画は前提が成り立つものだけ置く)（structure/deploy/layout.md）
@@ -53,6 +55,7 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [viewer は client で描画し、初回の表示か検索の索引が要件になったときだけ server で描画する](../../structure/surfaces/viewer/layout.md#viewer-は-client-で描画し初回の表示か検索の索引が要件になったときだけ-server-で描画する)（structure/surfaces/viewer/layout.md）
   - [背景の処理は、要求の処理と資源や停止を分けたいときだけ worker のプロセスに分ける](../../structure/surfaces/worker/layout.md#背景の処理は要求の処理と資源や停止を分けたいときだけ-worker-のプロセスに分ける)（structure/surfaces/worker/layout.md）
 - [reuse-before-new](./reuse-before-new.md)
+  - [集約は業務の不変条件を持つコンテキストに置き、同じ不変条件の確かめが use-case に重なったら集約へ移す](../../structure/core/domain.md#集約は業務の不変条件を持つコンテキストに置き同じ不変条件の確かめが-use-case-に重なったら集約へ移す)（structure/core/domain.md）
   - [同じ能力を提供する外部の連携先は、同じ port の別の adapter として置く](../../structure/core/infrastructure.md#同じ能力を提供する外部の連携先は同じ-port-の別の-adapter-として置く)（structure/core/infrastructure.md）
   - [サービスの起動、監督、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない](../../structure/deploy/layout.md#サービスの起動監督再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない)（structure/deploy/layout.md）
   - [自作すると決めた技術契約を、機構ごとのフォルダに要る層だけで置く](../../structure/libs/layout.md#自作すると決めた技術契約を機構ごとのフォルダに要る層だけで置く)（structure/libs/layout.md）

@@ -28,4 +28,9 @@ model とプロンプトと生成の設定の組は版にし、替えるとき�
 | [model とプロンプトと生成の設定の組を版にし、替えるときは旧と新を同じ回帰の評価で比べて段階的に切り替える](./versioned-model-changes.md) | 既定 | `確率的な部品: あり` の系で、model、プロンプト、生成の設定のどれかを替える変更。 |
 | [手順を事前に決められる仕事は固定の workflow で作り、自律の agent には反復と権限の上限と、取り消せない操作の前の人の承認を置く](./workflow-before-autonomy.md) | 既定 | `確率的な部品: あり` の系で、model の出力が次の操作か道具の呼び出しを選ぶとき。 |
 
+### 手段
+
+- [versioned-model-changes](./versioned-model-changes.md)
+  - [model の学習と推論で言語を分けるなら、model と前処理と後処理を一つの版の包みにして受け渡す](../../languages/selection.md#model-の学習と推論で言語を分けるならmodel-と前処理と後処理を一つの版の包みにして受け渡す)（languages/selection.md）
+
 <!-- generated:end -->
