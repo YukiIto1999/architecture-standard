@@ -36,7 +36,6 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [型は PascalCase、値と関数は camelCase、ファイル名は kebab-case にし、整形は oxfmt の既定に任せる](../../languages/typescript/conventions.md#型は-pascalcase値と関数は-camelcaseファイル名は-kebab-case-にし整形は-oxfmt-の既定に任せる)（languages/typescript/conventions.md）
   - [Vite+ は built-in のコマンドだけを Nx の target から呼び、部品の設定を vite.config.ts に集める](../../languages/typescript/inspection.md#vite-は-built-in-のコマンドだけを-nx-の-target-から呼び部品の設定を-viteconfigts-に集める)（languages/typescript/inspection.md）
   - [テストのファイルの集合を一つに定め、製品のコードの検査から外す](../../languages/typescript/inspection.md#テストのファイルの集合を一つに定め製品のコードの検査から外す)（languages/typescript/inspection.md）
-  - [Git のコミットの件名には、変更の対象と、そこで成り立つ結果を書く](../documentation/commit-purpose.md)（norms/documentation/commit-purpose.md）
   - [日本語のラベルは体言止めで句読点を付けず、文書の文は句点で終わる一文一行で書く](../documentation/sentence-endings.md)（norms/documentation/sentence-endings.md）
   - [同じ概念の別の表現の型は、概念の名前に表現の役割の接尾辞を付けて区別する](../naming/representation-suffixes.md)（norms/naming/representation-suffixes.md）
   - [adapter は公開操作ごとに置き、generated と core の公開面の間だけに依存する](../../structure/contracts/adapters.md#adapter-は公開操作ごとに置きgenerated-と-core-の公開面の間だけに依存する)（structure/contracts/adapters.md）
@@ -62,6 +61,7 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [viewer は app、pages、widgets、features、entities、shared の層に分け、参照を下へだけ向ける](../../structure/surfaces/viewer/layout.md#viewer-は-apppageswidgetsfeaturesentitiesshared-の層に分け参照を下へだけ向ける)（structure/surfaces/viewer/layout.md）
   - [worker の単位は jobs、queue、schedule、composition に分ける](../../structure/surfaces/worker/layout.md#worker-の単位は-jobsqueueschedulecomposition-に分ける)（structure/surfaces/worker/layout.md）
   - [root の tests は区画の下を size で分け、区画も size のフォルダもテストがあるときだけ作る](../../structure/tests/layout.md#root-の-tests-は区画の下を-size-で分け区画も-size-のフォルダもテストがあるときだけ作る)（structure/tests/layout.md）
+  - [コミットの件名には、変更の対象と、そこで成り立つ結果を書く](../../tools/build/git.md#コミットの件名には変更の対象とそこで成り立つ結果を書く)（tools/build/git.md）
   - [検証とリリースの手順の正本を root の task 定義に一つにする](../../tools/build/nx.md#検証とリリースの手順の正本を-root-の-task-定義に一つにする)（tools/build/nx.md）
 - [declaration-contracts](./declaration-contracts.md)
   - [ドキュメントコメントの要否はレビューで決め、存在を一律に強制せず、書いたコメントの形を analyzer で検査する](../../languages/csharp/conventions.md#ドキュメントコメントの要否はレビューで決め存在を一律に強制せず書いたコメントの形を-analyzer-で検査する)（languages/csharp/conventions.md）

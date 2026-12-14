@@ -190,7 +190,7 @@ Git のコミットを作る前に、作業ツリーの変更から今回の目�
 
 ### 件名の書き方
 
-- 変更の対象と、そこで成り立つ結果を書きます（[commit-purpose](./norms/documentation/commit-purpose.md)）。
+- 変更の対象と、そこで成り立つ結果を書きます（[Git](./tools/build/git.md)）。
 - 体言止めにし、句読点を付けません（[sentence-endings](./norms/documentation/sentence-endings.md)）。
 - 作成者は Git に設定された情報を使い、AI 名義の Co-authored-by や生成ツールの名前を付けません。
 

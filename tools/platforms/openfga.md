@@ -32,3 +32,16 @@ OpenFGA を既定とし、データストアは [PostgreSQL](./postgresql.md) �
 - 判定:
   - 全件を取り出し、行ごとに `Check` してアプリケーションで捨てている。
   - 打ち切られうる `ListObjects` の結果を、許された対象のすべてとして扱っている。
+
+### 即時に効かせる取り消しは、関係の削除を engine へ書き終えてから完了を返し、保護する操作を HIGHER_CONSISTENCY で確かめる
+
+既定の `MINIMIZE_LATENCY` の `Check` は cache から答えうるので、関係を消した後も cache の TTL の間は古い許可を返しうる。`HIGHER_CONSISTENCY` は cache を飛ばすが、engine へまだ書いていない関係の削除は反映しない。
+そこで取り消しを、遅れを許すもの（一覧の表示の更新）と、遅れを許さないもの（共有の解除、退職者や侵害された主体の権限の剥奪）に分ける。
+遅れを許さない取り消しは、関係の削除の `Write` が成功してから取り消しの完了を利用者へ返し、その取り消しが守る操作の `Check` は `HIGHER_CONSISTENCY` で行う。関係の削除を業務のデータと別の経路（outbox など）で届けるなら、届く前は取り消しを完了と返さず、届く前に来た保護する操作は業務のデータの側の取り消しの印で拒む。
+遅れを許す取り消しは、遅れの上限を cache の TTL と配送の遅れの和で見積もり、利用者に約束する上限より短く保つ。
+
+- 実現する: [evaluate-at-entry](../../norms/authorization/evaluate-at-entry.md)、[default-deny](../../norms/authorization/default-deny.md)
+- 判定:
+  - 即時に効かせると約束した取り消しを、関係の削除が engine に届く前に完了と返している。
+  - 即時の取り消しが守る操作の `Check` が、cache を使う `MINIMIZE_LATENCY` で行われている。
+  - 遅れを許す取り消しで、cache の TTL と配送の遅れの和が、約束する上限を超える。

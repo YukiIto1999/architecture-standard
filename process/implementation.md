@@ -48,7 +48,7 @@
 
 ### 単位を Git のコミットにする
 
-この単位が触れた性質の検査が通った内容で、この単位に属する差分だけを選んで Git のコミットにする（[commit-purpose](../norms/documentation/commit-purpose.md)）。受入の入口全体は Git のコミットごとに待たない。
+この単位が触れた性質の検査が通った内容で、この単位に属する差分だけを選んで Git のコミットにし、主幹へ頻繁に統合する（[frequent-trunk-integration](../norms/change/frequent-trunk-integration.md)、手段は [Git](../tools/build/git.md)）。受入の入口全体は Git のコミットごとに待たない。
 終えた単位を [design の「要件と受入条件を定める」](./design.md#要件と受入条件を定める) の対応へ戻し、未達の項目から、独立に進められる次の単位を選ぶ。依頼の成果が揃ったら、送る内容に対して [verification](./verification.md) の受入を行う。
 
 ## 止める条件

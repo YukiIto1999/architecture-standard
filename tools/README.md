@@ -34,7 +34,7 @@ tools は、言語に依存しない開発とリリースの道具と、自運�
 | cache と一時データの store | [Valkey](./platforms/valkey.md) | 一時データを複数のプロセスかインスタンスで共有する |
 | 関係ベースの認可の engine | [OpenFGA](./platforms/openfga.md) | `権限の差: あり` で、主体と資源の関係を辿って決まる権限を持つ |
 | secret の暗号化 | [SOPS と age](./platforms/sops.md) | secret を配備の定義と一緒にリポジトリで管理する |
-| telemetry の規格と収集 | [OpenTelemetry](./platforms/opentelemetry.md) | `動き方: 常駐する`、`寿命: 継続する` |
+| telemetry の規格と収集 | [OpenTelemetry](./platforms/opentelemetry.md) | `寿命: 継続する` で、`動き方: 常駐する` のサーバーと worker の観測か、利用者の環境で動く viewer の trace を集める |
 
 ### 外部 Web サービス
 

@@ -16,6 +16,8 @@ vendor 方式を既定とする。指定した Git のコミットの tree を�
 - 取り込んだコードが、記録した Git のコミットの内容と一致することを確かめられる。
 - clean clone だけで、追加の取得なしにビルドが成り立ち、CI とコンテナのビルドコンテキストが閉じる。
 - 取り込みの更新を、通常の差分としてレビューできる。
+- Git の submodule と比べて採る。submodule もコミットを固定するが、clone と更新に追加の取得の手順が要り、clean clone だけでは閉じない。取り込みは差分が見える代わりに、上流の更新への追随を自分で行う。
+- `git subtree` と比べて採る。subtree も tree を対象プロジェクトの履歴へ入れて clean clone だけで閉じ、`git subtree pull` で上流の更新を merge し、`git subtree split` と `push` で `libs/<mechanism>` の中の変更を上流へ戻せる。代わりに、取り込みと更新が merge commit を作るので主幹の線形の履歴（[git](./git.md)）と合わず、出所のコミットは merge commit の文面にしか残らない。対象プロジェクトから上流へ変更を戻すことが常にあるなら subtree を採り、`--squash` で上流の履歴を一つのコミットに畳む。上流から受け取るだけなら vendor 方式を採る。
 
 ## 撤回の契機
 

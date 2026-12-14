@@ -206,7 +206,7 @@ principles/documentation/information-scope.md	norms/documentation/information-sc
 principles/documentation/minimal-high-signal.md	norms/documentation/minimal-high-signal.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
 principles/documentation/sentence-endings.md	norms/documentation/sentence-endings.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
 principles/documentation/separate-document-types.md	norms/documentation/separate-document-types.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
-principles/documentation/commit-purpose.md	norms/documentation/commit-purpose.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
+principles/documentation/commit-purpose.md	tools/build/git.md#コミットの件名には変更の対象とそこで成り立つ結果を書く	移動	領域 principles を廃した。Git のコミットの件名はどのリポジトリにも効く Git の使い方なので、規範でなく Git の採用ファイルの手段に置いた
 principles/requirements/evidence-decision-separation.md	process/rules/evidence-decision-separation.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
 principles/requirements/evidence-labels.md	process/rules/evidence-labels.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
 principles/verification/protected-judges.md	process/rules/protected-judges.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
@@ -237,7 +237,7 @@ concerns/workflow/README.md	norms/workflow/README.md	統合	concerns/resilience 
 principles/comment/README.md	norms/code/README.md	統合	principles/construction、principles/legibility の規範とともに群 code にまとめた
 principles/construction/README.md	norms/code/README.md、norms/configuration/README.md、norms/effects/README.md、norms/failures/README.md、norms/scope/README.md	分割	規範を判断の主題ごとの群（code、configuration、effects、failures、scope）に分けた
 principles/data/README.md	norms/consistency/README.md、norms/facts/README.md	分割	規範を判断の主題ごとの群（consistency、facts）に分けた
-principles/documentation/README.md	norms/documentation/README.md	移動	群を norms へ移した
+principles/documentation/README.md	norms/documentation/README.md、tools/build/git.md#コミットの件名には変更の対象とそこで成り立つ結果を書く	分割	群を norms へ移した。Git のコミットの件名の約束は、Git の採用ファイルの手段へ移した
 principles/evolution/README.md	norms/change/README.md、norms/compatibility/README.md	分割	規範を判断の主題ごとの群（change、compatibility）に分けた
 principles/legibility/README.md	norms/code/README.md	統合	principles/comment、principles/construction の規範とともに群 code にまとめた
 principles/modeling/README.md	norms/consistency/README.md、norms/contracts/README.md、norms/types/README.md	分割	規範を判断の主題ごとの群（consistency、contracts、types）に分けた

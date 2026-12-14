@@ -26,6 +26,7 @@ authorization は、認証主体と資格情報のスコープに対して、操
   - [認証を認可の前に置き、宣言のない endpoint を FallbackPolicy で拒否する](../../languages/csharp/publication.md#認証を認可の前に置き宣言のない-endpoint-を-fallbackpolicy-で拒否する)（languages/csharp/publication.md）
   - [認可は入口ごとの宣言として表し、保護入口で強制する](./declarative-access-guards.md)（norms/authorization/declarative-access-guards.md）
   - [認証のプロトコルの入口は、業務の操作でない匿名の入口として routes に宣言する](../../structure/surfaces/server/layout.md#認証のプロトコルの入口は業務の操作でない匿名の入口として-routes-に宣言する)（structure/surfaces/server/layout.md）
+  - [即時に効かせる取り消しは、関係の削除を engine へ書き終えてから完了を返し、保護する操作を HIGHER_CONSISTENCY で確かめる](../../tools/platforms/openfga.md#即時に効かせる取り消しは関係の削除を-engine-へ書き終えてから完了を返し保護する操作を-higher_consistency-で確かめる)（tools/platforms/openfga.md）
 - [evaluate-at-entry](./evaluate-at-entry.md)
   - [認証を認可の前に置き、宣言のない endpoint を FallbackPolicy で拒否する](../../languages/csharp/publication.md#認証を認可の前に置き宣言のない-endpoint-を-fallbackpolicy-で拒否する)（languages/csharp/publication.md）
   - [Chromium の拡張の認証は、配布物に secret を持たず、認可コードと PKCE と redirect の照合で受ける](../../languages/typescript/publication.md#chromium-の拡張の認証は配布物に-secret-を持たず認可コードと-pkce-と-redirect-の照合で受ける)（languages/typescript/publication.md）
@@ -33,6 +34,7 @@ authorization は、認証主体と資格情報のスコープに対して、操
   - [cursor は続きの位置だけを表し、続きの要求も同じ認可を通す](../../structure/contracts/canonical.md#cursor-は続きの位置だけを表し続きの要求も同じ認可を通す)（structure/contracts/canonical.md）
   - [入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない](../../structure/deploy/layout.md#入口の横断の処理は-reverse-proxy-か-gateway-の宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで置かない)（structure/deploy/layout.md）
   - [認可は公開入口で強制する](../../structure/skeleton.md#認可は公開入口で強制する)（structure/skeleton.md）
+  - [即時に効かせる取り消しは、関係の削除を engine へ書き終えてから完了を返し、保護する操作を HIGHER_CONSISTENCY で確かめる](../../tools/platforms/openfga.md#即時に効かせる取り消しは関係の削除を-engine-へ書き終えてから完了を返し保護する操作を-higher_consistency-で確かめる)（tools/platforms/openfga.md）
 - [filter-collections](./filter-collections.md)
   - [一覧は許された識別子を問い合わせの条件へ渡すか、関係を問い合わせの側に写して絞る](../../tools/platforms/openfga.md#一覧は許された識別子を問い合わせの条件へ渡すか関係を問い合わせの側に写して絞る)（tools/platforms/openfga.md）
 - [tenant-isolation](./tenant-isolation.md)
