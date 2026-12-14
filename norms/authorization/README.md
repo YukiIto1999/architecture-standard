@@ -34,6 +34,7 @@ authorization は、認証主体と資格情報のスコープに対して、操
   - [cursor は続きの位置だけを表し、続きの要求も同じ認可を通す](../../structure/contracts/canonical.md#cursor-は続きの位置だけを表し続きの要求も同じ認可を通す)（structure/contracts/canonical.md）
   - [入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない](../../structure/deploy/layout.md#入口の横断の処理は-reverse-proxy-か-gateway-の宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで置かない)（structure/deploy/layout.md）
   - [認可は公開入口で強制する](../../structure/skeleton.md#認可は公開入口で強制する)（structure/skeleton.md）
+  - [viewer は client で描画し、初回の表示か検索の索引が要件になったときだけ server で描画する](../../structure/surfaces/viewer/layout.md#viewer-は-client-で描画し初回の表示か検索の索引が要件になったときだけ-server-で描画する)（structure/surfaces/viewer/layout.md）
   - [即時に効かせる取り消しは、関係の削除を engine へ書き終えてから完了を返し、保護する操作を HIGHER_CONSISTENCY で確かめる](../../tools/platforms/openfga.md#即時に効かせる取り消しは関係の削除を-engine-へ書き終えてから完了を返し保護する操作を-higher_consistency-で確かめる)（tools/platforms/openfga.md）
 - [filter-collections](./filter-collections.md)
   - [一覧は許された識別子を問い合わせの条件へ渡すか、関係を問い合わせの側に写して絞る](../../tools/platforms/openfga.md#一覧は許された識別子を問い合わせの条件へ渡すか関係を問い合わせの側に写して絞る)（tools/platforms/openfga.md）

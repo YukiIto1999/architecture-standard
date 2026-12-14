@@ -3,7 +3,7 @@
 naming は、識別子をどう名付けるかを決める規範の群である。
 名前は業務の概念か要素が果たす役割を表し、一つのコンテキストの中で同じ語で揃える。
 
-名前が副作用を偽らないことは [code-as-documentation](../code/code-as-documentation.md) が、casing と綴りは各言語の conventions が持つ。
+casing と綴りは各言語の conventions が持つ。
 
 ## 規範
 
@@ -12,6 +12,7 @@ naming は、識別子をどう名付けるかを決める規範の群である�
 | 規範 | 強さ | 前提 |
 |---|---|---|
 | [識別子は英語で書き、英訳の定まらない業務の固有名だけをローマ字の一つの表記で書く](./english-identifiers.md) | 既定 | プロジェクトが名付ける識別子に効く。 |
+| [値を返す問い合わせの名前の関数に状態を変えさせず、状態を変える関数は命令の名前にする](./names-reveal-effects.md) | 既定 | 業務の状態か外界を変える関数と、値を返す関数が同じ系にある。 |
 | [外の利用側に出る名前は出す前に決め、それ以外の名前は理解が深まるたびに直す](./rename-cost-by-scope.md) | 既定 | 前段は `外の利用側: いる` の名前に、後段はそれ以外の名前に効く。 |
 | [同じ概念の別の表現の型は、概念の名前に表現の役割の接尾辞を付けて区別する](./representation-suffixes.md) | 既定 | プロジェクトが定義する表現の型に効く。 |
 | [汎用語や番号で名付けず、値の意味と単位を表し、実体と違う型を示さない名前にする](./restrict-generic-names.md) | 既定 | 宣言と使用が数行に収まる名前（ループの添字、ラムダの引数）と、分野で定着した略語（`id`、`url`、`http`）には効かない。 |
@@ -21,6 +22,9 @@ naming は、識別子をどう名付けるかを決める規範の群である�
 
 ### 手段
 
+- [names-reveal-effects](./names-reveal-effects.md)
+  - [操作、型、エラーの名前は、契約が表す意味の語彙で付ける](../../structure/contracts/canonical.md#操作型エラーの名前は契約が表す意味の語彙で付ける)（structure/contracts/canonical.md）
+  - [操作は資源のパスと標準の method で表し、method の安全と冪等の意味を効果と一致させる](../../structure/contracts/http.md#操作は資源のパスと標準の-method-で表しmethod-の安全と冪等の意味を効果と一致させる)（structure/contracts/http.md）
 - [representation-suffixes](./representation-suffixes.md)
   - [表現の型の接尾辞を C# の綴りで付ける](../../languages/csharp/conventions.md#表現の型の接尾辞を-c-の綴りで付ける)（languages/csharp/conventions.md）
   - [表現の役割の接尾辞は、型名を UpperCamelCase で、変換の関数とモジュールを snake_case で綴る](../../languages/rust/conventions.md#表現の役割の接尾辞は型名を-uppercamelcase-で変換の関数とモジュールを-snake_case-で綴る)（languages/rust/conventions.md）

@@ -103,7 +103,7 @@ cursor に権限や主体の情報を入れず、cursor を持っていること
 コマンド、query、result、view の別を名前で表す。
 HTTP の request と response の語彙を canonical に持ち込まない。
 
-- 実現する: [code-as-documentation](../../norms/code/code-as-documentation.md)、[unified-vocabulary](../../norms/naming/unified-vocabulary.md)
+- 実現する: [names-reveal-effects](../../norms/naming/names-reveal-effects.md)、[unified-vocabulary](../../norms/naming/unified-vocabulary.md)
 - 判定: canonical の型名に `Request`、`Response`、`Dto` のような媒体の語彙があるか、名前からコマンドと query を見分けられない。
 
 ## 公開した契約は追加で進化させ、破壊的な変化は版を分けて期限を決めて移す

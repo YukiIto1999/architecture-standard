@@ -82,7 +82,6 @@ concurrency は、非同期と並行の実行の所有、終了、取り消し�
   - [並行の組は一つの AbortController に束ね、Err でも兄弟を止めて全員に合流する](../../languages/typescript/coordination.md#並行の組は一つの-abortcontroller-に束ねerr-でも兄弟を止めて全員に合流する)（languages/typescript/coordination.md）
   - [並行の駆動は言語か採用したランタイムに委ね、スケジューラを自作しない](./delegate-to-language-async.md)（norms/concurrency/delegate-to-language-async.md）
   - [core は remote で使い、実行 context ごとの entry を composition に置く](../../structure/runtimes/browser-extension/layout.md#core-は-remote-で使い実行-context-ごとの-entry-を-composition-に置く)（structure/runtimes/browser-extension/layout.md）
-  - [背景の処理を worker のプロセスに分けるかは、worker の構造の節で決める](../../structure/skeleton.md#背景の処理を-worker-のプロセスに分けるかはworker-の構造の節で決める)（structure/skeleton.md）
 - [deadline-propagation](./deadline-propagation.md)
   - [期限は入口で一度だけ Deadline として作り、内側で timeout を作らない](../../languages/csharp/coordination.md#期限は入口で一度だけ-deadline-として作り内側で-timeout-を作らない)（languages/csharp/coordination.md）
   - [呼び出しごとの上限は adapter が設け、呼び出し側の取り消し、自分の上限、それ以外の順に原因を決める](../../languages/csharp/coordination.md#呼び出しごとの上限は-adapter-が設け呼び出し側の取り消し自分の上限それ以外の順に原因を決める)（languages/csharp/coordination.md）

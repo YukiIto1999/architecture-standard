@@ -22,7 +22,7 @@ http は、canonical の操作とすべての結果を、パス、method、statu
 提供しない method は 405 で拒み、Allow ヘッダーで提供する method を返す。
 パスの階層にリソースの親子関係を深く刻まない。
 
-- 実現する: [declared-operation-semantics](../../norms/apis/declared-operation-semantics.md)、[code-as-documentation](../../norms/code/code-as-documentation.md)
+- 実現する: [declared-operation-semantics](../../norms/apis/declared-operation-semantics.md)、[names-reveal-effects](../../norms/naming/names-reveal-effects.md)
 - 判定:
   - GET か HEAD の操作が状態を変える。
   - PUT か DELETE の操作が、同じ要求の繰り返しで効果を重ねる（例: 同じ PUT の再送で履歴の行か通知が二度できる）。応答だけが違うこと（一度目の DELETE が 204、二度目が 404）は、効果が一度なら当たらない。

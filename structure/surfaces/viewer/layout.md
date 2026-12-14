@@ -39,6 +39,21 @@ host に依らない技術的な処理は [libs](../../libs/layout.md) の公開
 - 実現する: [purpose-driven-ports](../../../norms/modularity/purpose-driven-ports.md)
 - 判定: viewer のソースに、特定の host の API か型の import がある。
 
+## viewer は client で描画し、初回の表示か検索の索引が要件になったときだけ server で描画する
+
+viewer の既定は、browser の中で描画し、データを remote の core から ui port で受ける形である。
+初回の表示の速さか、検索の索引に載ることが要件として測れたときだけ、server での描画（SSR、server component）を足す。
+server で描画するときも、要件が求める範囲（初回に表示する内容、索引に載せる頁）だけを server へ移す。利用者の操作に応じて状態を変える部品は client に残し、表示するだけで操作を持たない部品は server で完結させる。部品を server へ移すかは、client へ送るコードとデータの減りと、server と client の境界を越える受け渡し（直列化できる値に限る props、往復の数）の増えを比べて決める。特定の枠組みの採用は [languages](../../../languages/) の採用ファイルによる。
+server で描画するなら、描画のために core を呼ぶ処理と、client から呼べる server の関数（server action）は server の公開の入口であり、[server](../server/layout.md) の routes と同じ認証、認可、入力の検証を受ける。client へ送る部品と server だけで動く部品の境界は、ファイルの置き場か宣言で見分けられるようにする。
+
+- 実現する: [proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)、[evaluate-at-entry](../../../norms/authorization/evaluate-at-entry.md)
+- 判定:
+  - 初回の表示か検索の索引の要件を測らずに、server での描画を入れている。
+  - server action か server の描画の処理が、routes の認可と入力の検証を通らずに core を呼んでいる。
+  - 部品が client へ送られるか server だけで動くかが、置き場か宣言で見分けられない。
+  - 初回の表示か索引の要件の外の頁まで、server での描画に移している。
+  - 操作を持たない部品が、操作の部品と同じ境界の中にあるために client へ送られている。
+
 ## 状態は正本の所在と寿命で分けて置く
 
 remote の状態（正本が surface の外の系にあり、viewer は取得した写しを持つ）は、cache、再取得、無効化を備えた仕組みで扱い、local の入れ物へ複製しない。型は generated の型を使う。

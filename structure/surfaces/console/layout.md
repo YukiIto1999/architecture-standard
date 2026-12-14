@@ -152,5 +152,10 @@ terminal の所有は、実際の PTY とプロセスで確かめる。
 ## 組み立てと起動
 
 composition は core を埋め込み、設定を読み、必要な場合は起動主体を特定し、コマンドを組み立てて起動する。
-処理の期限、取り消し、相関の実行文脈は業務入力と分ける（[observability](../../../norms/observability/README.md)）。
+処理の期限、取り消し、相関の実行文脈はコマンドの起動で一度だけ作り、業務入力と分けて渡す。
 公開と配布は [deploy](../../deploy/layout.md) が持つ。
+
+- 実現する: [composition-root](../../../norms/modularity/composition-root.md)、[unified-request-context](../../../norms/observability/unified-request-context.md)
+- 判定:
+  - コマンドが、core か設定の読み取りを自分で組み立てている。
+  - 期限、取り消し、相関を、業務入力の引数か設定の値として渡している。

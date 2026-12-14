@@ -33,6 +33,7 @@ authentication は、信頼境界で資格情報を検証して要求してい�
   - [起動主体の資格情報は、console が触れるデータの持ち主によって検証の場所を決める](../../structure/surfaces/console/layout.md#起動主体の資格情報はconsole-が触れるデータの持ち主によって検証の場所を決める)（structure/surfaces/console/layout.md）
   - [host の信頼するコードでない側から届く要求は、同じプロセスでも composition の認証の境界と生成した dispatch の検証を通す](../../structure/surfaces/embedded/layout.md#host-の信頼するコードでない側から届く要求は同じプロセスでも-composition-の認証の境界と生成した-dispatch-の検証を通す)（structure/surfaces/embedded/layout.md）
   - [セッション cookie と access token は、authentication の一つの境界で検証する](../../structure/surfaces/server/layout.md#セッション-cookie-と-access-token-はauthentication-の一つの境界で検証する)（structure/surfaces/server/layout.md）
+  - [組み立てと起動](../../structure/surfaces/worker/layout.md#組み立てと起動)（structure/surfaces/worker/layout.md）
 - [idp-logout-bounds-session](./idp-logout-bounds-session.md)
   - [back-channel logout token は jsonwebtoken で検証し、Validation が見ない claim は claim の型で要求する](../../languages/rust/publication.md#back-channel-logout-token-は-jsonwebtoken-で検証しvalidation-が見ない-claim-は-claim-の型で要求する)（languages/rust/publication.md）
   - [BFF は token を server 側に置き、token broker は代理で API を呼ぶときだけ置く](../../structure/surfaces/server/layout.md#bff-は-token-を-server-側に置きtoken-broker-は代理で-api-を呼ぶときだけ置く)（structure/surfaces/server/layout.md）

@@ -30,6 +30,9 @@ observability は、何をどの形で観測し、観測を業務とどう切り
 - [unified-request-context](./unified-request-context.md)
   - [保護を宣言した操作は、宣言を適用する入口だけを surface と host へ渡す](../../structure/contracts/adapters.md#保護を宣言した操作は宣言を適用する入口だけを-surface-と-host-へ渡す)（structure/contracts/adapters.md）
   - [公開入力の構築は受け取った項目を domain の検証付きの constructor へ通し、保護の適用点を公開入口に持つ](../../structure/core/application.md#公開入力の構築は受け取った項目を-domain-の検証付きの-constructor-へ通し保護の適用点を公開入口に持つ)（structure/core/application.md）
+  - [組み立てと起動](../../structure/surfaces/console/layout.md#組み立てと起動)（structure/surfaces/console/layout.md）
   - [host は要求を振り分けるだけで、業務判断と写像を複製しない](../../structure/surfaces/embedded/layout.md#host-は要求を振り分けるだけで業務判断と写像を複製しない)（structure/surfaces/embedded/layout.md）
+  - [組み立てと起動](../../structure/surfaces/server/layout.md#組み立てと起動)（structure/surfaces/server/layout.md）
+  - [組み立てと起動](../../structure/surfaces/worker/layout.md#組み立てと起動)（structure/surfaces/worker/layout.md）
 
 <!-- generated:end -->

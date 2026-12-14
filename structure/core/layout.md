@@ -53,19 +53,25 @@ core/
 ## コンテキストのあいだで共有する業務型は、共有を明示した一つの核にだけ置き、業務を知らない技術の共用は libs に置く
 
 同じチームが常に同時に変える小さな共有の核は、共有することを置き場の名前で明示して一つのモジュールに置く。それ以外に、複数のコンテキストが使う業務型の置き場（`core/shared/` など）を作らない。業務を知らない技術の共用は [libs](../libs/layout.md) に置く。
+共有の核は依存の最も内側に置き、核は libs の公開面だけを参照する。コンテキストは核に依存してよく、核はどのコンテキストも参照しない。
 
 - 実現する: [context-relationships](../../norms/architecture/context-relationships.md)
-- 判定: 二つ以上のコンテキストが、共有を明示していない同じ業務型のモジュールを import している。
+- 判定:
+  - 二つ以上のコンテキストが、共有を明示していない同じ業務型のモジュールを import している。
+  - 共有の核が、いずれかのコンテキストを参照している。
 
 ## 依存は infrastructure から application、application から domain へ向け、コンテキストどうしは参照しない
 
 | 単位 | 置くもの | 参照してよい先 |
 |---|---|---|
-| domain | 集約の不変条件と遷移、値、区分、domain event、エラー | 同じコンテキストの domain、libs の公開面 |
-| application | 業務操作の入口、手順と進行、コミットの範囲、port | 同じコンテキストの domain、libs の公開面 |
-| infrastructure | port の実装、record と wire の型、スキーマの移行、コンテキストの構築 API | 同じコンテキストの application と domain、libs の公開面 |
+| 共有の核 | 共有を明示した業務型 | libs の公開面 |
+| domain | 集約の不変条件と遷移、値、区分、domain event、エラー | 同じコンテキストの domain、共有の核、libs の公開面 |
+| application | 業務操作の入口、手順と進行、コミットの範囲、port | 同じコンテキストの domain、共有の核、libs の公開面 |
+| infrastructure | port の実装、record と wire の型、スキーマの移行、コンテキストの構築 API | 同じコンテキストの application と domain、共有の核、libs の公開面 |
 | composition | 各コンテキストの構築と、コンテキストのあいだの配送の配線 | 各コンテキストの組み立てのための公開面、libs の公開面 |
 
+層とコンテキストを言語のパッケージ（assembly、crate）に分けるのは、言語の可視性の規則が層をまたぐ型の受け渡しを許すときだけにする。
+公開の port の型が内部の domain の型を運べないなど、パッケージを分けると上の表の辺を保てない言語では、core を一つのパッケージにしてフォルダと名前空間で分け、表の辺を [skeleton](../skeleton.md) の arch テストで検査する。
 コンテキストの単体のテストは、そのコンテキストの中に置く。
 core は composition を含め、公開契約の定義と生成物を参照しない。公開契約と業務モデルの分け方は [contracts/layout](../contracts/layout.md) が、写像は [contracts/adapters](../contracts/adapters.md) が持つ。
 
@@ -73,6 +79,7 @@ core は composition を含め、公開契約の定義と生成物を参照し�
 - 判定:
   - domain か application が、infrastructure か他のコンテキストを参照している。
   - コンテキストのあいだに循環した参照がある。
+  - 層かコンテキストをパッケージに分けたために、公開の型を広げるか、表に無い辺を足している。
 
 ## 同じコンテキストの集約を同時に変える業務動作はその use-case に置き、複数のコンテキストの判断を要する操作は分割を見直す
 

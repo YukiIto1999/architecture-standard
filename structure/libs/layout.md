@@ -67,12 +67,6 @@ root の arch テストは `libs/` 直下のディレクトリを機構として
 - 実現する: [information-hiding](../../norms/modularity/information-hiding.md)、[no-speculation](../../norms/scope/no-speculation.md)
 - 判定: 手元用と配布用で、別の実装が保守されている。
 
-## 他のプロジェクトへ配るライブラリは、英語の README を正本にし、日本語版を同じ変更で合わせ、CHANGELOG を英語で書く
-
-- 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)
-- 前提: `外の利用側: いる`。
-- 判定: 配るライブラリの README の英語版と日本語版の内容が食い違っている。
-
 ## 独立したリポジトリの機構は、origin、固定した Git のコミット、libs/\<mechanism\> のパスで取り込む
 
 clean clone が追加の取得なしに、記録した Git のコミットのコードを同じパスで使える状態にする。リポジトリ名は、一つの言語で使う機構では機構名に言語の接尾辞を付け、複数の言語へ出力する機構では機構名にする。取得の機構は [tools/build/vendoring](../../tools/build/vendoring.md) が、初期化の順序は [process/bootstrap](../../process/bootstrap.md) が持つ。対象プロジェクトの中で管理する機構には、外部の origin を求めない。

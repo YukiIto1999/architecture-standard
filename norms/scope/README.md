@@ -40,14 +40,17 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [core の層は要るものだけ置き、コンテキストが二つ以上になったらコンテキストごとに分けて composition を足す](../../structure/core/layout.md#core-の層は要るものだけ置きコンテキストが二つ以上になったらコンテキストごとに分けて-composition-を足す)（structure/core/layout.md）
   - [区画は前提が成り立つものだけ置く](../../structure/deploy/layout.md#区画は前提が成り立つものだけ置く)（structure/deploy/layout.md）
   - [viewer を共有し、ローカルの core は同じプロセスに組み込む](../../structure/runtimes/mobile/layout.md#viewer-を共有しローカルの-core-は同じプロセスに組み込む)（structure/runtimes/mobile/layout.md）
-  - [core を remote で使い、ブラウザの中で動かす要件があるときだけプロセス内の形を使う](../../structure/runtimes/web/layout.md#core-を-remote-で使いブラウザの中で動かす要件があるときだけプロセス内の形を使う)（structure/runtimes/web/layout.md）
+  - [既存の構成が下の置き方と違えば、規範に反する差と手段だけの差を分け、手段だけの差は揃える便益と費用を比べてから揃えるか残すかを決める](../../structure/skeleton.md#既存の構成が下の置き方と違えば規範に反する差と手段だけの差を分け手段だけの差は揃える便益と費用を比べてから揃えるか残すかを決める)（structure/skeleton.md）
   - [一つの入口と一つの core から始め、一つのパッケージで足りる間はモジュールで分ける](../../structure/skeleton.md#一つの入口と一つの-core-から始め一つのパッケージで足りる間はモジュールで分ける)（structure/skeleton.md）
   - [一つの主体だけが書く系の中の状態は、ローカルのファイルか組み込みのデータストアに置く](../../structure/skeleton.md#一つの主体だけが書く系の中の状態はローカルのファイルか組み込みのデータストアに置く)（structure/skeleton.md）
   - [core の操作を外から受ける入口として、surfaces/server か埋め込みの surface を置く](../../structure/skeleton.md#core-の操作を外から受ける入口としてsurfacesserver-か埋め込みの-surface-を置く)（structure/skeleton.md）
   - [認可は公開入口で強制する](../../structure/skeleton.md#認可は公開入口で強制する)（structure/skeleton.md）
+  - [応答の後も続く処理を別のプロセスに分けるかは、worker の構造の前提で決める](../../structure/skeleton.md#応答の後も続く処理を別のプロセスに分けるかはworker-の構造の前提で決める)（structure/skeleton.md）
   - [配備と配布の定義は deploy に置く](../../structure/skeleton.md#配備と配布の定義は-deploy-に置く)（structure/skeleton.md）
   - [所有者だけが使う extension は、host が認めるローカルの読み込みで導入し、そのために権限を広げない](../../structure/surfaces/extension/layout.md#所有者だけが使う-extension-はhost-が認めるローカルの読み込みで導入しそのために権限を広げない)（structure/surfaces/extension/layout.md）
+  - [画面の種類ごとの入口は、要る応答の形か認証の流れが種類ごとに違うときだけ分け、業務の規則を持たせない](../../structure/surfaces/server/layout.md#画面の種類ごとの入口は要る応答の形か認証の流れが種類ごとに違うときだけ分け業務の規則を持たせない)（structure/surfaces/server/layout.md）
   - [viewer は app、pages、widgets、features、entities、shared の層に分け、参照を下へだけ向ける](../../structure/surfaces/viewer/layout.md#viewer-は-apppageswidgetsfeaturesentitiesshared-の層に分け参照を下へだけ向ける)（structure/surfaces/viewer/layout.md）
+  - [viewer は client で描画し、初回の表示か検索の索引が要件になったときだけ server で描画する](../../structure/surfaces/viewer/layout.md#viewer-は-client-で描画し初回の表示か検索の索引が要件になったときだけ-server-で描画する)（structure/surfaces/viewer/layout.md）
   - [背景の処理は、要求の処理と資源や停止を分けたいときだけ worker のプロセスに分ける](../../structure/surfaces/worker/layout.md#背景の処理は要求の処理と資源や停止を分けたいときだけ-worker-のプロセスに分ける)（structure/surfaces/worker/layout.md）
 - [reuse-before-new](./reuse-before-new.md)
   - [同じ能力を提供する外部の連携先は、同じ port の別の adapter として置く](../../structure/core/infrastructure.md#同じ能力を提供する外部の連携先は同じ-port-の別の-adapter-として置く)（structure/core/infrastructure.md）

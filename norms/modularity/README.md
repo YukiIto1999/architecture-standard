@@ -38,10 +38,13 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
   - [adapter は port を実装し、DB driver、HTTP client、ファイルシステム、時刻、乱数、外部 SDK はこの層でだけ使う](../../structure/core/infrastructure.md#adapter-は-port-を実装しdb-driverhttp-clientファイルシステム時刻乱数外部-sdk-はこの層でだけ使う)（structure/core/infrastructure.md）
   - [コンテキストは利用側への公開面と組み立てのための公開面だけを出し、port と adapter の結合を構築 API の内側で行う](../../structure/core/layout.md#コンテキストは利用側への公開面と組み立てのための公開面だけを出しport-と-adapter-の結合を構築-api-の内側で行う)（structure/core/layout.md）
   - [console の単位は commands と composition に分け、起動は main から一方向に流す](../../structure/surfaces/console/layout.md#console-の単位は-commands-と-composition-に分け起動は-main-から一方向に流す)（structure/surfaces/console/layout.md）
+  - [組み立てと起動](../../structure/surfaces/console/layout.md#組み立てと起動)（structure/surfaces/console/layout.md）
   - [埋め込み surface の単位は endpoints と composition に分ける](../../structure/surfaces/embedded/layout.md#埋め込み-surface-の単位は-endpoints-と-composition-に分ける)（structure/surfaces/embedded/layout.md）
   - [extension の単位は features、shared、composition に分ける](../../structure/surfaces/extension/layout.md#extension-の単位は-featuressharedcomposition-に分ける)（structure/surfaces/extension/layout.md）
   - [server の単位は routes、authentication、bff、composition に分ける](../../structure/surfaces/server/layout.md#server-の単位は-routesauthenticationbffcomposition-に分ける)（structure/surfaces/server/layout.md）
+  - [組み立てと起動](../../structure/surfaces/server/layout.md#組み立てと起動)（structure/surfaces/server/layout.md）
   - [worker の単位は jobs、queue、schedule、composition に分ける](../../structure/surfaces/worker/layout.md#worker-の単位は-jobsqueueschedulecomposition-に分ける)（structure/surfaces/worker/layout.md）
+  - [組み立てと起動](../../structure/surfaces/worker/layout.md#組み立てと起動)（structure/surfaces/worker/layout.md）
 - [information-hiding](./information-hiding.md)
   - [コンテキストを一つの assembly にし、構築 API だけを public にして port と adapter を内側で結ぶ](../../languages/csharp/publication.md#コンテキストを一つの-assembly-にし構築-api-だけを-public-にして-port-と-adapter-を内側で結ぶ)（languages/csharp/publication.md）
   - [mobile へ埋め込む core は Native AOT の共有ライブラリにし、blittable な C ABI だけを公開する](../../languages/csharp/publication.md#mobile-へ埋め込む-core-は-native-aot-の共有ライブラリにしblittable-な-c-abi-だけを公開する)（languages/csharp/publication.md）
@@ -52,6 +55,7 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
   - [機構は公開 domain と application だけを外へ見せ、業務と core を参照せず、機構のあいだを循環させない](../../structure/libs/layout.md#機構は公開-domain-と-application-だけを外へ見せ業務と-core-を参照せず機構のあいだを循環させない)（structure/libs/layout.md）
   - [機構は対象プロジェクトの中と配布で同じ実装を使う](../../structure/libs/layout.md#機構は対象プロジェクトの中と配布で同じ実装を使う)（structure/libs/layout.md）
   - [core と各入口を root の別のパッケージにする](../../structure/skeleton.md#core-と各入口を-root-の別のパッケージにする)（structure/skeleton.md）
+  - [core の操作を外から受ける入口として、surfaces/server か埋め込みの surface を置く](../../structure/skeleton.md#core-の操作を外から受ける入口としてsurfacesserver-か埋め込みの-surface-を置く)（structure/skeleton.md）
   - [製品がライブラリなら、公開 API を利用側への公開面にし、入口と deploy を置かない](../../structure/skeleton.md#製品がライブラリなら公開-api-を利用側への公開面にし入口と-deploy-を置かない)（structure/skeleton.md）
   - [依存は入口と adapter から業務の判断へ一方向に張り、root をまたぐ依存は表の辺を既定にする](../../structure/skeleton.md#依存は入口と-adapter-から業務の判断へ一方向に張りroot-をまたぐ依存は表の辺を既定にする)（structure/skeleton.md）
 - [purpose-driven-ports](./purpose-driven-ports.md)
@@ -63,8 +67,6 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
   - [core は remote で使い、実行 context ごとの entry を composition に置く](../../structure/runtimes/browser-extension/layout.md#core-は-remote-で使い実行-context-ごとの-entry-を-composition-に置く)（structure/runtimes/browser-extension/layout.md）
   - [対象の OS のすべてで同じ viewer と core を動かし、OS ごとの差は adapters と composition に閉じる](../../structure/runtimes/desktop/layout.md#対象の-os-のすべてで同じ-viewer-と-core-を動かしos-ごとの差は-adapters-と-composition-に閉じる)（structure/runtimes/desktop/layout.md）
   - [webview と host のあいだの IPC は contracts/protocol に置き、host の技術操作は adapters に置く](../../structure/runtimes/desktop/layout.md#webview-と-host-のあいだの-ipc-は-contractsprotocol-に置きhost-の技術操作は-adapters-に置く)（structure/runtimes/desktop/layout.md）
-  - [ide は core をプロセス内に組み立てず、ローカルの関心は同梱した埋め込みの surface に任せる](../../structure/runtimes/ide/layout.md#ide-は-core-をプロセス内に組み立てずローカルの関心は同梱した埋め込みの-surface-に任せる)（structure/runtimes/ide/layout.md）
-  - [core を remote で使い、ブラウザの中で動かす要件があるときだけプロセス内の形を使う](../../structure/runtimes/web/layout.md#core-を-remote-で使いブラウザの中で動かす要件があるときだけプロセス内の形を使う)（structure/runtimes/web/layout.md）
   - [host の中で動く surface と host を、surfaces と runtimes に分けて置く](../../structure/skeleton.md#host-の中で動く-surface-と-host-をsurfaces-と-runtimes-に分けて置く)（structure/skeleton.md）
   - [port は目的と操作を表し、host の型を port と公開契約に入れない](../../structure/surfaces/extension/layout.md#port-は目的と操作を表しhost-の型を-port-と公開契約に入れない)（structure/surfaces/extension/layout.md）
   - [core へは host が注入する接続で届き、extension は core を埋め込まない](../../structure/surfaces/extension/layout.md#core-へは-host-が注入する接続で届きextension-は-core-を埋め込まない)（structure/surfaces/extension/layout.md）
@@ -77,6 +79,7 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
   - [core をコンテキストごとに分け、組み立てを core/composition に置く](../../structure/skeleton.md#core-をコンテキストごとに分け組み立てを-corecomposition-に置く)（structure/skeleton.md）
   - [自作する業務を知らない技術契約は libs/\<mechanism\> に置き、各消費側が直接依存する](../../structure/skeleton.md#自作する業務を知らない技術契約は-libsmechanism-に置き各消費側が直接依存する)（structure/skeleton.md）
   - [上の節に当たらない成果物は、変更理由を共有する最も近い単位の内側に置く](../../structure/skeleton.md#上の節に当たらない成果物は変更理由を共有する最も近い単位の内側に置く)（structure/skeleton.md）
+  - [画面の種類ごとの入口は、要る応答の形か認証の流れが種類ごとに違うときだけ分け、業務の規則を持たせない](../../structure/surfaces/server/layout.md#画面の種類ごとの入口は要る応答の形か認証の流れが種類ごとに違うときだけ分け業務の規則を持たせない)（structure/surfaces/server/layout.md）
   - [viewer は app、pages、widgets、features、entities、shared の層に分け、参照を下へだけ向ける](../../structure/surfaces/viewer/layout.md#viewer-は-apppageswidgetsfeaturesentitiesshared-の層に分け参照を下へだけ向ける)（structure/surfaces/viewer/layout.md）
 - [stable-abstract-dependencies](./stable-abstract-dependencies.md)
   - [依存の向きと境界は ArchUnitNET の規則として検証の入口で実行する](../../languages/csharp/inspection.md#依存の向きと境界は-archunitnet-の規則として検証の入口で実行する)（languages/csharp/inspection.md）

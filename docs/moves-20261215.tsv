@@ -197,8 +197,8 @@ principles/naming/unified-vocabulary.md	norms/naming/unified-vocabulary.md	移�
 principles/comment/declaration-contracts.md	norms/code/declaration-contracts.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
 principles/comment/no-history-in-source.md	norms/code/no-history-in-source.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
 principles/comment/rejected-alternatives.md	norms/code/rejected-alternatives.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
-principles/legibility/code-as-documentation.md	norms/code/code-as-documentation.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
-principles/legibility/readability-and-scannability.md	norms/code/readability-and-scannability.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
+principles/legibility/code-as-documentation.md	norms/code/code-as-documentation.md、norms/naming/names-reveal-effects.md	分割	領域 principles を廃し、判断の主題の群 code に置いた。名前が副作用を偽らないことは名付けの判断なので、群 naming の規範に分けた
+principles/legibility/readability-and-scannability.md	norms/code/split-by-cohesion.md	移動	領域 principles を廃し、判断の主題の群 code に置いた。読みやすさでなく凝集で分けることを決める規範なので、名を内容に合わせた
 principles/construction/consistent-patterns.md	norms/code/consistent-patterns.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
 principles/documentation/decision-records.md	norms/documentation/decision-records.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
 principles/documentation/information-owners.md	norms/documentation/information-owners.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
@@ -245,4 +245,37 @@ principles/naming/README.md	norms/naming/README.md	移動	群を norms へ移し
 principles/requirements/README.md	norms/requirements/README.md、process/README.md	分割	規範は群 requirements へ移し、作業の規律は process/README.md の作業の規律の一覧へ移した
 principles/separation/README.md	norms/architecture/README.md、norms/compatibility/README.md、norms/effects/README.md、norms/modularity/README.md	分割	規範を判断の主題ごとの群（architecture、compatibility、effects、modularity）に分けた
 principles/verification/README.md	norms/verification/README.md、process/README.md	分割	規範は群 verification へ移し、作業の規律は process/README.md の作業の規律の一覧へ移した
-process/README.md	process/rules/scoped-reading.md、process/rules/decide-or-ask.md、process/rules/confirm-irreversible-operations.md、process/rules/delegation-limits.md、process/rules/independent-review.md、process/rules/re-review-limits.md、process/rules/finding-reports.md、process/rules/baseline-ledger.md	分割	作業に共通の規律を、規範と同じ型の一つずつのファイルにした。process/README.md は作業の一覧と作業の規律の一覧を持つ
+process/README.md#作業に共通の規律	process/README.md#作業の規律	移動	作業に共通の規律を一つずつのファイルにし、process/README.md には作業の一覧と作業の規律の一覧を置いた
+process/README.md#作業の初めに系の性質を読み作業の手順と性質で前提が成り立つ規律だけを読む	process/rules/scoped-reading.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#標準と確かめた事実で決まる判断はエージェントが決め利用者にしか決められない判断は選択肢と推奨を添えて尋ねる	process/rules/decide-or-ask.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#依頼か-host-の方針が許していない破壊的な操作公開不可逆な変更の前に止めて確かめる	process/rules/confirm-irreversible-operations.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#委譲するときは全体の成果と残りの上限を渡しsubagent-は同時に四体一つの依頼で合計八体を既定の上限にする	process/rules/delegation-limits.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#公開した契約権限永続データの形secret外部効果に触れる変更は経緯を持たない独立した実行者が完了の前に一回レビューする	process/rules/independent-review.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#再レビューは修正の差分と影響先に限りcritical-と-major-が無くなれば終え残るか新たに見つかる結果が二回続けば止める	process/rules/re-review-limits.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#指摘と違反の報告には規律のファイル当たる判定該当箇所守るものへの導出を添える	process/rules/finding-reports.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+process/README.md#標準本文を読む機械検査は台帳の版を読み版との照合は更新を取り込む時点に一回だけ行い受入は変更が持ち込んだ違反で決める	process/rules/baseline-ledger.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
+structure/runtimes/web/layout.md	structure/runtimes/README.md#web-は-core-を-remote-で使いブラウザの中で動かす要件があるときだけプロセス内の形を使う	統合	host ごとの節が数行で、runtimes の README の構成の表と同じ単位の説明だったので、README の節にまとめた
+structure/runtimes/ide/layout.md	structure/runtimes/README.md#ide-は-core-をプロセス内に組み立てずローカルの関心は同梱した埋め込みの-surface-に任せる	統合	host ごとの節が数行で、runtimes の README の構成の表と同じ単位の説明だったので、README の節にまとめた
+structure/libs/layout.md#他のプロジェクトへ配るライブラリは英語の-readme-を正本にし日本語版を同じ変更で合わせchangelog-を英語で書く	norms/documentation/published-docs-in-english.md	移動	文書の言語の判断で、libs に限らず主体の外へ配るもの全部に効くので、群 documentation の規範にした
+structure/contracts/canonical.md#増えうる集合を返す公開操作は最初の版で頁を持たせる	norms/apis/bounded-operations.md	移動	頁を持たせることは HTTP と canonical の形に限らない公開操作の判断なので、規範 bounded-operations に置いた
+structure/contracts/http.md#method-は-http-の意味論のとおりに選び名前が示さない効果を持たせない	structure/contracts/http.md#操作は資源のパスと標準の-method-で表しmethod-の安全と冪等の意味を効果と一致させる	移動	資源のパスで操作を表すことと method の選び方を一つの節にした
+structure/deploy/layout.md#サービスの起動監視再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	structure/deploy/layout.md#サービスの起動監督再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	移動	観測の意味の監視と分けるため、プロセスを見張って起こし直す役を監督と呼んだ
+structure/skeleton.md#背景の処理を-worker-のプロセスに分けるかはworker-の構造の節で決める	structure/skeleton.md#応答の後も続く処理を別のプロセスに分けるかはworker-の構造の前提で決める	移動	時刻で始まる処理も含めるため、背景の処理を応答の後も続く処理と呼び直した
+structure/skeleton.md#root-の単位	structure/README.md#地図	統合	root の単位の一覧は structure の README の地図の表と同じだったので、地図にまとめた
+README.md#規範の読み方	README.md#規律の読み方	移動	規範と作業の規律の読み方を一つの節にした
+README.md#領域と関係	README.md#置き場、README.md#規律の関係	分割	領域の置き場と、規律どうしの関係を別の節にした
+README.md#規律の書式	README.md#規律の型	移動	書式に加えて主張の種類、強さ、前提の語彙を、規律の型として一つの節にした
+CONTRIBUTING.md#版に依存する事実は一次資料で確かめてから採用ファイルに書く	CONTRIBUTING.md#判断が依る事実は一次資料で確かめてから出典と確かめた日を添えて書く	移動	一次資料で確かめる対象を、採用ファイルの版に依存する事実から、規律が依るすべての事実へ広げた
+CONTRIBUTING.md#変更の選別	tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す、CONTRIBUTING.md#追跡するもの	分割	作業ツリーから目的の差分を選ぶ手順は Git の採用ファイルの手段へ移し、追跡するものと秘密情報の扱いだけをこのリポジトリの約束として残した
+CONTRIBUTING.md#git-のコミットの粒度	tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す	移動	コミットの分け方は Git を使う系に共通の手段なので、Git の採用ファイルへ移した
+CONTRIBUTING.md#履歴の整理と-push	CONTRIBUTING.md#git-履歴の役割、CONTRIBUTING.md#公開済みの履歴の書き換え	分割	主幹を線形に保つ約束を履歴の役割の節に移し、公開済みの履歴の書き換えを独立した節にした
+CONTRIBUTING.md#線形の履歴	CONTRIBUTING.md#git-履歴の役割、tools/build/git.md#採用	分割	主幹を線形に保つ約束は履歴の役割の節に残し、公開の前に rebase で一本にする手順は Git の採用ファイルへ移した
+languages/rust/apalis.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す	languages/rust/publication.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/apalis.md#handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする	languages/rust/connection.md#apalis-の-handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/cargo-llvm-cov.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない	languages/rust/inspection.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/cargo-mutants.md#report-の-status-を分けて読み未検出の件数を門にしない	languages/rust/inspection.md#report-の-status-を分けて読み未検出の件数を門にしない	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/sqlx-cli.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける	languages/rust/connection.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/sqlx.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う	languages/rust/connection.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/sqlx.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める	languages/rust/connection.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/conventions.md#-の契約は-rustdoc-の節で書きerrorspanicssafety-の節の欠落だけを-lint-で止める	languages/rust/conventions.md#-の契約は-rustdoc-の節で書きpanics-と-safety-の節の欠落だけを-lint-で止める	移動	# Errors の節の全件の強制をやめ、lint で止める節を Panics と Safety に限った
+languages/typescript/inspection.md#識別子と呼び出しの形で判定できる規範はoxlint-の規則で止める	languages/typescript/inspection.md#汎用名を-oxlint-の-id-denylist-で拒む、languages/typescript/inspection.md#viewer-と-extension-ではconsole-の出力を-oxlint-で止めて観測を-telemetry-の-port-から出す	分割	一つの見出しにまとめていた二つの判定を、実現する規範ごとの見出しに分けた

@@ -3,6 +3,7 @@
 code は、コードの書き方と注釈で、意味と理由をどう伝えるかを決める規範の群である。
 現在の意味はコードの構造と名前で表し、ドキュメントコメントは宣言の契約を、実装コメントは自然に見える実装を採らない理由を運び、変更の履歴は版管理に置く。
 置き場、名前、書き方は、共有の約束と既にある同じ目的の形に揃える。
+コードの単位は凝集で分け、振る舞いの再利用は合成で行い、生成は型と関数で畳めない繰り返しだけに使う。
 
 表現の群は運ぶものを分担する。
 名前は業務の概念と要素の役割を（[naming](../naming/README.md)）、コードの構造と本体は現在の振る舞い、責務、不変条件を、コメントは宣言の契約と採らない理由だけを（この群）、文書と Git のコミットの件名はコードに表せない理由と読者向けの説明を（[documentation](../documentation/README.md)）運ぶ。
@@ -14,18 +15,17 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
 
 | 規範 | 強さ | 前提 |
 |---|---|---|
-| [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code-as-documentation.md) | 既定 | `寿命: 期限つき / 継続する`。 |
+| [現在の意味はコメントでなくコードの構造と名前で表し、読めない箇所はコメントを足さずにコードを直す](./code-as-documentation.md) | 既定 | `寿命: 期限つき / 継続する`。 |
+| [振る舞いの再利用は合成で行い、継承は拡張点として設計した型にだけ許す](./composition-over-inheritance.md) | 既定 | 実装の継承を持つ言語で、プロジェクトが定義する型に効く。 |
 | [置き場、名前、書き方は、共有の約束と既にある同じ目的の形に揃える](./consistent-patterns.md) | 既定 | 同じ目的の置き場、名前、書き方の約束が、プロジェクトかこの標準の手段に既にある。 |
 | [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./declaration-contracts.md) | 既定 | `寿命: 期限つき / 継続する`。 |
+| [コードの生成と反射は、手書きの繰り返しが型と関数で畳めないときだけ使い、実行時の反射より構築時の生成を選ぶ](./generate-only-repetition.md) | 既定 | プロジェクトが自分で生成器、マクロ、反射を書くか選ぶときに効く。 |
 | [変更の履歴、作業のメモ、コメントアウトしたコードをソースに残さない](./no-history-in-source.md) | 既定 | 版管理と作業の追跡先を持つプロジェクトのソースに効く。 |
-| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./readability-and-scannability.md) | 既定 | `寿命: 期限つき / 継続する`。 |
 | [実装コメントには、自然に見える実装を採らない理由だけを書く](./rejected-alternatives.md) | 既定 | 実装コメントに効き、lint の抑止の理由や unsafe の安全性の根拠のように言語や道具が求める注記も含む。 |
+| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./split-by-cohesion.md) | 既定 | `寿命: 期限つき / 継続する`。 |
 
 ### 手段
 
-- [code-as-documentation](./code-as-documentation.md)
-  - [操作、型、エラーの名前は、契約が表す意味の語彙で付ける](../../structure/contracts/canonical.md#操作型エラーの名前は契約が表す意味の語彙で付ける)（structure/contracts/canonical.md）
-  - [操作は資源のパスと標準の method で表し、method の安全と冪等の意味を効果と一致させる](../../structure/contracts/http.md#操作は資源のパスと標準の-method-で表しmethod-の安全と冪等の意味を効果と一致させる)（structure/contracts/http.md）
 - [consistent-patterns](./consistent-patterns.md)
   - [識別子は .NET の命名規約、ファイル名は主たる型の名前、整形は CSharpier の既定に揃える](../../languages/csharp/conventions.md#識別子は-net-の命名規約ファイル名は主たる型の名前整形は-csharpier-の既定に揃える)（languages/csharp/conventions.md）
   - [domain は同期の関数に保ち、host が公開する非同期 API は Task を返す](../../languages/csharp/coordination.md#domain-は同期の関数に保ちhost-が公開する非同期-api-は-task-を返す)（languages/csharp/coordination.md）
@@ -48,7 +48,6 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [区画は前提が成り立つものだけ置く](../../structure/deploy/layout.md#区画は前提が成り立つものだけ置く)（structure/deploy/layout.md）
   - [同じ主体のプロジェクトは同じ deploy の形を使い、各プロジェクトの配備の宣言はそのプロジェクトの中に置く](../../structure/deploy/layout.md#同じ主体のプロジェクトは同じ-deploy-の形を使い各プロジェクトの配備の宣言はそのプロジェクトの中に置く)（structure/deploy/layout.md）
   - [自作すると決めた技術契約を、機構ごとのフォルダに要る層だけで置く](../../structure/libs/layout.md#自作すると決めた技術契約を機構ごとのフォルダに要る層だけで置く)（structure/libs/layout.md）
-  - [他のプロジェクトへ配るライブラリは、英語の README を正本にし、日本語版を同じ変更で合わせ、CHANGELOG を英語で書く](../../structure/libs/layout.md#他のプロジェクトへ配るライブラリは英語の-readme-を正本にし日本語版を同じ変更で合わせchangelog-を英語で書く)（structure/libs/layout.md）
   - [独立したリポジトリの機構は、origin、固定した Git のコミット、libs/\<mechanism\> のパスで取り込む](../../structure/libs/layout.md#独立したリポジトリの機構はorigin固定した-git-のコミットlibsmechanism-のパスで取り込む)（structure/libs/layout.md）
   - [対象の OS のすべてで同じ viewer と core を動かし、OS ごとの差は adapters と composition に閉じる](../../structure/runtimes/desktop/layout.md#対象の-os-のすべてで同じ-viewer-と-core-を動かしos-ごとの差は-adapters-と-composition-に閉じる)（structure/runtimes/desktop/layout.md）
   - [viewer を共有し、ローカルの core は同じプロセスに組み込む](../../structure/runtimes/mobile/layout.md#viewer-を共有しローカルの-core-は同じプロセスに組み込む)（structure/runtimes/mobile/layout.md）
@@ -67,7 +66,7 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [ドキュメントコメントの要否はレビューで決め、存在を一律に強制せず、書いたコメントの形を analyzer で検査する](../../languages/csharp/conventions.md#ドキュメントコメントの要否はレビューで決め存在を一律に強制せず書いたコメントの形を-analyzer-で検査する)（languages/csharp/conventions.md）
   - [/// の契約は rustdoc の節で書き、Panics と Safety の節の欠落だけを lint で止める](../../languages/rust/conventions.md#-の契約は-rustdoc-の節で書きpanics-と-safety-の節の欠落だけを-lint-で止める)（languages/rust/conventions.md）
   - [ドキュメントコメントは TSDoc で書き、@throws は欠陥だけを link で示す](../../languages/typescript/conventions.md#ドキュメントコメントは-tsdoc-で書きthrows-は欠陥だけを-link-で示す)（languages/typescript/conventions.md）
-- [readability-and-scannability](./readability-and-scannability.md)
+- [split-by-cohesion](./split-by-cohesion.md)
   - [大きさと複雑さのしきい値を lint で止め、緩めるときは理由を残す](../../languages/typescript/inspection.md#大きさと複雑さのしきい値を-lint-で止め緩めるときは理由を残す)（languages/typescript/inspection.md）
 
 <!-- generated:end -->

@@ -247,6 +247,7 @@
 | [実在する利用側が依存する形は、互換を保つか、利用側を移行してから変える](./compatibility/keep-contracts-for-real-consumers.md) | 必須 | [compatibility](./compatibility/README.md) |
 | [外の利用側との契約の型は業務モデルの型と別に持ち、境界で写す](./contracts/contract-model-separation.md) | 既定 | [contracts](./contracts/README.md) |
 | [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
+| [主体の外へ配るものの利用者向けの文書は英語を正本にし、訳は同じ変更で合わせる](./documentation/published-docs-in-english.md) | 既定 | [documentation](./documentation/README.md) |
 | [外の利用側に出る名前は出す前に決め、それ以外の名前は理解が深まるたびに直す](./naming/rename-cost-by-scope.md) | 既定 | [naming](./naming/README.md) |
 
 ## 停止
@@ -288,9 +289,9 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
-| [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
+| [現在の意味はコメントでなくコードの構造と名前で表し、読めない箇所はコメントを足さずにコードを直す](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
 | [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./code/declaration-contracts.md) | 既定 | [code](./code/README.md) |
-| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/readability-and-scannability.md) | 既定 | [code](./code/README.md) |
+| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/split-by-cohesion.md) | 既定 | [code](./code/README.md) |
 | [判断の理由は Git のコミットとコードの注釈に置き、今も効く既定からの逸脱だけを、系の性質と同じ一か所に現在の一覧として保つ](./documentation/decision-records.md) | 既定 | [documentation](./documentation/README.md) |
 | [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](./documentation/separate-document-types.md) | 既定 | [documentation](./documentation/README.md) |
 
@@ -299,9 +300,9 @@
 | 規律 | 強さ | 群 |
 |---|---|---|
 | [稼働中の系の置き換えは、旧系の振る舞いを回収して照合の基準にし、忠実さの線を決めてから、機能ごとに経路を切り替えて移す](./change/legacy-replacement.md) | 既定 | [change](./change/README.md) |
-| [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
+| [現在の意味はコメントでなくコードの構造と名前で表し、読めない箇所はコメントを足さずにコードを直す](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
 | [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./code/declaration-contracts.md) | 既定 | [code](./code/README.md) |
-| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/readability-and-scannability.md) | 既定 | [code](./code/README.md) |
+| [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/split-by-cohesion.md) | 既定 | [code](./code/README.md) |
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [判断の理由は Git のコミットとコードの注釈に置き、今も効く既定からの逸脱だけを、系の性質と同じ一か所に現在の一覧として保つ](./documentation/decision-records.md) | 既定 | [documentation](./documentation/README.md) |
 | [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](./documentation/separate-document-types.md) | 既定 | [documentation](./documentation/README.md) |

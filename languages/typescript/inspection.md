@@ -51,7 +51,7 @@ task の定義、依存の順序、cache は [nx](../../tools/build/nx.md) が�
 
 oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) の `sonarjs/cognitive-complexity` を使う。既存の違反の抑止は、その関数の直前の理由つきの `oxlint-disable-next-line` に限り、`reportUnusedDisableDirectives` をエラーにして、直した後に残った抑止で検証入口を止める。既定から緩めたしきい値は逸脱として、理由と見直しの契機を残す。
 
-- 実現する: [readability-and-scannability](../../norms/code/readability-and-scannability.md)
+- 実現する: [split-by-cohesion](../../norms/code/split-by-cohesion.md)
 - 前提: 手で書く TypeScript のコード。生成物は対象にしない。
 - 判定:
   - oxlint の `complexity`（cyclomatic complexity を測る別の尺度）を有効にしている。

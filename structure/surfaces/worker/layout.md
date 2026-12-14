@@ -35,7 +35,7 @@ payload の decode と契約の検証は生成した codec で行い、同じ意
 背景の処理が要求の処理と資源を奪い合うか、要求の処理と別に停止、再起動、拡大したいときは、API server のプロセスに同居させず worker のプロセスで実行する。
 処理が小さく、server の停止とともに止まってよいなら、server のプロセスの中で実行し、worker を置かない。
 
-- 実現する: [proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)
+- 実現する: [proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)、[deployment-units](../../../norms/architecture/deployment-units.md)
 - 判定:
   - 重い背景の処理が API server のプロセスの中で動き、要求の応答を遅らせる。
   - 分ける理由の無い小さな背景の処理のために、worker のプロセスと配備の単位がある。
@@ -74,5 +74,11 @@ schedule は job の要求に予定時刻から導いた鍵を付け、鍵と処
 
 queue の常駐プロセスと schedule の一回実行のプロセスは、同じ composition から起動する。
 queue の runner は job の文脈を、schedule は実行環境が渡す起動主体の資格情報を、composition の認証の境界で検証する（[credential-to-subject](../../../norms/authentication/credential-to-subject.md)）。job は payload が指定する主体を信頼せず、検証済みの認証の文脈へ結び付けた adapters の入口を使う。
-job の期限、取り消し、相関の実行文脈は、認証の文脈と業務入力から分ける。
-常駐する queue は生存と準備の面を公開し、一回実行の schedule は終了 status で成否を返して実行基盤が観測する（[lifecycle](../../../norms/lifecycle/README.md)）。
+job の期限、取り消し、相関の実行文脈は、job の実行の入口で新しく作り、投入した要求の期限と取り消しを持ち越さず、認証の文脈と業務入力から分ける。
+常駐する queue は生存と準備の面を公開し、一回実行の schedule は終了 status で成否を返して実行基盤が観測する。
+
+- 実現する: [composition-root](../../../norms/modularity/composition-root.md)、[credential-to-subject](../../../norms/authentication/credential-to-subject.md)、[unified-request-context](../../../norms/observability/unified-request-context.md)、[liveness-vs-readiness](../../../norms/lifecycle/liveness-vs-readiness.md)
+- 判定:
+  - job が、payload の指定した主体を検証せずに操作の主体にしている。
+  - job の実行文脈が、投入した要求の期限か取り消しを持ち越している。
+  - 常駐する queue の生存の面が、queue の基盤か外部依存の疎通で失敗を返す。

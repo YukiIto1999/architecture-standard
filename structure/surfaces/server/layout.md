@@ -69,6 +69,18 @@ token broker は、許した操作と resource server に固定した通信だ�
   - token broker が、要求から宛先の URL か method を受け取る。
   - 受信先を登録していない back-channel logout の route がある。
 
+## 画面の種類ごとの入口は、要る応答の形か認証の流れが種類ごとに違うときだけ分け、業務の規則を持たせない
+
+一つの server の公開する操作で、どの種類の画面（Web、mobile、外の利用側）も要る形と認証の流れで使えるなら、画面ごとの入口を置かない。
+種類ごとに要る応答の形（集めて一度に返す、削る）か認証の流れ（cookie のセッション、端末の token）が違い、一つの操作の集合に収めると互いの都合で歪むときだけ、画面の種類ごとに bff を分ける。
+分けた入口は core の同じ公開面を呼び、応答の形を整えることと認証の流れだけを持つ。業務の判断、認可の規則、検証は core と routes に置き、入口ごとに重ねない。
+
+- 実現する: [split-by-change-reason](../../../norms/modularity/split-by-change-reason.md)、[proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)
+- 前提: 二つ以上の種類の画面かクライアントが、server の操作を使う。
+- 判定:
+  - 要る形と認証の流れが同じ画面の種類に、別々の入口がある。
+  - 画面の種類ごとの入口が、業務の判断か認可の規則を持っている。
+
 ## 認証のプロトコルの入口は、業務の操作でない匿名の入口として routes に宣言する
 
 login、callback、logout の受信は、server が所有する認証のプロトコルの入口として routes に宣言し、canonical の操作との対応の検査では業務の操作から除く。
@@ -98,5 +110,11 @@ login、callback、logout の受信は、server が所有する認証のプロ�
 ## 組み立てと起動
 
 composition は core を埋め込み、組み立て済みの core の API と認証と認可の技術能力を adapters へ配線し、保護された呼び出し口を routes へ渡す。
-実行文脈は認証の文脈とは別に構築する（[observability](../../../norms/observability/README.md)）。
-生存と準備の面は routes に置かず composition が組み立てる（[liveness-vs-readiness](../../../norms/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../norms/lifecycle/graceful-shutdown.md)）。
+実行のメタデータ（trace、相関の識別子、期限、取り消し）は要求の入口で一度だけ作り、認証の文脈と業務入力とは別の値として渡す。
+生存と準備の面は routes に置かず composition が組み立て、停止の合図で受付を止めてから期限内に終える。
+
+- 実現する: [composition-root](../../../norms/modularity/composition-root.md)、[unified-request-context](../../../norms/observability/unified-request-context.md)、[liveness-vs-readiness](../../../norms/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../norms/lifecycle/graceful-shutdown.md)
+- 判定:
+  - routes か adapters が、core か認証の技術能力を自分で組み立てている。
+  - 実行のメタデータを、routes か adapters の途中で作り直すか、認証主体か業務入力と一つの文脈に混ぜている。
+  - 生存か準備の面が routes に置かれている。

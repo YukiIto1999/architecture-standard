@@ -2,7 +2,7 @@
 
 extension は、host（ブラウザ、IDE、Obsidian のようなアプリケーション）を拡張する extension と plugin の surface である。
 被ホストであり、host の機能を remote の API か埋め込みの protocol の操作へ写す。
-host は [runtimes](../../runtimes/) の [ide](../../runtimes/ide/layout.md) や [browser-extension](../../runtimes/browser-extension/layout.md) が担う。UI を持つ機能は [viewer](../viewer/layout.md) を再利用する。
+host は [runtimes](../../runtimes/) の [ide](../../runtimes/README.md#ide-は-core-をプロセス内に組み立てずローカルの関心は同梱した埋め込みの-surface-に任せる) や [browser-extension](../../runtimes/browser-extension/layout.md) が担う。UI を持つ機能は [viewer](../viewer/layout.md) を再利用する。
 
 ## extension の単位は features、shared、composition に分ける
 

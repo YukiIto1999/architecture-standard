@@ -25,9 +25,12 @@ lifecycle は、プロセスの起動、停止、生存と準備をどう扱う�
 - [graceful-shutdown](./graceful-shutdown.md)
   - [サービスの起動、監督、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない](../../structure/deploy/layout.md#サービスの起動監督再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない)（structure/deploy/layout.md）
   - [host は準備の完了を確かめてから要求を振り分け、停止では実行中の要求を待つ](../../structure/surfaces/embedded/layout.md#host-は準備の完了を確かめてから要求を振り分け停止では実行中の要求を待つ)（structure/surfaces/embedded/layout.md）
+  - [組み立てと起動](../../structure/surfaces/server/layout.md#組み立てと起動)（structure/surfaces/server/layout.md）
   - [deploy の実行基盤への委譲は、systemd の unit の設定で宣言する](../../tools/platforms/nixos.md#deploy-の実行基盤への委譲はsystemd-の-unit-の設定で宣言する)（tools/platforms/nixos.md）
 - [liveness-vs-readiness](./liveness-vs-readiness.md)
   - [host は準備の完了を確かめてから要求を振り分け、停止では実行中の要求を待つ](../../structure/surfaces/embedded/layout.md#host-は準備の完了を確かめてから要求を振り分け停止では実行中の要求を待つ)（structure/surfaces/embedded/layout.md）
+  - [組み立てと起動](../../structure/surfaces/server/layout.md#組み立てと起動)（structure/surfaces/server/layout.md）
+  - [組み立てと起動](../../structure/surfaces/worker/layout.md#組み立てと起動)（structure/surfaces/worker/layout.md）
   - [共有する計算機の配備の一覧は各配備の宣言から作り、反映は自分の配備の面で確かめる](../../tools/platforms/nixos.md#共有する計算機の配備の一覧は各配備の宣言から作り反映は自分の配備の面で確かめる)（tools/platforms/nixos.md）
 
 <!-- generated:end -->
