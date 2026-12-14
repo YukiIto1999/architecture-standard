@@ -12,7 +12,7 @@
 
 ### 守る契約と照合の対象を決める
 
-切り替えで守る契約と、意図して変える結果を分け、移行の後に何と照合するかを決める（[behavioral-safety-net](../norms/verification/behavioral-safety-net.md)、[choose-technique-by-property](../norms/verification/choose-technique-by-property.md) の移行と置換）。
+切り替えで守る契約と、意図して変える結果を分け、移行の後に何と照合するかを決める（[characterize-before-change](../norms/verification/characterize-before-change.md)、[choose-technique-by-property](../norms/verification/choose-technique-by-property.md) の移行と置換）。
 
 ### 切り替えの方式を選ぶ
 
@@ -22,7 +22,7 @@
 ### 移行の段を決める
 
 移行の段を決める。各段の達成条件、撤退条件、不可逆点を定め、その段で守る契約を判定できる安全網を、変更を適用する前に張る。
-安全網が違反を検出できることは、守る性質を破る変更を加えて判定が失敗することで確かめる（[test-reliability](../norms/verification/test-reliability.md)）。
+安全網が違反を検出できることは、守る性質を破る変更を加えて判定が失敗することで確かめる（[judges-fail-on-violation](../norms/verification/judges-fail-on-violation.md)）。
 
 ### データを移す
 

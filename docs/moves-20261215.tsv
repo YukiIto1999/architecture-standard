@@ -178,15 +178,15 @@ concerns/accessibility/cjk-text-contrast.md	norms/accessibility/cjk-text-contras
 concerns/accessibility/keyboard-operation.md	norms/accessibility/keyboard-operation.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
 concerns/accessibility/mandated-conformance.md	norms/accessibility/mandated-conformance.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
 concerns/accessibility/wcag-conformance.md	norms/accessibility/wcag-conformance.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
-principles/verification/behavioral-safety-net.md	norms/verification/behavioral-safety-net.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/choose-technique-by-property.md	norms/verification/choose-technique-by-property.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
+principles/verification/behavioral-safety-net.md	norms/verification/tests-before-implementation.md、norms/verification/public-behavior-tests.md、norms/verification/test-scope-by-failure-causes.md、norms/verification/test-doubles-at-external-edges.md、norms/verification/characterize-before-change.md、norms/verification/self-explaining-tests.md	分割	一つの見出しに六つの判断（書く順、単位、範囲、ダブル、既存コードの固定、読める失敗）が束ねられていたので、判断ごとの規範に分けて群 verification に置いた
+principles/verification/choose-technique-by-property.md	norms/verification/choose-technique-by-property.md、norms/verification/generate-input-domains.md、norms/verification/model-based-state-testing.md、norms/verification/formal-model-scope.md	分割	技法の選択と、入力の生成、状態の操作列、形式モデルの書き方を分け、群 verification に置いた
 principles/verification/executable-specification.md	norms/verification/executable-specification.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
 principles/verification/exploratory-testing.md	norms/verification/exploratory-testing.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
 principles/verification/independent-oracle.md	norms/verification/independent-oracle.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/machine-enforced-constraints.md	norms/verification/machine-enforced-constraints.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/no-vacuous-pass.md	norms/verification/no-vacuous-pass.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
+principles/verification/machine-enforced-constraints.md	norms/verification/machine-enforced-constraints.md、norms/verification/enumerate-required-elements.md	分割	機械検査への固定と、要件が存在を定める要素の一覧の突き合わせを分けて、群 verification に置いた
+principles/verification/no-vacuous-pass.md	process/rules/no-vacuous-pass.md、norms/verification/deterministic-tests.md、norms/verification/environment-bound-baselines.md	分割	揺れないテストの書き方と、環境で変わる baseline の比べ方（手段の節から上げた）は規範として群 verification に置き、判定の成立を受入の報告で確かめる部分は作業の記録を見て判定するので作業の規律に置いた
 principles/verification/proportional-verification.md	norms/verification/proportional-verification.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/test-reliability.md	norms/verification/test-reliability.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
+principles/verification/test-reliability.md	norms/verification/judges-fail-on-violation.md、norms/verification/coverage-and-mutation-as-leads.md	分割	見出しと slug がずれ、判定器の検出力の確認とカバレッジと mutation の結果の読み方の二つを束ねていたので分けて、群 verification に置いた
 principles/naming/english-identifiers.md	norms/naming/english-identifiers.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
 principles/naming/rename-cost-by-scope.md	norms/naming/rename-cost-by-scope.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
 principles/naming/representation-suffixes.md	norms/naming/representation-suffixes.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた

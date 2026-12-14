@@ -32,7 +32,7 @@ tests/
 
 複数の資源を使うテストは、最も大きい size に置く。conformance と e2e も、使う資源で Small、Medium、Large のどれにもなりうる。Small の fixture は、テストのプロセスの値として組み込み、テストの本体からリポジトリや一時領域を読まない。
 
-- 実現する: [behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)、[no-vacuous-pass](../../norms/verification/no-vacuous-pass.md)
+- 実現する: [test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)、[deterministic-tests](../../norms/verification/deterministic-tests.md)
 - 判定:
   - Small に置いたテストが、ファイルシステム、ネットワーク、別のプロセスに触れる。
   - size が、技法の名前か所要時間で決められている。
@@ -49,7 +49,7 @@ tests/
 
 検証の対象のプロセスは、その成果物の公開の入口と設定で起動する。テストは deploy のスクリプト、配備の設定、配備の secret を起動や接続の部品として参照しない。
 
-- 実現する: [behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)
+- 実現する: [test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)
 - 判定:
   - 描画したコンポーネントで確かめられる状態の組み合わせを、e2e で網羅している。
   - テストが、deploy のスクリプトか配備の設定を起動の部品として使っている。
@@ -58,7 +58,7 @@ tests/
 
 性能の計測（SLO の確認、操作ごとの経過時間、変更前後の比較）は `performance/` に、依存の向きと参照の禁止の検査は `arch/` に置く。どちらも size の分類はそのまま使い、機能の合否を判定するテストの区画に混ぜない。受入と分析のどちらで走らせるかは [process/verification](../../process/verification.md) が持つ。
 
-- 実現する: [behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)、[service-level-objectives](../../norms/reliability/service-level-objectives.md)、[performance-measurement](../../norms/performance/performance-measurement.md)、[performance-regression-detection](../../norms/performance/performance-regression-detection.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)、[service-level-objectives](../../norms/reliability/service-level-objectives.md)、[performance-measurement](../../norms/performance/performance-measurement.md)、[performance-regression-detection](../../norms/performance/performance-regression-detection.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
 - 判定:
   - 経過時間を測るテストが、機能の合否を判定する e2e か integration の中にある。
   - 依存の向きの検査が、機能のテストと同じ区画に置かれている。
@@ -74,7 +74,7 @@ tests/
 
 libs の機構が提供するダブル（testing のパッケージ）は [libs](../libs/layout.md) の置き場に従う。大きなフィクスチャは一つの正本に保ち、道具ごとの形式の違いは正本からの変換で吸収する。
 
-- 実現する: [behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)
+- 実現する: [test-doubles-at-external-edges](../../norms/verification/test-doubles-at-external-edges.md)、[self-explaining-tests](../../norms/verification/self-explaining-tests.md)
 - 判定: 同じフィクスチャが、道具ごとに別々の正本として複写されている。
 
 ## テストの置き場の外にある判定器は、root の `.gitattributes` に `judge` 属性で宣言する
@@ -109,7 +109,7 @@ git --attr-source="$BASE" diff --name-status "$BASE" -- ':(attr:judge)'
 
 テストの参照と成果物の消費の細目は [skeleton](../skeleton.md) のビルドとテストにだけある依存の表にある。arch の区画は、この向きと skeleton と各部の layout の依存の向きを機械で検査する。
 
-- 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)、[behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)
+- 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)、[public-behavior-tests](../../norms/verification/public-behavior-tests.md)
 - 判定:
   - 製品のコードが、テストかダブルを import している。
   - root の tests が、対象のパッケージの内部のモジュールを参照している。

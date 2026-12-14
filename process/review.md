@@ -17,7 +17,7 @@
 ### 検証の結果を確かめる
 
 検証の結果を確かめる。
-[verification](./verification.md) の条件で成立した判定を使い、実行者の成功の報告だけを根拠にしない（[no-vacuous-pass](../norms/verification/no-vacuous-pass.md)）。
+[verification](./verification.md) の条件で成立した判定を使い、実行者の成功の報告だけを根拠にしない（[no-vacuous-pass](./rules/no-vacuous-pass.md)）。
 受入に要るのに成立した判定の無い検査だけを走らせる。反証の検査を足すのは、具体的な疑い（観測した兆候、既存の検査が覆わない入力）がある箇所に限る。
 変更が判定器を変えていれば、[protected-judges](./rules/protected-judges.md) が求める判定器の一覧と出所が報告に揃っているかを確かめる。
 
@@ -34,7 +34,7 @@
 
 ### 修正の差分を再レビューする
 
-修正を受けたら、修正の差分と影響先だけを再レビューする。
+修正を受けたら、修正の差分と影響先だけを再レビューする（[re-review-limits](./rules/re-review-limits.md)）。
 
 ## 止める条件
 

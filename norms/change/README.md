@@ -32,7 +32,12 @@ change は、既にあるものを変えるとき、変更をどの順でどの�
 - [improve-touched-scope](./improve-touched-scope.md)
   - [一つのコミットは一つの目的と一つの取り消し理由にし、単独で検証を通す](../../tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す)（tools/build/git.md）
 - [incremental-reversible-change](./incremental-reversible-change.md)
-  - [テストは使う側から実装より先に書き、公開の振る舞いを単位にして、性質を壊しうる原因を含む最も小さい範囲で確かめ、安全網の無い範囲は変える前に現行の振る舞いを固定する](../verification/behavioral-safety-net.md)（norms/verification/behavioral-safety-net.md）
+  - [安全網の無い既存のコードは、変える場所の近くの継ぎ目でテストに入れ、現行の振る舞いを観測して固定してから変える](../verification/characterize-before-change.md)（norms/verification/characterize-before-change.md）
+  - [テストは公開の入口から外で観測できる結果を単位にし、一つのテストで一つの結果を確かめる](../verification/public-behavior-tests.md)（norms/verification/public-behavior-tests.md）
+  - [テストは結果を左右する入力を本文に明示し、失敗したときに期待、実際、入力を出力する](../verification/self-explaining-tests.md)（norms/verification/self-explaining-tests.md）
+  - [テストダブルは自分の語彙の外部の境界に限って置き、振る舞いを持つ代わりの上の結果は代わりの忠実さに依る主張として扱う](../verification/test-doubles-at-external-edges.md)（norms/verification/test-doubles-at-external-edges.md）
+  - [テストが含む範囲は、確かめる性質を壊しうる原因をすべて含む最も小さい範囲にする](../verification/test-scope-by-failure-causes.md)（norms/verification/test-scope-by-failure-causes.md）
+  - [振る舞いを足すか変えるときは、確かめる場合の一覧を先に作り、一件ずつ使う側から落ちるテストを書いて通し、実装の判断は通った後の整理に分ける](../verification/tests-before-implementation.md)（norms/verification/tests-before-implementation.md）
   - [delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す](../../structure/deploy/layout.md#delivery-は版を付けた不変の成果物を-desired-state-として反映し戻すときは前の版の宣言へ戻す)（structure/deploy/layout.md）
   - [一つのコミットは一つの目的と一つの取り消し理由にし、単独で検証を通す](../../tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す)（tools/build/git.md）
 

@@ -59,7 +59,7 @@ remote だけで足りる host（ローカルの関心を持たない拡張な�
 composition は、同梱したプロセスの起動、準備の確認、停止、異常終了の後の回収を持つ。起動の成功を準備の完了とみなさず、起動の失敗と通信の断を成功として扱わない。同梱したプロセスを host の終了の後に残さない。
 配る host は、対象の OS ごとに開発環境の無い端末で、同梱した成果物の起動、準備、停止を確かめる。
 
-- 実現する: [structured-concurrency](../../norms/concurrency/structured-concurrency.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)、[behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)
+- 実現する: [structured-concurrency](../../norms/concurrency/structured-concurrency.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)、[test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)
 - 前提: 埋め込みの surface を別のプロセスとして同梱する host。
 - 判定:
   - host が終了した後に、同梱したプロセスが残る。

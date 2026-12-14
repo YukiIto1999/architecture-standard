@@ -28,7 +28,7 @@
 
 ### 検査が落ちることを確かめる
 
-リストから検査を書き、振る舞いの無い状態で、期待した理由で落ちることを確かめる（[behavioral-safety-net](../norms/verification/behavioral-safety-net.md)、[test-reliability](../norms/verification/test-reliability.md)）。一度に書く項目の数は、失敗の原因を切り分けられる範囲で選び、初回は公開面を通して確かめられる最小の振る舞いにする。
+リストから検査を書き、振る舞いの無い状態で、期待した理由で落ちることを確かめる（[tests-before-implementation](../norms/verification/tests-before-implementation.md)、[judges-fail-on-violation](../norms/verification/judges-fail-on-violation.md)）。一度に書く項目の数は、失敗の原因を切り分けられる範囲で選び、初回は公開面を通して確かめられる最小の振る舞いにする。
 落ちなければ、既に仕様を満たしているのか検査が足りないのかを分け、検査の不足は直す。
 
 ### 最小の実装で緑にする

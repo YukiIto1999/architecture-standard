@@ -12,8 +12,8 @@
 
 ### 安全網を確かめる
 
-安全網を確かめる。足りない範囲は、現在の振る舞いを観測して固定するテストで埋める（[behavioral-safety-net](../norms/verification/behavioral-safety-net.md)）。固定した振る舞いを、意図した仕様とみなさない。
-安全網の検出力は、[test-reliability](../norms/verification/test-reliability.md) の方法で確かめる。
+安全網を確かめる。足りない範囲は、現在の振る舞いを観測して固定するテストで埋める（[characterize-before-change](../norms/verification/characterize-before-change.md)）。固定した振る舞いを、意図した仕様とみなさない。
+安全網の検出力は、[judges-fail-on-violation](../norms/verification/judges-fail-on-violation.md) の方法で確かめる。
 
 ### 意味が閉じた単位へ分ける
 
