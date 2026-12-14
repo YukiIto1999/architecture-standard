@@ -46,6 +46,7 @@ C# で実装する単位が使う、言語の版と ecosystem の採用を置く
 | [archunit-net](./archunit-net.md) | 依存の向きと境界の構造検査 | 複数の層か単位を持つ |
 | [sonaranalyzer-csharp](./sonaranalyzer-csharp.md) | linter | C# の実装単位がある |
 | [banned-api-analyzers](./banned-api-analyzers.md) | 禁止した API の呼び出しの検出 | C# の実装単位がある |
+| [microsoft-codeanalysis-analyzers](./microsoft-codeanalysis-analyzers.md) | 配る analyzer の診断の識別子の release tracking | 自作の analyzer を package で他者へ配る |
 | [roslyn-documentation-comment-analyzer](./roslyn-documentation-comment-analyzer.md) | ドキュメントコメントの検査 | ドキュメントコメントを書く |
 | [csharpier](./csharpier.md) | formatter | C# の実装単位がある |
 

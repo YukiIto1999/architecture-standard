@@ -12,6 +12,21 @@ surface と host の構成は [structure/surfaces](../../structure/surfaces/) �
   - rustc の `unreachable_pub` lint が、crate の外へ届かない `pub` を報告している。
   - 組み立てのためだけに、port、adapter、domain の型を `pub` にしている。
 
+## 配る crate は、前の公開版との公開 API の差を cargo-semver-checks で確かめてから版を決める
+
+workspace の外の利用者へ配る crate は、publish の前に [cargo-semver-checks](./cargo-semver-checks.md) を検証入口で動かし、`Cargo.toml` の版の上げ方が公開 API の差に足りるかを確かめる。比べる相手は公開した版（registry の版か、公開の tag の revision）にし、手元の直前の commit と比べない。直前の commit と比べると、公開していない途中の変更どうしを比べることになり、公開版からの差の累積を見落とす。
+`cfg(target_os)` などで target ごとに公開面が変わる crate は対象の target ごとに、features で公開面が変わる crate は公開する features の組ごとに検査する。
+検査は field や引数の型の変更、generics と lifetime の変更を拾わないので、通ったことを互換の証明にしない。公開面の型を変えた変更は、review で版の上げ方を決める。lint の level を下げるときは workspace の設定に一か所で置き、理由を残す。
+初めて公開する crate には比べる公開版が無いので、比較は非適用にし、未公開の commit を代わりの比較元にしない。初回は公開面を review で確かめて公開し、その公開版を次の版の比較元にする。
+
+- 実現する: [check-contract-changes](../../norms/compatibility/check-contract-changes.md)
+- 前提: workspace の外の利用者へ semver の互換を約束する crate の、二回目以降の公開。初めての公開、同じ workspace の中だけで使う crate、binary だけを配る crate は非適用。
+- 判定:
+  - 配る crate の publish の経路に cargo-semver-checks が無いか、前の版を公開した版でなく直前の commit で渡している。
+  - target か features で公開面が変わる crate を、一つの組だけで検査している。
+  - lint の level を、理由を残さずに下げているか、package ごとに散らして下げている。
+  - 公開面の型を変えた変更の版を、cargo-semver-checks が通ったことだけで決めている。
+
 ## axum は認証の middleware で主体を特定し、handler は認証主体と生成 DTO を保護を適用する入口へ渡す
 
 [axum](./axum.md) の server は、依存を `State` で handler へ渡す。認証の middleware が検証済みの資格情報から認証主体を特定し、handler は認証主体と生成 DTO を [structure/contracts/adapters](../../structure/contracts/adapters.md) の保護を適用する入口へ渡す。principal、token、claim を core の公開面へ渡さない。

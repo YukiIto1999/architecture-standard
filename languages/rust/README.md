@@ -30,6 +30,7 @@ Rust の版と、ecosystem の採用を置く。
 | [cargo-auditable](./cargo-auditable.md) | 最終の binary への依存情報の埋め込み | Rust の binary をリリースし、SBOM を作る |
 | [cargo-llvm-cov](./cargo-llvm-cov.md) | カバレッジの計測 | カバレッジを計測する |
 | [cargo-mutants](./cargo-mutants.md) | mutation 分析 | mutation の分析を使う |
+| [cargo-semver-checks](./cargo-semver-checks.md) | 配る crate の公開 API と前の公開版の比較 | workspace の外の利用者へ semver の互換を約束する crate を配る |
 | [cargo-nextest](./cargo-nextest.md) | テストの実行 | Rust のテストを持つ |
 | [clap](./clap.md) | CLI の引数の parse | Rust で console の surface を持つ |
 | [clippy](./clippy.md) | lint | すべての Rust のコード |

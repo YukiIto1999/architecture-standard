@@ -36,6 +36,8 @@ event と永続した仕事の形は、新旧が並んで届く間も消費側�
 - [announced-retirement](./announced-retirement.md)
   - [破壊的な版はパスの先頭の大きな版で分け、止める経路は廃止のヘッダーで知らせる](../../structure/contracts/http.md#破壊的な版はパスの先頭の大きな版で分け止める経路は廃止のヘッダーで知らせる)（structure/contracts/http.md）
 - [check-contract-changes](./check-contract-changes.md)
+  - [配る package は、前の公開版を baseline にした package validation と、診断の識別子の release tracking を pack で通す](../../languages/csharp/publication.md#配る-package-は前の公開版を-baseline-にした-package-validation-と診断の識別子の-release-tracking-を-pack-で通す)（languages/csharp/publication.md）
+  - [配る crate は、前の公開版との公開 API の差を cargo-semver-checks で確かめてから版を決める](../../languages/rust/publication.md#配る-crate-は前の公開版との公開-api-の差を-cargo-semver-checks-で確かめてから版を決める)（languages/rust/publication.md）
   - [公開した契約は追加で進化させ、破壊的な変化は版を分けて期限を決めて移す](../../structure/contracts/canonical.md#公開した契約は追加で進化させ破壊的な変化は版を分けて期限を決めて移す)（structure/contracts/canonical.md）
 - [compatibility-only-for-real-consumers](./compatibility-only-for-real-consumers.md)
   - [版は期限つきで扱い、URL のパスに刻む恒久的な互換層を作らない](../../structure/contracts/canonical.md#版は期限つきで扱いurl-のパスに刻む恒久的な互換層を作らない)（structure/contracts/canonical.md）

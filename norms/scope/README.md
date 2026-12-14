@@ -28,6 +28,7 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [機構は対象プロジェクトの中と配布で同じ実装を使う](../../structure/libs/layout.md#機構は対象プロジェクトの中と配布で同じ実装を使う)（structure/libs/layout.md）
   - [文言は単一の locale で作り、多言語化は要求が現れたときに足す](../../structure/surfaces/viewer/layout.md#文言は単一の-locale-で作り多言語化は要求が現れたときに足す)（structure/surfaces/viewer/layout.md）
 - [optimize-after-measurement](./optimize-after-measurement.md)
+  - [host が求めない Native AOT と trimming は、起動と大きさの計測と依存の互換を確かめてから、出荷する設定の解析と合わせて採る](../../languages/csharp/publication.md#host-が求めない-native-aot-と-trimming-は起動と大きさの計測と依存の互換を確かめてから出荷する設定の解析と合わせて採る)（languages/csharp/publication.md）
   - [一つの操作が返す範囲は、利用側の一つの仕事を少ない往復で済ませる大きさにし、返す項目の選択で大きさを絞らせる](../../structure/contracts/canonical.md#一つの操作が返す範囲は利用側の一つの仕事を少ない往復で済ませる大きさにし返す項目の選択で大きさを絞らせる)（structure/contracts/canonical.md）
 - [proportional-mechanisms](./proportional-mechanisms.md)
   - [契約の両端のコードが分かれるときは契約から生成する](../../structure/contracts/generated.md#契約の両端のコードが分かれるときは契約から生成する)（structure/contracts/generated.md）

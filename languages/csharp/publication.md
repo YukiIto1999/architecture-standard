@@ -13,6 +13,33 @@ C# でのコンテキストの可視性の単位は assembly で、既定は一�
   - composition がコンテキストの構築 API を経ずに adapter を生成している。
   - `InternalsVisibleTo` が別のコンテキストや composition の assembly に向いている。
 
+## 配る package は、前の公開版を baseline にした package validation と、診断の識別子の release tracking を pack で通す
+
+NuGet で他者へ配るライブラリは、`EnablePackageValidation` を `true` にし、`PackageValidationBaselineVersion` に前の公開版を置いて、`dotnet pack` の中で前の公開版との公開 API の差を検査する。検査は版の番号を見ずに互換を壊す差をエラーにするので、版の番号との照合は抑止の扱いで行う。
+意図した破壊は大きな版を上げ、`dotnet pack /p:GenerateCompatibilitySuppressionFile=true` で生成した `CompatibilitySuppressions.xml` を同じ変更に入れて review に出す。公開の後は抑止を消し、baseline を公開した版へ進める。package にしない assembly を配るときは assembly validation を使う。
+初めて公開する package には前の公開版が無いので、baseline との比較は非適用にし、`PackageValidationBaselineVersion` を置かない（未公開の版を baseline にしない）。初回の公開版を、次の版の baseline にする。analyzer の release tracking は比較でなく記録なので、初回から二つのファイルを置き、初回の公開で Unshipped の項目を Shipped の最初の版の節へ移す。
+自作の analyzer を配る package では、診断の識別子も利用側が抑止や重大度の設定で引く公開面になる。package validation は識別子を見ないので、[Microsoft.CodeAnalysis.Analyzers](./microsoft-codeanalysis-analyzers.md) の release tracking で識別子の追加、削除、変更を版ごとに記録する。
+Unshipped の項目は、公開する版の commit で Shipped のその版の節へ移し、その commit に tag を付けるのを既定にする。tag の Unshipped が空になり、tag の Shipped だけでその版までに公開した識別子が分かる。公開の後に移した tag では、その版で公開した識別子が tag の Unshipped に残るので、tag の Shipped と Unshipped の両方を比較元にする。
+release tracking は記録の漏れを止めるだけで、版の番号とは照合しない。そこで二回目以降の公開の前に、前の公開版の tag と比べて次の四つを照合する。tag の後に足した記録とは、今の `AnalyzerReleases.Shipped.md` と `AnalyzerReleases.Unshipped.md` の項目のうち、tag のどちらのファイルにも無いものを言う。公開する版の commit で Unshipped を移す既定では、その版の記録は Unshipped でなく Shipped の新しい版の節にある。
+- tag の `AnalyzerReleases.Shipped.md` と今の同じファイルを比べ、既存の版の節が変わっていないこと（追記だけであること）。
+- tag までに公開した識別子（上の比較元の項目）のそれぞれに、今の `AnalyzerReleases.Shipped.md` か `AnalyzerReleases.Unshipped.md` の項目があること（消すなら、tag の後に足した記録の `### Removed Rules` に）。識別子を宣言と記録から一緒に消すと、記録の漏れの検査はその削除を拾わない。
+- tag の後に足した記録に `### Removed Rules` か `### Changed Rules`（分類、既定の重大度、既定の有効の変更）の項目があれば、上げる版が大きな版であること。利用側の抑止と重大度の設定が効かなくなるか、ビルドの結果が変わるからである。Unshipped だけを見ると、Unshipped を移した公開の commit では何も見つからない。
+- 識別子と属性を保ったまま、診断を出す条件（何を報告するか）を変える変更は release tracking に記録されない。既存の識別子のテストで期待する診断の位置と数が変わった差分を review で意味の変更として扱い、報告を増やすか減らす変更は大きな版にするか、新しい識別子に分けて旧い識別子を削除の手順に載せる。
+
+- 実現する: [check-contract-changes](../../norms/compatibility/check-contract-changes.md)
+- 前提: 他者へ NuGet で配るライブラリと analyzer。同じ solution の中だけで参照する assembly は非適用。
+- 判定:
+  - 二回目以降の公開で、配る package の project に `EnablePackageValidation` か baseline の版が無い。
+  - baseline に、公開していない版を置いている。
+  - `CompatibilitySuppressions.xml` が、大きな版を上げない変更の破壊の差を抑止している。
+  - 公開の後も、公開済みの破壊の抑止と古い baseline が残っている。
+  - 配る analyzer の project に `AnalyzerReleases.Shipped.md` と `AnalyzerReleases.Unshipped.md` が無いか、公開した識別子を小さな版で削除するか意味を変えている。
+  - 前の公開版の tag と比べて、`AnalyzerReleases.Shipped.md` の既存の版の節が書き換わっている。
+  - 前の公開版の tag の `AnalyzerReleases.Unshipped.md` に項目が残るのに、tag の Shipped だけを比較元にしている。
+  - 前の公開版の tag までに公開した識別子が、今の `AnalyzerReleases.Shipped.md` にも `AnalyzerReleases.Unshipped.md` にも無い。
+  - 前の公開版の tag の後に足した記録（今の `AnalyzerReleases.Shipped.md` の新しい版の節を含む）に `Removed Rules` か `Changed Rules` の項目があるのに、大きな版を上げずに公開している。
+  - 既存の識別子のテストの期待する診断が変わった差分を、版を上げる判断の対象にしていない。
+
 ## 認証を認可の前に置き、宣言のない endpoint を FallbackPolicy で拒否する
 
 middleware は `UseAuthentication`、`UseAuthorization` の順に積み、各 endpoint に `RequireAuthorization()` か `AllowAnonymous` を宣言し、`AuthorizationOptions.FallbackPolicy` に拒否の policy を置く。操作と対象の認可は、endpoint が呼ぶ [contracts/adapters](../../structure/contracts/adapters.md) の保護された入口が適用する。
@@ -118,3 +145,15 @@ core と契約の adapter を Native AOT の共有ライブラリとして publi
   - 管理された object、業務の DTO、`Task`、`CancellationToken` が ABI の署名に出ている。
   - `UnmanagedCallersOnly` の export の本体が例外をすべて捕まえておらず、管理例外が native の呼び出し元へ出うる。または完了が失敗、欠陥、取り消しを区別していない。
   - buffer を確保と異なる allocator で解放している、または完了前の要求が使う資源を解放している。
+
+## host が求めない Native AOT と trimming は、起動と大きさの計測と依存の互換を確かめてから、出荷する設定の解析と合わせて採る
+
+mobile の埋め込みのように host が Native AOT を求める場合と別に、server、worker、CLI の起動の時間、メモリ、成果物の大きさのために Native AOT（`PublishAot`）か trimming（`PublishTrimmed`）を選ぶのは最適化であり、既定の JIT の publish で計測した値が目標を満たさないと示した後に限る（[optimize-after-measurement](../../norms/scope/optimize-after-measurement.md)）。
+採る前に、依存（ASP.NET Core の使う機能、直列化、DI、Wolverine などの reflection を使う機構）が AOT と trimming に対応しているかを、出荷する設定で publish して確かめる。採ったら、出荷する設定の project に `PublishAot` か `PublishTrimmed` を置き、publish の trim と AOT の警告（IL2xxx、IL3xxx）を [inspection](./inspection.md) と同じくエラーにする。警告を抑止して publish した成果物は、実行時に reflection の対象が消えて失敗しうる。採った後も同じ条件で計測し、改善を確かめられなければ外す。
+
+- 実現する: [optimize-after-measurement](../../norms/scope/optimize-after-measurement.md)
+- 前提: host が Native AOT を求めない server、worker、CLI。
+- 判定:
+  - 計測の根拠なく、`PublishAot` か `PublishTrimmed` を置いている。
+  - `PublishAot` か `PublishTrimmed` を置いた project で、trim と AOT の警告をエラーにしていないか、理由なく抑止している。
+  - 開発の設定でだけ AOT の解析を通し、出荷する設定の publish で確かめていない。
