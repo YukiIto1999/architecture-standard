@@ -34,6 +34,23 @@ public sealed record Address
 
 前者は primary constructor と `with` で未検証の `Address` を作れる。後者は `Create` だけが値を作る。
 
+## record が生成する等値、hash、ToString に任せる範囲と、型が自分で決める範囲を分ける
+
+record は、すべての field を比べる等値、それに合う `GetHashCode`、すべての公開の property を並べる `ToString` を生成し、順序は生成しない。
+生成の等値に任せてよいのは、すべての field が業務の同一性に当たる値に限る。比較の鍵（[meaning-in-types](../../norms/types/meaning-in-types.md) の正規化した鍵）で比べる値は `Equals(T? other)` を自分で書き、同じ鍵から `GetHashCode` も書く。許す誤差の中で近いかを見る比較は推移せず hash と両立しないので、`Equals` にせず名前の付いた method にする。`Equals` だけを書くと、等しい二つの値が別の hash を持ち、dictionary と集合の照合が壊れる。集合の型の field は参照で比べられるので、要素で比べるなら同じく自分で書く。
+順序は、業務で並びが決まる値（版、日付、同じ通貨の金額）にだけ `IComparable<T>` で一つ実装し、等値と矛盾させない（`CompareTo` が 0 なら `Equals` が真）。並びの決まらない値には実装せず、並べる側が鍵を選ぶ。
+生成の `ToString` は診断の表示にだけ使い、外へ出す形式（API、保存、画面、ファイル名）は名前の付いた変換の method で作る。生成の `ToString` は property を足すと形が変わり、secret や個人の値を持つ property も並べる。secret を持つ値は封じた型（[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)）で持ち、生成の表示に中身が出ないようにする。
+
+- 実現する: [meaning-in-types](../../norms/types/meaning-in-types.md)、[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)
+- 前提: record で表す値の型。生成器が構築を所有する契約値には効かない。
+- 判定:
+  - record に `Equals(T? other)` を書いて、`GetHashCode` を同じ鍵で書いていない。
+  - 正規化した鍵で比べるべき値を、生成の等値のまま比べている。
+  - 許す誤差の中で近いかの比較を、`Equals` で実装している。
+  - `IComparable<T>` の結果が 0 のときに、`Equals` が偽になりうる。
+  - 外へ出す形式を、生成の `ToString` から作っているか、その出力を解析している。
+  - secret の値を、封じた型でなく `string` の property として record に持っている。
+
 ## 場合分けを閉じた階層で表し、switch を discard なしで網羅する
 
 場合分けは基底に `[Closed]` を付けた abstract record と、同じ assembly に置く sealed record のバリアントで表す。既定の形は、基底の constructor を非公開にしてバリアントを基底の中にネストする形である。分岐は switch 式で全バリアントを書き、`_` と `default` の arm を置かない。不在は nullable reference types の `?` で表す。外部の型の場合分けは、受け取る adapter で閉じた型へ写してから扱う。

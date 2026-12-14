@@ -21,6 +21,7 @@ secrets は、取得した値だけで認証や権限を行使できる値（パ
 ### 手段
 
 - [sealed-secret-type](./sealed-secret-type.md)
+  - [record が生成する等値、hash、ToString に任せる範囲と、型が自分で決める範囲を分ける](../../languages/csharp/formation.md#record-が生成する等値hashtostring-に任せる範囲と型が自分で決める範囲を分ける)（languages/csharp/formation.md）
   - [Chromium の権限は操作に要るものに限り、メッセージは sender と内容の両方を検証する](../../languages/typescript/publication.md#chromium-の権限は操作に要るものに限りメッセージは-sender-と内容の両方を検証する)（languages/typescript/publication.md）
   - [操作の入力は body を既定にし、GET の結果を変える読み取りの条件は query に置く](../../structure/contracts/http.md#操作の入力は-body-を既定にしget-の結果を変える読み取りの条件は-query-に置く)（structure/contracts/http.md）
   - [資格情報を持つ adapter は host が信頼する実行 context に置き、content script、ページ、extension、viewer へ渡さない](../../structure/runtimes/browser-extension/layout.md#資格情報を持つ-adapter-は-host-が信頼する実行-context-に置きcontent-scriptページextensionviewer-へ渡さない)（structure/runtimes/browser-extension/layout.md）

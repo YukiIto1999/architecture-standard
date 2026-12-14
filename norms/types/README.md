@@ -40,6 +40,7 @@ types は、業務の意味、規則、保証をどの型に持たせるかを�
   - [操作の入力は body を既定にし、GET の結果を変える読み取りの条件は query に置く](../../structure/contracts/http.md#操作の入力は-body-を既定にしget-の結果を変える読み取りの条件は-query-に置く)（structure/contracts/http.md）
   - [JSON の受理は、重複した項目名と不正な文字の符号を拒否する](../../structure/contracts/http.md#json-の受理は重複した項目名と不正な文字の符号を拒否する)（structure/contracts/http.md）
   - [操作のすべての結果を、識別情報で一意に復元できる要求と応答へ写す](../../structure/contracts/protocol.md#操作のすべての結果を識別情報で一意に復元できる要求と応答へ写す)（structure/contracts/protocol.md）
+  - [バイトの流れの上の protocol は、メッセージの境界を枠に持たせ、部分の読み書きを繰り返す](../../structure/contracts/protocol.md#バイトの流れの上の-protocol-はメッセージの境界を枠に持たせ部分の読み書きを繰り返す)（structure/contracts/protocol.md）
   - [公開入力の構築は受け取った項目を domain の検証付きの constructor へ通し、保護の適用点を公開入口に持つ](../../structure/core/application.md#公開入力の構築は受け取った項目を-domain-の検証付きの-constructor-へ通し保護の適用点を公開入口に持つ)（structure/core/application.md）
   - [実行 context のあいだのメッセージは、受信側の adapter が送信元と operation と宛先を検証してから限定した operation へ写す](../../structure/runtimes/browser-extension/layout.md#実行-context-のあいだのメッセージは受信側の-adapter-が送信元と-operation-と宛先を検証してから限定した-operation-へ写す)（structure/runtimes/browser-extension/layout.md）
   - [引数、stdin、ファイル、設定は一つの解決で受理し、コマンドの入力と起動時の設定を分ける](../../structure/surfaces/console/layout.md#引数stdinファイル設定は一つの解決で受理しコマンドの入力と起動時の設定を分ける)（structure/surfaces/console/layout.md）
@@ -55,6 +56,7 @@ types は、業務の意味、規則、保証をどの型に持たせるかを�
   - [集約と値は不変条件を確かめる factory でだけ作り、遷移は新しい状態と出来事の組を返す](../../structure/core/domain.md#集約と値は不変条件を確かめる-factory-でだけ作り遷移は新しい状態と出来事の組を返す)（structure/core/domain.md）
 - [meaning-in-types](./meaning-in-types.md)
   - [型を持たせると決めた値は、非公開の constructor と Result を返す Create で作る](../../languages/csharp/formation.md#型を持たせると決めた値は非公開の-constructor-と-result-を返す-create-で作る)（languages/csharp/formation.md）
+  - [record が生成する等値、hash、ToString に任せる範囲と、型が自分で決める範囲を分ける](../../languages/csharp/formation.md#record-が生成する等値hashtostring-に任せる範囲と型が自分で決める範囲を分ける)（languages/csharp/formation.md）
   - [値型は非公開のフィールドと Result を返す構築で作り、包みは前提に当たる値にだけ作る](../../languages/rust/formation.md#値型は非公開のフィールドと-result-を返す構築で作り包みは前提に当たる値にだけ作る)（languages/rust/formation.md）
   - [取り違えうる同じ構造の値は、包みの class でなく brand で区別し、構築を検証つきの factory に閉じる](../../languages/typescript/formation.md#取り違えうる同じ構造の値は包みの-class-でなく-brand-で区別し構築を検証つきの-factory-に閉じる)（languages/typescript/formation.md）
   - [取り違えを拒否したい役割は別の型として宣言し、同じ型の別名は alias にする](../../structure/contracts/canonical.md#取り違えを拒否したい役割は別の型として宣言し同じ型の別名は-alias-にする)（structure/contracts/canonical.md）

@@ -58,6 +58,7 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [ヘッダーは標準のものを先に使い、独自のヘッダーは接頭辞なしの構造化した値にする](../../structure/contracts/http.md#ヘッダーは標準のものを先に使い独自のヘッダーは接頭辞なしの構造化した値にする)（structure/contracts/http.md）
   - [通信は往復を既定とし、HTTP の server push が要るときは SSE か WebSocket を使う](../../structure/contracts/http.md#通信は往復を既定としhttp-の-server-push-が要るときは-sse-か-websocket-を使う)（structure/contracts/http.md）
   - [contracts と各層は、その層の契機があるときだけ置く](../../structure/contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く)（structure/contracts/layout.md）
+  - [バイトの流れの上の protocol は、メッセージの境界を枠に持たせ、部分の読み書きを繰り返す](../../structure/contracts/protocol.md#バイトの流れの上の-protocol-はメッセージの境界を枠に持たせ部分の読み書きを繰り返す)（structure/contracts/protocol.md）
   - [一つの入口と一つの core から始め、一つのパッケージで足りる間はモジュールで分ける](../../structure/skeleton.md#一つの入口と一つの-core-から始め一つのパッケージで足りる間はモジュールで分ける)（structure/skeleton.md）
 
 <!-- generated:end -->
