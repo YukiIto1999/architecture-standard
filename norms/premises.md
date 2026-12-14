@@ -151,6 +151,7 @@
 | [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./persistence/resource-identity.md) | 既定 | [persistence](./persistence/README.md) |
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
 | [作り直せない正本は、別の故障の範囲に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
+| [記録の時刻は一つの時計で、書き込みの経路が値を渡せない形で、行を書く時点の時刻にする](./time/record-time-source.md) | 既定 | [time](./time/README.md) |
 | [活動の時刻、記録の時刻、適用の始まりを別の値にし、業務事実には活動の時刻を一つだけ持たせる](./time/time-axes.md) | 既定 | [time](./time/README.md) |
 
 ## 正本の所在

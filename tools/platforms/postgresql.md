@@ -55,11 +55,36 @@ driver の API（トランザクションの型、エラーの分類）は langu
 その時刻から規則で決まる値（適用の始まりの日など）は `GENERATED ALWAYS AS (...) STORED` の列に持ち、規則の改定は、改定より前の行が同じ値になる式へ `ALTER COLUMN ... SET EXPRESSION` で置き換える。
 識別子を採番する identity の列も、業務の role の `INSERT` の権限から外す（列への `INSERT` の権限があれば `OVERRIDING SYSTEM VALUE` で値を指定できる）。
 
-- 実現する: [time-axes](../../norms/time/time-axes.md)
+- 実現する: [record-time-source](../../norms/time/record-time-source.md)
 - 判定:
   - 時刻の列の既定値が `now()`、`CURRENT_TIMESTAMP`、`statement_timestamp()` のいずれかである。
   - 業務の role が、時刻の列か identity の列へ値を指定して挿入できる。
   - 時刻から決まる値を、書き込みの経路が計算して渡している。
+
+### 起きた瞬間は timestamptz に、将来の現地の予定は timestamp と地域の名の text の列の組に持つ
+
+起きた瞬間の列は `timestamptz` にし、`timestamp`（time zone を持たない型）に瞬間を入れない。
+`timestamptz` は入力の offset と地域の名を保存せず UTC に正規化して持つので、入力の offset や地域の名が要るなら別の列に持つ。
+将来の現地の予定は、現地の日時を `timestamp` の列に、地域の名を `text` の列に持ち、瞬間は問い合わせのときに導く。瞬間を索引に使うなら、導いた瞬間と規則の版を控えの列に持ち、規則の更新で作り直す。
+`timestamp AT TIME ZONE` は、夏時間の始まりで存在しない現地の時刻を遷移の前の offset で、夏時間の終わりで二回ある時刻を遷移の後の offset で黙って解き、候補が無いことも二つあることも知らせない。この解き方は予定の種類を見ない。
+そこで瞬間を導く処理は一つの関数（SQL の関数か、アプリケーションの時刻の層の一箇所）に置き、遷移の前と後の offset でそれぞれ瞬間を作り、地域の名で現地の日時へ戻して元と一致する候補を数える。候補が一つならそれを使い、無いか二つなら、予定の種類ごとに決めた解き方（遷移の後へ進める、二回目を採る、予定を拒んで利用者に選ばせる）を適用する。`AT TIME ZONE` の結果をそのまま使うのは、決めた解き方がそれと一致する予定の種類に限る。
+
+- 実現する: [past-instants](../../norms/time/past-instants.md)、[future-local-times](../../norms/time/future-local-times.md)
+- 判定:
+  - 起きた瞬間の列が `timestamp` である。
+  - 将来の現地の予定が、`timestamptz` の列だけで保存されている。
+  - 将来の現地の予定から、候補の数を調べずに `AT TIME ZONE` だけで瞬間を導いている。
+  - 瞬間を導く式が、問い合わせやビューごとに書き写されている。
+
+### 時刻の規則の写しは OS の tz database に揃えるか、PostgreSQL の更新を規則の更新として追う
+
+PostgreSQL は、`--with-system-tzdata` で構築されていなければ、自分に同梱した tz database の写しを使う。
+使う写しを構成ごとに確かめ、同梱の写しなら PostgreSQL の minor 版の更新を規則の更新として追い、アプリケーションの実行環境の写しと版を比べる。
+
+- 実現する: [tz-rules-updates](../../norms/time/tz-rules-updates.md)
+- 判定:
+  - データストアがどの tz database の写しを使い、どの版かが分からない。
+  - データストアとアプリケーションの実行環境で、tz database の版が違ったまま変換している。
 
 ### 期間の閉じた時刻はビューに置き、到来の判定は statement_timestamp() で行う
 

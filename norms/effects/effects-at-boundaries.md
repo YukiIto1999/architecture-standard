@@ -4,6 +4,7 @@
 殻は入力を読み、核を呼び、結果を書く。殻は核を呼べるが、核は殻を呼ばない。
 ログ、計測、トレースの呼び出しも入出力であり、核に置かない。観測したい途中の事実は、核が判断の結果と一緒に値で返し、殻が記録する。
 核と殻の境目の判断は [transitive-effect-classification](./transitive-effect-classification.md) が、効果の記述と実行は [effect-system](./effect-system.md) が詳細化する。
+記録に付ける時刻をどの時計（アプリケーション、データストア、注入した時計）から採るかは [record-time-source](../time/record-time-source.md) が持つ。
 
 - 強さ: 既定
 - 前提: 業務の判断を持つ処理。判断がほとんどなく入出力を中継するだけの処理は対象外。

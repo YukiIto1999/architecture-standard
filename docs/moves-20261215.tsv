@@ -86,7 +86,7 @@ concerns/migration/datastore-cutover.md	norms/migration/datastore-cutover.md	移
 concerns/persistence/fact-preserving-migrations.md	norms/migration/fact-preserving-migrations.md	移動	領域 concerns を廃し、判断の主題の群 migration に置いた
 concerns/caching/bounded-staleness.md	norms/caching/bounded-staleness.md	移動	領域 concerns を廃し、判断の主題の群 caching に置いた
 concerns/caching/deterministic-memo.md	norms/caching/deterministic-memo.md	移動	領域 concerns を廃し、判断の主題の群 caching に置いた
-concerns/persistence/time-axes.md	norms/time/time-axes.md	移動	領域 concerns を廃し、判断の主題の群 time に置いた
+concerns/persistence/time-axes.md	norms/time/time-axes.md、norms/time/record-time-source.md	分割	領域 concerns を廃し、判断の主題の群 time に置いた。記録の時刻をどの時計でいつ採るかは軸を分けることと別の判断なので、record-time-source に分けた
 concerns/messaging/async-only-events.md	norms/messaging/async-only-events.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
 concerns/messaging/domain-integration-events.md	norms/messaging/domain-integration-events.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
 concerns/messaging/durable-receipt.md	norms/messaging/durable-receipt.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
