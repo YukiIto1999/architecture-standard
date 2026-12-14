@@ -30,7 +30,10 @@ model とプロンプトと生成の設定の組は版にし、替えるとき�
 
 ### 手段
 
+- [eval-data-separation](./eval-data-separation.md)
+  - [製品が読む model を同じリポジトリで学習するなら、学習の工程を root の training に置き、製品との境界を版の付いた包みだけにする](../../structure/skeleton.md#製品が読む-model-を同じリポジトリで学習するなら学習の工程を-root-の-training-に置き製品との境界を版の付いた包みだけにする)（structure/skeleton.md）
 - [versioned-model-changes](./versioned-model-changes.md)
   - [model の学習と推論で言語を分けるなら、model と前処理と後処理を一つの版の包みにして受け渡す](../../languages/selection.md#model-の学習と推論で言語を分けるならmodel-と前処理と後処理を一つの版の包みにして受け渡す)（languages/selection.md）
+  - [製品が読む model を同じリポジトリで学習するなら、学習の工程を root の training に置き、製品との境界を版の付いた包みだけにする](../../structure/skeleton.md#製品が読む-model-を同じリポジトリで学習するなら学習の工程を-root-の-training-に置き製品との境界を版の付いた包みだけにする)（structure/skeleton.md）
 
 <!-- generated:end -->

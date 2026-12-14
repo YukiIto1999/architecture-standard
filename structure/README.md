@@ -23,6 +23,7 @@ flowchart TB
     K --> L
     S -. "成果物を出力" .-> A["配備成果物"]
     D["deploy"] -. "配備対象として利用" .-> A
+    R["training"] -. "包みを出力" .-> A
 ```
 
 | 部 | 文書 |
@@ -35,6 +36,7 @@ flowchart TB
 | runtimes | [README](./runtimes/README.md) |
 | deploy | [layout](./deploy/layout.md) |
 | tests | [layout](./tests/layout.md) |
+| training | [skeleton](./skeleton.md#製品が読む-model-を同じリポジトリで学習するなら学習の工程を-root-の-training-に置き製品との境界を版の付いた包みだけにする) |
 
 ## 部に固有の語
 

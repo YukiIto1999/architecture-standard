@@ -142,6 +142,28 @@ surfaces には抽象の対話様式（viewer、extension）を、runtimes に�
 - 前提: GUI をブラウザ、desktop の shell、mobile の shell で動かすか、IDE、ブラウザ、application の拡張として動く。
 - 判定: viewer か extension のソースに、host の API の型が現れる。
 
+## 製品が読む model を同じリポジトリで学習するなら、学習の工程を root の training に置き、製品との境界を版の付いた包みだけにする
+
+```
+<project>/
+└─ training/      学習の素材の取得と合成、学習、評価、交換形式と包みの書き出し
+```
+
+学習の工程は、製品の単位と別の理由（model の族、学習の手順、素材）で変わり、言語と依存が製品と違うことが多いので、root の `training/` に置く。
+製品の source、build、test、実行時は training を参照せず、training も製品の source を参照しない。両者の境界は training が書き出す版の付いた包みだけで、包みの形と両側の確かめは [languages/selection](../languages/selection.md#model-の学習と推論で言語を分けるならmodel-と前処理と後処理を一つの版の包みにして受け渡す) が持つ。
+training は学習の言語の依存の固定と開発環境を自分で持ち、製品のパッケージの workspace に入れなくてよい。それでも検証は下の「検証は同じ task 名で、リポジトリの入口の一つのコマンドから走らせる」に従い、入口の一つのコマンドの task graph に training の検査を入れる。
+training が製品の source を参照しないことと、training の検査が何を読むかは別である。検査を選ぶ条件は、ディレクトリでなく、その task が読む入力（`training/` のファイルに加え、検査を登録して引数を決める root の task 定義、学習の言語の lock と toolchain の固定）を task の入力に宣言して決める（[tools/build/nx](../tools/build/nx.md#受入の入口は-nx-affected-にしtask-が読む入力を-inputs-に宣言して選択と-cache-の鍵の両方に使う)）。製品だけの変更では選ばれず、root の定義の変更では選ばれる。
+学習の重みと合成したデータは製品へ包みとして運び、製品の試験が training の作ったファイルを使うなら、写して由来を添えて追跡し、試験から training を呼ばない。
+
+- 実現する: [split-by-change-reason](../norms/modularity/split-by-change-reason.md)、[versioned-model-changes](../norms/ai/versioned-model-changes.md)、[eval-data-separation](../norms/ai/eval-data-separation.md)、[proportional-verification](../norms/verification/proportional-verification.md)
+- 前提: `確率的な部品: あり` の系で、製品が実行時に読む model を同じリポジトリで学習するか調整する。外部の model をそのまま使う系には効かない。
+- 判定:
+  - 製品の source、build、test、実行時のどれかが training を参照している。
+  - 学習の工程が core か libs の中にあり、製品のパッケージが学習の依存を持つ。
+  - 製品の試験が、training の工程を呼んで試験の入力を作っている。
+  - training の検査が、リポジトリの入口の一つのコマンドから走らない。
+  - training の検査の選択が `training/` の下の変更だけで決まり、検査を登録する root の task 定義か、学習の lock、toolchain の変更では選ばれない。
+
 ## 自作する業務を知らない技術契約は libs/\<mechanism\> に置き、各消費側が直接依存する
 
 - 実現する: [reuse-before-new](../norms/scope/reuse-before-new.md)、[split-by-change-reason](../norms/modularity/split-by-change-reason.md)
@@ -204,19 +226,20 @@ production のソースの依存:
 | 各単位のビルド | libs の compile 時の道具 |
 | root の tests | 各 root の公開面 |
 | root の tests と各単位のテストパッケージ | libs の機構の testing パッケージ |
-| 契約を検査するテストパッケージ | contracts/canonical、http、protocol |
+| 契約を検査するテストパッケージ | contracts/canonical、http、protocol、rpc |
 
 成果物の消費:
 
 | 消費元 | 消費してよい成果物 |
 |---|---|
-| deploy | 配備する surface と runtime の成果物、スキーマの移行の成果物と適用時の設定 |
+| deploy | 配備する surface と runtime の成果物、スキーマの移行の成果物と適用時の設定、training が書き出した包み |
 | 埋め込みの surface を同梱する runtime | その埋め込みの surface の成果物 |
 | root の tests | 検証する成果物 |
 
 - core は composition を含め、contracts、surfaces、runtimes、deploy、tests を参照しない。
 - deploy と tests は、他の root のソースの依存先にしない。tests は deploy のスクリプト、設定、secret を実行の部品として再利用しない。
-- contracts/canonical、http、protocol は生成と契約の検査の入力であり、実行時の依存先ではない。contracts/toolchain はビルドだけの入力である。
+- training は他の root を参照せず、他の root のソースの依存先にもしない。製品と training の間は包みの受け渡しだけである。
+- contracts/canonical、http、protocol、rpc は生成と契約の検査の入力であり、実行時の依存先ではない。contracts/toolchain はビルドだけの入力である。
 - 各消費側は、使う libs の機構へ直接依存して自分のパッケージで宣言し、core や別の入口を経由した再公開を求めない。
 - canonical の operation を HTTP へ束ねる写像の正本は contracts/http である。runtime が HTTP の surface を自己ホストするときは、その routes を参照し、同じ写像を二度作らない。
 

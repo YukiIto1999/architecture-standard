@@ -77,6 +77,7 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
   - [配備先は宣言で定義し、同じ宣言から同じ配備先を再現する](../../structure/deploy/layout.md#配備先は宣言で定義し同じ宣言から同じ配備先を再現する)（structure/deploy/layout.md）
   - [自分の実行ファイルを子プロセスとして使う技術機構は、子の入口を機構の公開面に置く](../../structure/libs/layout.md#自分の実行ファイルを子プロセスとして使う技術機構は子の入口を機構の公開面に置く)（structure/libs/layout.md）
   - [core をコンテキストごとに分け、組み立てを core/composition に置く](../../structure/skeleton.md#core-をコンテキストごとに分け組み立てを-corecomposition-に置く)（structure/skeleton.md）
+  - [製品が読む model を同じリポジトリで学習するなら、学習の工程を root の training に置き、製品との境界を版の付いた包みだけにする](../../structure/skeleton.md#製品が読む-model-を同じリポジトリで学習するなら学習の工程を-root-の-training-に置き製品との境界を版の付いた包みだけにする)（structure/skeleton.md）
   - [自作する業務を知らない技術契約は libs/\<mechanism\> に置き、各消費側が直接依存する](../../structure/skeleton.md#自作する業務を知らない技術契約は-libsmechanism-に置き各消費側が直接依存する)（structure/skeleton.md）
   - [上の節に当たらない成果物は、変更理由を共有する最も近い単位の内側に置く](../../structure/skeleton.md#上の節に当たらない成果物は変更理由を共有する最も近い単位の内側に置く)（structure/skeleton.md）
   - [画面の種類ごとの入口は、要る応答の形か認証の流れが種類ごとに違うときだけ分け、業務の規則を持たせない](../../structure/surfaces/server/layout.md#画面の種類ごとの入口は要る応答の形か認証の流れが種類ごとに違うときだけ分け業務の規則を持たせない)（structure/surfaces/server/layout.md）

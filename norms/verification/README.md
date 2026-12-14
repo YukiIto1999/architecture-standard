@@ -72,6 +72,7 @@ verification は、何をどの技法とどの期待値で確かめ、何を受�
   - [root をまたぐ依存の表を、root の tests の arch テストで検査する](../../structure/skeleton.md#root-をまたぐ依存の表をroot-の-tests-の-arch-テストで検査する)（structure/skeleton.md）
   - [性能の計測と構造の静的検査は、機能の合否のテストと別の区画に置く](../../structure/tests/layout.md#性能の計測と構造の静的検査は機能の合否のテストと別の区画に置く)（structure/tests/layout.md）
 - [proportional-verification](./proportional-verification.md)
+  - [製品が読む model を同じリポジトリで学習するなら、学習の工程を root の training に置き、製品との境界を版の付いた包みだけにする](../../structure/skeleton.md#製品が読む-model-を同じリポジトリで学習するなら学習の工程を-root-の-training-に置き製品との境界を版の付いた包みだけにする)（structure/skeleton.md）
   - [受入の入口は nx affected にし、task が読む入力を inputs に宣言して、選択と cache の鍵の両方に使う](../../tools/build/nx.md#受入の入口は-nx-affected-にしtask-が読む入力を-inputs-に宣言して選択と-cache-の鍵の両方に使う)（tools/build/nx.md）
   - [検査は依存を変えたとき、リリースの前、定期の三つの時点で動かす](../../tools/build/osv-scanner.md#検査は依存を変えたときリリースの前定期の三つの時点で動かす)（tools/build/osv-scanner.md）
 - [public-behavior-tests](./public-behavior-tests.md)

@@ -38,6 +38,7 @@ model の学習が Python の生態系を要しても、推論まで Python で�
 後者では、学習の側と製品の側の受け渡しを、model の重みに加えて、入力の前処理（正規化、大きさの揃え、語彙と符号化）、出力の後処理（ラベルの表、閾値、復号）、入力と出力の形と型を含む一つの包みにし、包みの形に版を付けて両側の契約にする（[single-contract-source](../norms/contracts/single-contract-source.md)）。前処理を model の計算の中へ入れられるならそうし、入れられない部分は包みに書いた値から両側が同じ処理を導く。
 同じ入力を学習の側の推論と製品の側の推論に通し、出力が決めた許容の幅に収まることを、包みを作るたびに確かめる。前処理を二つの言語で書き分けると、片方だけが変わっても model の評価は通り、製品の出力だけが黙って悪くなる。
 包みの版は model の版と組にして記録し、替えるときは [versioned-model-changes](../norms/ai/versioned-model-changes.md) の比較と切り替えに従う。
+学習を製品と同じリポジトリで行うときの学習の工程の置き場と、製品との参照の向きは [skeleton](../structure/skeleton.md#製品が読む-model-を同じリポジトリで学習するなら学習の工程を-root-の-training-に置き製品との境界を版の付いた包みだけにする) が持つ。
 
 - 実現する: [single-contract-source](../norms/contracts/single-contract-source.md)、[versioned-model-changes](../norms/ai/versioned-model-changes.md)
 - 前提: 学習した model を製品に入れ、学習と推論を別の言語で書く系。
