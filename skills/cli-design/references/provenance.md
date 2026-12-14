@@ -10,7 +10,7 @@ Skill 本文と標準本文は独自に記述し、外部パッケージの本�
 
 確認日は 2026-10-06 である。
 取得した方法は採否の材料として扱い、製品やフレームワークの経験的な品質の主張は採用していない。
-CLI 固有の規範と、呼び出しごとの観測による検査は `structure/surfaces/console/layout.md`、設定解決は `concerns/configuration/single-config-source.md` に置いた。
+CLI 固有の規範と、呼び出しごとの観測による検査は `structure/surfaces/console/layout.md`、設定解決は `norms/configuration/single-config-source.md` に置いた。
 複数源の解決を一つの設定源の契約に集め、環境変数は既定の源にしない（使う条件は single-config-source の適用に従う）。secret を引数で受けず出力に出さない規律は console に置いた。
 Skill はそれらをプロジェクトの呼び出しへ落とす手順だけを所有する。
 

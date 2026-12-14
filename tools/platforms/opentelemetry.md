@@ -29,7 +29,7 @@ log、metric、trace は各言語の OpenTelemetry の SDK で出し、属性の
 log には現在の trace と span の識別子を載せ、要求の境界では trace の文脈を受け取り、下流へ渡す。
 送り先、標本化、属性の除去は Collector の設定に置き、業務のプロセスは Collector へ OTLP で送るだけにする。
 
-- 実現する: [structured-events](../../concerns/observability/structured-events.md)
+- 実現する: [structured-events](../../norms/observability/structured-events.md)
 - 判定:
   - log に trace の識別子が無く、log と trace を結べない。
   - 同じ意味の属性に、出力する箇所ごとに違う名前が付いている。

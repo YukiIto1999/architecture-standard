@@ -1,12 +1,12 @@
 # formation
 
-値、型、不変条件を C# の機構で表す。どの値に型を持たせるかは [modeling](../../principles/modeling/README.md) の規範が決め、ここには C# での形と、そこで規範が破れる兆候だけを書く。生成した契約値の構築は生成器が所有し、[translation](./translation.md) が扱う。
+値、型、不変条件を C# の機構で表す。どの値に型を持たせるかは [types](../../norms/types/README.md) の規範が決め、ここには C# での形と、そこで規範が破れる兆候だけを書く。生成した契約値の構築は生成器が所有し、[translation](./translation.md) が扱う。
 
 ## 型を持たせると決めた値は、非公開の constructor と Result を返す Create で作る
 
-型に持たせる値（[meaning-in-types](../../principles/modeling/meaning-in-types.md) の前提に当たる値）は `sealed record`（参照型）にし、constructor を非公開にして、検証して `Result` を返す static の `Create` だけで作る。一つの値を包む型は [TypeModeling](./typemodeling.md) の `[ValueObject<T>]` で生成してよい。値の変更も検証する操作を通して新しい値を返す。
+型に持たせる値（[meaning-in-types](../../norms/types/meaning-in-types.md) の前提に当たる値）は `sealed record`（参照型）にし、constructor を非公開にして、検証して `Result` を返す static の `Create` だけで作る。一つの値を包む型は [TypeModeling](./typemodeling.md) の `[ValueObject<T>]` で生成してよい。値の変更も検証する操作を通して新しい値を返す。
 
-- 実現する: [meaning-in-types](../../principles/modeling/meaning-in-types.md)、[illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 実現する: [meaning-in-types](../../norms/types/meaning-in-types.md)、[illegal-states-unrepresentable](../../norms/types/illegal-states-unrepresentable.md)
 - 前提: 生成器が構築を所有する契約値には効かない。
 - 判定:
   - 不変条件を持つ型に、公開の constructor、公開の `init`、位置 record の primary constructor がある。
@@ -38,7 +38,7 @@ public sealed record Address
 
 場合分けは基底に `[Closed]` を付けた abstract record と、同じ assembly に置く sealed record のバリアントで表す。既定の形は、基底の constructor を非公開にしてバリアントを基底の中にネストする形である。分岐は switch 式で全バリアントを書き、`_` と `default` の arm を置かない。不在は nullable reference types の `?` で表す。外部の型の場合分けは、受け取る adapter で閉じた型へ写してから扱う。
 
-- 実現する: [illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 実現する: [illegal-states-unrepresentable](../../norms/types/illegal-states-unrepresentable.md)
 - 前提: 自分たちが所有する場合分けの型。
 - 判定:
   - 閉じた型の switch に `_`、`default`、`_ => throw` の arm がある。
@@ -69,6 +69,6 @@ var label = account switch { Account.Iban iban => iban.Value, Account.Swift swif
 
 開けるのは、言語や採用したフレームワークが基底型を要求する型（`Exception` の派生など）に限る。
 
-- 実現する: [consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)
 - 前提: 自作の型。フレームワークや道具が非 sealed を要求する型（proxy を生成する ORM、mock の生成）には効かない。
 - 判定: 理由なく `sealed` でない自作の class か record class がある。

@@ -19,7 +19,7 @@
 
 endpoints は composition を参照せず、操作の識別や codec を手書きで重ねない。公開する protocol の binding は [contracts/protocol](../../contracts/protocol.md) が持つ。
 
-- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[composition-root](../../../principles/separation/composition-root.md)
+- 実現する: [consistent-patterns](../../../norms/code/consistent-patterns.md)、[composition-root](../../../norms/modularity/composition-root.md)
 - 判定: endpoints に、生成した dispatch と同じ操作の手書きの識別か codec がある。
 
 ## host の信頼するコードでない側から届く要求は、同じプロセスでも composition の認証の境界と生成した dispatch の検証を通す
@@ -28,7 +28,7 @@ webview の内容や他のプロセスのように、host の信頼するコー�
 composition の認証の境界が要求の資格情報を検証し、接続のどの証拠で主体を特定するかを composition に書く。要求側が指定した主体を信頼しない。
 送り手が host 自身のコードだけの場合も、生成した dispatch の契約の検査は通す。
 
-- 実現する: [credential-to-subject](../../../concerns/authentication/credential-to-subject.md)、[parse-at-boundary](../../../principles/modeling/parse-at-boundary.md)
+- 実現する: [credential-to-subject](../../../norms/authentication/credential-to-subject.md)、[parse-at-boundary](../../../norms/types/parse-at-boundary.md)
 - 判定:
   - webview から届く要求が、検証なしに core の操作へ届く。
   - 送り手が host の信頼するコードだけかどうかを確かめずに、認証の境界を省いている。
@@ -38,7 +38,7 @@ composition の認証の境界が要求の資格情報を検証し、接続の�
 生存と準備の面は protocol の予約した操作で公開する。host はプロセスの起動やライブラリの load の成功を準備の完了とみなさず、準備を確かめてから要求を振り分ける。
 native ライブラリの正常な停止は、新しい要求の受付を止め、実行中の要求と callback の完了を待ってから資源を解放する。
 
-- 実現する: [liveness-vs-readiness](../../../concerns/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../concerns/lifecycle/graceful-shutdown.md)、[resource-release](../../../concerns/concurrency/resource-release.md)
+- 実現する: [liveness-vs-readiness](../../../norms/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../norms/lifecycle/graceful-shutdown.md)、[resource-release](../../../norms/concurrency/resource-release.md)
 - 判定:
   - host が、起動か load の直後に準備を確かめずに要求を送っている。
   - native ライブラリの停止が、実行中の要求か callback の完了を待たずに資源を解放する。
@@ -47,5 +47,5 @@ native ライブラリの正常な停止は、新しい要求の受付を止め�
 
 host は業務判断と [contracts/adapters](../../contracts/adapters.md) の写像を持たず、実行の期限、取り消し、相関を業務入力から分けて渡す。
 
-- 実現する: [effects-at-boundaries](../../../principles/separation/effects-at-boundaries.md)、[unified-request-context](../../../concerns/context-propagation/unified-request-context.md)
+- 実現する: [effects-at-boundaries](../../../norms/effects/effects-at-boundaries.md)、[unified-request-context](../../../norms/observability/unified-request-context.md)
 - 判定: host に、core と同じ業務判断か、adapters と同じ写像がある。

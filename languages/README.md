@@ -1,7 +1,7 @@
 # languages
 
 どの実装単位にどの言語を使うかは [実装言語の選択](./selection.md) で決める。言語を選んだ後に、その言語の機構、検査、ecosystem の採用物を読む。
-手段には、[structure](../structure/README.md) が定める単位での実現方法を書き、[principles](../principles/README.md) と [concerns](../concerns/README.md) の規範は言い直さず「実現する」の欄からリンクする。
+手段には、[structure](../structure/README.md) が定める単位での実現方法を書き、[norms](../norms/README.md) の規範は言い直さず「実現する」の欄からリンクする。
 言語に依らない道具、基盤、外部サービスの採用は [tools](../tools/README.md) が持つ。
 
 ## 言語ごとの実現方法

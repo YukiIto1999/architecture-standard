@@ -1,12 +1,12 @@
 # coordination
 
-非同期、並行、取り消し、期限、資源の解放を C# の機構で実現する。取り消し、期限、合流、終了の意味は [concurrency](../../concerns/concurrency/README.md) の規範が持ち、ここには Task、CancellationToken、[EffectSystem](./effectsystem.md) の `Deadline` での形と、そこで規範が破れる兆候だけを書く。
+非同期、並行、取り消し、期限、資源の解放を C# の機構で実現する。取り消し、期限、合流、終了の意味は [concurrency](../../norms/concurrency/README.md) の規範が持ち、ここには Task、CancellationToken、[EffectSystem](./effectsystem.md) の `Deadline` での形と、そこで規範が破れる兆候だけを書く。
 
 ## domain は同期の関数に保ち、host が公開する非同期 API は Task を返す
 
 `ValueTask` は一度だけ await される内部の経路（EffectSystem の内部と、その API が要求する delegate）に限る。
 
-- 実現する: [effects-at-boundaries](../../principles/separation/effects-at-boundaries.md)、[delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 実現する: [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)、[delegate-to-language-async](../../norms/concurrency/delegate-to-language-async.md)、[consistent-patterns](../../norms/code/consistent-patterns.md)
 - 判定:
   - domain の関数が `Task` を返す。
   - `async void` がある（フレームワークが要求するイベント handler を除く）。
@@ -14,9 +14,9 @@
 
 ## 取り消しは CancellationToken を末尾の引数で受けて下流へ渡し、外部効果の前に確かめる
 
-要求の入口（request、メッセージ、job を受ける境界）より内側の非同期 API が対象で、引数は省略できないものにする。同期の純粋な関数は token を受けない。`Deadline` と token は、認証主体や業務入力と一つの context の型にまとめず個別の引数で渡す（[unified-request-context](../../concerns/context-propagation/unified-request-context.md)）。
+要求の入口（request、メッセージ、job を受ける境界）より内側の非同期 API が対象で、引数は省略できないものにする。同期の純粋な関数は token を受けない。`Deadline` と token は、認証主体や業務入力と一つの context の型にまとめず個別の引数で渡す（[unified-request-context](../../norms/observability/unified-request-context.md)）。
 
-- 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)
+- 実現する: [cooperative-cancellation](../../norms/concurrency/cooperative-cancellation.md)
 - 判定:
   - token を受ける API に token を渡していない（CA2016 が検出する）。`CancellationToken cancellationToken = default` の省略可能な引数がある。
   - 取り消しを確かめずに、新しい I/O か書き込みを始める経路がある。
@@ -26,7 +26,7 @@
 
 request、メッセージ、job の入口で、明示した `TimeProvider` から `Deadline.FromBudget` で一度だけ作り、同じ値を下流へ渡す。Effect を実行する入口では `EffectRuntime.Run` が期限の通知と原因の判定を所有するので、host は `Deadline` を渡すだけで期限用の `CancellationTokenSource` を作らない。Effect を使わない入口では、入口が期限用の `CancellationTokenSource` を一つだけ所有して親の token と合流させ、どちらが発火したかを自分で記録する。
 
-- 実現する: [deadline-propagation](../../concerns/concurrency/deadline-propagation.md)、[single-termination](../../concerns/concurrency/single-termination.md)
+- 実現する: [deadline-propagation](../../norms/concurrency/deadline-propagation.md)、[single-termination](../../norms/concurrency/single-termination.md)
 - 前提: 期限を持つ request、メッセージ、job の入口と、その内側の非同期 API。
 - 判定:
   - 内側で `Deadline.Remaining` や `At` から `CancelAfter`、`WaitAsync`、`Task.Delay`、timer の遅延を作っている、または受け取った `Deadline` を作り直している（EFFSYS014 と EFFSYS015 が検出する）。
@@ -35,9 +35,9 @@ request、メッセージ、job の入口で、明示した `TimeProvider` か�
 
 ## 呼び出しごとの上限は adapter が設け、呼び出し側の取り消し、自分の上限、それ以外の順に原因を決める
 
-依存先の呼び出しの上限は、adapter が `Deadline` から導かない自分の `CancellationTokenSource` で設けて受け取った token と合流させるか、`HttpClient.Timeout` を使う。`OperationCanceledException` を受けたら、受け取った token が取り消されていれば取り消しのまま通し、そうでなく自分の上限が発火していれば上限超過の失敗に、どちらでもなければ通信の不成立の失敗にする（帰属しない中断の扱いは [single-termination](../../concerns/concurrency/single-termination.md) による）。`HttpClient.Timeout` の発火は、`TaskCanceledException` の `InnerException` が `TimeoutException` であることで見分ける。
+依存先の呼び出しの上限は、adapter が `Deadline` から導かない自分の `CancellationTokenSource` で設けて受け取った token と合流させるか、`HttpClient.Timeout` を使う。`OperationCanceledException` を受けたら、受け取った token が取り消されていれば取り消しのまま通し、そうでなく自分の上限が発火していれば上限超過の失敗に、どちらでもなければ通信の不成立の失敗にする（帰属しない中断の扱いは [single-termination](../../norms/concurrency/single-termination.md) による）。`HttpClient.Timeout` の発火は、`TaskCanceledException` の `InnerException` が `TimeoutException` であることで見分ける。
 
-- 実現する: [dependency-call-control](../../concerns/resilience/dependency-call-control.md)、[deadline-propagation](../../concerns/concurrency/deadline-propagation.md)
+- 実現する: [dependency-call-control](../../norms/resilience/dependency-call-control.md)、[deadline-propagation](../../norms/concurrency/deadline-propagation.md)
 - 前提: 外部の依存先を呼ぶ adapter が、要求の期限より短い上限を持つ場合。
 - 判定:
   - 呼び出し側の token が取り消されていないことだけから、上限超過と推測している。
@@ -61,7 +61,7 @@ catch (OperationCanceledException exception) when (!cancellationToken.IsCancella
 
 並行の組の所有者が開始したすべての `Task` を保持し、失敗を `Task.WhenAny` で順に検知したら兄弟を取り消し、`finally` で `Task.WhenAll` を await してすべてを回収してから、子が使う `CancellationTokenSource` と資源を解放する。回収した各 `Task` の結果と `Exception.InnerExceptions` から組の終了を決める。常駐する処理は host の長寿命の所有者が保持し、停止時に同じ回収を行う。
 
-- 実現する: [structured-concurrency](../../concerns/concurrency/structured-concurrency.md)、[single-termination](../../concerns/concurrency/single-termination.md)
+- 実現する: [structured-concurrency](../../norms/concurrency/structured-concurrency.md)、[single-termination](../../norms/concurrency/single-termination.md)
 - 前提: 複数の `Task` を並行に開始する処理と、host の寿命を持つ常駐の処理。
 - 判定:
   - 開始した `Task` を誰も保持していない（`_ = DoAsync()` などで捨てている）。
@@ -74,21 +74,21 @@ catch (OperationCanceledException exception) when (!cancellationToken.IsCancella
 
 一括の処理は `Parallel.ForEachAsync` の `MaxDegreeOfParallelism` で、個別の job は `SemaphoreSlim` で制限し、permit は `finally` で解放する。
 
-- 実現する: [bounded-concurrency-backpressure](../../concerns/concurrency/bounded-concurrency-backpressure.md)
+- 実現する: [bounded-concurrency-backpressure](../../norms/resilience/bounded-concurrency-backpressure.md)
 - 判定: permit の取得より先に job の `Task` を作っている。
 
 ## 非同期の経路は await でつなぎ、同期的に待たない
 
 `.Result`、`.Wait()`、`GetAwaiter().GetResult()` を [banned-api-analyzers](./banned-api-analyzers.md) で禁止する。
 
-- 実現する: [delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)
+- 実現する: [delegate-to-language-async](../../norms/concurrency/delegate-to-language-async.md)
 - 判定: 非同期の経路に、禁止した待機の呼び出しがある。
 
 ## コミット、送信、補償、後始末は CancellationToken.None で完了させ、合図を観測しない処理は終わるまで所有する
 
 `CommitAsync`、外部への送信、補償、後始末は、要求の token でなく `CancellationToken.None` で呼んで完了させ、結果を観測してから終了を決める。`AcquireRelease` の release と `DisposeAsync` も token を受けない。合図を観測しない同期の処理（`Task.Run` に出したブロッキングの I/O など）は、token を渡しても止まったとみなさず、所有者が完了を待つか、停止を管理できるプロセスへ隔離する。
 
-- 実現する: [non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
+- 実現する: [non-abandonable-effects](../../norms/concurrency/non-abandonable-effects.md)
 - 判定:
   - `CommitAsync` や送信、補償、後始末に要求の `CancellationToken` を渡し、途中で中断させうる。
   - `Task.Run` に渡した token や `WaitAsync` の時間切れで、開始済みの同期の処理が止まったとみなしている。
@@ -98,14 +98,14 @@ catch (OperationCanceledException exception) when (!cancellationToken.IsCancella
 
 生産者と消費者の関係がある場合の既定は、bounded な `System.Threading.Channels` で結び、可変の状態を channel を読む一つの消費者に閉じ込めることである。単一の値の更新は `Interlocked`、読み取りの多い設定は不変のスナップショットの差し替え、短い臨界区間は `lock` で足りる。
 
-- 実現する: [no-shared-mutable-state](../../concerns/concurrency/no-shared-mutable-state.md)
+- 実現する: [no-shared-mutable-state](../../norms/concurrency/no-shared-mutable-state.md)
 - 判定: 複数の実行が同期なしで同じ可変のフィールドや collection を書いている。
 
 ## SynchronizationContext を持つ host から呼ばれるライブラリの await には ConfigureAwait(false) を付ける
 
 UI の context を要するコードには付けない。
 
-- 実現する: [delegate-to-language-async](../../concerns/concurrency/delegate-to-language-async.md)
+- 実現する: [delegate-to-language-async](../../norms/concurrency/delegate-to-language-async.md)
 - 前提: ライブラリが `SynchronizationContext` を持つ host から呼ばれうる場合。ASP.NET Core、console、worker の host の中だけで使うコードには効かない。
 - 判定: 前提に当たるライブラリの await に `ConfigureAwait(false)` がない（CA2007 で検出できる）。
 
@@ -113,7 +113,7 @@ UI の context を要するコードには付けない。
 
 `IDisposable` は `using` で、`IAsyncDisposable` は `await using` で確保する。Effect の中で取得する資源は EffectSystem の `AcquireRelease` に任せ、別の機構を重ねない。子が使う資源の範囲は、子の回収より外側に置く。
 
-- 実現する: [resource-release](../../concerns/concurrency/resource-release.md)
+- 実現する: [resource-release](../../norms/concurrency/resource-release.md)
 - 前提: DI のコンテナが寿命を持つ資源（singleton や scoped の登録）には効かない。
 - 判定:
   - 資源を `using` なしで持ち回り、例外の経路で解放が漏れる。

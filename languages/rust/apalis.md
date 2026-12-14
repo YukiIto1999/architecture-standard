@@ -36,7 +36,7 @@ worker の並行度、panic、停止は [coordination](./coordination.md)、payl
 
 ## 上流の再配送に頼れない受信は、apalis-postgres へ push してコミットしてから受領を返す
 
-- 実現する: [durable-receipt](../../concerns/messaging/durable-receipt.md)
+- 実現する: [durable-receipt](../../norms/messaging/durable-receipt.md)
 - 判定:
   - push の完了を待たずに、上流へ 2xx か ack を返している。
   - 受領を返した仕事を `MemoryStorage` に置いている。
@@ -47,7 +47,7 @@ handler は、意図の識別子（event の識別子と消費の契約の範囲
 業務の事実から導く予約と push には、意図の識別子を `idempotency_key` に付ける。
 実行をまたぐ再実行の回数は retry の層と job の表が数え、port の層の再試行の回数はその内訳として数える。
 
-- 実現する: [durable-inbox](../../concerns/messaging/durable-inbox.md)、[idempotent-operations](../../concerns/resilience/idempotent-operations.md)、[retry-budget](../../concerns/resilience/retry-budget.md)
+- 実現する: [durable-inbox](../../norms/idempotency/durable-inbox.md)、[idempotent-operations](../../norms/idempotency/idempotent-operations.md)、[retry-budget](../../norms/resilience/retry-budget.md)
 - 判定:
   - 処理済みの記録の鍵が、push ごとに振られる apalis の task の識別子になっている。
   - 同じ業務の事実から導く予約を、`idempotency_key` を付けずに push している。

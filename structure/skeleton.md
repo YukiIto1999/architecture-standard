@@ -1,14 +1,14 @@
 # skeleton
 
 skeleton は、対象プロジェクトの root の形という手段を置く。
-どの仕組みを置くかの判断は [proportional-mechanisms](../principles/construction/proportional-mechanisms.md) が持ち、ここは前提が成り立ったときの置き方を書く。
+どの仕組みを置くかの判断は [proportional-mechanisms](../norms/scope/proportional-mechanisms.md) が持ち、ここは前提が成り立ったときの置き方を書く。
 下の節の前提に当たらない成果物は、最後の節の一般の置き方に従う。
 
 ## 業務の判断を値と純粋な関数に置き、I/O を adapter と入口に置く
 
 最小の形でも、業務の判断と I/O を別の関数かモジュールに分ける。
 
-- 実現する: [effects-at-boundaries](../principles/separation/effects-at-boundaries.md)
+- 実現する: [effects-at-boundaries](../norms/effects/effects-at-boundaries.md)
 - 判定: 業務の判断の関数が、ファイル、データストア、ネットワーク、時刻を直接読み書きする。
 
 ## 一つの入口と一つの core から始め、一つのパッケージで足りる間はモジュールで分ける
@@ -25,7 +25,7 @@ skeleton は、対象プロジェクトの root の形という手段を置く�
 下の節の単位は、それぞれの前提が成り立つまで置かない。
 `利用者: 所有者だけ`、`到達範囲: 同じ計算機`、`同時に書く主体: 一つ`、`成果物の流通: 主体の中で完結する` の系では、server、データストアのサーバー、BFF、認可の基盤、worker、deploy の前提がどれも成り立たない。
 
-- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)、[simplicity-by-default](../principles/construction/simplicity-by-default.md)
+- 実現する: [proportional-mechanisms](../norms/scope/proportional-mechanisms.md)、[simplicity-by-default](../norms/scope/simplicity-by-default.md)
 - 判定: 下の節のどの前提にも当たらない単位が root にある。
 
 ## 正本が系の外の既存の置き場にあれば、core の adapter がそこを直接読み書きする
@@ -33,32 +33,32 @@ skeleton は、対象プロジェクトの root の形という手段を置く�
 利用者のファイル群、利用者が別のアプリケーションで編集する文書、外部のサービスを読み書きする adapter を core の infrastructure に置き、port の背後でその置き場を正本として扱う。
 速く読むための控えを持つなら、置き場から作り直す処理を同じ adapter の側に置く。
 
-- 実現する: [source-stays-in-place](../principles/data/source-stays-in-place.md)
+- 実現する: [source-stays-in-place](../norms/facts/source-stays-in-place.md)
 - 判定:
   - 置き場の内容を取り込むデータストアが core の中にあり、書き込みがそこだけに向かう。
   - 控えを置き場から作り直す処理が無い。
 
 ## 一つの主体だけが書く系の中の状態は、ローカルのファイルか組み込みのデータストアに置く
 
-- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 実現する: [proportional-mechanisms](../norms/scope/proportional-mechanisms.md)
 - 前提: `同時に書く主体: 一つ`。
 - 判定: データストアのサーバーがある。
 
 ## 複数の主体が同時に書く状態は、core の infrastructure の store から共有のデータストアで持つ
 
-- 実現する: [no-shared-mutable-state](../concerns/concurrency/no-shared-mutable-state.md)、[single-write-path](../concerns/transaction/single-write-path.md)
+- 実現する: [no-shared-mutable-state](../norms/concurrency/no-shared-mutable-state.md)、[single-write-path](../norms/consistency/single-write-path.md)
 - 前提: `同時に書く主体: 複数`。
 - 判定: 複数のプロセスが、同期の仕組みを持たないファイルを同時に書く。
 
 ## core をコンテキストごとに分け、組み立てを core/composition に置く
 
-- 実現する: [context-relationships](../principles/separation/context-relationships.md)、[split-by-change-reason](../principles/separation/split-by-change-reason.md)
+- 実現する: [context-relationships](../norms/architecture/context-relationships.md)、[split-by-change-reason](../norms/modularity/split-by-change-reason.md)
 - 前提: 業務のコンテキストが二つ以上ある。
 - 判定: 二つのコンテキストの判断と状態が、一つのモジュールに混ざっている。
 
 ## core と各入口を root の別のパッケージにする
 
-- 実現する: [information-hiding](../principles/separation/information-hiding.md)
+- 実現する: [information-hiding](../norms/modularity/information-hiding.md)
 - 前提: core を使う入口が二つ以上あるか、入口と core の言語かパッケージが違う。
 - 判定: 入口が core のパッケージの内部のモジュールへ到達している。
 
@@ -68,7 +68,7 @@ skeleton は、対象プロジェクトの root の形という手段を置く�
 主体の外のスクリプトが読む CLI の出力の形だけの契約は、contracts を置かずに surface の型を正本にしてよい。
 契約の両端のコードが分かれるなら `contracts/generated` と `contracts/toolchain` を足す。
 
-- 実現する: [contract-model-separation](../principles/modeling/contract-model-separation.md)、[single-contract-source](../principles/modeling/single-contract-source.md)
+- 実現する: [contract-model-separation](../norms/contracts/contract-model-separation.md)、[single-contract-source](../norms/contracts/single-contract-source.md)
 - 前提: `外の利用側: いる`。
 - 判定:
   - core の型が、そのまま外の利用側への応答の形になっている。
@@ -76,19 +76,19 @@ skeleton は、対象プロジェクトの root の形という手段を置く�
 
 ## core の操作を外から受ける入口として、surfaces/server か埋め込みの surface を置く
 
-- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 実現する: [proportional-mechanisms](../norms/scope/proportional-mechanisms.md)
 - 前提: `呼び出し元: 別のプロセスか計算機がある`。
 - 判定: 同じプロセスの中だけで使う core の前に、server がある。
 
 ## 認可は公開入口で強制する
 
-- 実現する: [declarative-access-guards](../concerns/authorization/declarative-access-guards.md)、[evaluate-at-entry](../concerns/authorization/evaluate-at-entry.md)、[proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 実現する: [declarative-access-guards](../norms/authorization/declarative-access-guards.md)、[evaluate-at-entry](../norms/authorization/evaluate-at-entry.md)、[proportional-mechanisms](../norms/scope/proportional-mechanisms.md)
 - 前提: `権限の差: あり`。
 - 判定: `権限の差: なし` の系に、認可の基盤がある。
 
 ## server が配るページの利用者を認証するなら、server に token を持つ BFF を置く
 
-- 実現する: [browser-session](../concerns/authentication/browser-session.md)
+- 実現する: [browser-session](../norms/authentication/browser-session.md)
 - 前提: server が配るページ（Web の viewer）の利用者を、server が認証する。
 - 判定: server が配るページの viewer が、access token を自分で持って API を呼んでいる。
 
@@ -96,7 +96,7 @@ skeleton は、対象プロジェクトの root の形という手段を置く�
 
 worker を置く前提と判定は [worker](./surfaces/worker/layout.md) の「背景の処理は、要求の処理と資源や停止を分けたいときだけ worker のプロセスに分ける」が持つ。どこで動かすかによらず、応答の後も続く処理には所有者を置く。
 
-- 実現する: [structured-concurrency](../concerns/concurrency/structured-concurrency.md)
+- 実現する: [structured-concurrency](../norms/concurrency/structured-concurrency.md)
 - 前提: 要求への応答の後も続く処理か、時刻で始まる処理がある。
 - 判定: 要求の処理が、応答の後も続く処理を所有者なしに始めている。
 
@@ -104,13 +104,13 @@ worker を置く前提と判定は [worker](./surfaces/worker/layout.md) の「�
 
 surfaces には抽象の対話様式（viewer、extension）を、runtimes には具体の host の名を置き、両方に同じ名を並べない。
 
-- 実現する: [purpose-driven-ports](../principles/separation/purpose-driven-ports.md)、[classification-granularity](../principles/separation/classification-granularity.md)
+- 実現する: [purpose-driven-ports](../norms/modularity/purpose-driven-ports.md)、[classification-granularity](../norms/modularity/classification-granularity.md)
 - 前提: GUI をブラウザ、desktop の shell、mobile の shell で動かすか、IDE、ブラウザ、application の拡張として動く。
 - 判定: viewer か extension のソースに、host の API の型が現れる。
 
 ## 自作する業務を知らない技術契約は libs/\<mechanism\> に置き、各消費側が直接依存する
 
-- 実現する: [reuse-before-new](../principles/construction/reuse-before-new.md)、[split-by-change-reason](../principles/separation/split-by-change-reason.md)
+- 実現する: [reuse-before-new](../norms/scope/reuse-before-new.md)、[split-by-change-reason](../norms/modularity/split-by-change-reason.md)
 - 前提: 業務を知らない技術契約を自作すると決めた。
 - 判定: 業務を知らない技術の部品が core の中にあり、入口がそれを core 経由で使っている。
 
@@ -119,7 +119,7 @@ surfaces には抽象の対話様式（viewer、extension）を、runtimes に�
 単一の言語の単一のパッケージなら、言語の native な task 実行を使う。
 言語かパッケージが二つ以上なら root を workspace にし、orchestrator（採用は [tools/build/nx](../tools/build/nx.md)）は task graph の順序、affected の選択、cache だけを担う。
 
-- 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)、[consistent-patterns](../principles/construction/consistent-patterns.md)
+- 実現する: [machine-enforced-constraints](../norms/verification/machine-enforced-constraints.md)、[consistent-patterns](../norms/code/consistent-patterns.md)
 - 判定: 検証を走らせるのに、パッケージごとに別のコマンドを順に打つ必要がある。
 
 ## root をまたぐ依存の表を、root の tests の arch テストで検査する
@@ -128,7 +128,7 @@ arch テストは、ソースの依存を runtime、ビルド、テストの pha
 検査の対象の単位（コンテキスト、機構、surface、runtime）は実際のフォルダから導き、単位を足しても検査から漏れないようにする。
 言語ごとの検査は [languages](../languages/) の inspection に従う。該当する inspection がなければ、同じ依存の表を検査する手段をプロジェクトが選ぶ。
 
-- 実現する: [machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)
+- 実現する: [machine-enforced-constraints](../norms/verification/machine-enforced-constraints.md)
 - 前提: root が二つ以上のパッケージに分かれている。
 - 判定:
   - 依存の表に無い辺が、検査に落ちずに入っている。
@@ -136,13 +136,13 @@ arch テストは、ソースの依存を runtime、ビルド、テストの pha
 
 ## 配備と配布の定義は deploy に置く
 
-- 実現する: [proportional-mechanisms](../principles/construction/proportional-mechanisms.md)
+- 実現する: [proportional-mechanisms](../norms/scope/proportional-mechanisms.md)
 - 前提: `成果物の流通: 主体の外へ配る` か、作った計算機の外の配備先で動かす。
 - 判定: 作った計算機でだけ使う成果物に、deploy がある。
 
 ## 製品がライブラリなら、公開 API を利用側への公開面にし、入口と deploy を置かない
 
-- 実現する: [information-hiding](../principles/separation/information-hiding.md)
+- 実現する: [information-hiding](../norms/modularity/information-hiding.md)
 - 前提: 製品がライブラリで、`外の利用側: いる`。
 - 判定: ライブラリに、利用側が使わない入口か deploy がある。
 
@@ -150,7 +150,7 @@ arch テストは、ソースの依存を runtime、ビルド、テストの pha
 
 生成のスクリプト、性能の計測、子プロセスの入口などは、変更理由を共有する root の単位、パッケージ、コンテキストの中に置き、その単位の依存の規則に従う。
 
-- 実現する: [split-by-change-reason](../principles/separation/split-by-change-reason.md)、[consistent-patterns](../principles/construction/consistent-patterns.md)
+- 実現する: [split-by-change-reason](../norms/modularity/split-by-change-reason.md)、[consistent-patterns](../norms/code/consistent-patterns.md)
 - 判定: root の直下に、どの単位とも変更理由を共有しない置き場がある。
 
 ## root の単位
@@ -210,7 +210,7 @@ production のソースの依存:
 - 各消費側は、使う libs の機構へ直接依存して自分のパッケージで宣言し、core や別の入口を経由した再公開を求めない。
 - canonical の operation を HTTP へ束ねる写像の正本は contracts/http である。runtime が HTTP の surface を自己ホストするときは、その routes を参照し、同じ写像を二度作らない。
 
-- 実現する: [stable-abstract-dependencies](../principles/separation/stable-abstract-dependencies.md)、[information-hiding](../principles/separation/information-hiding.md)
+- 実現する: [stable-abstract-dependencies](../norms/modularity/stable-abstract-dependencies.md)、[information-hiding](../norms/modularity/information-hiding.md)
 - 判定:
   - 業務の判断のモジュールが、入口か adapter のモジュールを import している。
   - 入口を足すのに、core か他の入口を変えている。

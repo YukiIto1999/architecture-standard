@@ -31,7 +31,7 @@ contracts/
 
 ここでの adapters は公開契約の写像の層であり、core の port を実装する adapter とは別の概念である。
 
-- 実現する: [proportional-mechanisms](../../principles/construction/proportional-mechanisms.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 実現する: [proportional-mechanisms](../../norms/scope/proportional-mechanisms.md)、[consistent-patterns](../../norms/code/consistent-patterns.md)
 - 判定:
   - 外の利用側がいないのに contracts がある。
   - 契機の無い層がある。
@@ -48,7 +48,7 @@ contracts/
 
 contracts と他の root の間の依存は [skeleton](../skeleton.md) が持つ。
 
-- 実現する: [stable-abstract-dependencies](../../principles/separation/stable-abstract-dependencies.md)
+- 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)
 - 判定: 表に無い参照がある（canonical が生成物を参照する、binding が別の binding を参照するなど）。
 
 ## 契約の意味は canonical だけに書き、binding は媒体への対応だけを持つ
@@ -57,7 +57,7 @@ contracts と他の root の間の依存は [skeleton](../skeleton.md) が持つ
 http と protocol は媒体への対応だけを持ち、canonical の意味を書き直さない。
 generated は canonical と binding から作り直す導出物であり、扱いは [generated](./generated.md) が持つ。
 
-- 実現する: [single-contract-source](../../principles/modeling/single-contract-source.md)
+- 実現する: [single-contract-source](../../norms/contracts/single-contract-source.md)
 - 判定: 同じ公開契約のフィールド、variant、制約が、canonical の外（binding、手書きの言語の型、利用側の DTO）でも保守されている。
 
 ## core と contracts は公開 application の入口でだけつなぎ、写像は adapters に置く
@@ -66,7 +66,7 @@ core は composition を含めて generated と adapters を参照せず、canon
 契約の型を強くするときは、canonical の型と制約で書き、生成した構築と codec で実行時に検査する。
 canonical の制約は公開面の値だけで判定できる性質に限り、業務状態の照会、認可、domain の呼び出しを持ち込まない。
 
-- 実現する: [contract-model-separation](../../principles/modeling/contract-model-separation.md)
+- 実現する: [contract-model-separation](../../norms/contracts/contract-model-separation.md)
 - 判定:
   - core が generated、binding、通信の実装を参照している。
   - domain や application の型と公開契約の型が、共通のモデル定義から生成されている。

@@ -7,7 +7,7 @@ Rust で外部の表現と内側の型を相互に写す手段を置く。
 
 公開契約（HTTP、protocol、queue の payload）の型、codec、提供側の接続、利用側のクライアントは、[typespec](../../tools/build/typespec.md) から contract-generator で生成した crate を使う。型と codec の crate は、通信の crate（reqwest、Tokio）に依存させない。
 
-- 実現する: [single-contract-source](../../principles/modeling/single-contract-source.md)
+- 実現する: [single-contract-source](../../norms/contracts/single-contract-source.md)
 - 前提: contract-generator が対象とする公開契約を持つ。
 - 判定:
   - surface か adapter に、生成 DTO とフィールドが重なる手書きの型があるか、生成物の不足を手書きの codec で補っている。
@@ -16,7 +16,7 @@ Rust で外部の表現と内側の型を相互に写す手段を置く。
 
 ## core は生成した crate を参照せず、生成 DTO と application の入出力を contracts/adapters の mapper で写す
 
-- 実現する: [contract-model-separation](../../principles/modeling/contract-model-separation.md)
+- 実現する: [contract-model-separation](../../norms/contracts/contract-model-separation.md)
 - 判定:
   - core の crate（組立点を含む）の依存の木に、生成した crate がある。
   - 生成 DTO と application の入出力の写像が、contracts/adapters の外にある。
@@ -27,7 +27,7 @@ Rust で外部の表現と内側の型を相互に写す手段を置く。
 durable な queue から取り出す job の payload も、worker が取り出す経路で同じ decode を通す。
 生成 DTO と application の入力がともに別の crate の型なら、orphan rule で `TryFrom` を実装できないので、contracts/adapters に `Result` を返す mapper 関数を置き、そのために domain を公開しない。
 
-- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 実現する: [parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 判定:
   - 必須の項目に `#[serde(default)]` を付けるか、旧版との互換のためだけに `Option` へ読み替えている。
   - 契約の object を `serde_json::Value`、`HashMap`、`#[serde(flatten)]` の残りで受け、重複した項目名を検査せずに通している。
@@ -52,7 +52,7 @@ fn create_user_mapper(input: generated::CreateUserCommand) -> Result<users::Crea
 
 生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉して入口で記録する。旧版の構造は入口の互換の型に閉じ、内側へは現在の型だけを渡す。
 
-- 実現する: [event-contract-versioning](../../concerns/messaging/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../principles/evolution/keep-contracts-for-real-consumers.md)
+- 実現する: [event-contract-versioning](../../norms/compatibility/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md)
 - 判定:
   - 契約の型に `#[serde(deny_unknown_fields)]` が付いている。
   - 旧版の互換の型が、入口の外の内側の関数の引数に現れている。
@@ -62,7 +62,7 @@ fn create_user_mapper(input: generated::CreateUserCommand) -> Result<users::Crea
 公開契約の status、ヘッダー、body と、宣言した失敗の problem+json への写像は、生成した提供側の接続が持つ。
 surface が自分で写すのは、契約が持たない surface 固有の表現（console の終了コード、未処理の panic の応答など）だけで、その写しは surface の crate が所有する型への `From` で、公開された失敗の enum を `_` なしで網羅して書く。
 
-- 実現する: [single-contract-source](../../principles/modeling/single-contract-source.md)、[illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 実現する: [single-contract-source](../../norms/contracts/single-contract-source.md)、[illegal-states-unrepresentable](../../norms/types/illegal-states-unrepresentable.md)
 - 前提: server、console、protocol の surface。
 - 判定:
   - handler か surface に、契約が宣言した失敗を status と body へ写す手書きの `impl IntoResponse` がある。
@@ -73,7 +73,7 @@ surface が自分で写すのは、契約が持たない surface 固有の表現
 `#[error(transparent)]` と `#[from]` は下位のエラーの `Display` と `source` を素通しするので、文字列化すると下位の crate の文言（接続先、SQL など）が外へ届く。
 console の `main` は `Result` でなく、`Termination` を実装した自前の型を返す。
 
-- 実現する: [public-error-shape](../../concerns/effect/public-error-shape.md)
+- 実現する: [public-error-shape](../../norms/apis/public-error-shape.md)
 - 判定:
   - 信頼境界の外へ出す表現を作るコードが、エラーに `to_string()`、`format!("{}")`、`{:?}` を使っている。
   - console の `main` が `Result` を返し、`Err` の `Debug` の出力が利用者の端末に出る。

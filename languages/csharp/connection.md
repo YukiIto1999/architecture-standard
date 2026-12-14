@@ -1,12 +1,12 @@
 # connection
 
-副作用、依存の渡し方、データアクセスを C# の機構で実現する。上位は [effect](../../concerns/effect/README.md)、[separation](../../principles/separation/README.md)、[transaction](../../concerns/transaction/README.md) の規範で、ここには C# での形、利用側が守る [EffectSystem](./effectsystem.md) の使い方、そこで規範が破れる兆候だけを書く。PostgreSQL での実現（鍵、時刻の列、冪等の記録の列）は [postgresql](../../tools/platforms/postgresql.md) が持つ。
+副作用、依存の渡し方、データアクセスを C# の機構で実現する。上位は [effects](../../norms/effects/README.md)、[modularity](../../norms/modularity/README.md)、[consistency](../../norms/consistency/README.md) の規範で、ここには C# での形、利用側が守る [EffectSystem](./effectsystem.md) の使い方、そこで規範が破れる兆候だけを書く。PostgreSQL での実現（鍵、時刻の列、冪等の記録の列）は [postgresql](../../tools/platforms/postgresql.md) が持つ。
 
 ## 副作用を Effect で記述し、実行境界の EffectRuntime.Run でだけ実行する
 
 副作用を伴う計算は `Effect<TRequirements, TFailure, TValue>` を返し、EffectSystem の combinator（`Map`、`Bind`、query 式、`AcquireRelease` など）で合成する。実行は実行境界（request、メッセージ、job を受ける host の入口）の `EffectRuntime.Run` に限り、純粋な計算は Effect で包まない。
 
-- 実現する: [effect-system](../../concerns/effect/effect-system.md)、[effects-at-boundaries](../../principles/separation/effects-at-boundaries.md)
+- 実現する: [effect-system](../../norms/effects/effect-system.md)、[effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)
 - 前提: [effectsystem](./effectsystem.md) を採る実装単位。
 - 判定:
   - 実行境界の外に `EffectRuntime.Run` の呼び出しがある（EffectSystem の analyzer が検出する）。
@@ -17,7 +17,7 @@
 
 想定内の失敗は閉じた sealed record の階層を `TFailure` にして Effect の `Failed` で、純粋な計算では TypeModeling の `Result<TValue, TFailure>` で返し、throw しない。外部依存の失敗は adapter が値の出所で仕分け、回復できるものだけを `TFailure` にする。欠陥は例外のまま送出させる。取り消しは `OperationCanceledException` のまま伝え、`TFailure` にも `Result` の失敗にも写さない。EffectSystem では runtime がそれを `Canceled` の終了にし、Effect を使わない単位では例外のまま呼び出し元へ届く。
 
-- 実現する: [typed-expected-failures](../../concerns/effect/typed-expected-failures.md)、[failure-defect-cancellation](../../concerns/effect/failure-defect-cancellation.md)、[value-origin-classification](../../concerns/effect/value-origin-classification.md)
+- 実現する: [typed-expected-failures](../../norms/failures/typed-expected-failures.md)、[failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)、[value-origin-classification](../../norms/failures/value-origin-classification.md)
 - 判定:
   - `catch (Exception)` ですべての例外を想定内の失敗へ畳んでいる。
   - `OperationCanceledException` を捕まえて `Failed` か `Result.Failed` に写している、または `TFailure` に取り消しの case がある。
@@ -45,7 +45,7 @@ return Result.Succeeded(new Order(cart, price));
 
 構成要素は依存を constructor の引数で受けるか、EffectSystem を採る単位では `IEffectRequirements` を継承した能力の interface（`IRequireClock` など）を generic constraint で要求する。どちらも依存が型に現れる形で、違反ではない。一つのプロジェクトの use-case はどちらかに揃え、能力の interface では計算ごとに要る能力だけを要求する。テストは同じ能力や port を固定値か in-memory の実装で満たす。
 
-- 実現する: [composition-root](../../principles/separation/composition-root.md)、[effect-system](../../concerns/effect/effect-system.md)
+- 実現する: [composition-root](../../norms/modularity/composition-root.md)、[effect-system](../../norms/effects/effect-system.md)
 - 判定:
   - 同じプロジェクトの use-case に、二つの形が理由なく混在している。
   - すべての能力を持つ一つの環境型を、すべての計算が要求している。
@@ -56,7 +56,7 @@ return Result.Succeeded(new Order(cart, price));
 
 組立点の `Program.cs` は各コンテキストの構築 API（[publication](./publication.md)）を呼んで設定と技術能力を渡し、requirements を組み立てる。コンテキストの内側の port と adapter の結合は構築 API が行う。`IServiceProvider` を受け取ってよいのは DI の登録 factory だけで、その本体は配線だけを行い、provider を保存しない。
 
-- 実現する: [composition-root](../../principles/separation/composition-root.md)
+- 実現する: [composition-root](../../norms/modularity/composition-root.md)
 - 前提: DI のコンテナで依存を組み立てる実装単位。
 - 判定:
   - middleware、endpoint、adapter、業務処理の本体が `IServiceProvider.GetService` や `HttpContext.RequestServices` で依存を引いている。
@@ -67,7 +67,7 @@ return Result.Succeeded(new Order(cart, price));
 
 application がスコープの port を宣言し、infrastructure が `NpgsqlConnection` と `NpgsqlTransaction` を内側に持つ型で実装する。use-case は `AcquireRelease` の acquire でスコープを開き、use の中で読み、判断、書き込み、`Commit` を行い、release でスコープの `DisposeAsync` を呼ぶ。Effect を使わない単位では、use-case の非同期メソッドが同じ順序を `await using` のスコープで持つ。store はスコープの connection とトランザクションの中で書き、begin、commit、rollback を呼ばない。
 
-- 実現する: [application-owned-transactions](../../concerns/transaction/application-owned-transactions.md)
+- 実現する: [application-owned-transactions](../../norms/consistency/application-owned-transactions.md)
 - 前提: Npgsql で書き込む実装単位。
 - 判定:
   - application、domain、composition の型やシグネチャに `NpgsqlConnection`、`NpgsqlTransaction`、`PostgresException` が現れる。
@@ -78,7 +78,7 @@ application がスコープの port を宣言し、infrastructure が `NpgsqlCon
 
 コミットしなかったスコープは `NpgsqlTransaction.DisposeAsync` に rollback させる。
 
-- 実現する: [commit-outcome](../../concerns/transaction/commit-outcome.md)
+- 実現する: [commit-outcome](../../norms/consistency/commit-outcome.md)
 - 前提: Npgsql でトランザクションをコミットする書き込み。
 - 判定:
   - `PostgresException` や通信の例外であることだけから、未コミットと判断している。
@@ -88,7 +88,7 @@ application がスコープの port を宣言し、infrastructure が `NpgsqlCon
 
 競合として扱う一意制約と主キーには名前を付け、`PostgresException.SqlState` が `PostgresErrorCodes.UniqueViolation` で、`ConstraintName` がその名前と一致するときだけ競合の失敗に写す。版を比べる条件付き `UPDATE` は、Dapper の `ExecuteAsync` が返す影響行数の 0 を競合に写す。集約の鍵と版の比較の SQL は [postgresql](../../tools/platforms/postgresql.md) による。
 
-- 実現する: [single-write-path](../../concerns/transaction/single-write-path.md)
+- 実現する: [single-write-path](../../norms/consistency/single-write-path.md)
 - 前提: 一意制約や版の比較で同時の更新の競合を検出する書き込み。
 - 判定:
   - `UniqueViolation` であることだけで競合と判定している。
@@ -98,7 +98,7 @@ application がスコープの port を宣言し、infrastructure が `NpgsqlCon
 
 再実行で同じ意図が届く書き込みは、意図の鍵の列に一意制約を持つ記録へ `INSERT ... ON CONFLICT DO NOTHING` を Dapper の `ExecuteAsync` で送り、影響行数が 1 のときだけ処理を続け、0 なら既にある結果を返す。挿入は業務の書き込みと同じスコープのトランザクションで行う。鍵の範囲の列は [postgresql](../../tools/platforms/postgresql.md) による。
 
-- 実現する: [idempotent-operations](../../concerns/resilience/idempotent-operations.md)
+- 実現する: [idempotent-operations](../../norms/idempotency/idempotent-operations.md)
 - 判定:
   - 記録を `SELECT` で確かめてから `INSERT` する二つの操作で重複を見分けている。
   - Wolverine が付ける envelope の識別子や、queue の job の識別子を、意図の鍵にしている。
@@ -107,14 +107,14 @@ application がスコープの port を宣言し、infrastructure が `NpgsqlCon
 
 `tenant: 複数` の系では、store の操作が検証済みの `TenantId` を引数に取り、Dapper に渡す SQL の `WHERE` と、一意制約、cache の鍵に含める。store が要求の文脈から tenant を探して取得しない。
 
-- 実現する: [tenant-isolation](../../concerns/authorization/tenant-isolation.md)
+- 実現する: [tenant-isolation](../../norms/authorization/tenant-isolation.md)
 - 判定:
   - tenant の条件を持たない `SELECT`、`UPDATE`、`DELETE` が、tenant を持つ関係に対してある。
   - store が `HttpContext` や static の文脈から tenant を読んでいる。
 
 ## SQL の値を Dapper の parameter で渡す
 
-- 実現する: [structured-interpreter-input](../../concerns/security/structured-interpreter-input.md)
+- 実現する: [structured-interpreter-input](../../norms/security/structured-interpreter-input.md)
 - 前提: Dapper や Npgsql で値を含む SQL を実行する箇所。
 - 判定: SQL の文字列に `$"..."` の補間や `+` の連結で値が入っている。
 
@@ -133,7 +133,7 @@ var user = connection.QueryFirstOrDefault<UserRecord>(
 
 スキーマ、SQL、parameter の型、`Record` の DTO を突き合わせ、placeholder と parameter member の名前、列の型と nullable の対応を見る。
 
-- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 実現する: [parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 前提: Dapper で手書きの SQL を実行する実装単位。
 - 判定:
   - [DapperAOT](./dapper-aot.md) の診断だけで対応を検証済みとしている。
@@ -143,7 +143,7 @@ var user = connection.QueryFirstOrDefault<UserRecord>(
 
 `unsafe` と native のライブラリの呼び出しは、`AllowUnsafeBlocks` を有効にした一つの interop のプロジェクト（か infrastructure の一つのファイル）に閉じる。宣言は `LibraryImport` で書き、native の資源は `SafeHandle` の派生で持ち、buffer は `Span<T>` と長さを受けて範囲を確かめてから渡す。外へは、どんな入力でも前提を守る安全な API だけを公開する。native から呼ばれる callback は本体で例外をすべて捕まえ、エラーの符号に変える。
 
-- 実現する: [memory-safety-boundary](../../concerns/security/memory-safety-boundary.md)
+- 実現する: [memory-safety-boundary](../../norms/security/memory-safety-boundary.md)
 - 判定:
   - `AllowUnsafeBlocks` が interop の外のプロジェクトで有効になっている、または `unsafe` か `DllImport`、`LibraryImport` が業務のコードに散っている。
   - native の資源を `IntPtr` や `nint` のまま公開面で受け渡し、`SafeHandle` で寿命を持たせていない。

@@ -24,7 +24,7 @@ features と entities は業務の関心ごとにスライスを置き、技術�
 各スライスは内部を隠して公開 API だけを公開し、同じ層のスライスは互いを参照しない。複数のスライスが共有するものは下の層に置く。
 画面が数枚で業務の関心が一つの viewer は、層を畳んで pages と shared だけで始め、関心が増えたときに分ける。
 
-- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[split-by-change-reason](../../../principles/separation/split-by-change-reason.md)、[proportional-mechanisms](../../../principles/construction/proportional-mechanisms.md)
+- 実現する: [consistent-patterns](../../../norms/code/consistent-patterns.md)、[split-by-change-reason](../../../norms/modularity/split-by-change-reason.md)、[proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)
 - 判定:
   - 下の層が上の層を import しているか、同じ層のスライスが互いを import している。
   - スライスが、技術の種類（components、hooks、api）でまとめられている。
@@ -36,7 +36,7 @@ viewer は host の分岐を持たず、host の API や型を参照しない。
 remote の通信、エラーの報告と telemetry の収集は ui port として定め、host が実装を注入する。viewer 自体は通信と収集の機構を持たない。
 host に依らない技術的な処理は [libs](../../libs/layout.md) の公開 API を直接使う。
 
-- 実現する: [purpose-driven-ports](../../../principles/separation/purpose-driven-ports.md)
+- 実現する: [purpose-driven-ports](../../../norms/modularity/purpose-driven-ports.md)
 - 判定: viewer のソースに、特定の host の API か型の import がある。
 
 ## 状態は正本の所在と寿命で分けて置く
@@ -44,7 +44,7 @@ host に依らない技術的な処理は [libs](../../libs/layout.md) の公開
 remote の状態（正本が surface の外の系にあり、viewer は取得した写しを持つ）は、cache、再取得、無効化を備えた仕組みで扱い、local の入れ物へ複製しない。型は generated の型を使う。
 local の状態は、URL（遷移と共有で寿命が決まる）を pages、一時（一つのコンポーネントに閉じる）を各コンポーネント、横断（複数のコンポーネントで共有）を共有する複数のスライスの下の層に置き、分類の違う状態を一つの入れ物に混ぜない。
 
-- 実現する: [bounded-staleness](../../../concerns/caching/bounded-staleness.md)、[information-owners](../../../principles/documentation/information-owners.md)
+- 実現する: [bounded-staleness](../../../norms/caching/bounded-staleness.md)、[information-owners](../../../norms/documentation/information-owners.md)
 - 判定:
   - remote の値が local の store に複製され、再取得の後に食い違う。
   - 書き込みの後に、関係する remote の状態の無効化が無い。
@@ -53,9 +53,9 @@ local の状態は、URL（遷移と共有で寿命が決まる）を pages、�
 
 route を分ける組み方では、一覧の page と詳細の page を分け、検索の条件、絞り込み、選択を一覧の URL の状態に置いて、詳細から戻ったときに復元する。
 並置する組み方では、一つの page を一覧と詳細の widget で構成し、選択を URL の状態に置く。
-どちらを選ぶかの判断は [workflow-aligned-navigation](../../../concerns/experience/workflow-aligned-navigation.md) が持つ。
+どちらを選ぶかの判断は [workflow-aligned-navigation](../../../norms/experience/workflow-aligned-navigation.md) が持つ。
 
-- 実現する: [workflow-aligned-navigation](../../../concerns/experience/workflow-aligned-navigation.md)
+- 実現する: [workflow-aligned-navigation](../../../norms/experience/workflow-aligned-navigation.md)
 - 判定:
   - 一覧の検索の条件か選択が、コンポーネントの一時の状態にだけあり、詳細から戻ると消える。
   - 並置の組み方で、一覧と詳細が別の page の状態を読み合っている。
@@ -66,7 +66,7 @@ route を分ける組み方では、一覧の page と詳細の page を分け�
 選択肢は、入力先の操作が公開する選択可能な集合から ui port を通して受け取り、認可、現在の状態、廃止による制限を viewer で別に定めない。
 同じ値の選択は、どの画面でも entities か shared の同じ部品で受ける。
 
-- 実現する: [constrained-input](../../../concerns/experience/constrained-input.md)、[consistent-components](../../../concerns/experience/consistent-components.md)
+- 実現する: [constrained-input](../../../norms/experience/constrained-input.md)、[consistent-components](../../../norms/experience/consistent-components.md)
 - 判定:
   - viewer が独自の一覧で選択肢を絞り、操作が受け付けない値を送れる。
   - 同じ値の選択が、画面ごとに別の部品か別の候補の源で受けられている。
@@ -77,7 +77,7 @@ route を分ける組み方では、一覧の page と詳細の page を分け�
 配置は host に依らない layout primitive で組む。
 振る舞いと可達性（focus、keyboard、ARIA）は見た目を持たない headless の部品が持ち、テーマで外観を変えても状態の条件と可能な操作を変えない。
 
-- 実現する: [consistent-components](../../../concerns/experience/consistent-components.md)、[keyboard-operation](../../../concerns/accessibility/keyboard-operation.md)
+- 実現する: [consistent-components](../../../norms/experience/consistent-components.md)、[keyboard-operation](../../../norms/accessibility/keyboard-operation.md)
 - 判定:
   - コンポーネントに、色や間隔の値が直接書かれている。
   - 同じ目的の操作の部品が、画面ごとに別の keyboard の振る舞いを持つ。
@@ -86,5 +86,5 @@ route を分ける組み方では、一覧の page と詳細の page を分け�
 
 viewer は単一の locale で作り、文言は業務の語彙で書く。
 
-- 実現する: [no-speculation](../../../principles/construction/no-speculation.md)、[user-vocabulary-affordance](../../../concerns/experience/user-vocabulary-affordance.md)
+- 実現する: [no-speculation](../../../norms/scope/no-speculation.md)、[user-vocabulary-affordance](../../../norms/experience/user-vocabulary-affordance.md)
 - 判定: 多言語の要求が無いのに、文言の翻訳の仕組みと複数の locale の資源がある。

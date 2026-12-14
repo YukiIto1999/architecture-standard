@@ -30,7 +30,7 @@ server/
 routes、authentication、bff は composition を参照しない。routes は認証方式と token broker の具象を参照しない。
 authentication と bff は内部の機構を公開せず、抽象の Interface だけを公開する。
 
-- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[composition-root](../../../principles/separation/composition-root.md)
+- 実現する: [consistent-patterns](../../../norms/code/consistent-patterns.md)、[composition-root](../../../norms/modularity/composition-root.md)
 - 判定:
   - routes が、認証方式か token broker の具象を参照している。
   - BFF を提供しない server に bff がある。
@@ -40,7 +40,7 @@ authentication と bff は内部の機構を公開せず、抽象の Interface �
 パス、ヘッダー、query、body と公開契約の入力の写像、結果と応答の写像は生成処理が持つ。公開契約と application 入出力の写像は [contracts/adapters](../../contracts/adapters.md) が持つ。
 routes は操作ごとの手書きの decode・dispatch・encode、業務判断、domain 型への変換を持たない。
 
-- 実現する: [information-owners](../../../principles/documentation/information-owners.md)
+- 実現する: [information-owners](../../../norms/documentation/information-owners.md)
 - 前提: 契約から生成する系（[contracts/generated](../../contracts/generated.md)）。
 - 判定: routes に、生成した接続と同じ操作の手書きの decode か encode がある。
 
@@ -49,7 +49,7 @@ routes は操作ごとの手書きの decode・dispatch・encode、業務判断�
 セッション cookie と access token は、それぞれを検証する adapter から同じ認証の Interface へつなぎ、callback と route に別の主体の特定を置かない。
 認証の境界と入口の認可の評価を通った要求だけを handler へ渡す。
 
-- 実現する: [credential-to-subject](../../../concerns/authentication/credential-to-subject.md)
+- 実現する: [credential-to-subject](../../../norms/authentication/credential-to-subject.md)
 - 判定:
   - 認証の境界を通らずに handler へ届く経路がある。
   - callback か route が、認証の境界とは別に主体を決めている。
@@ -58,11 +58,11 @@ routes は操作ごとの手書きの decode・dispatch・encode、業務判断�
 
 token の取得と更新（bff/token）と、API の要求で受け取る資格情報の検証（authentication）を同じ公開操作へ束ねない。access token の検証を提供することと、Web frontend に代わる OAuth クライアントを提供することは、一方を理由に他方を足さない。
 同じ domain の frontend と API がセッションでつながるだけなら、自分の API 向けの access token の発行を足さない。
-token を保持するかと back-channel logout を受けるかの判断は [oidc-client](../../../concerns/authentication/oidc-client.md) と [idp-logout-bounds-session](../../../concerns/authentication/idp-logout-bounds-session.md) が持つ。server では、保持する token は bff/token の token broker だけが持ち、back-channel logout の受信は bff/session の route に置く。
+token を保持するかと back-channel logout を受けるかの判断は [oidc-client](../../../norms/authentication/oidc-client.md) と [idp-logout-bounds-session](../../../norms/authentication/idp-logout-bounds-session.md) が持つ。server では、保持する token は bff/token の token broker だけが持ち、back-channel logout の受信は bff/session の route に置く。
 token broker は、許した操作と resource server に固定した通信だけを行い、要求から宛先を受け取らない。
 セッションと保持する token の状態、外部の logout の対応、失効の記録は、server のプロセスの外の store に置き、bff/session の adapter から使う。
 
-- 実現する: [oidc-client](../../../concerns/authentication/oidc-client.md)、[browser-session](../../../concerns/authentication/browser-session.md)、[idp-logout-bounds-session](../../../concerns/authentication/idp-logout-bounds-session.md)、[sealed-secret-type](../../../concerns/secrets/sealed-secret-type.md)
+- 実現する: [oidc-client](../../../norms/authentication/oidc-client.md)、[browser-session](../../../norms/authentication/browser-session.md)、[idp-logout-bounds-session](../../../norms/authentication/idp-logout-bounds-session.md)、[sealed-secret-type](../../../norms/secrets/sealed-secret-type.md)
 - 前提: OIDC のクライアントになる BFF。セッションの store をプロセスの外に置くのは、server を複数のプロセスで動かすか、再起動でセッションを失えない場合。
 - 判定:
   - 代理で API を呼ばない BFF の store に、access token か refresh token がある。
@@ -74,7 +74,7 @@ token broker は、許した操作と resource server に固定した通信だ�
 login、callback、logout の受信は、server が所有する認証のプロトコルの入口として routes に宣言し、canonical の操作との対応の検査では業務の操作から除く。
 これらの入口の正しさは、匿名で受けたうえでプロトコルの検証（state、nonce、PKCE、ID Token、logout token）で守る。
 
-- 実現する: [default-deny](../../../concerns/authorization/default-deny.md)、[oidc-client](../../../concerns/authentication/oidc-client.md)
+- 実現する: [default-deny](../../../norms/authorization/default-deny.md)、[oidc-client](../../../norms/authentication/oidc-client.md)
 - 判定:
   - 認証のプロトコルの入口が、匿名の公開の宣言も保護の定めも持たない。
   - 入口の対応の検査が、認証のプロトコルの入口を canonical に無い操作として失敗にするか、業務の操作として canonical へ足させている。
@@ -83,14 +83,14 @@ login、callback、logout の受信は、server が所有する認証のプロ�
 
 確かめ直す操作は、routes か adapters の認可の宣言と同じ場所に印を付け、セッションの直近の認証の時刻（OIDC の `auth_time`）が許す古さを超えていれば、`max_age` か `prompt=login` で再認証させる。
 
-- 実現する: [reconfirm-high-impact-operations](../../../concerns/authentication/reconfirm-high-impact-operations.md)
+- 実現する: [reconfirm-high-impact-operations](../../../norms/authentication/reconfirm-high-impact-operations.md)
 - 判定: 印を付けた操作が、認証の時刻を問わないセッションだけで通る。
 
 ## 流入制限のカウンタは bff/throttle の adapter から一時データの store に置き、超えた要求は 429 で拒む
 
-上限の要否と値は [service-level-objectives](../../../concerns/observability/service-level-objectives.md) から決め、超えた要求は受け付けた形にせず 429 と `Retry-After` で返す。
+上限の要否と値は [service-level-objectives](../../../norms/reliability/service-level-objectives.md) から決め、超えた要求は受け付けた形にせず 429 と `Retry-After` で返す。
 
-- 実現する: [admission-control](../../../concerns/resilience/admission-control.md)、[bounded-concurrency-backpressure](../../../concerns/concurrency/bounded-concurrency-backpressure.md)
+- 実現する: [admission-control](../../../norms/resilience/admission-control.md)、[bounded-concurrency-backpressure](../../../norms/resilience/bounded-concurrency-backpressure.md)
 - 判定:
   - 上限を超えた要求が、受付の応答（202 など）で返り、後で落とされる。
   - 流入制限のカウンタが各プロセスの記憶にだけあり、複数のプロセスで上限が数倍になる。
@@ -98,5 +98,5 @@ login、callback、logout の受信は、server が所有する認証のプロ�
 ## 組み立てと起動
 
 composition は core を埋め込み、組み立て済みの core の API と認証と認可の技術能力を adapters へ配線し、保護された呼び出し口を routes へ渡す。
-実行文脈は認証の文脈とは別に構築する（[context-propagation](../../../concerns/context-propagation/README.md)）。
-生存と準備の面は routes に置かず composition が組み立てる（[liveness-vs-readiness](../../../concerns/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../concerns/lifecycle/graceful-shutdown.md)）。
+実行文脈は認証の文脈とは別に構築する（[observability](../../../norms/observability/README.md)）。
+生存と準備の面は routes に置かず composition が組み立てる（[liveness-vs-readiness](../../../norms/lifecycle/liveness-vs-readiness.md)、[graceful-shutdown](../../../norms/lifecycle/graceful-shutdown.md)）。

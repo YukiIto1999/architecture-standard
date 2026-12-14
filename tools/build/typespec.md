@@ -7,7 +7,7 @@
 ## 採用
 
 TypeSpec の compiler と、その emitter である contract-generator の組を既定とする。
-前提は、[single-contract-source](../../principles/modeling/single-contract-source.md) が効き、契約の両端の言語が違うこと（両端の言語が同じなら、正本の型を両端で共有すれば足りる）。生成物の置き場と使い方は [generated](../../structure/contracts/generated.md) が持つ。
+前提は、[single-contract-source](../../norms/contracts/single-contract-source.md) が効き、契約の両端の言語が違うこと（両端の言語が同じなら、正本の型を両端で共有すれば足りる）。生成物の置き場と使い方は [generated](../../structure/contracts/generated.md) が持つ。
 
 - 入手: contract-generator のリポジトリのリリースタグが指す Git のコミットを、[vendoring](./vendoring.md) で `libs/contract-generator` へ取り込み、版を固定する。
 - 所有: 契約の profile、内部のモデル、各言語の emitter と、それらの仕様と能力の検証は、contract-generator のリポジトリ（`spec.md` と検証入口）が持つ。利用側の置き場、drift の検査、生成器の不足の扱いは [structure/contracts/generated](../../structure/contracts/generated.md) が持つ。

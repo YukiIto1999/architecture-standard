@@ -6,7 +6,7 @@
 
 C# でのコンテキストの可視性の単位は assembly で、既定は一つのコンテキストを一つの assembly にする。`public` にするのは利用側への公開面と、組み立てのための公開面であるコンテキストの構築 API だけにする。構築 API は最も外側の層に置き、port と adapter の結合を assembly の内側で行うので、port の署名が domain の型を運んでも `public` にしなくてよい（[structure/core](../../structure/core/layout.md) の公開面の節）。port、adapter、domain、infrastructure は `internal`、一つのファイルに閉じる型は `file` にする。`InternalsVisibleTo` は同じコンテキストのテストの assembly にだけ向ける。
 
-- 実現する: [information-hiding](../../principles/separation/information-hiding.md)
+- 実現する: [information-hiding](../../norms/modularity/information-hiding.md)
 - 前提: コンテキストを持つ実装単位の assembly。
 - 判定:
   - 公開面に無い型やメンバ（port、adapter、domain の型）が `public` である。CS0050 か CS0051 を解くために domain や port を `public` にしているものを含む。
@@ -17,7 +17,7 @@ C# でのコンテキストの可視性の単位は assembly で、既定は一�
 
 middleware は `UseAuthentication`、`UseAuthorization` の順に積み、各 endpoint に `RequireAuthorization()` か `AllowAnonymous` を宣言し、`AuthorizationOptions.FallbackPolicy` に拒否の policy を置く。操作と対象の認可は、endpoint が呼ぶ [contracts/adapters](../../structure/contracts/adapters.md) の保護された入口が適用する。
 
-- 実現する: [evaluate-at-entry](../../concerns/authorization/evaluate-at-entry.md)、[default-deny](../../concerns/authorization/default-deny.md)
+- 実現する: [evaluate-at-entry](../../norms/authorization/evaluate-at-entry.md)、[default-deny](../../norms/authorization/default-deny.md)
 - 前提: ASP.NET Core で HTTP の endpoint を公開する server と BFF。
 - 判定:
   - `FallbackPolicy` が設定されていない。
@@ -38,7 +38,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 認証の middleware が検証済みの `ClaimsPrincipal` から認証主体を一度だけ特定し、業務の識別子へ写して request スコープに置く。route は DI で注入された識別子と検証済みの入力を adapter の保護された入口へ渡す。要求ごとの依存は、`IMiddleware` を実装して scoped に登録するか、規約ベースの middleware の `InvokeAsync` の引数で受ける。
 
-- 実現する: [credential-to-subject](../../concerns/authentication/credential-to-subject.md)、[subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)
+- 実現する: [credential-to-subject](../../norms/authentication/credential-to-subject.md)、[subject-as-business-input](../../norms/authentication/subject-as-business-input.md)
 - 前提: 認証を持つ ASP.NET Core の server と BFF。
 - 判定:
   - core の公開 API や業務の型に `ClaimsPrincipal`、token、claim がある。
@@ -49,7 +49,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 セッションは cookie 認証、OIDC は標準の handler でコードと PKCE により終端する。利用者の代理で API を呼ぶ BFF は、`CookieAuthenticationOptions.SessionStore` に Valkey を使う `ITicketStore` を差して token をサーバー側に保持し、更新を [Duende.AccessTokenManagement](./duende-access-token-management.md) に任せる。代理で API を呼ばない BFF は `SaveTokens` を有効にしない。cookie は名前を `__Host-` で始め、`HttpOnly`、`SecurePolicy = Always`、`SameSite = Strict` を既定にし、外部のサイトからの遷移が要るときだけ `Lax` にする。BFF の配置は [structure/surfaces/server](../../structure/surfaces/server/layout.md) が扱う。
 
-- 実現する: [browser-session](../../concerns/authentication/browser-session.md)、[oidc-client](../../concerns/authentication/oidc-client.md)
+- 実現する: [browser-session](../../norms/authentication/browser-session.md)、[oidc-client](../../norms/authentication/oidc-client.md)
 - 前提: ブラウザの利用者を OIDC で認証する BFF。
 - 判定:
   - `SaveTokens` を有効にしたまま `SessionStore` を差していない。
@@ -58,13 +58,13 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 ## 影響の大きい操作は、auth_time を見る認可の policy で守り、古ければ MaxAge か Prompt で再認証させる
 
-- 実現する: [reconfirm-high-impact-operations](../../concerns/authentication/reconfirm-high-impact-operations.md)
+- 実現する: [reconfirm-high-impact-operations](../../norms/authentication/reconfirm-high-impact-operations.md)
 - 前提: OIDC で認証する ASP.NET Core の server と BFF。
 - 判定: 確かめ直す操作の endpoint に、`auth_time` を見る policy が無い。
 
 ## 外へ返すエラーは生成した接続と UseExceptionHandler で problem+json にし、例外の内容を載せない
 
-- 実現する: [public-error-shape](../../concerns/effect/public-error-shape.md)
+- 実現する: [public-error-shape](../../norms/apis/public-error-shape.md)
 - 前提: 信頼境界の外へ HTTP の API を公開する server と BFF。
 - 判定:
   - 本番の構成で developer exception page が有効である、または `ProblemDetails.Detail` に `Exception.Message` を入れている。
@@ -74,7 +74,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 上流の再配送に頼れない受信は、Wolverine の durable inbox（PostgreSQL のメッセージ store、listener の `UseDurableInbox()`）にコミットしてから受領を返す。拒否したメッセージは既定値で補わず、行き止まりへ送る。
 
-- 実現する: [durable-receipt](../../concerns/messaging/durable-receipt.md)、[dead-letter-exit](../../concerns/resilience/dead-letter-exit.md)、[parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 実現する: [durable-receipt](../../norms/messaging/durable-receipt.md)、[dead-letter-exit](../../norms/messaging/dead-letter-exit.md)、[parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 前提: C# の worker が Wolverine で上流から受信する場合。
 - 判定:
   - メッセージ store だけを登録し、受領を返す listener か local queue を durable にしていない。
@@ -84,7 +84,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 設定は queue ごとの `UseDurableInbox()` か、すべてに効く `Policies.UseDurableLocalQueues()` である。
 
-- 実現する: [crash-tolerance](../../concerns/lifecycle/crash-tolerance.md)、[event-contract-versioning](../../concerns/messaging/event-contract-versioning.md)
+- 実現する: [crash-tolerance](../../norms/lifecycle/crash-tolerance.md)、[event-contract-versioning](../../norms/compatibility/event-contract-versioning.md)
 - 前提: C# の worker が Wolverine の local queue に予約か内部の仕事を積む場合。
 - 判定:
   - 予約か内部の仕事を積む local queue が in-memory のままである。
@@ -94,7 +94,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 元から冪等でない handler は、契約の範囲と event の識別子を一意にした処理済みの記録を、業務の結果と同じ Npgsql のトランザクションで挿入し、挿入できた場合だけ結果を書く（[connection](./connection.md) の重複の判定）。Wolverine の inbox が envelope の識別子で行う重複の排除は、この記録の代わりにしない。
 
-- 実現する: [durable-inbox](../../concerns/messaging/durable-inbox.md)
+- 実現する: [durable-inbox](../../norms/idempotency/durable-inbox.md)
 - 前提: 処理が元から冪等でない消費。
 - 判定: 処理済みの記録が無く、Wolverine の envelope の識別子による重複の排除だけに頼っている。
 
@@ -102,7 +102,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 handler の中で業務の更新を行わず、handler は application の use-case を呼ぶ。
 
-- 実現する: [transactional-outbox](../../concerns/resilience/transactional-outbox.md)
+- 実現する: [transactional-outbox](../../norms/messaging/transactional-outbox.md)
 - 前提: C# の実装単位が Wolverine でメッセージを送り、業務の状態が同じ PostgreSQL にある場合。
 - 判定:
   - 業務の更新をコミットした後か前に、トランザクションの外で `IMessageBus` からメッセージを送っている。
@@ -112,7 +112,7 @@ handler の中で業務の更新を行わず、handler は application の use-c
 
 core と契約の adapter を Native AOT の共有ライブラリとして publish し、公開する assembly に `UnmanagedCallersOnly` と `EntryPoint` を持つ export を置く。export は protocol の binding から生成した C ABI に従い、blittable な型で buffer の pointer と長さ、要求の識別子と完了通知を受け渡す。
 
-- 実現する: [memory-safety-boundary](../../concerns/security/memory-safety-boundary.md)、[information-hiding](../../principles/separation/information-hiding.md)、[failure-defect-cancellation](../../concerns/effect/failure-defect-cancellation.md)、[resource-release](../../concerns/concurrency/resource-release.md)
+- 実現する: [memory-safety-boundary](../../norms/security/memory-safety-boundary.md)、[information-hiding](../../norms/modularity/information-hiding.md)、[failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)、[resource-release](../../norms/concurrency/resource-release.md)
 - 前提: mobile の shell に C# の core を同梱する場合。
 - 判定:
   - 管理された object、業務の DTO、`Task`、`CancellationToken` が ABI の署名に出ている。

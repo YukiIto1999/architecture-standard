@@ -28,7 +28,7 @@ OpenFGA を既定とし、データストアは [PostgreSQL](./postgresql.md) �
 許された対象が少ない一覧は、`ListObjects` で主体に許された識別子を引き、データストアへの問い合わせの条件に渡す。
 `ListObjects` の結果は件数と時間の上限で打ち切られうるので、対象が多い一覧では、一覧の絞り込みに要る関係（所有者、共有先、所属）をデータストアの側にも写し、問い合わせの結合で絞る。
 
-- 実現する: [filter-collections](../../concerns/authorization/filter-collections.md)
+- 実現する: [filter-collections](../../norms/authorization/filter-collections.md)
 - 判定:
   - 全件を取り出し、行ごとに `Check` してアプリケーションで捨てている。
   - 打ち切られうる `ListObjects` の結果を、許された対象のすべてとして扱っている。

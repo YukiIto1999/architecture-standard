@@ -31,7 +31,7 @@ unit と timer の宣言は [structure/deploy](../../structure/deploy/layout.md)
 server と worker の入口は unit の `ExecStart=` から直接起動し、成果物を個別のアプリケーションコンテナに包まない。
 再起動は `Restart=`、停止の期限は `TimeoutStopSec=`、資源の上限は `MemoryMax=`、`CPUQuota=`、`TasksMax=` に置く。
 
-- 実現する: [reuse-before-new](../../principles/construction/reuse-before-new.md)、[graceful-shutdown](../../concerns/lifecycle/graceful-shutdown.md)
+- 実現する: [reuse-before-new](../../norms/scope/reuse-before-new.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)
 - 判定:
   - unit の `ExecStart=` がコンテナの runtime を起動している。
   - `TimeoutStopSec=` の期限の中で、プログラムが受付をやめて終わらない。
@@ -43,7 +43,7 @@ server と worker の入口は unit の `ExecStart=` から直接起動し、成
 永続領域の寿命はコンテナの再生成と分ける。
 NixOS コンテナは計算機と kernel を共有するので、信頼しない管理者や利用者から分けるときは計算機か VM を分ける。
 
-- 実現する: [least-privilege](../../concerns/security/least-privilege.md)、[minimal-attack-surface](../../concerns/security/minimal-attack-surface.md)
+- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[minimal-attack-surface](../../norms/security/minimal-attack-surface.md)
 - 前提: 一台の計算機に複数の配備を載せる。
 - 判定:
   - 配備のサービスの権限で、他の配備の永続領域への書き込みか管理操作ができる。
@@ -55,7 +55,7 @@ NixOS コンテナは計算機と kernel を共有するので、信頼しない
 計算機の上の配備の一覧（計算機の宣言が読むコンテナの集合など）は、各配備の宣言から作り直すものとして扱い、反映は一覧へ自分の配備の項だけを冪等に加除する。
 常駐するサービスの反映は、その配備の準備の面で確かめ、計算機全体の集約状態（`nixos-rebuild switch` の終了 status や `systemctl is-system-running`）で判定しない。
 
-- 実現する: [one-source-per-fact](../../principles/data/one-source-per-fact.md)、[liveness-vs-readiness](../../concerns/lifecycle/liveness-vs-readiness.md)
+- 実現する: [one-source-per-fact](../../norms/facts/one-source-per-fact.md)、[liveness-vs-readiness](../../norms/lifecycle/liveness-vs-readiness.md)
 - 前提: 一台の計算機に、複数のプロジェクトの配備を載せる。
 - 判定:
   - 一つの配備の反映が、他の配備の項を書き換えるか消す。
@@ -68,7 +68,7 @@ NixOS コンテナは計算機と kernel を共有するので、信頼しない
 timer は一台の計算機の上での起動の合図で、停止中に過ぎた時刻は `Persistent=true` でも一回の起動にまとまる。
 複数の計算機での一回だけの起動と、過ぎたすべての予定時刻の処理は、入口が予定時刻から導いた冪等の鍵と durable な記録で守る（[worker](../../structure/surfaces/worker/layout.md)）。
 
-- 実現する: [idempotent-operations](../../concerns/resilience/idempotent-operations.md)、[reuse-before-new](../../principles/construction/reuse-before-new.md)
+- 実現する: [idempotent-operations](../../norms/idempotency/idempotent-operations.md)、[reuse-before-new](../../norms/scope/reuse-before-new.md)
 - 前提: 定時に起動する仕事を持つ。
 - 判定:
   - 配備先に、宣言に無い timer がある。

@@ -2,7 +2,7 @@
 
 ## 用途
 
-閉じた型階層の網羅、`Result<TValue, TFailure>`、値オブジェクトの生成、`NonEmptyList<T>` など、C# 14 に無い型の機能を、後の版の言語機能へ機械的に移せる形で与える。[modeling](../../principles/modeling/README.md) を C# で実現する機構である。
+閉じた型階層の網羅、`Result<TValue, TFailure>`、値オブジェクトの生成、`NonEmptyList<T>` など、C# 14 に無い型の機能を、後の版の言語機能へ機械的に移せる形で与える。[types](../../norms/types/README.md) を C# で実現する機構である。
 
 ## 採用
 

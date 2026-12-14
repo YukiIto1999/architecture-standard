@@ -6,7 +6,7 @@
 
 ## 採用
 
-@mizchi/mutator をプロジェクトの devDependency に置き、[vite-plus](./vite-plus.md) が同梱する Vitest を runner にする。mutation 分析を使うかは [proportional-verification](../../principles/verification/proportional-verification.md) が決める。report の読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/verification](../../process/verification.md) にある。採用する @mizchi/mutator と `vite-plus` の版の組は、既知の欠陥を仕込んだ確認でその変異が検出されることを確かめてから固定する。
+@mizchi/mutator をプロジェクトの devDependency に置き、[vite-plus](./vite-plus.md) が同梱する Vitest を runner にする。mutation 分析を使うかは [proportional-verification](../../norms/verification/proportional-verification.md) が決める。report の読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/verification](../../process/verification.md) にある。採用する @mizchi/mutator と `vite-plus` の版の組は、既知の欠陥を仕込んだ確認でその変異が検出されることを確かめてから固定する。
 
 現行の設定（2026-12-02 確認、@mizchi/mutator 0.5.5）:
 
@@ -14,7 +14,7 @@
 - weak mutation は、到達するテストが値を変えない変異を、実行せずに `Survived` と判定する。
 - テストが子プロセスで実行する source の変異は観測されず、`possibly reached in a child process` として別に報告される。
 - `--since` は diff に触れる変異だけを選び、テストの編集で検出しなくなった変異に気付かない。`--include-test-changes` を付けると、変えたテストが被覆する変異も選ぶ。
-- `thresholds.break`、`--fail-on-survived`、critical region は終了 status 2 で品質 gate を作るので、設定しない（[test-reliability](../../principles/verification/test-reliability.md)）。
+- `thresholds.break`、`--fail-on-survived`、critical region は終了 status 2 で品質 gate を作るので、設定しない（[test-reliability](../../norms/verification/test-reliability.md)）。
 
 ## 判断基準
 

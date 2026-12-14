@@ -1,9 +1,9 @@
 # structure
 
 structure は、対象プロジェクトのコードと単位の置き場という手段を置く。
-多くは置き場と名前の約束であり、[consistent-patterns](../principles/construction/consistent-patterns.md) を実現する。
+多くは置き場と名前の約束であり、[consistent-patterns](../norms/code/consistent-patterns.md) を実現する。
 手段は強さを持たず、各節の「実現する」の規範が強さと前提を持つ。
-規範の主張、理由、前提は principles と concerns にあり、ここでは言い直さない。
+規範の主張、理由、前提は norms にあり、ここでは言い直さない。
 
 ## 地図
 

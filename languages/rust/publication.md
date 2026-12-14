@@ -7,7 +7,7 @@ surface と host の構成は [structure/surfaces](../../structure/surfaces/) �
 
 コンテキストの crate が `pub` にするのは、利用側への公開面と組み立てのための構築 API だけにする。port、adapter、domain は構築 API の内側で結ぶので、`pub(crate)` のままでよい（[structure/core/composition](../../structure/core/composition.md)）。crate の間の依存の向きは [inspection](./inspection.md) の crate 依存で強制する。
 
-- 実現する: [information-hiding](../../principles/separation/information-hiding.md)
+- 実現する: [information-hiding](../../norms/modularity/information-hiding.md)
 - 判定:
   - rustc の `unreachable_pub` lint が、crate の外へ届かない `pub` を報告している。
   - 組み立てのためだけに、port、adapter、domain の型を `pub` にしている。
@@ -17,7 +17,7 @@ surface と host の構成は [structure/surfaces](../../structure/surfaces/) �
 [axum](./axum.md) の server は、依存を `State` で handler へ渡す。認証の middleware が検証済みの資格情報から認証主体を特定し、handler は認証主体と生成 DTO を [structure/contracts/adapters](../../structure/contracts/adapters.md) の保護を適用する入口へ渡す。principal、token、claim を core の公開面へ渡さない。
 匿名で公開する route は、匿名公開として宣言する。未処理の panic は tower-http の `CatchPanicLayer::custom` で、内部の詳細を含まない problem+json へ写す。
 
-- 実現する: [credential-to-subject](../../concerns/authentication/credential-to-subject.md)、[declarative-access-guards](../../concerns/authorization/declarative-access-guards.md)、[subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)、[public-error-shape](../../concerns/effect/public-error-shape.md)
+- 実現する: [credential-to-subject](../../norms/authentication/credential-to-subject.md)、[declarative-access-guards](../../norms/authorization/declarative-access-guards.md)、[subject-as-business-input](../../norms/authentication/subject-as-business-input.md)、[public-error-shape](../../norms/apis/public-error-shape.md)
 - 前提: axum で組む server。
 - 判定:
   - 保護を適用する入口も匿名公開の宣言も持たない route がある。
@@ -45,9 +45,9 @@ let app = Router::new()
 2. `Expiry` は一つの方式しか持たないので、idle の期限を `Expiry::OnInactivity` に置き、absolute の期限は認証時刻をセッションに保存して middleware で判定する。
 3. 認証の成功時と権限の変更時に `Session::cycle_id` を呼び、logout では `Session::flush` で store から消す。
 
-token をセッションに持つか破棄するかは [oidc-client](../../concerns/authentication/oidc-client.md)、BFF の配置は [structure/surfaces/server](../../structure/surfaces/server/layout.md) にある。
+token をセッションに持つか破棄するかは [oidc-client](../../norms/authentication/oidc-client.md)、BFF の配置は [structure/surfaces/server](../../structure/surfaces/server/layout.md) にある。
 
-- 実現する: [browser-session](../../concerns/authentication/browser-session.md)
+- 実現する: [browser-session](../../norms/authentication/browser-session.md)
 - 判定:
   - `SessionManagerLayer` の builder に、`with_secure(true)`、`with_http_only(true)`、`with_same_site`、`__Host-` で始まる `with_name` のどれかが無いか、`with_domain` がある。
   - 外部のサイトからの遷移を要しないのに、`SameSite::Lax` か `None` にしている。
@@ -58,7 +58,7 @@ token をセッションに持つか破棄するかは [oidc-client](../../conce
 
 確かめ直す操作は、[structure/contracts/adapters](../../structure/contracts/adapters.md) の保護の宣言に印を付ける。callback で ID Token の `auth_time` をセッションに保存し、印のある入口では、認証時刻が許す古さを越えていれば `max_age` か `prompt=login` を付けた認可の要求へ誘導する。
 
-- 実現する: [reconfirm-high-impact-operations](../../concerns/authentication/reconfirm-high-impact-operations.md)
+- 実現する: [reconfirm-high-impact-operations](../../norms/authentication/reconfirm-high-impact-operations.md)
 - 前提: tower-sessions でセッションを持つ BFF か server。
 - 判定:
   - 印のある操作が、セッションの認証時刻を照らさずに通る。
@@ -70,7 +70,7 @@ logout token は ID Token と別の JWT なので、[openidconnect](./openidconn
 許可する algorithm は provider metadata の非対称鍵の algorithm に限って `Validation::algorithms` に与え、鍵は metadata の `jwks_uri` の JWKS から `kid` で選んで `DecodingKey::from_jwk` で作る。未知の `kid` では JWKS を取り直し、それでも無ければ拒む。
 `Validation` が必須にできない claim（events など）と、nonce の不在、sid か sub の存在は claim を受ける型で要求し、`typ` は `decode_header` で読んで `logout+jwt` か確かめる。
 
-- 実現する: [idp-logout-bounds-session](../../concerns/authentication/idp-logout-bounds-session.md)
+- 実現する: [idp-logout-bounds-session](../../norms/authentication/idp-logout-bounds-session.md)
 - 判定:
   - logout token を ID Token の検証器か、header の `alg` をそのまま使う `Validation` で検証している。
   - claim を受ける型で、events を `Option` にしているか、nonce を受け入れている。
@@ -82,7 +82,7 @@ logout token は ID Token と別の JWT なので、[openidconnect](./openidconn
 core を host に組み込む経路は、特定した認証主体と検証済みの入力を adapter の保護を適用する入口へ渡す。別の process や native ライブラリの core へ接続する経路は、受信側の認証境界で検証し、host が送る認証主体の値だけを信頼しない。
 frontend の capability には、使うコマンドと plugin の権限だけを与える。
 
-- 実現する: [credential-to-subject](../../concerns/authentication/credential-to-subject.md)、[subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)、[minimal-attack-surface](../../concerns/security/minimal-attack-surface.md)
+- 実現する: [credential-to-subject](../../norms/authentication/credential-to-subject.md)、[subject-as-business-input](../../norms/authentication/subject-as-business-input.md)、[minimal-attack-surface](../../norms/security/minimal-attack-surface.md)
 - 前提: Tauri の desktop と mobile の host。
 - 判定:
   - コマンドの引数に、認証主体か資格情報の型がある。
@@ -90,10 +90,10 @@ frontend の capability には、使うコマンドと plugin の権限だけを
 
 ## 配布の経路が更新を持たない Tauri の desktop は、updater plugin の署名を検証する自動更新で修正を届ける
 
-store や OS のパッケージ管理が更新を届けない desktop は、Tauri の updater plugin で更新を配る。署名の鍵は Tauri CLI で作り、公開鍵を設定に置き、秘密鍵は [concerns/secrets](../../concerns/secrets/README.md) に従ってビルド環境へ渡す。更新の endpoint は HTTPS にする。
+store や OS のパッケージ管理が更新を届けない desktop は、Tauri の updater plugin で更新を配る。署名の鍵は Tauri CLI で作り、公開鍵を設定に置き、秘密鍵は [norms/secrets](../../norms/secrets/README.md) に従ってビルド環境へ渡す。更新の endpoint は HTTPS にする。
 sidecar を同梱する場合は shell と一組で更新し、sidecar に独立した更新の機構を置かない。リリースの成果物の署名と provenance（[cosign](../../tools/build/cosign.md)）は、updater の署名の代わりにならない。
 
-- 実現する: [fix-delivery-for-distributed](../../concerns/security/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../concerns/security/supply-chain-assurance.md)
+- 実現する: [fix-delivery-for-distributed](../../norms/supply-chain/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../norms/supply-chain/supply-chain-assurance.md)
 - 前提: `成果物の流通: 主体の外へ配る`、`寿命: 継続する`。配布の経路が更新を持たない Tauri の desktop。
 - 判定:
   - 配った desktop に、updater plugin も受け取る側へ知らせる経路も無い。

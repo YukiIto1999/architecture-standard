@@ -6,7 +6,7 @@
 
 HTTP の入力、worker が durable な queue から受ける payload、IPC の入力は、契約から生成した型と codec で decode し、生成した DTO から [contracts/adapters](../../structure/contracts/adapters.md) の Mapper がコンテキストの公開入力の構築（`Create`）へ写して、検証の失敗を `Result` で返す。
 
-- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 実現する: [parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 判定:
   - `JsonSerializer.Deserialize` で外部の入力をドメイン型や手書きの DTO へ直接 decode している。
   - 必須項目の欠落、契約が許さない null、判別子の不一致の入力が、補われて業務処理に届く経路がある。handler を直接呼ぶテストはこの経路を通らないので、endpoint や [wolverine](./wolverine.md) の実際の受信経路で確かめる。
@@ -32,7 +32,7 @@ internal static class CreateUserMapper
 
 `JsonSerializerOptions.Strict` を基にした設定でもよい。
 
-- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 実現する: [parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 前提: 生成した codec を通らない JSON の受理（他の system の webhook、設定ファイルなど）。
 - 判定: 信頼境界を越える JSON を、`AllowDuplicateProperties` が既定の `true` のままの設定で decode している。
 
@@ -40,7 +40,7 @@ internal static class CreateUserMapper
 
 生成した提供側の interface は contracts の手書き adapter が実装して application の公開 interface へ接続し、core は composition を含めて生成物を参照しない。生成したクライアントの結果の区別は、利用側で解釈し直さずに失敗の分類へ写す。System.Text.Json の serializer と接続する箇所は、source generation と生成した converter を使う。
 
-- 実現する: [single-contract-source](../../principles/modeling/single-contract-source.md)、[contract-model-separation](../../principles/modeling/contract-model-separation.md)、[failure-defect-cancellation](../../concerns/effect/failure-defect-cancellation.md)、[purpose-driven-ports](../../principles/separation/purpose-driven-ports.md)
+- 実現する: [single-contract-source](../../norms/contracts/single-contract-source.md)、[contract-model-separation](../../norms/contracts/contract-model-separation.md)、[failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)、[purpose-driven-ports](../../norms/modularity/purpose-driven-ports.md)
 - 前提: [typespec](../../tools/build/typespec.md) の経路で公開契約を生成する実装単位。
 - 判定:
   - 生成 DTO と同じ項目を持つ手書きの DTO がある。

@@ -44,7 +44,7 @@ core/
 `values/`、`events/`、`ports/`、`workflows/` は要素が二つ以上になったときに置き、一つなら直に置く。集約が一つのコンテキストでは、共有の値とエラーの型を集約のファイルの中に置く。
 一つのファイルを一つの変更単位（集約、use-case、workflow、port、store、外部システム）に対応させ、下位の型はそのファイルの中に書く。複数の変更単位で共有するか肥大したときだけ分ける。
 
-- 実現する: [proportional-mechanisms](../../principles/construction/proportional-mechanisms.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 実現する: [proportional-mechanisms](../../norms/scope/proportional-mechanisms.md)、[consistent-patterns](../../norms/code/consistent-patterns.md)
 - 判定:
   - コンテキストが一つの系に、`<context>/` か `composition/` がある。
   - I/O を持たないコンテキストに infrastructure か ports がある。
@@ -54,7 +54,7 @@ core/
 
 同じチームが常に同時に変える小さな共有の核は、共有することを置き場の名前で明示して一つのモジュールに置く。それ以外に、複数のコンテキストが使う業務型の置き場（`core/shared/` など）を作らない。業務を知らない技術の共用は [libs](../libs/layout.md) に置く。
 
-- 実現する: [context-relationships](../../principles/separation/context-relationships.md)
+- 実現する: [context-relationships](../../norms/architecture/context-relationships.md)
 - 判定: 二つ以上のコンテキストが、共有を明示していない同じ業務型のモジュールを import している。
 
 ## 依存は infrastructure から application、application から domain へ向け、コンテキストどうしは参照しない
@@ -69,7 +69,7 @@ core/
 コンテキストの単体のテストは、そのコンテキストの中に置く。
 core は composition を含め、公開契約の定義と生成物を参照しない。公開契約と業務モデルの分け方は [contracts/layout](../contracts/layout.md) が、写像は [contracts/adapters](../contracts/adapters.md) が持つ。
 
-- 実現する: [stable-abstract-dependencies](../../principles/separation/stable-abstract-dependencies.md)
+- 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)
 - 判定:
   - domain か application が、infrastructure か他のコンテキストを参照している。
   - コンテキストのあいだに循環した参照がある。
@@ -79,7 +79,7 @@ core は composition を含め、公開契約の定義と生成物を参照し�
 同じコンテキストの中の別々の集約を同時に変える業務動作は、そのコンテキストの application の use-case が各集約の判断を組み、一つのコミットに含める（[application](./application.md)）。
 一つの業務操作の成功に複数のコンテキストの判断が揃う必要が出たら、port、integration event、workflow、composition で調整せず、コンテキストの分割を見直す。
 
-- 実現する: [aggregate-integrity](../../principles/data/aggregate-integrity.md)、[context-relationships](../../principles/separation/context-relationships.md)
+- 実現する: [aggregate-integrity](../../norms/consistency/aggregate-integrity.md)、[context-relationships](../../norms/architecture/context-relationships.md)
 - 判定:
   - 同じコンテキストの中の集約の同時の変更が、コンテキストをまたぐ操作として event 連携か別のコミットに分けられている。
   - 一つの業務操作のために、composition か port が別のコンテキストの業務操作を呼んでいる。
@@ -90,7 +90,7 @@ core は composition を含め、公開契約の定義と生成物を参照し�
 組み立てのための公開面は、コンテキストの構築 API だけである。受け取るのは型付きの設定と、libs の公開面の型や driver の資源のような技術能力に限る。構築 API はコンテキストの最も外側の層（infrastructure があれば infrastructure）に置き、port と adapter の結合をその内側で行う。port の署名が domain の型を運んでも、port、adapter、domain は公開面に出ない。
 コンテキストの境界は、言語の可視性の機構（assembly、crate、モジュールなど）で閉じて機械の検査に載せる。可視性の単位の選び方は [languages](../../languages/) の publication が実現する。
 
-- 実現する: [information-hiding](../../principles/separation/information-hiding.md)、[composition-root](../../principles/separation/composition-root.md)
+- 実現する: [information-hiding](../../norms/modularity/information-hiding.md)、[composition-root](../../norms/modularity/composition-root.md)
 - 判定:
   - composition か core の外のコードが、コンテキストの port、adapter、domain の型を名指している。
   - 言語の可視性の制約を満たすために、domain の型か port を public にしている。
@@ -101,5 +101,5 @@ core は composition を含め、公開契約の定義と生成物を参照し�
 認証主体から業務の識別子への対応は、core を埋め込む surface の認証の境界が持つ。
 core の利用側への公開面のコマンドは、当事者が業務事実か遷移の条件に要る操作だけ、そのコンテキストの業務主体の識別子を項目に持つ。
 
-- 実現する: [subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)
+- 実現する: [subject-as-business-input](../../norms/authentication/subject-as-business-input.md)
 - 判定: core の公開面の型に、principal、token、claim、認証方式の型が現れる。

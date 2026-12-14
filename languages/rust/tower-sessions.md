@@ -9,7 +9,7 @@ BFF の server 側のセッションと、それを指す cookie。
 tower-sessions を既定にする。前提は、Rust の BFF が server 側のセッションを持つこと。
 store は [redis](./redis.md) で Valkey に保持する `SessionStore` を、BFF のセッションの adapter として実装する。
 token の交換と更新は [openidconnect](./openidconnect.md)、logout token の検証は [jsonwebtoken](./jsonwebtoken.md) が受け持つ。
-cookie の属性、ID の再生成、期限、失効の機構は [publication](./publication.md) が扱い、保証の正本は [browser-session](../../concerns/authentication/browser-session.md) にある。
+cookie の属性、ID の再生成、期限、失効の機構は [publication](./publication.md) が扱い、保証の正本は [browser-session](../../norms/authentication/browser-session.md) にある。
 
 ## 判断基準
 

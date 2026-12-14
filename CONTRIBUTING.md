@@ -16,7 +16,7 @@
 - 強さ: 既定
 - 前提: 標準の本文を、指摘、Issue、実測、外部の知見を入力に改訂するとき。
 - 引き換え: 一つ目の事例の不便は、二つ目の事例が出るまで残る。
-- 詳細化する: [no-speculation](./principles/construction/no-speculation.md)
+- 詳細化する: [no-speculation](./norms/scope/no-speculation.md)
 - 判定:
   - 一つの事例や一度の不満から、規律、列挙の項目、時間や件数の数値を全体に足している。
   - 削除、統合、一般化で解ける指摘に、規律の追記で応えている。
@@ -24,13 +24,13 @@
 
 ### 実例も実測も無い大きな提案と新しい必須は、根拠と所有者の承認を得るまで本文に入れない
 
-新しい枠組み、層、規範の型のように標準の広い範囲を変える提案は、実際に起きた事例か、[使い捨ての実験](./principles/evolution/throwaway-experiments.md)で得た観測を根拠に持つまで本文に入れない。
+新しい枠組み、層、規範の型のように標準の広い範囲を変える提案は、実際に起きた事例か、[使い捨ての実験](./norms/change/throwaway-experiments.md)で得た観測を根拠に持つまで本文に入れない。
 必須の規範を足すか既定を必須に強めるときは、守るもの、前提、判定と、根拠の事例を示し、標準の所有者の承認を得てから書く。
 
 - 強さ: 既定
 - 前提: 新しい枠組みや規範の型を入れるか、必須の規範を足すか強める改訂。
 - 引き換え: 有望な案でも、事例か実験の結果が出るまで入らない。
-- 詳細化する: [evidence-decision-separation](./principles/requirements/evidence-decision-separation.md)
+- 詳細化する: [evidence-decision-separation](./process/rules/evidence-decision-separation.md)
 - 判定:
   - 実例も実測も無い枠組みや規範の型を、本文に入れている。
   - 所有者の承認なしに、必須の規範を足すか強めている。
@@ -43,7 +43,7 @@
 - 強さ: 既定
 - 前提: 従うプロジェクトの既存の実装を違反にしうる改訂。
 - 引き換え: 改訂のたびに、影響と移し方を調べて書く手間。
-- 詳細化する: [keep-contracts-for-real-consumers](./principles/evolution/keep-contracts-for-real-consumers.md)
+- 詳細化する: [keep-contracts-for-real-consumers](./norms/compatibility/keep-contracts-for-real-consumers.md)
 - 判定:
   - 破壊的な改訂に、変えた判定、影響する系、移し方が添えられていない。
   - 改訂を、プロジェクトが標準の版を固定するか、改訂ごとに照合することで吸収させている。
@@ -57,7 +57,7 @@
 - 強さ: 既定
 - 前提: 標準のリポジトリに、検査、評価、実行の道具を足すか外すとき。
 - 引き換え: 欲しい道具も承認まで作れず、検査しない形式は意味の監査で見るか揃わないまま残る。
-- 詳細化する: [machine-enforced-constraints](./principles/verification/machine-enforced-constraints.md)、[no-speculation](./principles/construction/no-speculation.md)
+- 詳細化する: [machine-enforced-constraints](./norms/verification/machine-enforced-constraints.md)、[no-speculation](./norms/scope/no-speculation.md)
 - 判定:
   - 依頼に無い保守の道具を、承認なしに作っている。
   - 読み手の判断に効かない形式（文末、逐語の一致、件数）を検査している。
@@ -72,7 +72,7 @@
 - 強さ: 既定
 - 前提: 標準を適用した作業で、規律を満たせない事象に当たったとき。
 - 引き換え: 原因を切り分ける手間が、報告の前にかかる。
-- 詳細化する: [information-scope](./principles/documentation/information-scope.md)
+- 詳細化する: [information-scope](./norms/documentation/information-scope.md)
 - 判定:
   - 道具の不具合やプロジェクトの読み違いを、標準の欠陥として起票している。
   - 同じ事象を、複数の所有者へ重ねて報告している。
@@ -80,12 +80,12 @@
 
 ### 所有者の自作の道具とライブラリは、採用と利用側が守る契約だけを標準に置く
 
-標準の所有者が自作した道具やライブラリの内部仕様は、そのリポジトリの文書に置き、標準には採用と、利用側が守る契約だけを置く。置き場の一般の判断は [information-scope](./principles/documentation/information-scope.md) が持つ。
+標準の所有者が自作した道具やライブラリの内部仕様は、そのリポジトリの文書に置き、標準には採用と、利用側が守る契約だけを置く。置き場の一般の判断は [information-scope](./norms/documentation/information-scope.md) が持つ。
 
 - 強さ: 既定
 - 前提: 所有者の自作の道具かライブラリを採用する改訂。
 - 引き換え: 内部仕様を確かめるには、そのリポジトリを読む。
-- 詳細化する: [information-scope](./principles/documentation/information-scope.md)
+- 詳細化する: [information-scope](./norms/documentation/information-scope.md)
 - 判定:
   - 自作の道具やライブラリの内部仕様を、規範か手段として書いている。
 
@@ -96,7 +96,7 @@
 - 強さ: 既定
 - 前提: 版に依存する事実を本文に書くか直すとき。
 - 引き換え: 版が上がるたびに、一次資料を確かめ直す手間がかかる。
-- 詳細化する: [evidence-decision-separation](./principles/requirements/evidence-decision-separation.md)
+- 詳細化する: [evidence-decision-separation](./process/rules/evidence-decision-separation.md)
 - 判定:
   - 一次資料で確かめていない版の事実を、採用ファイルか、規範や手段の根拠に書いている。
 
@@ -123,7 +123,7 @@ Git のコミットを作る前に、作業ツリーの変更から今回の目�
 - `git status --short` と `git diff` を読み、今回の目的に属する変更を特定します。
 - staging には `git add -- <path>` か `git add -p` を使います。別の目的の変更が混ざった作業ツリーで `git add -A` や `git add .` を使いません。
 - 今回の目的に属さない既存の変更は、作業ツリーに残します。
-- 継続して読む文書は `docs/` に追跡し、一時的な調査、監査、設計の作業記録は追跡外の `work/` に置きます（[separate-document-types](./principles/documentation/separate-document-types.md)）。未追跡の資料は一括で追加せず、保守に要る意味と機密情報の有無を確かめて選びます。
+- 継続して読む文書は `docs/` に追跡し、一時的な調査、監査、設計の作業記録は追跡外の `work/` に置きます（[separate-document-types](./norms/documentation/separate-document-types.md)）。未追跡の資料は一括で追加せず、保守に要る意味と機密情報の有無を確かめて選びます。
 - secret、API トークン、秘密鍵、個人情報は Git のコミットに含めず、外部で管理する秘密情報への参照だけを追跡します。
 
 ## Git のコミットの粒度
@@ -160,8 +160,8 @@ Git のコミットを作る前に、作業ツリーの変更から今回の目�
 
 ### 件名の書き方
 
-- 変更の対象と、そこで成り立つ結果を書きます（[commit-purpose](./principles/documentation/commit-purpose.md)）。
-- 体言止めにし、句読点を付けません（[sentence-endings](./principles/documentation/sentence-endings.md)）。
+- 変更の対象と、そこで成り立つ結果を書きます（[commit-purpose](./norms/documentation/commit-purpose.md)）。
+- 体言止めにし、句読点を付けません（[sentence-endings](./norms/documentation/sentence-endings.md)）。
 - 作成者は Git に設定された情報を使い、AI 名義の Co-authored-by や生成ツールの名前を付けません。
 
 例:

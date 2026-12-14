@@ -1,7 +1,7 @@
 # レビューの順序
 
 レビューは、変更を書いた実行者から独立した実行者が、変更とその影響先を、変更が触れる規律に照らして確かめる。
-いつ独立したレビューを行うか、再レビューの範囲、終える時点、指摘の形は [作業に共通の規律](./README.md) が持つ。
+いつ独立したレビューを行うかは [independent-review](./rules/independent-review.md)、再レビューの範囲と終える時点は [re-review-limits](./rules/re-review-limits.md)、指摘の形は [finding-reports](./rules/finding-reports.md) が持つ。
 判定は、確認できる事実（差分、リポジトリの現在の内容、検証の結果、規律の本文）から導き、書いた実行者の説明や記憶を根拠にしない。
 
 ## 順序
@@ -10,21 +10,21 @@
    差分がどの root と単位に属するかを [skeleton](../structure/skeleton.md) で特定し、差分の外にある影響先（変更されていない利用側、生成物、設定）を加える。
    読む規律は、その単位の layout と、変更が触れる規範と手段のうち系の性質で前提が成り立つものに限る。
    照合の基準として、変更の要求（依頼の目的、受入条件、合意した例）を受け取る。要求が無いと、レビューは変更をそれ自身と照らすだけになる。
-   認証、認可、資格情報、保護する入口を変える変更では、信頼境界ごとの abuse case、保護の迂回、許可と拒否の対応を加える（[security](../concerns/security/README.md) の規範）。
+   認証、認可、資格情報、保護する入口を変える変更では、信頼境界ごとの abuse case、保護の迂回、許可と拒否の対応を加える（[security](../norms/security/README.md) の規範）。
 2. 検証の結果を確かめる。
-   [verification](./verification.md) の条件で成立した判定を使い、実行者の成功の報告だけを根拠にしない（[no-vacuous-pass](../principles/verification/no-vacuous-pass.md)）。
+   [verification](./verification.md) の条件で成立した判定を使い、実行者の成功の報告だけを根拠にしない（[no-vacuous-pass](../norms/verification/no-vacuous-pass.md)）。
    受入に要るのに成立した判定の無い検査だけを走らせる。反証の検査を足すのは、具体的な疑い（観測した兆候、既存の検査が覆わない入力）がある箇所に限る。
-   変更が判定器を変えていれば、[protected-judges](../principles/verification/protected-judges.md) が求める判定器の一覧と出所が報告に揃っているかを確かめる。
+   変更が判定器を変えていれば、[protected-judges](./rules/protected-judges.md) が求める判定器の一覧と出所が報告に揃っているかを確かめる。
 3. 照合する。
-   追加された型、関数、ファイル、抽象、設定、依存を変更の要求に対応付け、既存の要素で足りなかったかを確かめる（[reuse-before-new](../principles/construction/reuse-before-new.md)）。
+   追加された型、関数、ファイル、抽象、設定、依存を変更の要求に対応付け、既存の要素で足りなかったかを確かめる（[reuse-before-new](../norms/scope/reuse-before-new.md)）。
    既定からの逸脱は、決定の記録に理由と見直しの契機があるかを確かめ、契機が成立していれば標準へ戻す指摘を返す。
-4. 指摘を返す。機械で判定できる指摘は、判定できる最も内側の手段で検査を足す提案として返す（[machine-enforced-constraints](../principles/verification/machine-enforced-constraints.md)）。
+4. 指摘を返す。機械で判定できる指摘は、判定できる最も内側の手段で検査を足す提案として返す（[machine-enforced-constraints](../norms/verification/machine-enforced-constraints.md)）。
    現在の要求に対応しない将来用の抽象、設定、依存を、改善案として求めない。
 5. 修正を受けたら、修正の差分と影響先だけを再レビューする。
 
 ## 止める条件
 
-- 終える時点と止める時点は、[作業に共通の規律](./README.md) の再レビューの規律による。
+- 終える時点と止める時点は、[re-review-limits](./rules/re-review-limits.md) による。
 - 書いた実行者の自己照合で、レビューを代えない。
 
 ## 戻り先

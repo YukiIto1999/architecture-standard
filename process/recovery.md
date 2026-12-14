@@ -2,7 +2,7 @@
 
 意味の回収は、既存のシステムを直す、評価する、移すより前に、判断に要る目的、語彙、状態、責務、依存、実行時の流れを根拠付きで復元する。
 回収する範囲は、後に続く作業の判断に要るものに限る。
-根拠の扱いは [evidence-decision-separation](../principles/requirements/evidence-decision-separation.md) が持つ。
+根拠の扱いは [evidence-decision-separation](./rules/evidence-decision-separation.md) が持つ。
 
 ## 順序
 

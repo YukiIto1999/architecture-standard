@@ -22,7 +22,7 @@ console/
 contracts を置く構成では、コマンドは引数を公開契約の型として受理し、[contracts/adapters](../../contracts/adapters.md) の入口を呼ぶ。contracts を置かない構成では、引数を core の公開 application の入力へ直接写して呼ぶ。
 派生した読みモデルの臨時の再構築のような、手動で起動する運用の操作もコマンドとして置く。
 
-- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[composition-root](../../../principles/separation/composition-root.md)
+- 実現する: [consistent-patterns](../../../norms/code/consistent-patterns.md)、[composition-root](../../../norms/modularity/composition-root.md)
 - 判定: コマンドの中で、具体の adapter を生成しているか、業務の判断をしている。
 
 ## 入出力の手段
@@ -35,7 +35,7 @@ stdout は結果の channel とし、診断、進行の表示、確認の文言�
 機械向けの出力は、項目、型、区切り、順序の保証、空の結果、部分的な結果を形として決め、prompt、spinner、色、cursor の制御を混ぜない。人向けの表や色付きの文言を、スクリプトが解析する形にしない。
 機械向けの出力の型は、[contracts/generated](../../contracts/generated.md) の前提が成り立てば生成した型と encoder を使い、成り立たなければ console の言語の型を契約の正本にする。形の変え方は [canonical](../../contracts/canonical.md) の「公開した契約は追加で進化させ、破壊的な変化は版を分けて期限を決めて移す」を使う。
 
-- 実現する: [keep-contracts-for-real-consumers](../../../principles/evolution/keep-contracts-for-real-consumers.md)
+- 実現する: [keep-contracts-for-real-consumers](../../../norms/compatibility/keep-contracts-for-real-consumers.md)
 - 判定:
   - 同じ呼び出しで、stdout に診断か進行の表示が混ざる。
   - stdout を redirect したときに、色か cursor の制御文字が残る。
@@ -47,7 +47,7 @@ stdout は結果の channel とし、診断、進行の表示、確認の文言�
 入力の拒否、想定内の失敗、欠陥、取り消し、部分的な成功のうち、そのコマンドにあるものに別々の非ゼロの値を割り当て、コマンドの説明に書く。
 出力の途中で失敗するコマンドは、consumer が完全な結果と部分的な結果を区別できる形にする。
 
-- 実現する: [typed-expected-failures](../../../concerns/effect/typed-expected-failures.md)、[failure-defect-cancellation](../../../concerns/effect/failure-defect-cancellation.md)
+- 実現する: [typed-expected-failures](../../../norms/failures/typed-expected-failures.md)、[failure-defect-cancellation](../../../norms/failures/failure-defect-cancellation.md)
 - 判定:
   - 失敗の経路で 0 を返す。
   - 部分的な出力が、完全な結果と区別できない。
@@ -60,7 +60,7 @@ stdin、stdout、stderr の TTY の判定は別々に行い、結果の redirect
 stdin で業務データを受ける場合は、確認の入力に同じ channel を使わない。
 装飾は描画先の terminal の能力と利用者の明示の指定で選び、非 TTY では線形の結果と診断を返す。
 
-- 実現する: [non-interactive-callers](../../../concerns/experience/non-interactive-callers.md)、[error-prevention-recovery](../../../concerns/experience/error-prevention-recovery.md)
+- 実現する: [non-interactive-callers](../../../norms/experience/non-interactive-callers.md)、[error-prevention-recovery](../../../norms/experience/error-prevention-recovery.md)
 - 判定:
   - 非対話の実行で、prompt を待って止まる。
   - stdin を業務データと確認の両方に使う。
@@ -71,7 +71,7 @@ stdin で業務データを受ける場合は、確認の入力に同じ channel
 引数、stdin、ファイルを併用するコマンドは、組み合わせの可否と競合の扱いを決める。
 コマンドの入力、起動時の設定、実行時の振る舞いを切り替える flag を同じものとして扱わず、設定は composition の一箇所で解決する。
 
-- 実現する: [parse-at-boundary](../../../principles/modeling/parse-at-boundary.md)、[single-config-source](../../../concerns/configuration/single-config-source.md)
+- 実現する: [parse-at-boundary](../../../norms/types/parse-at-boundary.md)、[single-config-source](../../../norms/configuration/single-config-source.md)
 - 判定:
   - コマンドの本体が、引数の文字列か環境変数を直接読む。
   - 同じ値を引数と設定の両方から受け、どちらが勝つかが一箇所に決まっていない。
@@ -81,7 +81,7 @@ stdin で業務データを受ける場合は、確認の入力に同じ channel
 secret の値は引数で受け取らない（プロセスの一覧と shell の履歴に残る）。ファイル、標準入力、secret の保管の参照から受ける。
 help、利用例、結果、診断に secret の値を書かない。
 
-- 実現する: [sealed-secret-type](../../../concerns/secrets/sealed-secret-type.md)、[secret-storage](../../../concerns/secrets/secret-storage.md)
+- 実現する: [sealed-secret-type](../../../norms/secrets/sealed-secret-type.md)、[secret-storage](../../../norms/secrets/secret-storage.md)
 - 判定:
   - secret を値として受け取る option がある。
   - help、利用例、結果、診断に secret の値が現れる。
@@ -91,7 +91,7 @@ help、利用例、結果、診断に secret の値を書かない。
 確認では、対象の範囲と件数を示す。非対話では、対象を特定した flag（`--yes` だけでなく対象の名か件数を含む指定）を承認として受ける。
 preview か dry-run を持つ場合は、実行と同じ入力の解決と計画を使い、業務の書き込みを行わない。preview の後に対象が変わりうるなら、実行の時に照合し直す。
 
-- 実現する: [error-prevention-recovery](../../../concerns/experience/error-prevention-recovery.md)
+- 実現する: [error-prevention-recovery](../../../norms/experience/error-prevention-recovery.md)
 - 判定:
   - 非対話の実行で、承認の指定なしに消去か上書きか外への送信が起きる。
   - preview と実行が、別の入力の解決か別の計画を使っている。
@@ -100,9 +100,9 @@ preview か dry-run を持つ場合は、実行と同じ入力の解決と計画
 
 取り消しか途中の失敗が業務の確定の前か後かで結果が異なる場合は、確定済みの効果を消えたものとも未実行とも表示しない。
 元から冪等でない（同じ引数で二度実行すると効果が二度分になる）コマンドは、同じ要求を識別する鍵を受けるか作り、二度目の実行の結果と、途中で終わった後の再開を説明に書く。同じ値の設定や読み取りのような元から冪等なコマンドには鍵を足さない。
-取り消しの伝え方は [cooperative-cancellation](../../../concerns/concurrency/cooperative-cancellation.md) が持つ。
+取り消しの伝え方は [cooperative-cancellation](../../../norms/concurrency/cooperative-cancellation.md) が持つ。
 
-- 実現する: [immediate-feedback](../../../concerns/experience/immediate-feedback.md)、[idempotent-operations](../../../concerns/resilience/idempotent-operations.md)
+- 実現する: [immediate-feedback](../../../norms/experience/immediate-feedback.md)、[idempotent-operations](../../../norms/idempotency/idempotent-operations.md)
 - 前提: 状態を変えるコマンド。
 - 判定:
   - 業務の確定の後に取り消したか失敗した実行が、何も変わっていないと表示される。
@@ -116,7 +116,7 @@ editor や shell への一時的な引き渡しは最終の終了と分け、入
 入力の loop と描画の経路では、ファイル、network、子プロセスの完了を同期的に待たない。配置と切り詰めは文字列の長さでなく terminal の cell 幅で求める。
 一回の処理か選択して終了する操作に、継続する full-screen のセッションを足さない。
 
-- 実現する: [resource-release](../../../concerns/concurrency/resource-release.md)
+- 実現する: [resource-release](../../../norms/concurrency/resource-release.md)
 - 前提: terminal の mode か画面を変えるコマンド。
 - 判定:
   - 失敗か取り消しの後に、terminal が raw mode か別の screen buffer のまま残る。
@@ -127,7 +127,7 @@ editor や shell への一時的な引き渡しは最終の終了と分け、入
 代表的な呼び出し（正常、入力の拒否、空の結果、競合、再実行、取り消しのうち、そのコマンドにある経路）について、stdout、stderr、終了 status、状態の変化を別々に観測するテストを置く。
 terminal の所有は、実際の PTY とプロセスで確かめる。
 
-- 実現する: [behavioral-safety-net](../../../principles/verification/behavioral-safety-net.md)
+- 実現する: [behavioral-safety-net](../../../norms/verification/behavioral-safety-net.md)
 - 判定:
   - CLI のテストが stdout だけを照合し、終了 status か stderr を見ていない。
   - terminal の復元を、状態の遷移のテストか描画の snapshot だけで確かめている。
@@ -138,19 +138,19 @@ terminal の所有は、実際の PTY とプロセスで確かめる。
 
 | 場合 | 起動主体の資格情報 | 検証する場所 |
 |---|---|---|
-| 手元の CLI が、起動した OS 利用者の権限で、その利用者のデータと操作だけを扱う | OS がプロセスに与えた実行主体 | console は検証しない（[credential-to-subject](../../../concerns/authentication/credential-to-subject.md) の前提で非適用） |
+| 手元の CLI が、起動した OS 利用者の権限で、その利用者のデータと操作だけを扱う | OS がプロセスに与えた実行主体 | console は検証しない（[credential-to-subject](../../../norms/authentication/credential-to-subject.md) の前提で非適用） |
 | console が remote の API を呼ぶ | 資格情報の取得の経路で得た token など | 受け取る側（server）の認証の境界 |
 | console が core を埋め込み、起動した OS 利用者とは別の主体が持つデータか、主体ごとに認可が分かれるデータを扱う（共有ホストの運用の CLI など） | OS が保証する実行主体の証拠（OS の API から得た利用者かサービスアカウントの識別）か、token などの資格情報 | composition の認証の境界 |
 
 三つ目の場合、OS の証拠は OS の API から取得し、引数、環境変数、パスの名前による自己申告を証拠にしない。OS の主体の証拠は、同じ主体で動く別のプロセスや共有のアカウントの別人を区別しないので、それで足りなければ token などの資格情報を使う。ファイルの中の token を使う場合は、その資格情報の契約で検証する。
 コマンドは、検証済みの認証の文脈へ結び付けた adapters の入口を使う。
 
-- 実現する: [credential-to-subject](../../../concerns/authentication/credential-to-subject.md)
+- 実現する: [credential-to-subject](../../../norms/authentication/credential-to-subject.md)
 - 前提: 表の三つ目の場合。
 - 判定: 引数、環境変数、パスの名前で指定した主体を、そのまま操作の主体にしている。
 
 ## 組み立てと起動
 
 composition は core を埋め込み、設定を読み、必要な場合は起動主体を特定し、コマンドを組み立てて起動する。
-処理の期限、取り消し、相関の実行文脈は業務入力と分ける（[context-propagation](../../../concerns/context-propagation/README.md)）。
+処理の期限、取り消し、相関の実行文脈は業務入力と分ける（[observability](../../../norms/observability/README.md)）。
 公開と配布は [deploy](../../deploy/layout.md) が持つ。

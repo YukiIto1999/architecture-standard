@@ -33,7 +33,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 業務の書き込みの role には、事実の関係への `INSERT` と `SELECT` だけを与え、`UPDATE` と `DELETE` を与えない。
 保存形式の移行で行を書き換える権限は、移行だけの role に移行の間だけ与え、終わったら取り上げる。
 
-- 実現する: [append-only-facts](../../concerns/persistence/append-only-facts.md)
+- 実現する: [append-only-facts](../../norms/facts/append-only-facts.md)
 - 判定:
   - 業務の role が、事実の関係への `UPDATE` か `DELETE` の権限を持つ。
   - 移行の role の書き換えの権限が、移行の後も残っている。
@@ -43,7 +43,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 消せる行の条件（閉じた期間の始まりの行で、保持期限を過ぎたもの）を一つのビューに置き、削除の role にはそのビューへの `DELETE` だけを与える。
 終わり、取り消し、訂正の行は、始まりの行への `ON DELETE CASCADE` の外部キーで一緒に消し、どの role にも直接は消させない。
 
-- 実現する: [retention-deletion](../../concerns/persistence/retention-deletion.md)
+- 実現する: [retention-deletion](../../norms/facts/retention-deletion.md)
 - 判定:
   - 削除の role が、基の関係への `DELETE` の権限を持つ。
   - 終わりや取り消しの関係を、始まりの行と別の文か別の role で消している。
@@ -55,7 +55,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 その時刻から規則で決まる値（適用の始まりの日など）は `GENERATED ALWAYS AS (...) STORED` の列に持ち、規則の改定は、改定より前の行が同じ値になる式へ `ALTER COLUMN ... SET EXPRESSION` で置き換える。
 識別子を採番する identity の列も、業務の role の `INSERT` の権限から外す（列への `INSERT` の権限があれば `OVERRIDING SYSTEM VALUE` で値を指定できる）。
 
-- 実現する: [time-axes](../../concerns/persistence/time-axes.md)
+- 実現する: [time-axes](../../norms/time/time-axes.md)
 - 判定:
   - 時刻の列の既定値が `now()`、`CURRENT_TIMESTAMP`、`statement_timestamp()` のいずれかである。
   - 業務の role が、時刻の列か identity の列へ値を指定して挿入できる。
@@ -66,7 +66,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 期間ごとの閉じた時刻を返すビューを一つ置き、予定の終わりの到来と保持期限の経過は、判定の時点を `statement_timestamp()` にして判定する。
 そのビューを読む文は、集約の鍵を取る文と別の命令で送り、鍵を待った後の時刻で判定する。
 
-- 実現する: [period-state-views](../../concerns/persistence/period-state-views.md)
+- 実現する: [period-state-views](../../norms/facts/period-state-views.md)
 - 判定:
   - 期間の判定条件が、ビューを使わず問い合わせごとに書き写されている。
   - 判定の時点が `now()` か `CURRENT_TIMESTAMP` であるか、鍵を取る文と同じ命令でビューを読んでいる。
@@ -79,7 +79,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 鍵を待った後の検証は READ COMMITTED のトランザクションの別の文で読む（REPEATABLE READ 以上は最初の文のスナップショットを使い続け、待つ間のコミットを読めない）。
 鍵はコミットかロールバックで解放されるので、store は解放の処理を持たない。
 
-- 実現する: [single-write-path](../../concerns/transaction/single-write-path.md)
+- 実現する: [single-write-path](../../norms/consistency/single-write-path.md)
 - 判定:
   - 鍵のために `SELECT ... FOR UPDATE` を使うか、事実の関係への `UPDATE` 権限を業務の role に与えている。
   - 識別子が下位の bit の範囲を超えても鍵を作っている。
@@ -90,7 +90,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 版で衝突を検出する行は、`UPDATE ... SET version = version + 1 WHERE id = $1 AND version = $2` のように期待する版を比べて同じ文で版を進め、影響行数 0 を競合にする。
 追記する事実の関係は `(集約の識別子, version)` の名前を付けた一意制約で、一回だけ起きる事実は名前を付けた主キーで重複を拒み、SQLSTATE `23505` で違反した制約の名前が一致するときだけ競合にする。
 
-- 実現する: [single-write-path](../../concerns/transaction/single-write-path.md)
+- 実現する: [single-write-path](../../norms/consistency/single-write-path.md)
 - 判定:
   - `23505` を制約の名前を見ずに競合へ写している。
   - 条件付きの `UPDATE` の影響行数 0 を成功として扱っている。
@@ -100,7 +100,7 @@ driver の API（トランザクションの型、エラーの分類）は langu
 適用済みの記録は、鍵を主キーか一意制約にした関係へ `INSERT ... ON CONFLICT DO NOTHING RETURNING` で書き、行が返らなければ重複として初回の結果を読む。
 記録の挿入と効果の書き込みは、同じトランザクションでコミットする。
 
-- 実現する: [idempotent-operations](../../concerns/resilience/idempotent-operations.md)
+- 実現する: [idempotent-operations](../../norms/idempotency/idempotent-operations.md)
 - 判定:
   - 記録の有無を `SELECT` してから `INSERT` している。
   - 適用済みの記録と効果を、別のトランザクションでコミットしている。
@@ -121,7 +121,7 @@ CREATE TABLE applied_requests (
 );
 ```
 
-- 実現する: [idempotency-key-scope](../../concerns/resilience/idempotency-key-scope.md)
+- 実現する: [idempotency-key-scope](../../norms/idempotency/idempotency-key-scope.md)
 - 判定:
   - 一意制約に入る範囲の列が NULL を許す。
 
@@ -129,6 +129,6 @@ CREATE TABLE applied_requests (
 
 一意制約は `UNIQUE (tenant_id, ...)`、外部キーは `FOREIGN KEY (tenant_id, parent_id) REFERENCES parent (tenant_id, id)` の形にし、参照先にも `(tenant_id, id)` の一意制約を置く。
 
-- 実現する: [tenant-scoped-rows](../../concerns/persistence/tenant-scoped-rows.md)
+- 実現する: [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md)
 - 判定:
   - tenant の行を持つ関係の一意制約か外部キーに、tenant の列が無い。

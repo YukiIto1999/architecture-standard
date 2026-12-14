@@ -6,14 +6,14 @@ description: 公開契約の不変条件、境界入力、操作列を生成で�
 # 契約を入力と操作列で検査する
 
 生成による検査を作る、補強する、失敗を分類する作業の入口である。
-検査の規律は標準の `principles/verification/` の規範と、言語ごとの採用ファイルにあり、この skill は作業の順序と報告の形だけを持つ。以下のパスは標準のルートからの相対パスである。
+検査の規律は標準の `norms/verification/` の規範と、言語ごとの採用ファイルにあり、この skill は作業の順序と報告の形だけを持つ。以下のパスは標準のルートからの相対パスである。
 機能の実装全般の TDD、関数ごとのテストの自動追加、binary の fuzzing、性能の計測、UI の実結合には使わない。
 
 ## 入口
 
 1. 対象プロジェクト、公開の入口、検査する保証、作るのか読むだけか、実行してよい範囲を決める。標準のルートと系の性質の扱いは standard-apply の入口に従う。
 2. 次を読む。
-   - 規範: `principles/verification/` の choose-technique-by-property、independent-oracle、exploratory-testing、test-reliability、no-vacuous-pass。
+   - 規範: `norms/verification/` の choose-technique-by-property、independent-oracle、exploratory-testing、test-reliability、no-vacuous-pass。
    - 手段と知識: 対象の言語の採用ファイル（`languages/rust/proptest.md`、`languages/typescript/fast-check.md`、`languages/csharp/cscheck.md`）と、テストの置き場の `structure/tests/layout.md`。
 3. 対象の公開契約、入力の channel、producer と consumer、関連するテスト、manifest と lockfile、検証の task を読む。生成器と runner の API は、使っている版のもので確かめる。
 

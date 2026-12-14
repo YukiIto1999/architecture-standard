@@ -19,9 +19,9 @@ tools は、言語に依存しない開発とリリースの道具と、自運�
 | 開発環境と開発用の依存サービスの再現 | [devenv](./build/devenv.md) | 言語をまたぐ道具か、開発用の依存サービスを揃える |
 | task の編成と影響範囲の実行 | [Nx](./build/nx.md) | 言語が二つ以上か、パッケージが二つ以上ある |
 | 独立したリポジトリの機構の取り込み | [vendoring](./build/vendoring.md) | 独立したリポジトリの機構をソースで共有する |
-| 公開契約の記述と生成 | [TypeSpec と contract-generator](./build/typespec.md) | [single-contract-source](../principles/modeling/single-contract-source.md) が効き、契約の両端の言語が違う |
+| 公開契約の記述と生成 | [TypeSpec と contract-generator](./build/typespec.md) | [single-contract-source](../norms/contracts/single-contract-source.md) が効き、契約の両端の言語が違う |
 | SBOM の生成 | [Syft](./build/syft.md) | [deploy](../structure/deploy/layout.md) が SBOM を作ると定める成果物 |
-| 依存の既知脆弱性の検査 | [OSV-Scanner](./build/osv-scanner.md) | [known-vulnerabilities](../concerns/security/known-vulnerabilities.md) の前提 |
+| 依存の既知脆弱性の検査 | [OSV-Scanner](./build/osv-scanner.md) | [known-vulnerabilities](../norms/supply-chain/known-vulnerabilities.md) の前提 |
 | 成果物の署名と provenance | [Cosign](./build/cosign.md) | [deploy](../structure/deploy/layout.md) の配布形態の表で Cosign を使う形態 |
 | 契約駆動の fuzz | [Schemathesis](./build/schemathesis.md) | OpenAPI を出力する HTTP API を持つ |
 
@@ -44,7 +44,7 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 
 ## 製品への依存の閉じ方
 
-principles、concerns、structure は性質と保証だけを書き、tools の製品名に依存しない。
+norms と structure は性質と保証だけを書き、tools の製品名に依存しない。
 製品を採る理由と差し替えの判断は、tools の採用ファイルが持つ。
 差し替えの影響は、その製品を実現に使う languages の採用ファイル（PostgreSQL の driver など）と、プロジェクトの設定とコードに及ぶ。
 

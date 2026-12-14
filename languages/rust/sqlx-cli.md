@@ -29,7 +29,7 @@ migration の所有と forward-only の適用は [structure/core/infrastructure]
 アプリの集合と、[apalis](./apalis.md) などの依存が公開する集合を同じ DB に適用するときは、集合ごとに適用履歴の表を分ける。sqlx の migrator は、自分の source に無い適用済みの版（`VersionMissing`）と、同じ版で checksum の違う SQL を拒否するので、集合を一つの表に混ぜると片方の適用が止まる。
 同じ集合に CLI とライブラリ（`migrate!`）の両方を使うときは、source、履歴の表、設定を揃える。適用は配備の task から行い、source と設定も配備の成果物として届ける。
 
-- 実現する: [migration-applier](../../concerns/migration/migration-applier.md)
+- 実現する: [migration-applier](../../norms/migration/migration-applier.md)
 - 判定:
   - 依存の公開する集合とアプリの集合が、同じ `_sqlx_migrations` の表に記録されている。
   - 衝突を消すために、`ignore_missing` を有効にしているか、依存の migration を改番して自分の集合へ混ぜているか、適用済みの版か checksum を書き換えている。

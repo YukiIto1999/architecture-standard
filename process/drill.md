@@ -5,10 +5,10 @@
 
 ## 順序
 
-1. 演習の対象、シナリオ、時間枠、影響を許す範囲を決める。突く規範は、[security](../concerns/security/README.md) と [authentication](../concerns/authentication/README.md)、[authorization](../concerns/authorization/README.md)、[secrets](../concerns/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
+1. 演習の対象、シナリオ、時間枠、影響を許す範囲を決める。突く規範は、[security](../norms/security/README.md) と [authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
 2. 自己ペネトレーション: 信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。
 3. 運用のロールプレイ: 障害からの復旧、権限の剥奪、secret の失効、backup からの復元を演じ、runbook、観測、回復の経路の穴を確かめる。
-4. 発見を、[作業に共通の規律](./README.md) の指摘の形で列挙する。
+4. 発見を、[finding-reports](./rules/finding-reports.md) の形で列挙する。
 
 ## 止める条件
 

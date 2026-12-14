@@ -22,7 +22,7 @@ core を含む他の単位は、次の表で最初に当てはまる行から言
 小さな道具は、他の道具の操作を組み合わせたり、入力を変換して返したりするところまでを担う。業務の規則や状態を自ら管理するなら、コマンドが一つでもアプリケーションとして選ぶ。
 Python を要する処理と、その処理を API 越しに呼ぶ側の言語は別に選ぶ。
 
-- 実現する: [simplicity-by-default](../principles/construction/simplicity-by-default.md)、[consistent-patterns](../principles/construction/consistent-patterns.md)
+- 実現する: [simplicity-by-default](../norms/scope/simplicity-by-default.md)、[consistent-patterns](../norms/code/consistent-patterns.md)
 - 判定: 実装単位の言語が、接続先または表から決まる言語と異なる。
 
 ### 例

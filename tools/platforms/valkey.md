@@ -30,7 +30,7 @@ Valkey を既定とする。
 正本への書き込みは、コミットの後に対象の鍵を `DEL` で無効化する。正本に無いことも記録するなら、正本に作ったときにその鍵の不在の記録も無効化する。
 鍵には、結果が依存する正本の識別子と、`tenant: 複数` なら tenant を含める。
 
-- 実現する: [bounded-staleness](../../concerns/caching/bounded-staleness.md)
+- 実現する: [bounded-staleness](../../norms/caching/bounded-staleness.md)
 - 判定:
   - 期限の無い項目があるか、期限が許す古さより長い。
   - 正本への書き込みの後に、対象の鍵（不在の記録を含む）を無効化していない。

@@ -7,10 +7,13 @@ import { fileURLToPath } from "node:url";
 
 export const CHECKS = ["links", "norms", "means", "relations", "ledgers", "adoptions", "processes", "moves", "skills"];
 
-const REQUIRED_ENTRIES = ["README.md", "principles", "concerns", "structure", "tools", "languages", "process"];
+const REQUIRED_ENTRIES = ["README.md", "norms", "structure", "tools", "languages", "process"];
 const BODY_ROOT_FILES = ["README.md", "CONTRIBUTING.md"];
-const BODY_DIRS = ["principles", "concerns", "structure", "tools", "languages", "process", "skills", "docs"];
-const NORM_AREAS = ["principles", "concerns"];
+const BODY_DIRS = ["norms", "structure", "tools", "languages", "process", "skills", "docs"];
+// 規範は norms/<群>/<slug>.md、作業の規律は process/rules/<slug>.md に一つずつ置き、書式は同じ。
+const NORMS_DIR = "norms";
+const PROCESS_DIR = "process";
+const RULES_DIR = "process/rules";
 const MEANS_AREAS = ["structure", "tools", "languages"];
 const ADOPTION_HEADINGS = ["用途", "採用", "判断基準", "撤回の契機"];
 const PROCESS_HEADINGS = ["順序", "止める条件", "戻り先", "範囲外"];
@@ -180,19 +183,20 @@ function makeReader(root) {
 
 const resolveFrom = (file, target) => path.posix.normalize(path.posix.join(path.posix.dirname(file), target)).replace(/\/$/, "");
 
-/** principles と concerns の規範を集める。識別子は規範ファイルのパス。 */
+/**
+ * norms の各群の規範と、process/rules の作業の規律を集める。両者は書式が同じなので同じ記録にする。
+ * 識別子はファイルのパスで、slug（basename）は両者をまたいで一意にする。
+ */
 function collectNorms(root, read) {
   const norms = new Map();
-  for (const area of NORM_AREAS) {
-    for (const dir of childDirectories(root, area)) {
-      for (const file of memberFiles(root, dir)) {
-        const doc = read(file);
-        const h2s = doc.headings.filter((heading) => heading.level === 2);
-        const heading = h2s[0] ?? null;
-        const fields = heading ? sectionFields(doc, heading) : new Map();
-        const strength = fields.get("強さ")?.[0]?.value ?? null;
-        norms.set(file, { file, h2s, heading, fields, strength });
-      }
+  for (const dir of [...childDirectories(root, NORMS_DIR), RULES_DIR]) {
+    for (const file of memberFiles(root, dir)) {
+      const doc = read(file);
+      const h2s = doc.headings.filter((heading) => heading.level === 2);
+      const heading = h2s[0] ?? null;
+      const fields = heading ? sectionFields(doc, heading) : new Map();
+      const strength = fields.get("強さ")?.[0]?.value ?? null;
+      norms.set(file, { file, h2s, heading, fields, strength });
     }
   }
   return norms;
@@ -215,16 +219,15 @@ function collectMeans(root, read) {
   return means;
 }
 
-/** process と CONTRIBUTING の、`- 強さ:` を持つ規律の節。 */
-function collectWorkRules(root, read) {
-  const files = [...markdownFiles(root, "process"), ...(fs.existsSync(path.join(root, "CONTRIBUTING.md")) ? ["CONTRIBUTING.md"] : [])];
+/** CONTRIBUTING の、`- 強さ:` を持つ改訂の規律の節。 */
+function collectRevisionRules(root, read) {
+  const file = "CONTRIBUTING.md";
+  if (!fs.existsSync(path.join(root, file))) return [];
+  const doc = read(file);
   const rules = [];
-  for (const file of files) {
-    const doc = read(file);
-    for (const heading of doc.headings) {
-      const fields = sectionFields(doc, heading);
-      if (fields.has("強さ")) rules.push({ file, heading, fields });
-    }
+  for (const heading of doc.headings) {
+    const fields = sectionFields(doc, heading);
+    if (fields.has("強さ")) rules.push({ file, heading, fields });
   }
   return rules;
 }
@@ -244,6 +247,7 @@ function checkLinks(root, read, report) {
   }
 }
 
+/** norms の規範と process/rules の作業の規律の欄と、slug の一意性。 */
 function checkNorms(norms, report) {
   const slugs = new Map();
   for (const norm of norms.values()) {
@@ -295,7 +299,7 @@ function checkMeans(means, report) {
   }
 }
 
-/** 関係の欄のリンクの先を規範に解決する。先が規範でなければ違反を報告し、規範のパスの配列を返す。 */
+/** 関係の欄のリンクの先を規範か作業の規律に解決する。先がどちらでもなければ違反を報告し、解決したパスの配列を返す。 */
 function relationTargets(field, file, norms, report) {
   if (field.links.length === 0) {
     report.fail("relations", file, field.line, `\`- ${field.name}:\` に規範へのリンクがない`);
@@ -304,13 +308,13 @@ function relationTargets(field, file, norms, report) {
   const targets = [];
   for (const link of field.links) {
     const resolved = resolveFrom(file, link.target);
-    if (!norms.has(resolved)) report.fail("relations", file, link.line, `\`- ${field.name}:\` の先 ${link.target} が principles か concerns の規範ではない`);
+    if (!norms.has(resolved)) report.fail("relations", file, link.line, `\`- ${field.name}:\` の先 ${link.target} が norms の規範か process/rules の作業の規律ではない`);
     else targets.push(resolved);
   }
   return targets;
 }
 
-function checkRelations(norms, means, workRules, report) {
+function checkRelations(norms, means, revisionRules, report) {
   const refines = new Map();
   const conflicts = new Map();
   for (const norm of norms.values()) {
@@ -345,7 +349,7 @@ function checkRelations(norms, means, workRules, report) {
     state.set(file, "done");
   };
   for (const file of refines.keys()) visit(file, []);
-  for (const entry of [...means, ...workRules]) {
+  for (const entry of [...means, ...revisionRules]) {
     for (const name of RELATION_FIELDS) {
       for (const field of entry.fields.get(name) ?? []) relationTargets(field, entry.file, norms, report);
     }
@@ -356,45 +360,48 @@ function linkedPaths(readme, read) {
   return relativeLinks(read(readme).body).map((link) => ({ ...link, resolved: resolveFrom(readme, link.target) }));
 }
 
-function checkLedgers(root, read, norms, report) {
-  for (const area of NORM_AREAS) {
-    const areaReadme = `${area}/README.md`;
-    const areaLinks = fs.existsSync(path.join(root, areaReadme)) ? linkedPaths(areaReadme, read) : null;
-    if (!areaLinks) report.fail("ledgers", areaReadme, 0, "README.md がない");
-    for (const folder of childDirectories(root, area)) {
-      if (areaLinks && !areaLinks.some((link) => link.resolved === folder || link.resolved === `${folder}/README.md`)) {
-        report.fail("ledgers", areaReadme, 0, `フォルダ ${folder}/ へのリンクがない`);
-      }
-      const readme = `${folder}/README.md`;
-      if (!fs.existsSync(path.join(root, readme))) {
-        report.fail("ledgers", readme, 0, "README.md がない");
-        continue;
-      }
-      const doc = read(readme);
-      const links = linkedPaths(readme, read);
-      // 一覧の行（箇条か表の行）だけを台帳として読み、説明の文からのリンクは数えない。
-      const isEntry = (link) => /^\s*(?:[-*+] |\|)/.test(doc.body[link.line - 1]);
-      for (const member of memberFiles(root, folder)) {
-        const listed = links.filter((link) => link.resolved === member && isEntry(link));
-        if (listed.length === 0) {
-          report.fail("ledgers", readme, 0, `規範 ${path.posix.basename(member)} を一覧（箇条か表の行）に載せていない`);
-          continue;
-        }
-        const strength = norms.get(member)?.strength;
-        if (!["必須", "既定"].includes(strength)) continue;
-        const other = strength === "必須" ? "既定" : "必須";
-        for (const link of listed) {
-          const text = doc.body[link.line - 1];
-          if (!text.includes(strength) || text.includes(other)) report.fail("ledgers", readme, link.line, `${path.posix.basename(member)} の強さを ${strength} と書いていない`);
-        }
-      }
-      for (const link of links) {
-        if (path.posix.dirname(link.resolved) === folder && link.resolved.endsWith(".md") && !fs.existsSync(path.join(root, link.resolved))) {
-          report.fail("ledgers", readme, link.line, `存在しない規範をリンクしている: ${link.target}`);
-        }
-      }
+/** `readme` が `folder` の規範（`noun` はその呼び名）をすべて一覧の行に強さ付きで載せ、存在しないものを指さないことを検査する。 */
+function checkLedger(root, read, norms, readme, folder, noun, report) {
+  if (!fs.existsSync(path.join(root, readme))) {
+    report.fail("ledgers", readme, 0, "README.md がない");
+    return;
+  }
+  const doc = read(readme);
+  const links = linkedPaths(readme, read);
+  // 一覧の行（箇条か表の行）だけを台帳として読み、説明の文からのリンクは数えない。
+  const isEntry = (link) => /^\s*(?:[-*+] |\|)/.test(doc.body[link.line - 1]);
+  for (const member of memberFiles(root, folder)) {
+    const listed = links.filter((link) => link.resolved === member && isEntry(link));
+    if (listed.length === 0) {
+      report.fail("ledgers", readme, 0, `${noun} ${path.posix.basename(member)} を一覧（箇条か表の行）に載せていない`);
+      continue;
+    }
+    const strength = norms.get(member)?.strength;
+    if (!["必須", "既定"].includes(strength)) continue;
+    const other = strength === "必須" ? "既定" : "必須";
+    for (const link of listed) {
+      const text = doc.body[link.line - 1];
+      if (!text.includes(strength) || text.includes(other)) report.fail("ledgers", readme, link.line, `${path.posix.basename(member)} の強さを ${strength} と書いていない`);
     }
   }
+  for (const link of links) {
+    if (path.posix.dirname(link.resolved) === folder && link.resolved.endsWith(".md") && !fs.existsSync(path.join(root, link.resolved))) {
+      report.fail("ledgers", readme, link.line, `存在しない${noun}をリンクしている: ${link.target}`);
+    }
+  }
+}
+
+function checkLedgers(root, read, norms, report) {
+  const index = `${NORMS_DIR}/README.md`;
+  const indexLinks = fs.existsSync(path.join(root, index)) ? linkedPaths(index, read) : null;
+  if (!indexLinks) report.fail("ledgers", index, 0, "README.md がない");
+  for (const group of childDirectories(root, NORMS_DIR)) {
+    if (indexLinks && !indexLinks.some((link) => link.resolved === group || link.resolved === `${group}/README.md`)) {
+      report.fail("ledgers", index, 0, `群のフォルダ ${group}/ へのリンクがない`);
+    }
+    checkLedger(root, read, norms, `${group}/README.md`, group, "規範", report);
+  }
+  checkLedger(root, read, norms, `${PROCESS_DIR}/README.md`, RULES_DIR, "作業の規律", report);
 }
 
 function hasHeading(doc, level, text) {
@@ -419,21 +426,30 @@ function checkAdoptions(root, read, report) {
   }
 }
 
-function checkProcesses(root, read, workRules, report) {
-  for (const file of memberFiles(root, "process")) {
+function checkProcesses(root, read, revisionRules, report) {
+  for (const file of memberFiles(root, PROCESS_DIR)) {
     const missing = PROCESS_HEADINGS.filter((text) => !hasHeading(read(file), 2, text));
     if (missing.length > 0) report.fail("processes", file, 0, `見出し ${missing.map((text) => `\`## ${text}\``).join(" ")} がない`);
   }
-  for (const { file, heading, fields } of workRules) {
+  for (const file of markdownFiles(root, PROCESS_DIR)) {
+    if (file.startsWith(`${RULES_DIR}/`)) continue;
+    const doc = read(file);
+    for (const heading of doc.headings) {
+      if (sectionFields(doc, heading).has("強さ")) {
+        report.fail("processes", file, heading.line, `「${heading.text}」が \`- 強さ:\` を持つ（作業の規律は process/rules/ に一規律一ファイルで置く）`);
+      }
+    }
+  }
+  for (const { file, heading, fields } of revisionRules) {
     const title = heading.text;
     duplicateFields(fields, "processes", file, title, report);
     const strength = fields.get("強さ")[0];
-    if (strength.value !== "既定") report.fail("processes", file, strength.line, `手順と改訂の規律「${title}」の強さは既定にする`);
+    if (strength.value !== "既定") report.fail("processes", file, strength.line, `改訂の規律「${title}」の強さは既定にする`);
     for (const name of ["前提", "引き換え", "判定"]) {
       if (!fields.has(name)) report.fail("processes", file, heading.line, `「${title}」に \`- ${name}:\` の欄がない`);
     }
     for (const name of ["守るもの", "適用"]) {
-      if (fields.has(name)) report.fail("processes", file, fields.get(name)[0].line, `手順と改訂の規律「${title}」は \`- ${name}:\` を持たない`);
+      if (fields.has(name)) report.fail("processes", file, fields.get(name)[0].line, `改訂の規律「${title}」は \`- ${name}:\` を持たない`);
     }
   }
 }
@@ -441,26 +457,48 @@ function checkProcesses(root, read, workRules, report) {
 function checkMoves(root, report) {
   const dir = path.join(root, "docs");
   if (!isDirectory(dir)) return;
-  for (const name of fs.readdirSync(dir).filter((entry) => /^moves-.*\.tsv$/.test(entry)).sort()) {
-    const file = `docs/${name}`;
-    const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
-    if (lines[0] !== MOVES_HEADER) report.fail("moves", file, 1, `見出しの行は「${MOVES_HEADER.replaceAll("\t", " ⇥ ")}」にする`);
-    lines.slice(1).forEach((line, index) => {
-      if (line === "") return;
-      const at = index + 2;
-      const [oldPath, newPaths = "", state = "", reason = ""] = line.split("\t");
+  const tables = fs
+    .readdirSync(dir)
+    .filter((entry) => /^moves-.*\.tsv$/.test(entry))
+    .sort()
+    .map((name) => {
+      const file = `docs/${name}`;
+      const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
+      const rows = lines.slice(1).flatMap((line, index) => {
+        if (line === "") return [];
+        const [oldPath, newPaths = "", state = "", reason = ""] = line.split("\t");
+        const targets = newPaths.split(/[、;]\s*/).map((entry) => entry.trim()).filter(Boolean);
+        return [{ at: index + 2, oldPath, targets, state, reason }];
+      });
+      return { file, header: lines[0], rows };
+    });
+  // 無い新しいパスは、ファイル名順で後の表がそれを旧パスとして移していれば、その行の行き先で解決する。
+  // 辿るたびに表の位置が後ろへ進むので、連鎖は循環せず必ず終わる。
+  const resolves = (target, tableIndex) => {
+    const file = target.replace(/#.*$/, "");
+    if (fs.existsSync(path.join(root, file))) return true;
+    for (let later = tableIndex + 1; later < tables.length; later++) {
+      const row = tables[later].rows.find((candidate) => candidate.oldPath === file);
+      if (!row) continue;
+      if (row.state === "削除") return true;
+      return row.targets.length > 0 && row.targets.every((next) => resolves(next, later));
+    }
+    return false;
+  };
+  tables.forEach(({ file, header, rows }, tableIndex) => {
+    if (header !== MOVES_HEADER) report.fail("moves", file, 1, `見出しの行は「${MOVES_HEADER.replaceAll("\t", " ⇥ ")}」にする`);
+    for (const { at, oldPath, targets, state, reason } of rows) {
       // 分割では旧い識別子が一部を持ち続けてよい。それ以外の状態では旧い識別子は残らない。
       if (state !== "分割" && fs.existsSync(path.join(root, oldPath))) report.fail("moves", file, at, `旧いパス ${oldPath} がまだある（一部を残して分けたなら状態を分割にする）`);
       if (!MOVE_STATES.has(state)) report.fail("moves", file, at, `状態「${state}」は ${[...MOVE_STATES].join("・")} のどれかにする`);
       if (reason.trim() === "") report.fail("moves", file, at, "理由がない");
-      const targets = newPaths.split(/[、;]\s*/).map((entry) => entry.trim()).filter(Boolean);
-      if (state === "削除") return;
+      if (state === "削除") continue;
       if (targets.length === 0) report.fail("moves", file, at, "新しいパスがない（削除なら状態を削除にする）");
       for (const target of targets) {
-        if (!fs.existsSync(path.join(root, target.replace(/#.*$/, "")))) report.fail("moves", file, at, `新しいパス ${target} がない`);
+        if (!resolves(target, tableIndex)) report.fail("moves", file, at, `新しいパス ${target} がない（後の移動表を辿っても行き先がない）`);
       }
-    });
-  }
+    }
+  });
 }
 
 /** frontmatter の単純な `key: value` と、`>` `|` のブロック値を読む。 */
@@ -516,14 +554,14 @@ export function verifyStandard(root, { only = CHECKS } = {}) {
   const run = new Set(only);
   const norms = collectNorms(root, read);
   const means = collectMeans(root, read);
-  const workRules = collectWorkRules(root, read);
+  const revisionRules = collectRevisionRules(root, read);
   if (run.has("links")) checkLinks(root, read, report);
   if (run.has("norms")) checkNorms(norms, report);
   if (run.has("means")) checkMeans(means, report);
-  if (run.has("relations")) checkRelations(norms, means, workRules, report);
+  if (run.has("relations")) checkRelations(norms, means, revisionRules, report);
   if (run.has("ledgers")) checkLedgers(root, read, norms, report);
   if (run.has("adoptions")) checkAdoptions(root, read, report);
-  if (run.has("processes")) checkProcesses(root, read, workRules, report);
+  if (run.has("processes")) checkProcesses(root, read, revisionRules, report);
   if (run.has("moves")) checkMoves(root, report);
   if (run.has("skills")) checkSkills(root, report);
   report.run = CHECKS.filter((check) => run.has(check));
@@ -532,13 +570,13 @@ export function verifyStandard(root, { only = CHECKS } = {}) {
 
 const CHECK_TITLES = {
   links: "相対リンクの先が存在する",
-  norms: "規範の欄（強さ、前提、判定。必須は守るもの、既定は引き換え）と識別子の一意性",
+  norms: "規範と作業の規律の欄（強さ、前提、判定。必須は守るもの、既定は引き換え）と識別子の一意性",
   means: "手段の節は実現すると判定を持ち、強さと守るものを持たない",
-  relations: "実現する・詳細化する・対立するの先が規範で、詳細化は循環せず、対立は両側にある",
-  ledgers: "principles と concerns の一覧が規範とフォルダをすべてリンクし、強さが一致する",
+  relations: "実現する・詳細化する・対立するの先が規範か作業の規律で、詳細化は循環せず、対立は両側にある",
+  ledgers: "norms の索引が群を、群と process の一覧が規範と作業の規律をすべてリンクし、強さが一致する",
   adoptions: "採用ファイルの見出しと、現行の設定の確認日と版",
-  processes: "process の見出しと、手順と改訂の規律の欄",
-  moves: "移動表の旧いパスが無く、新しいパスがあり、状態と理由がある",
+  processes: "process の見出し、作業の規律の置き場（process/rules）、改訂の規律の欄",
+  moves: "移動表の旧いパスが無く、新しいパスが（後の移動表を辿って）あり、状態と理由がある",
   skills: "Skill の frontmatter（name とディレクトリ名、description の長さ）",
 };
 

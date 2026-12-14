@@ -2,7 +2,7 @@
 
 ## 用途
 
-テストが実行していない箇所を見つけるカバレッジの計測。結果の使い方は [test-reliability](../../principles/verification/test-reliability.md)、計測を使うかどうかは [proportional-verification](../../principles/verification/proportional-verification.md) が持つ。
+テストが実行していない箇所を見つけるカバレッジの計測。結果の使い方は [test-reliability](../../norms/verification/test-reliability.md)、計測を使うかどうかは [proportional-verification](../../norms/verification/proportional-verification.md) が持つ。
 
 ## 採用
 

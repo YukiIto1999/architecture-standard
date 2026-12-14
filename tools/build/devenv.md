@@ -28,7 +28,7 @@ devenv を既定とする。
 言語の manifest と lockfile が固定する版は devenv で再定義せず、プロジェクトの要件でない補助の道具（利用者やエージェントが任意に使うもの）は環境に含めない。
 開発用の依存サービスは、接続先、準備完了の判定、状態の保存先と初期化の条件を宣言し、同時に動く checkout どうしで接続先と書き換える状態を分ける。
 
-- 実現する: [pinned-dependencies](../../concerns/security/pinned-dependencies.md)
+- 実現する: [pinned-dependencies](../../norms/supply-chain/pinned-dependencies.md)
 - 判定:
   - 新しい checkout で、宣言に無い道具を要するビルドか検証の手順がある。
   - 同じ道具の版が、devenv と言語の lockfile で二重に定義されている。
@@ -38,7 +38,7 @@ devenv を既定とする。
 
 開発用の依存サービスの初期化は、宣言した種のデータか生成したデータで行い、本番の資格情報を開発環境の宣言と `.env` に置かない。
 
-- 実現する: [least-privilege](../../concerns/security/least-privilege.md)、[minimize-personal-data](../../concerns/privacy/minimize-personal-data.md)
+- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[minimize-personal-data](../../norms/privacy/minimize-personal-data.md)
 - 前提: 開発用の依存サービスを起動する。
 - 判定:
   - 開発環境の宣言か初期化の手順が、本番のデータの複製か本番の資格情報を読む。

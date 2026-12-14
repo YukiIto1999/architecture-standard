@@ -33,7 +33,7 @@ composition は組み立ての所有単位であり、単一の常駐プロセ�
 runtime どうしは参照しない。同じ surface をホストする runtime は、それぞれがその surface に依存する。使う libs の機構へは直接依存する。
 host の外との依存は [skeleton](../skeleton.md) の表による。具体の機構は [languages](../../languages/) の採用ファイルにある。
 
-- 実現する: [purpose-driven-ports](../../principles/separation/purpose-driven-ports.md)、[composition-root](../../principles/separation/composition-root.md)、[consistent-patterns](../../principles/construction/consistent-patterns.md)
+- 実現する: [purpose-driven-ports](../../norms/modularity/purpose-driven-ports.md)、[composition-root](../../norms/modularity/composition-root.md)、[consistent-patterns](../../norms/code/consistent-patterns.md)
 - 判定:
   - viewer か extension のソースに、host の API の型か host の分岐がある。
   - runtime が別の runtime の adapters か composition を import している。
@@ -46,7 +46,7 @@ host の外との依存は [skeleton](../skeleton.md) の表による。具体�
 
 どの形でも、runtime は canonical や binding のスキーマを実行時に import せず、core の内部の型を port へ露出しない。
 
-- 実現する: [information-hiding](../../principles/separation/information-hiding.md)、[proportional-mechanisms](../../principles/construction/proportional-mechanisms.md)
+- 実現する: [information-hiding](../../norms/modularity/information-hiding.md)、[proportional-mechanisms](../../norms/scope/proportional-mechanisms.md)
 - 判定:
   - プロセス内で core を使う host に、HTTP の server か routes がある。
   - port の型に、core のコンテキストの内部の型が現れる。
@@ -56,7 +56,7 @@ host の外との依存は [skeleton](../skeleton.md) の表による。具体�
 composition は、同梱したプロセスの起動、準備の確認、停止、異常終了の後の回収を持つ。起動の成功を準備の完了とみなさず、起動の失敗と通信の断を成功として扱わない。同梱したプロセスを host の終了の後に残さない。
 配る host は、対象の OS ごとに開発環境の無い端末で、同梱した成果物の起動、準備、停止を確かめる。
 
-- 実現する: [structured-concurrency](../../concerns/concurrency/structured-concurrency.md)、[graceful-shutdown](../../concerns/lifecycle/graceful-shutdown.md)、[behavioral-safety-net](../../principles/verification/behavioral-safety-net.md)
+- 実現する: [structured-concurrency](../../norms/concurrency/structured-concurrency.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)、[behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)
 - 前提: 埋め込みの surface を別のプロセスとして同梱する host。
 - 判定:
   - host が終了した後に、同梱したプロセスが残る。

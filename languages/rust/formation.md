@@ -1,7 +1,7 @@
 # formation
 
 Rust で値と型と不変条件を表す手段を置く。
-どの値を型にするかは [meaning-in-types](../../principles/modeling/meaning-in-types.md) と [illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md) が決める。公開契約から生成した値の形は [translation](./translation.md) にある。
+どの値を型にするかは [meaning-in-types](../../norms/types/meaning-in-types.md) と [illegal-states-unrepresentable](../../norms/types/illegal-states-unrepresentable.md) が決める。公開契約から生成した値の形は [translation](./translation.md) にある。
 
 ## 値型は非公開のフィールドと Result を返す構築で作り、包みは前提に当たる値にだけ作る
 
@@ -10,7 +10,7 @@ meaning-in-types の前提に当たる値は、フィールドを非公開にし
 複数の要素にまたがる不変条件（開始が終了を超えない期間など）は、要素を直接持つ struct の構築で守る。
 derive は内部の型が満たす trait に限り、等価の意味が構造の等価と違う型（正規化した値で比べる型など）は `PartialEq` を手で実装する。
 
-- 実現する: [meaning-in-types](../../principles/modeling/meaning-in-types.md)
+- 実現する: [meaning-in-types](../../norms/types/meaning-in-types.md)
 - 判定:
   - 前提に当たる値の型に、`pub` のフィールド、検証しない `pub fn new`、不変条件を破る `Default` の derive、検証を経ない `Deserialize` の derive のどれかがある。
   - 内部の値を `&mut` で返す accessor があり、検証を経ずに中身を書き換えられる。
@@ -44,7 +44,7 @@ impl Kilometers {
 状態ごとのデータを持つ enum で場合を表し、同じ workspace の enum への match では `_` の枝を使わない。不在は `Option` で表し、番兵値（空文字、`-1`）を使わない。遷移を静的に禁じたい箇所は、状態を型引数に載せる型状態で表してよい。
 `#[non_exhaustive]` は、workspace の外の利用者へ semver の互換を約束する crate の型にだけ付ける。同じ workspace の enum に付けると、利用側の match に `_` が要り、variant の追加がコンパイルで見つからなくなる。契約から生成した閉じた enum にも付けない。
 
-- 実現する: [illegal-states-unrepresentable](../../principles/modeling/illegal-states-unrepresentable.md)
+- 実現する: [illegal-states-unrepresentable](../../norms/types/illegal-states-unrepresentable.md)
 - 判定:
   - 状態を `bool` の組か番兵値で表している。
   - 同じ workspace の enum への match が、`_` で残りの variant を受けている（clippy の `wildcard_enum_match_arm` で検出できる）。
@@ -64,7 +64,7 @@ enum UserStatus { Active, Suspended { until: Date }, Deleted }
 
 domain の遷移は `self`（か `&self`）を受け、遷移後の値とイベントを戻り値で返す。`self` で受ければ遷移前の値は呼び出し側に残らず、clone も要らない。`&mut T` による更新は、infrastructure が所有する状態と、共有も外部からの観測もされない構築途中の値に限る。
 
-- 実現する: [immutable-transformations](../../principles/construction/immutable-transformations.md)
+- 実現する: [immutable-transformations](../../norms/effects/immutable-transformations.md)
 - 前提: domain の集約、値、イベント。
 - 判定:
   - domain の型の公開メソッドが、`&mut self` で状態を書き換えている。

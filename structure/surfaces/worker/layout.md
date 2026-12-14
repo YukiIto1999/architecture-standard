@@ -27,7 +27,7 @@ payload の decode と契約の検証は生成した codec で行い、同じ意
 派生した読みモデルの定常・定期の再構築も job として起動する。
 サービスの起動、監視、再起動、資源の制限、固定の時刻と間隔による起動は [deploy](../../deploy/layout.md) の手段が実行基盤の宣言に置き、worker はそれを作り直さない。worker が受け持つのは、durable な job の queue、業務のデータが決める時刻の予約、再配送、効果の冪等な反映である。
 
-- 実現する: [consistent-patterns](../../../principles/construction/consistent-patterns.md)、[composition-root](../../../principles/separation/composition-root.md)
+- 実現する: [consistent-patterns](../../../norms/code/consistent-patterns.md)、[composition-root](../../../norms/modularity/composition-root.md)
 - 判定: job が queue の機構の型（job の封筒、ack の handle）を core の入口へ渡している。
 
 ## 背景の処理は、要求の処理と資源や停止を分けたいときだけ worker のプロセスに分ける
@@ -35,7 +35,7 @@ payload の decode と契約の検証は生成した codec で行い、同じ意
 背景の処理が要求の処理と資源を奪い合うか、要求の処理と別に停止、再起動、拡大したいときは、API server のプロセスに同居させず worker のプロセスで実行する。
 処理が小さく、server の停止とともに止まってよいなら、server のプロセスの中で実行し、worker を置かない。
 
-- 実現する: [proportional-mechanisms](../../../principles/construction/proportional-mechanisms.md)
+- 実現する: [proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)
 - 判定:
   - 重い背景の処理が API server のプロセスの中で動き、要求の応答を遅らせる。
   - 分ける理由の無い小さな背景の処理のために、worker のプロセスと配備の単位がある。
@@ -45,9 +45,9 @@ payload の decode と契約の検証は生成した codec で行い、同じ意
 業務のデータが決める時刻の予約（注文の確定から三日後の確認など）は、予約時刻を持つ job として queue が durable に保持し、時刻に達した job を runner が起動する。
 予約は業務の識別子と種類から導いた冪等の鍵を持ち、同じ業務事実から二度積まれても一つの job にまとまる。
 処理し切れなかった予約は、queue の行き止まりに残す。
-並行度と順序の保証は [messaging](../../../concerns/messaging/README.md) と [concurrency](../../../concerns/concurrency/README.md) の規範が持ち、queue の機構の採用は [languages](../../../languages/) が持つ。
+並行度と順序の保証は [messaging](../../../norms/messaging/README.md) と [concurrency](../../../norms/concurrency/README.md) の規範が持ち、queue の機構の採用は [languages](../../../languages/) が持つ。
 
-- 実現する: [dead-letter-exit](../../../concerns/resilience/dead-letter-exit.md)、[idempotent-operations](../../../concerns/resilience/idempotent-operations.md)
+- 実現する: [dead-letter-exit](../../../norms/messaging/dead-letter-exit.md)、[idempotent-operations](../../../norms/idempotency/idempotent-operations.md)
 - 前提: 業務の時刻の予約を持つ系。
 - 判定:
   - 予約がプロセスの記憶か、実行基盤の timer にだけある。
@@ -57,9 +57,9 @@ payload の decode と契約の検証は生成した codec で行い、同じ意
 
 周期の式は起動の宣言だけが持ち、実行基盤の timer と schedule の引数を同じ式から作る。
 schedule は job の要求に予定時刻から導いた鍵を付け、鍵と処理済みの予定時刻を冪等の記録の store に書く。複数の計算機からの起動の排他も、この記録の一意性で取る。
-どの予定時刻を数え上げて実行し、どれを捨てるかは [missed-schedule-recovery](../../../concerns/resilience/missed-schedule-recovery.md) が持つ。
+どの予定時刻を数え上げて実行し、どれを捨てるかは [missed-schedule-recovery](../../../norms/workflow/missed-schedule-recovery.md) が持つ。
 
-- 実現する: [missed-schedule-recovery](../../../concerns/resilience/missed-schedule-recovery.md)、[idempotent-operations](../../../concerns/resilience/idempotent-operations.md)
+- 実現する: [missed-schedule-recovery](../../../norms/workflow/missed-schedule-recovery.md)、[idempotent-operations](../../../norms/idempotency/idempotent-operations.md)
 - 判定:
   - timer の周期と schedule の周期を、別々の場所に書いている。
   - 予定時刻の鍵か処理済みの予定時刻が、プロセスの記憶か実行基盤の timer の状態にだけある。
@@ -67,12 +67,12 @@ schedule は job の要求に予定時刻から導いた鍵を付け、鍵と処
 
 ## 非同期の仕事は、投入した要求で検証した tenant を payload に運び、実行時に別の値から決めない
 
-- 実現する: [tenant-isolation](../../../concerns/authorization/tenant-isolation.md)
+- 実現する: [tenant-isolation](../../../norms/authorization/tenant-isolation.md)
 - 判定: job が、payload の tenant でなく設定や既定値や別の照会から tenant を決めている。
 
 ## 組み立てと起動
 
 queue の常駐プロセスと schedule の一回実行のプロセスは、同じ composition から起動する。
-queue の runner は job の文脈を、schedule は実行環境が渡す起動主体の資格情報を、composition の認証の境界で検証する（[credential-to-subject](../../../concerns/authentication/credential-to-subject.md)）。job は payload が指定する主体を信頼せず、検証済みの認証の文脈へ結び付けた adapters の入口を使う。
+queue の runner は job の文脈を、schedule は実行環境が渡す起動主体の資格情報を、composition の認証の境界で検証する（[credential-to-subject](../../../norms/authentication/credential-to-subject.md)）。job は payload が指定する主体を信頼せず、検証済みの認証の文脈へ結び付けた adapters の入口を使う。
 job の期限、取り消し、相関の実行文脈は、認証の文脈と業務入力から分ける。
-常駐する queue は生存と準備の面を公開し、一回実行の schedule は終了 status で成否を返して実行基盤が観測する（[lifecycle](../../../concerns/lifecycle/README.md)）。
+常駐する queue は生存と準備の面を公開し、一回実行の schedule は終了 status で成否を返して実行基盤が観測する（[lifecycle](../../../norms/lifecycle/README.md)）。

@@ -28,7 +28,7 @@ secret を配備先の基盤が持つ secret manager に置く系には非適用
 secret を含むファイルは、`.sops.yaml` の creation rule で受け手の age の公開鍵を決めて暗号化してから Git のコミットに入れる。
 復号は配備先で行い、復号した値は配備先の権限を絞ったファイルに置いて、設定からはそのパスを参照する。
 
-- 実現する: [secret-storage](../../concerns/secrets/secret-storage.md)
+- 実現する: [secret-storage](../../norms/secrets/secret-storage.md)
 - 判定:
   - 平文の secret が、リポジトリの履歴か、Nix の store（全員が読める）に入っている。
   - `.sops.yaml` の creation rule に合わない、受け手の分からない暗号化のファイルがある。

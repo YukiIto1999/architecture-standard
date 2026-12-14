@@ -11,7 +11,7 @@ sqlx を既定にする。前提は、Rust から SQL の DB（既定は [Postgr
 query は `query!`・`query_as!` で書き、値は bind の parameter で渡して文字列で連結しない。
 通常の compile は追跡した `.sqlx` の検証データだけで行い、DB のスキーマとの同期は検証入口の `cargo sqlx prepare --check` で確かめる。
 トランザクションとコミットの結果の手段は [connection](./connection.md)、スキーマの migration は [sqlx-cli](./sqlx-cli.md) にある。
-DB に依存しない保証（[single-write-path](../../concerns/transaction/single-write-path.md)、[commit-outcome](../../concerns/transaction/commit-outcome.md)、[state-event-atomicity](../../concerns/transaction/state-event-atomicity.md)、[idempotency-key-scope](../../concerns/resilience/idempotency-key-scope.md)、[durable-inbox](../../concerns/messaging/durable-inbox.md)）は concerns に、DB 製品の機構は [postgresql](../../tools/platforms/postgresql.md) にある。
+DB に依存しない保証（[single-write-path](../../norms/consistency/single-write-path.md)、[commit-outcome](../../norms/consistency/commit-outcome.md)、[state-event-atomicity](../../norms/consistency/state-event-atomicity.md)、[idempotency-key-scope](../../norms/idempotency/idempotency-key-scope.md)、[durable-inbox](../../norms/idempotency/durable-inbox.md)）は norms に、DB 製品の機構は [postgresql](../../tools/platforms/postgresql.md) にある。
 
 現行の設定（2026-12-02 確認、sqlx 0.9.1）:
 
@@ -36,7 +36,7 @@ DB に依存しない保証（[single-write-path](../../concerns/transaction/sin
 
 適用済みの記録は、`INSERT ... ON CONFLICT DO NOTHING` を業務の書き込みと同じ `Transaction` で実行し、`rows_affected()` が 0 なら重複として初回の結果を返す。
 
-- 実現する: [idempotent-operations](../../concerns/resilience/idempotent-operations.md)
+- 実現する: [idempotent-operations](../../norms/idempotency/idempotent-operations.md)
 - 判定:
   - `SELECT` で記録の有無を確かめてから `INSERT` する、二つの文で重複を判定している。
   - 重複を一意違反の `Err` として呼び出し側へ失敗で返している。
@@ -45,7 +45,7 @@ DB に依存しない保証（[single-write-path](../../concerns/transaction/sin
 
 repository の関数は、検証した資格情報から作った tenant の型を引数に取り、`query!`・`query_as!` の `WHERE` と一意制約に含める。tenant を省ける関数を作らない。
 
-- 実現する: [tenant-isolation](../../concerns/authorization/tenant-isolation.md)
+- 実現する: [tenant-isolation](../../norms/authorization/tenant-isolation.md)
 - 判定:
   - tenant を持つ表への `query!` に、tenant の条件が無い。
   - repository の関数が tenant を引数に取らず、内側で別の値から決めている。

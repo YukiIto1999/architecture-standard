@@ -30,7 +30,7 @@ provenance を生成するビルド基盤（SLSA の build platform）は、プ�
 
 作る時点と検証の時点は deploy と [process/release](../../process/release.md) が持つ。受け取る側（配備の機構、updater）は、`cosign verify` か `cosign verify-blob` と `cosign verify-attestation` に公開鍵を渡し、provenance の `builder.id` と source を期待する値と照合する。
 
-- 実現する: [supply-chain-assurance](../../concerns/security/supply-chain-assurance.md)、[distributed-artifact-provenance](../../concerns/security/distributed-artifact-provenance.md)
+- 実現する: [supply-chain-assurance](../../norms/supply-chain/supply-chain-assurance.md)、[distributed-artifact-provenance](../../norms/supply-chain/distributed-artifact-provenance.md)
 - 判定:
   - 秘密鍵が、ビルド基盤の secret の外（リポジトリや開発者の計算機のファイル）にある。
   - 検証が署名だけを確かめ、provenance の `builder.id` と source を照合していない。

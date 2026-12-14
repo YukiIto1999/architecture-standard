@@ -7,7 +7,7 @@ OIDC の 認可コードと PKCE の flow を server で終端し、ID Token を
 ## 採用
 
 openidconnect を既定にする。前提は、Rust の BFF が OIDC を終端すること。
-callback で検証する項目と、代理で API を呼ばない場合に token を保持しないことは [oidc-client](../../concerns/authentication/oidc-client.md) に従う。
+callback で検証する項目と、代理で API を呼ばない場合に token を保持しないことは [oidc-client](../../norms/authentication/oidc-client.md) に従う。
 back-channel logout token の検証は [jsonwebtoken](./jsonwebtoken.md) が受け持つ。
 
 ## 判断基準

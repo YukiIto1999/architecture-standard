@@ -2,7 +2,7 @@
 
 ## 用途
 
-テストの検出力を評価し改善する mutation 分析。結果の使い方は [test-reliability](../../principles/verification/test-reliability.md)、分析する範囲の選び方と判定の再利用は [process/verification](../../process/verification.md) が持つ。
+テストの検出力を評価し改善する mutation 分析。結果の使い方は [test-reliability](../../norms/verification/test-reliability.md)、分析する範囲の選び方と判定の再利用は [process/verification](../../process/verification.md) が持つ。
 
 ## 採用
 

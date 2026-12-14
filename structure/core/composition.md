@@ -8,7 +8,7 @@ core の composition は、業務のコンテキストが二つ以上あると�
 各コンテキストの組み立てのための公開面を呼び、返った利用側への公開面を束ねて返す。port、adapter、domain の型を名指さず、業務の判断、公開契約との写像、コミットの制御を持たない。
 業務を知らない子プロセスの入口は [libs](../libs/layout.md) が持ち、core を経由しない。
 
-- 実現する: [composition-root](../../principles/separation/composition-root.md)、[information-hiding](../../principles/separation/information-hiding.md)
+- 実現する: [composition-root](../../norms/modularity/composition-root.md)、[information-hiding](../../norms/modularity/information-hiding.md)
 - 判定:
   - `build_core` が設定ファイルか環境変数を読んでいる。
   - `build_core` がコンテキストの port か adapter を名指している。
@@ -16,14 +16,14 @@ core の composition は、業務のコンテキストが二つ以上あると�
 
 ## コンテキストのあいだの integration event は、送信側の outbox から libs の配送の機構へ配線する
 
-受信側への接続と、公開 event から受信側の入力への翻訳は、翻訳を持つ [contracts/adapters](../contracts/adapters.md) を使う起動側の組立点が配線する。core の composition は contracts を参照しない。event にするか同期の公開の操作にするかは [async-only-events](../../concerns/messaging/async-only-events.md) による。
+受信側への接続と、公開 event から受信側の入力への翻訳は、翻訳を持つ [contracts/adapters](../contracts/adapters.md) を使う起動側の組立点が配線する。core の composition は contracts を参照しない。event にするか同期の公開の操作にするかは [async-only-events](../../norms/messaging/async-only-events.md) による。
 
-- 実現する: [transactional-outbox](../../concerns/resilience/transactional-outbox.md)、[domain-integration-events](../../concerns/messaging/domain-integration-events.md)
+- 実現する: [transactional-outbox](../../norms/messaging/transactional-outbox.md)、[domain-integration-events](../../norms/messaging/domain-integration-events.md)
 - 判定:
   - core の composition が、contracts の型を参照している。
   - あるコンテキストが、別のコンテキストの非公開の入口か内部の型を直接呼んでいる。
 
 ## 観測の仕込みは composition と infrastructure の殻に置く
 
-- 実現する: [shell-instrumentation](../../concerns/observability/shell-instrumentation.md)
+- 実現する: [shell-instrumentation](../../norms/observability/shell-instrumentation.md)
 - 判定: domain か application が、観測の機構を直接呼んでいる。

@@ -5,10 +5,10 @@ generated は、canonical と binding から生成した型、検証付きの構
 
 ## 契約の両端のコードが分かれるときは契約から生成する
 
-[single-contract-source](../../principles/modeling/single-contract-source.md) の前提が成り立つ系で、両端の言語が違うときに generated と `toolchain/` を置き、canonical から型と操作の両端を生成する。
+[single-contract-source](../../norms/contracts/single-contract-source.md) の前提が成り立つ系で、両端の言語が違うときに generated と `toolchain/` を置き、canonical から型と操作の両端を生成する。
 前提が成り立たない系（主体の外のスクリプトが読む CLI の出力だけの契約など）は置かず、契約記述言語と生成器を持ち込まない。その場合は提供側の言語の型を契約の正本にする。
 
-- 実現する: [single-contract-source](../../principles/modeling/single-contract-source.md)、[proportional-mechanisms](../../principles/construction/proportional-mechanisms.md)
+- 実現する: [single-contract-source](../../norms/contracts/single-contract-source.md)、[proportional-mechanisms](../../norms/scope/proportional-mechanisms.md)
 - 判定:
   - 両端が一つの言語の中にあり同時に変わるのに、契約記述言語と生成器を持ち込んでいる。
   - 両端が別の言語に分かれるのに、両端がそれぞれ手書きの型で契約を写している。
@@ -26,7 +26,7 @@ generated は生成器だけが書く。生成物と再生成の結果の差（d
 生成器と生成入力は、製品の実行時と型検査の依存から分ける。
 利用するプロジェクトが確かめるのは、現在の契約からの生成と drift、写像、実際の binding を通した両端の往復と業務の受入であり、生成器の能力は確かめ直さない。
 
-- 実現する: [single-contract-source](../../principles/modeling/single-contract-source.md)
+- 実現する: [single-contract-source](../../norms/contracts/single-contract-source.md)
 - 判定:
   - drift の検査が検証入口に無い。
   - 生成器で表せる部分まで手書きになっているか、手書きの部分に逸脱の記録が無い。
@@ -38,7 +38,7 @@ generated は生成器だけが書く。生成物と再生成の結果の差（d
 通信する利用側は、その通信を所有する単位（adapter や host の実装）に生成したクライアントか stub を置き、接続設定と transport を引数で受ける。
 viewer と extension は型・構築・codec を使い、通信の実装は host から port として受け取る。
 
-- 実現する: [purpose-driven-ports](../../principles/separation/purpose-driven-ports.md)
+- 実現する: [purpose-driven-ports](../../norms/modularity/purpose-driven-ports.md)
 - 前提: 利用側が通信する系。
 - 判定:
   - 型と codec だけを使う単位の依存に、生成したクライアントか通信の runtime がある。
@@ -50,7 +50,7 @@ viewer と extension は型・構築・codec を使い、通信の実装は host
 同じ言語からの直接呼び出しも同じ受理処理を通し、未指定の入力への既定値の適用を迂回しない。
 host が所有する技術操作（設定、要求の中継と取り消しなど）は、同じ正本から生成した型を両端で使い、core 向けの adapters を経由せず host の公開 Interface へつなぐ。
 
-- 実現する: [parse-at-boundary](../../principles/modeling/parse-at-boundary.md)
+- 実現する: [parse-at-boundary](../../norms/types/parse-at-boundary.md)
 - 前提: 提供側を持つ系。
 - 判定:
   - 同じ言語の呼び出し側が、生成した受理を迂回して adapter か application を直接呼び、既定値の適用か検証が抜ける。
@@ -60,9 +60,9 @@ host が所有する技術操作（設定、要求の中継と取り消しなど
 
 生成したクライアントの結果は、契約が宣言した結果（成功と想定内の失敗）、契約に無い応答と decode の失敗（欠陥）、通信の失敗、時間上限の超過、取り消しを区別して返す。
 利用側はこの区別を失敗の分類へそのまま写し、一つの例外や一つのエラー型に潰さず、生の応答を decode し直して結果を選び直さない。
-時間上限の超過と取り消しの区別は [deadline-propagation](../../concerns/concurrency/deadline-propagation.md) が持つ。
+時間上限の超過と取り消しの区別は [deadline-propagation](../../norms/concurrency/deadline-propagation.md) が持つ。
 
-- 実現する: [failure-defect-cancellation](../../concerns/effect/failure-defect-cancellation.md)
+- 実現する: [failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)
 - 前提: generated のクライアントを使う系。
 - 判定:
   - 利用側が、生成したクライアントの結果を一つの例外かエラー型に潰している。

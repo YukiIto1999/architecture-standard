@@ -1,0 +1,20 @@
+# consistency
+
+consistency は、書き込みの判断と不変条件と結果を、何の上でどの単位で確定するかを決める規範の群である。
+同時に守る不変条件は一つの集約が所有して一つの不可分な書き込みに閉じ、集約へのすべての書き込みの経路は同じ検証と競合制御を通る。
+書き込みの判断は、正本か、正本と同じコミットで更新した控えだけで下す。
+コミットの結果は、コミット済み、未コミット、結果不明に分けて返す。
+
+事実の正本と控えの語は [facts](../facts/README.md)、関係と制約の形は [persistence](../persistence/README.md) が持つ。
+コミットの後の外部効果は [messaging](../messaging/README.md)、重複の見分けは [idempotency](../idempotency/README.md)、補償は [workflow](../workflow/README.md) が持ち、この群はそれらの記録を同じコミットに含める点だけを持つ。
+
+## 規範
+
+- [同時に守る不変条件は、一つの集約が所有し、一つの不可分な書き込みに閉じる](./aggregate-integrity.md) — 必須
+- [集約へ書き込むすべての経路は同じ検証と競合制御を通り、同時の更新は失わせずに競合として返す](./single-write-path.md) — 必須
+- [コミットの範囲と条件は use-case が持ち、domain と store はトランザクションを扱わない](./application-owned-transactions.md) — 既定
+- [一つの業務動作の書き込みと、それに伴う記録を一つのコミットにまとめ、コミットの前の状態を成功として返さない](./state-event-atomicity.md) — 必須
+- [コミットの結果は、コミット済み、未コミット、結果不明に分けて返し、分からない結果を成功や未実行に丸めない](./commit-outcome.md) — 必須
+- [書き込みの可否は、正本か、正本と一緒に更新された写しだけで判断する](./write-decisions-on-current-facts.md) — 必須
+- [外部の状態や時刻に依存する検証結果は、有効範囲の内でだけ保証として使い、外では使う時点で確かめ直す](./observation-validity.md) — 必須
+- [書き込みの判断が読む控えは、事実と同じコミットで更新し、反映した事実の版を確かめてから使う](./versioned-state-copy.md) — 必須
