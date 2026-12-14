@@ -127,6 +127,7 @@
 | [変更の一段は、安全網の緑を保ったまま、そのまま戻せる大きさにする](./change/incremental-reversible-change.md) | 既定 | [change](./change/README.md) |
 | [移行で戻れなくなる段の前に、戻る先を用意し、新旧の意味と値を照合してから進む](./change/verify-before-no-return.md) | 必須 | [change](./change/README.md) |
 | [実在する利用側が依存する形は、互換を保つか、利用側を移行してから変える](./compatibility/keep-contracts-for-real-consumers.md) | 必須 | [compatibility](./compatibility/README.md) |
+| [主を切り替える複製では、確定を返した書き込みを失ってよい幅を約束から決め、二つの主が同時に書き込みを受けない](./consistency/replicated-failover.md) | 必須 | [consistency](./consistency/README.md) |
 | [一つの業務動作の書き込みと、それに伴う記録を一つのコミットにまとめ、コミットの前の状態を成功として返さない](./consistency/state-event-atomicity.md) | 必須 | [consistency](./consistency/README.md) |
 | [書き込みの判断が読む控えは、事実と同じコミットで更新し、反映した事実の版を確かめてから使う](./consistency/versioned-state-copy.md) | 必須 | [consistency](./consistency/README.md) |
 | [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
@@ -229,7 +230,12 @@
 
 ## 同時に書く主体
 
-前提の最初の文でこの性質を使う規律はない。
+### 複数
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [正しさのための排他は自作の合意で決めず、書き込み先が単調に増える番号で古い保持者の書き込みを拒む](./consistency/fenced-exclusive-writes.md) | 必須 | [consistency](./consistency/README.md) |
+| [複数の場所で同じ対象を書かせるなら、衝突を時刻の後勝ちで解かず、値の意味に応じた合併か利用者への提示で解く](./consistency/multi-site-write-conflicts.md) | 既定 | [consistency](./consistency/README.md) |
 
 ## tenant
 
