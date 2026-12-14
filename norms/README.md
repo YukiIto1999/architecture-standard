@@ -56,6 +56,7 @@ norms は、設計、実装、運用で下す判断の基準と既定（規範�
 | 利用者面 | [localization](./localization/README.md) | 文言の言語と、日付、数、通貨、名前、住所の書式の地域をどう持ち、どう選ぶか |
 | 利用者面 | [notifications](./notifications/README.md) | 利用者の作業の外から送る知らせを、何を、どの経路で、どれだけ、どの形で送るか |
 | 検証 | [verification](./verification/README.md) | 何をどの技法とどの期待値で確かめ、何を受入の判定に使うか |
+| 業務の型 | [business](./business/README.md) | 業種をまたいで繰り返す業務の型（金額の丸めと按分、通貨、お金の残高、照合、会計への受け渡し、在庫、返品、追跡、業務の法令、法令が求める時間の記録）をどう系に持たせるか |
 | 表現 | [naming](./naming/README.md) | 識別子をどう名付けるか |
 | 表現 | [code](./code/README.md) | コードの書き方と注釈で、意味と理由をどう伝えるか |
 | 表現 | [documentation](./documentation/README.md) | 文書と決定の記録をどこにどう置くか |

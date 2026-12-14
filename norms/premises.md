@@ -346,6 +346,8 @@
 | [障害のある人の個別の求めを受ける窓口と、面で行えない手続きを別の手段で行う手順を、基準への適合とは別に備える](./accessibility/accommodation-requests.md) | 必須 | [accessibility](./accessibility/README.md) |
 | [法令や契約の accessibility の要求は、市場と対象と立場と適用日から効く要求と版を先に判定して記録し、その要求を満たしてから提供する](./accessibility/mandated-conformance.md) | 必須 | [accessibility](./accessibility/README.md) |
 | [説明責任を負う操作は、消えない証跡として追記する](./audit-trail/append-accountable-operations.md) | 必須 | [audit-trail](./audit-trail/README.md) |
+| [系が従う業務の法令を一覧にし、改正を施行日から逆算して要件と変更の計画に入れる](./business/statutory-change-tracking.md) | 既定 | [business](./business/README.md) |
+| [法令が求める時間の記録は客観的な記録から作り、種類ごとに分けて持ち、上限ごとに数える時間と期間を規則として集計する](./business/statutory-time-records.md) | 既定 | [business](./business/README.md) |
 | [通信販売の最終確認の画面に、法定の表示事項と申込みになることを示し、その画面から申込みの内容を確かめて訂正できるようにする](./experience/final-confirmation-display.md) | 必須 | [experience](./experience/README.md) |
 | [保持期限を過ぎた事実は閉じた期間の単位で消し、開いた期間は残す](./facts/retention-deletion.md) | 必須 | [facts](./facts/README.md) |
 | [広告のメールと SMS は事前に同意した相手にだけ送り、同意の記録を残し、送り先の法域が定める表示と停止の手段を載せて、停止の求めの後は送らない](./notifications/promotional-consent.md) | 必須 | [notifications](./notifications/README.md) |
@@ -445,3 +447,16 @@
 | [人を呼ぶ警報は利用者に見える症状と目標を消費する速さで出し、すぐ動かなくてよい兆候は作業票へ回す](./reliability/symptom-based-alerts.md) | 既定 | [reliability](./reliability/README.md) |
 | [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
 | [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |
+
+## 金額
+
+### 扱う
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [業務の系は業務の事実を会計へ渡し、仕訳の規則は会計の側に置く](./business/accounting-handoff.md) | 既定 | [business](./business/README.md) |
+| [総額を分けるときは、分ける基準と端数の寄せ方を名の付いた規則にし、分けた額の和が総額に等しいことを不変条件にする](./business/allocation-preserves-total.md) | 既定 | [business](./business/README.md) |
+| [系の中でお金の残高の正本を持つなら、動きを和が零の記入の組として一つの取引で書き、残高は記入から導く](./business/balanced-entries.md) | 既定 | [business](./business/README.md) |
+| [外貨の金額は通貨と額を組で持ち、換算のレートを目的と時点で選び、使ったレートを記録して換算の前の額を残す](./business/foreign-currency-amounts.md) | 既定 | [business](./business/README.md) |
+| [返品と返金は元の取引を指す逆の取引として記録し、元の単価、税率、配分を引き継ぐ](./business/returns-against-original.md) | 既定 | [business](./business/README.md) |
+| [金額の丸めは、法令か契約が定める位置と方式で一度だけ行い、その規則を一箇所に置く](./business/rounding-points.md) | 既定 | [business](./business/README.md) |

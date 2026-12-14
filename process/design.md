@@ -26,6 +26,8 @@
 要件と受入条件を定める（[verifiable-requirements](../norms/requirements/verifiable-requirements.md)、[executable-specification](../norms/verification/executable-specification.md)、[specification-quality](../norms/requirements/specification-quality.md)）。何をどの技法と期待値で確かめるかは [verification](../norms/verification/README.md) の規範で決める。
 受入の語（完了、成功、失敗、状態）の意味は、依頼の文面でなく、契約、状態の正本、既存のテストで確かめてから使う。
 依頼の必須の成果ごとに、受入条件、実現する作業単位、検証の経路を対応させる。成果が複数の段をまたぐ一つの流れなら、流れの端から端までを一つの受入条件として持つ。分割や再計画のたびにこの対応を更新し、抜けた成果を未達として戻す。
+`法令や契約の要求: あり` の系では、従う法令と契約を一覧にして改正の追い方を決め（[statutory-change-tracking](../norms/business/statutory-change-tracking.md)）、法令が求める時間の記録（[statutory-time-records](../norms/business/statutory-time-records.md)）と、記録を保存してよい期間（[retention-deletion](../norms/facts/retention-deletion.md)）を受入条件に入れる。
+品目の出所と行き先を辿ることが、回収、品質の調査、法令か取引先の要求で要るなら、辿る粒度と、記録を作る時点でつなぐ入りと出を要件にする（[lot-traceability](../norms/business/lot-traceability.md)）。
 
 ### 語彙と単位を決める
 
@@ -34,6 +36,8 @@
 ### 型と操作を決める
 
 型と操作を決める（[types](../norms/types/README.md)、[decisions-as-types](../norms/types/decisions-as-types.md)）。
+系が金額を扱うなら、丸めと按分、通貨、照合、会計への受け渡しの型を [business](../norms/business/README.md) で決める。
+系が品目の在庫の数を持つなら、数と原価を入出庫の事実から導き、引当、出庫の順、払出の単価を別々の規則にする型を決める（[inventory-from-movements](../norms/business/inventory-from-movements.md)）。
 暗黙の制約があれば、合理的な小さい変更を一つ仮定し、破れる不変条件、利用者が観測する失敗、それを検出する手段までを辿る。
 
 ### 効果、失敗、並行の扱いを決める
