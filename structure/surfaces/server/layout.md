@@ -100,12 +100,16 @@ login、callback、logout の受信は、server が所有する認証のプロ�
 
 ## 流入制限のカウンタは bff/throttle の adapter から一時データの store に置き、超えた要求は 429 で拒む
 
-上限の要否と値は [service-level-objectives](../../../norms/reliability/service-level-objectives.md) から決め、超えた要求は受け付けた形にせず 429 と `Retry-After` で返す。
+全体の上限の要否と値は [service-level-objectives](../../../norms/reliability/service-level-objectives.md) の目標と測った容量から決める。主体ごとの値は、[client-quotas](../../../norms/resilience/client-quotas.md) に従い、測った処理の限界から優先する処理と余裕を引いた容量を配って決め、主体ごとに約束する量の和を配る容量より大きくしない。値の根拠は client-quotas の配分の一つに置き、ここに別の算定を書かない。
+超えた要求は受け付けた形にせず 429 と `Retry-After` で返す。
+カウンタの鍵は、認証の後の入口では認証した主体か API の鍵（`tenant: 複数` なら tenant も）にし、IP の住所は認証の前の入口だけで使う。操作ごとの重みは throttle の adapter が持つ。
 
-- 実現する: [admission-control](../../../norms/resilience/admission-control.md)、[bounded-concurrency-backpressure](../../../norms/resilience/bounded-concurrency-backpressure.md)
+- 実現する: [admission-control](../../../norms/resilience/admission-control.md)、[bounded-concurrency-backpressure](../../../norms/resilience/bounded-concurrency-backpressure.md)、[client-quotas](../../../norms/resilience/client-quotas.md)
 - 判定:
   - 上限を超えた要求が、受付の応答（202 など）で返り、後で落とされる。
+  - 認証の後の入口のカウンタが、IP の住所だけを鍵にしている。
   - 流入制限のカウンタが各プロセスの記憶にだけあり、複数のプロセスで上限が数倍になる。
+  - 主体ごとの上限の値に配分の根拠が無いか、主体ごとに約束した量の和が配る容量を超える。
 
 ## 組み立てと起動
 
