@@ -26,6 +26,8 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる](../../structure/deploy/layout.md#手元で使う成果物と配る成果物は一つの実装にし配布の経路ごとの違いはビルドの入力で組み立てる)（structure/deploy/layout.md）
   - [機構は対象プロジェクトの中と配布で同じ実装を使う](../../structure/libs/layout.md#機構は対象プロジェクトの中と配布で同じ実装を使う)（structure/libs/layout.md）
   - [文言は単一の locale で作り、多言語化は要求が現れたときに足す](../../structure/surfaces/viewer/layout.md#文言は単一の-locale-で作り多言語化は要求が現れたときに足す)（structure/surfaces/viewer/layout.md）
+- [optimize-after-measurement](./optimize-after-measurement.md)
+  - [一つの操作が返す範囲は、利用側の一つの仕事を少ない往復で済ませる大きさにし、返す項目の選択で大きさを絞らせる](../../structure/contracts/canonical.md#一つの操作が返す範囲は利用側の一つの仕事を少ない往復で済ませる大きさにし返す項目の選択で大きさを絞らせる)（structure/contracts/canonical.md）
 - [proportional-mechanisms](./proportional-mechanisms.md)
   - [契約の両端のコードが分かれるときは契約から生成する](../../structure/contracts/generated.md#契約の両端のコードが分かれるときは契約から生成する)（structure/contracts/generated.md）
   - [contracts と各層は、その層の契機があるときだけ置く](../../structure/contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く)（structure/contracts/layout.md）
@@ -52,7 +54,10 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
   - [定時起動は systemd の timer で宣言し、一度だけの実行は予定時刻の鍵で守る](../../tools/platforms/nixos.md#定時起動は-systemd-の-timer-で宣言し一度だけの実行は予定時刻の鍵で守る)（tools/platforms/nixos.md）
 - [simplicity-by-default](./simplicity-by-default.md)
   - [実装単位の役割と接続の要件で言語を選ぶ](../../languages/selection.md#実装単位の役割と接続の要件で言語を選ぶ)（languages/selection.md）
+  - [構造化データは JSON、ファイル本体はそのファイル形式の media type で表す](../../structure/contracts/http.md#構造化データは-jsonファイル本体はそのファイル形式の-media-type-で表す)（structure/contracts/http.md）
+  - [ヘッダーは標準のものを先に使い、独自のヘッダーは接頭辞なしの構造化した値にする](../../structure/contracts/http.md#ヘッダーは標準のものを先に使い独自のヘッダーは接頭辞なしの構造化した値にする)（structure/contracts/http.md）
   - [通信は往復を既定とし、HTTP の server push が要るときは SSE か WebSocket を使う](../../structure/contracts/http.md#通信は往復を既定としhttp-の-server-push-が要るときは-sse-か-websocket-を使う)（structure/contracts/http.md）
+  - [contracts と各層は、その層の契機があるときだけ置く](../../structure/contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く)（structure/contracts/layout.md）
   - [一つの入口と一つの core から始め、一つのパッケージで足りる間はモジュールで分ける](../../structure/skeleton.md#一つの入口と一つの-core-から始め一つのパッケージで足りる間はモジュールで分ける)（structure/skeleton.md）
 
 <!-- generated:end -->

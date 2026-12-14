@@ -64,8 +64,9 @@ skeleton は、対象プロジェクトの root の形という手段を置く�
 
 ## 外の利用側と交わす契約は contracts に置き、両端のコードが分かれるなら生成物も contracts に置く
 
-`contracts/canonical` と、通信に応じた `http` か `protocol`、core へつなぐ `adapters` を置く。
-主体の外のスクリプトが読む CLI の出力の形だけの契約は、contracts を置かずに surface の型を正本にしてよい。
+`contracts/canonical` と、通信に応じた `http`、`protocol`、`rpc` のいずれか、core へつなぐ `adapters` を置く。
+同じ言語の同じプロセスから core を直接呼ぶだけの host は外の利用側に当たらず、contracts を置かずに core の公開 application の入口を呼ぶ（[surfaces](./surfaces/README.md#入口は業務判断を持たずcore-の公開入口か-remote-の操作へ渡す)）。
+contracts を置かずに surface の型を契約の正本にする場合は、[contracts/layout](./contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く) が決める。
 契約の両端のコードが分かれるなら `contracts/generated` と `contracts/toolchain` を足す。
 
 - 実現する: [contract-model-separation](../norms/contracts/contract-model-separation.md)、[single-contract-source](../norms/contracts/single-contract-source.md)

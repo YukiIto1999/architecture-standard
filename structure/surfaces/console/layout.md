@@ -33,7 +33,7 @@ CLI の入出力（引数、標準入出力、終了 status、terminal）のや�
 
 stdout は結果の channel とし、診断、進行の表示、確認の文言は stderr か専用の対話の channel へ分ける。
 機械向けの出力は、項目、型、区切り、順序の保証、空の結果、部分的な結果を形として決め、prompt、spinner、色、cursor の制御を混ぜない。人向けの表や色付きの文言を、スクリプトが解析する形にしない。
-機械向けの出力の型は、[contracts/generated](../../contracts/generated.md) の前提が成り立てば生成した型と encoder を使い、成り立たなければ console の言語の型を契約の正本にする。形の変え方は [canonical](../../contracts/canonical.md) の「公開した契約は追加で進化させ、破壊的な変化は版を分けて期限を決めて移す」を使う。
+機械向けの出力の型の正本は [contracts/layout](../../contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く) が決め、形の変え方は [canonical](../../contracts/canonical.md#公開した契約は追加で進化させ破壊的な変化は版を分けて期限を決めて移す) を使う。
 
 - 実現する: [keep-contracts-for-real-consumers](../../../norms/compatibility/keep-contracts-for-real-consumers.md)
 - 判定:

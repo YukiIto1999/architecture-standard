@@ -25,7 +25,7 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
 
 - [code-as-documentation](./code-as-documentation.md)
   - [操作、型、エラーの名前は、契約が表す意味の語彙で付ける](../../structure/contracts/canonical.md#操作型エラーの名前は契約が表す意味の語彙で付ける)（structure/contracts/canonical.md）
-  - [method は HTTP の意味論のとおりに選び、名前が示さない効果を持たせない](../../structure/contracts/http.md#method-は-http-の意味論のとおりに選び名前が示さない効果を持たせない)（structure/contracts/http.md）
+  - [操作は資源のパスと標準の method で表し、method の安全と冪等の意味を効果と一致させる](../../structure/contracts/http.md#操作は資源のパスと標準の-method-で表しmethod-の安全と冪等の意味を効果と一致させる)（structure/contracts/http.md）
 - [consistent-patterns](./consistent-patterns.md)
   - [識別子は .NET の命名規約、ファイル名は主たる型の名前、整形は CSharpier の既定に揃える](../../languages/csharp/conventions.md#識別子は-net-の命名規約ファイル名は主たる型の名前整形は-csharpier-の既定に揃える)（languages/csharp/conventions.md）
   - [domain は同期の関数に保ち、host が公開する非同期 API は Task を返す](../../languages/csharp/coordination.md#domain-は同期の関数に保ちhost-が公開する非同期-api-は-task-を返す)（languages/csharp/coordination.md）
@@ -41,6 +41,7 @@ code は、コードの書き方と注釈で、意味と理由をどう伝える
   - [adapter は公開操作ごとに置き、generated と core の公開面の間だけに依存する](../../structure/contracts/adapters.md#adapter-は公開操作ごとに置きgenerated-と-core-の公開面の間だけに依存する)（structure/contracts/adapters.md）
   - [任意の入力の既定値は canonical に書き、提供側の生成した受理で一度だけ適用する](../../structure/contracts/canonical.md#任意の入力の既定値は-canonical-に書き提供側の生成した受理で一度だけ適用する)（structure/contracts/canonical.md）
   - [頁は opaque な cursor、頁の大きさの既定値と上限、安定した並びで表す](../../structure/contracts/canonical.md#頁は-opaque-な-cursor頁の大きさの既定値と上限安定した並びで表す)（structure/contracts/canonical.md）
+  - [ヘッダーは標準のものを先に使い、独自のヘッダーは接頭辞なしの構造化した値にする](../../structure/contracts/http.md#ヘッダーは標準のものを先に使い独自のヘッダーは接頭辞なしの構造化した値にする)（structure/contracts/http.md）
   - [contracts と各層は、その層の契機があるときだけ置く](../../structure/contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く)（structure/contracts/layout.md）
   - [use-case は一つの業務動作を一つのファイルに置き、別の use-case を呼ばない](../../structure/core/application.md#use-case-は一つの業務動作を一つのファイルに置き別の-use-case-を呼ばない)（structure/core/application.md）
   - [core の層は要るものだけ置き、コンテキストが二つ以上になったらコンテキストごとに分けて composition を足す](../../structure/core/layout.md#core-の層は要るものだけ置きコンテキストが二つ以上になったらコンテキストごとに分けて-composition-を足す)（structure/core/layout.md）

@@ -2,6 +2,7 @@
 
 canonical は、外へ公開する操作と値の意味の正本である。
 操作の入力、識別できる成功と拒否の各結果、結果ごとの値、型のフィールド、直和の variant、値の制約を、媒体に依らない意味として定める。
+公開する event（integration event）の型と、それが表す起きた事実の意味も canonical に置く。どの事実を event として公開するかは [domain-integration-events](../../norms/messaging/domain-integration-events.md) が決める。
 HTTP のパス、method、ヘッダー、status のような媒体の詳細は binding が持つ。注釈の置き場は、名前空間や import の名前ではなく、定める内容と変わる理由で決める（型の制約や直和の意味は canonical、wire への写し方は binding）。
 canonical の記述は、[tools/build/typespec](../../tools/build/typespec.md) が採用する契約記述言語で書く。
 
@@ -11,11 +12,13 @@ core のコンテキストに機械的に対応させず、公開形の分け方
 host が所有する技術操作は、業務の契約と分けて定める。
 業務の区分を公開する契約は、選択肢の意味と公開する値域を定め、内側の区分との対応は [adapters](./adapters.md) が持つ。
 同じ意味と保証を持つ公開の区分は共有し、操作ごとに別の一覧を保守しない。
+公開、提携先、所有者自身の画面のように、互換の約束と変わる理由が違う公開先は、別の canonical に分ける。所有者の画面のための束ね（画面ごとの集約）は画面の側の契約に置き、外へ公開した canonical を画面の都合で変えない。
 
 - 実現する: [split-by-change-reason](../../norms/modularity/split-by-change-reason.md)
 - 判定:
   - canonical の分け方が core のコンテキストの一覧と機械的に一致し、公開先や互換の単位と食い違っている。
   - 同じ意味の公開の区分が、操作ごとに別の一覧として保守されている。
+  - 外へ公開した canonical に、所有者の一つの画面のためだけの操作か項目がある。
 
 ## 値の範囲、精度、変種を、契約記述言語の scalar、制約、判別付き直和で書く
 
@@ -52,13 +55,15 @@ host が所有する技術操作は、業務の契約と分けて定める。
   - 役割の違う識別子が同じ型で公開され、取り違えた要求が契約の検証を通る。
   - 意味の同じ別名に、変換の要る別の型が作られている。
 
-## 増えうる集合を返す公開操作は、最初の版で頁を持たせる
+## 一つの操作が返す範囲は、利用側の一つの仕事を少ない往復で済ませる大きさにし、返す項目の選択で大きさを絞らせる
 
-頁を持たない集合の操作に後から頁を足すと、応答の形が変わり、公開した契約の破壊的な変更になる。外の利用側がいる契約では、最初の版で頁を持たせる。
+操作の粒度は、利用側の一つの仕事（画面一枚、処理一件）が何回の往復で済むかで決める。往復の遅れは帯域を増やしても減らず、細かい操作を重ねる契約は遠い回線で遅くなる。往復の数を要素の数に比例させないことは、計測を待たず設計の時点で選ぶ。
+関連する資源をまとめて返すと応答が大きくなるので、返す項目の選択か、関連する資源の埋め込みの指定を操作の入力に持たせ、選べる項目と埋め込める関連を定義に列挙する。
 
-- 実現する: [defer-decisions](../../norms/change/defer-decisions.md)、[keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md)
-- 前提: `外の利用側: いる`。要素の数が利用者の操作や時間で増えうる集合を返す操作。契約上の小さな上限がある集合は除く。
-- 判定: 増えうる集合を返す公開操作が、頁を持たずに全件を返す。
+- 実現する: [optimize-after-measurement](../../norms/scope/optimize-after-measurement.md)、[bounded-operations](../../norms/apis/bounded-operations.md)
+- 判定:
+  - 利用側の一つの仕事が、要素ごとの操作の繰り返し（一覧の後に要素ごとの取得）でしか済まない。
+  - 返す項目の選択か埋め込みが、定義に列挙されない任意の項目や経路を受ける。
 
 ## 頁は opaque な cursor、頁の大きさの既定値と上限、安定した並びで表す
 
@@ -68,7 +73,7 @@ host が所有する技術操作は、業務の契約と分けて定める。
 総数は既定で返さない。総数の選択を提供する場合は、返す場合と返さない場合の結果の形を定め、選択だけで頁の要素と順序を変えない。
 相対日付のような条件は、評価の基準時点と暦の文脈、未指定時の意味を定め、条件本体と分ける。
 
-- 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)、[stable-pagination](../../norms/apis/stable-pagination.md)
+- 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)、[stable-pagination](../../norms/apis/stable-pagination.md)、[bounded-operations](../../norms/apis/bounded-operations.md)
 - 前提: 頁を持つ操作。
 - 判定:
   - cursor の中身をクライアントが組み立てるか解釈している。
@@ -103,16 +108,19 @@ HTTP の request と response の語彙を canonical に持ち込まない。
 
 ## 公開した契約は追加で進化させ、破壊的な変化は版を分けて期限を決めて移す
 
-互換のある変化は追加で行い、読み手は未知の項目を無視する。
-制約の変更の互換は、リクエストとレスポンスで向きが逆になる。リクエストの受け入れを広げる変更と、レスポンスの保証を強める変更は互換であり、その逆は破壊的である。
+互換のある変化は追加で行い、読み手は未知の項目を無視して、無視した項目の名前を記録する。未知の項目を拒むと契約に書いた入口だけは拒んでよいが、event と永続した仕事はこの例外に入れない（[unknown-fields-ignored-and-recorded](../../norms/compatibility/unknown-fields-ignored-and-recorded.md)）。どの変化が互換を壊すかは [keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md#誤りやすい点) が持つ。
+応答の列挙は、未知の値を受けたときの扱いを定義に書き、値を足す変化を追加として扱えるようにする。
+前の版の定義と新しい定義の差を、互換の規則で検査する検証入口を置く（[check-contract-changes](../../norms/compatibility/check-contract-changes.md)）。
 破壊的な変化は独立した版として分け、移行の期限を定める。
 consumer が併存する間は、受け入れの拡張、既定の切り替え、旧の収縮の順に進める（[incremental-reversible-change](../../norms/change/incremental-reversible-change.md)）。
 併存させずに切り替えるときは、関係するすべての consumer の停止と再開の条件を決める。
 
-- 実現する: [keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md)
+- 実現する: [keep-contracts-for-real-consumers](../../norms/compatibility/keep-contracts-for-real-consumers.md)、[check-contract-changes](../../norms/compatibility/check-contract-changes.md)、[unknown-fields-ignored-and-recorded](../../norms/compatibility/unknown-fields-ignored-and-recorded.md)
 - 判定:
   - 版を分けずに、リクエストの要求を狭めたか、レスポンスの保証を弱めた。
   - 版を分けた破壊的な変化に、移行の期限が無い。
+  - 応答の列挙に、未知の値を受けたときの扱いが無い。
+  - canonical の変更が、前の版との互換の検査を通らずに取り込まれる。
 
 ## 版は期限つきで扱い、URL のパスに刻む恒久的な互換層を作らない
 

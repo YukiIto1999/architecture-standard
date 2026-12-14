@@ -38,6 +38,7 @@ consistency は、書き込みの判断と不変条件と結果を、何の上�
   - [競合は名前を付けた制約の違反と、条件付き UPDATE の影響行数 0 だけで返す](../../languages/csharp/connection.md#競合は名前を付けた制約の違反と条件付き-update-の影響行数-0-だけで返す)（languages/csharp/connection.md）
   - [sqlx の commit の失敗と制約違反を、エラーの種類だけでコミットの結果や競合に写さない](../../languages/rust/connection.md#sqlx-の-commit-の失敗と制約違反をエラーの種類だけでコミットの結果や競合に写さない)（languages/rust/connection.md）
   - [更新の操作は、関心の単位で分けた部分ごとに受け、取得と対の全項目の上書きを作らない](../../structure/contracts/canonical.md#更新の操作は関心の単位で分けた部分ごとに受け取得と対の全項目の上書きを作らない)（structure/contracts/canonical.md）
+  - [同時の更新の衝突は、ETag と条件付きの要求で見分ける](../../structure/contracts/http.md#同時の更新の衝突はetag-と条件付きの要求で見分ける)（structure/contracts/http.md）
   - [複数の主体が同時に書く状態は、core の infrastructure の store から共有のデータストアで持つ](../../structure/skeleton.md#複数の主体が同時に書く状態はcore-の-infrastructure-の-store-から共有のデータストアで持つ)（structure/skeleton.md）
   - [集約の鍵はトランザクション単位の advisory lock で値の昇順に取り、鍵の後の検証は READ COMMITTED で読む](../../tools/platforms/postgresql.md#集約の鍵はトランザクション単位の-advisory-lock-で値の昇順に取り鍵の後の検証は-read-committed-で読む)（tools/platforms/postgresql.md）
   - [競合は条件付き UPDATE の影響行数と、名前を付けた制約の違反だけで判別する](../../tools/platforms/postgresql.md#競合は条件付き-update-の影響行数と名前を付けた制約の違反だけで判別する)（tools/platforms/postgresql.md）

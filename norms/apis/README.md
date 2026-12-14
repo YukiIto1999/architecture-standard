@@ -24,12 +24,19 @@ HTTP での実現は [structure/contracts/http](../../structure/contracts/http.m
 
 ### 手段
 
+- [declared-operation-semantics](./declared-operation-semantics.md)
+  - [操作は資源のパスと標準の method で表し、method の安全と冪等の意味を効果と一致させる](../../structure/contracts/http.md#操作は資源のパスと標準の-method-で表しmethod-の安全と冪等の意味を効果と一致させる)（structure/contracts/http.md）
 - [public-error-shape](./public-error-shape.md)
   - [外へ返すエラーは生成した接続と UseExceptionHandler で problem+json にし、例外の内容を載せない](../../languages/csharp/publication.md#外へ返すエラーは生成した接続と-useexceptionhandler-で-problemjson-にし例外の内容を載せない)（languages/csharp/publication.md）
   - [axum は認証の middleware で主体を特定し、handler は認証主体と生成 DTO を保護を適用する入口へ渡す](../../languages/rust/publication.md#axum-は認証の-middleware-で主体を特定しhandler-は認証主体と生成-dto-を保護を適用する入口へ渡す)（languages/rust/publication.md）
   - [信頼境界の外へ出す表現は、エラーの Display、source の連鎖、Debug の出力から作らない](../../languages/rust/translation.md#信頼境界の外へ出す表現はエラーの-displaysource-の連鎖debug-の出力から作らない)（languages/rust/translation.md）
   - [エラーは problem+json で返し、内部の詳細を写さない](../../structure/contracts/http.md#エラーは-problemjson-で返し内部の詳細を写さない)（structure/contracts/http.md）
 - [stable-pagination](./stable-pagination.md)
+  - [頁は opaque な cursor、頁の大きさの既定値と上限、安定した並びで表す](../../structure/contracts/canonical.md#頁は-opaque-な-cursor頁の大きさの既定値と上限安定した並びで表す)（structure/contracts/canonical.md）
+- [actionable-errors](./actionable-errors.md)
+  - [エラーは problem+json で返し、内部の詳細を写さない](../../structure/contracts/http.md#エラーは-problemjson-で返し内部の詳細を写さない)（structure/contracts/http.md）
+- [bounded-operations](./bounded-operations.md)
+  - [一つの操作が返す範囲は、利用側の一つの仕事を少ない往復で済ませる大きさにし、返す項目の選択で大きさを絞らせる](../../structure/contracts/canonical.md#一つの操作が返す範囲は利用側の一つの仕事を少ない往復で済ませる大きさにし返す項目の選択で大きさを絞らせる)（structure/contracts/canonical.md）
   - [頁は opaque な cursor、頁の大きさの既定値と上限、安定した並びで表す](../../structure/contracts/canonical.md#頁は-opaque-な-cursor頁の大きさの既定値と上限安定した並びで表す)（structure/contracts/canonical.md）
 
 <!-- generated:end -->

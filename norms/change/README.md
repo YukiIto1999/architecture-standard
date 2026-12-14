@@ -22,8 +22,6 @@ change は、既にあるものを変えるとき、変更をどの順でどの�
 
 ### 手段
 
-- [defer-decisions](./defer-decisions.md)
-  - [増えうる集合を返す公開操作は、最初の版で頁を持たせる](../../structure/contracts/canonical.md#増えうる集合を返す公開操作は最初の版で頁を持たせる)（structure/contracts/canonical.md）
 - [incremental-reversible-change](./incremental-reversible-change.md)
   - [テストは使う側から実装より先に書き、公開の振る舞いを単位にして、性質を壊しうる原因を含む最も小さい範囲で確かめ、安全網の無い範囲は変える前に現行の振る舞いを固定する](../verification/behavioral-safety-net.md)（norms/verification/behavioral-safety-net.md）
   - [delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す](../../structure/deploy/layout.md#delivery-は版を付けた不変の成果物を-desired-state-として反映し戻すときは前の版の宣言へ戻す)（structure/deploy/layout.md）
