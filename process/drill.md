@@ -8,10 +8,14 @@
 ### 対象とシナリオを決める
 
 演習の対象、シナリオ、時間枠、影響を許す範囲を決め、稼働する系に影響しうる演習は系の所有者の許可を得る（[confirm-irreversible-operations](./rules/confirm-irreversible-operations.md)）。突く規範は、[security](../norms/security/README.md) と [authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
+シナリオは、演じやすい故障から選ばず、次を照らして危険の大きいものから選ぶ。系が起こしてはならない業務の結果（誤った支払い、データの消失、他人のデータの表示、止まってはならない受付の停止）、その結果を防ぐ制御（検証、認可、上限、警報、人の判断）と、制御が欠けるか遅れるか誤った値を受け取る場合、制御が依る依存（外部のサービス、IdP、データストア、時刻）の故障。照らした結果と選んだ理由を演習の記録に残す。脅威の洗い出し（[threat-model](../norms/security/threat-model.md)）があれば、その信頼境界と abuse case を使う。
+攻撃者の視点で突く演習と障害の注入は、本番と同じ構成で隔離した環境で行うのを既定にする。稼働する系で行うのは、本番にしかない性質（本番の負荷、データの量と形、外部の接続、本番の設定と権限）を確かめる要があり、隔離した環境では確かめられないときに限る。そのときは、対象、許す影響、時間枠、止める条件、止める人を系の所有者と書面で決めてから始める。
 
 ### 攻撃者の視点で突く
 
-自己ペネトレーションとして、信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。
+自己ペネトレーションとして、[threat-model](../norms/security/threat-model.md) の信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。確かめる要件の一覧は、Web のアプリケーションと API なら OWASP ASVS の水準から選ぶ。Top 10 は順位で、確かめる一覧ではない。
+突いた攻撃が、セキュリティの事象の記録と警報で検知されたかも確かめる（[security-event-trail](../norms/security/security-event-trail.md)）。
+作った人の想定の外は自己の診断では見えないので、公開の前と信頼境界を変えた大きな変更の後、失ったときの影響の大きい資産を持つ系では、外部の診断を足す。
 
 ### 運用を演じる
 

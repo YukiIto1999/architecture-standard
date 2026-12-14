@@ -67,7 +67,7 @@
 
 ### 信頼境界と保護を決める
 
-攻撃面、伝送、権限、暗号、解釈系への入力の守り方（[security](../norms/security/README.md)）、主体の確かめ方とセッション（[authentication](../norms/authentication/README.md)）、許可と判定の場所（[authorization](../norms/authorization/README.md)）、秘密の保存、受け渡し、失効（[secrets](../norms/secrets/README.md)）、個人情報の保持と消去（[privacy](../norms/privacy/README.md)）、説明責任のための証跡（[audit-trail](../norms/audit-trail/README.md)）、依存と成果物の出所（[supply-chain](../norms/supply-chain/README.md)）を決める。
+守る資産、想定する攻撃者、信頼境界を脅威モデルに書いてから（[threat-model](../norms/security/threat-model.md)）、攻撃面、伝送、権限、暗号、解釈系への入力の守り方（[security](../norms/security/README.md)）、主体の確かめ方とセッション（[authentication](../norms/authentication/README.md)）、許可と判定の場所（[authorization](../norms/authorization/README.md)）、秘密の保存、受け渡し、失効（[secrets](../norms/secrets/README.md)）、個人情報の保持と消去（[privacy](../norms/privacy/README.md)）、説明責任のための証跡（[audit-trail](../norms/audit-trail/README.md)）、依存と成果物の出所（[supply-chain](../norms/supply-chain/README.md)）を決める。
 
 ### 利用者面を組む
 

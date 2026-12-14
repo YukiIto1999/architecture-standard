@@ -9,3 +9,7 @@
 - 判定:
   - 主体の外へ配るバイナリ、イメージ、パッケージか、自動更新で届く成果物に、受け取る側が検証できる署名がない。
   - 受け取る側（自前の updater を含む）が、署名を検証せずに配備するか更新を適用している。
+
+### 誤りやすい点
+
+- 署名と provenance は、成果物がどの主体のどの経路で作られたかを示すだけで、中身が安全なことを示さない。経路（CI、公開の権限）が侵害されれば、悪性の版にも正しい署名と provenance が付く。経路の保護は [untrusted-ci-input](./untrusted-ci-input.md) と [short-lived-credentials](../secrets/short-lived-credentials.md) が持つ。

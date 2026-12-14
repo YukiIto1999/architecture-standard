@@ -17,6 +17,7 @@
 
 原因の特定より先に、影響を止める手段を使う。直前の変更が疑わしければ戻すか公開を止め（[delivery](../norms/delivery/README.md)、[incremental-reversible-change](../norms/change/incremental-reversible-change.md)）、機能を止める運用の切り替え（[config-vs-flags](../norms/configuration/config-vs-flags.md)）、流入の制限（[resilience](../norms/resilience/README.md)）を使う。
 侵害の疑いがあれば、作り直しやログの消去のように証拠を消す操作の前に記録を保全し、漏れた secret を失効させる（[secret-lifecycle](../norms/secrets/secret-lifecycle.md)）。個人情報の漏洩の扱いは [privacy](../norms/privacy/README.md) の規範による。
+侵害された計算機は直して使わず、既知の良い成果物から作り直し、触れた可能性のある資格情報をすべて回転する。戻す版は、直した脆弱性を戻さない版から選ぶ（[known-vulnerabilities](../norms/supply-chain/known-vulnerabilities.md)）。配った成果物の悪用された脆弱性は、法令の届け出の期限から数えて知らせる（[vulnerability-intake](../norms/supply-chain/vulnerability-intake.md)）。
 
 ### 利用者に知らせる
 

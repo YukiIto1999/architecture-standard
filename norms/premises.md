@@ -28,6 +28,8 @@
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
+| [利用者が付けて他の利用者に見せる名前は、見た目で取り違える名前を登録させない](./security/visible-identifier-spoofing.md) | 既定 | [security](./security/README.md) |
 | [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
 
 ## 権限の差
@@ -49,10 +51,13 @@
 |---|---|---|
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
 | [信頼境界の外へ開く入口は要るものだけにする](./security/minimal-attack-surface.md) | 必須 | [security](./security/README.md) |
+| [守る資産、想定する攻撃者、信頼境界を脅威モデルに書き、境界を変える変更で更新する](./security/threat-model.md) | 既定 | [security](./security/README.md) |
 | [主体の外へ配るバイナリとイメージには、SBOM と provenance を添える](./supply-chain/distributed-artifact-provenance.md) | 既定 | [supply-chain](./supply-chain/README.md) |
 | [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |
 | [主体の外へ配った版は付け直さず、変えるときは新しい版を出す](./supply-chain/immutable-published-versions.md) | 必須 | [supply-chain](./supply-chain/README.md) |
+| [法令が届け出を求める製品は、対象かを役割と除外で判定し、悪用された脆弱性と重大な事故ごとに届け先と期限を前もって手順に持つ](./supply-chain/statutory-vulnerability-reporting.md) | 必須 | [supply-chain](./supply-chain/README.md) |
 | [主体の外へ配る成果物は、受け取る側が使う前に出所と改竄の無さを検証できる形で渡す](./supply-chain/supply-chain-assurance.md) | 必須 | [supply-chain](./supply-chain/README.md) |
+| [外からの脆弱性の報告を受ける窓口と開示の方針を公開する](./supply-chain/vulnerability-intake.md) | 既定 | [supply-chain](./supply-chain/README.md) |
 
 ## 到達範囲
 
@@ -65,8 +70,12 @@
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
 | [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
 | [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
+| [ページで動く script の出所を限り、ブラウザに宣言で強制させる](./security/page-script-sources.md) | 既定 | [security](./security/README.md) |
+| [セキュリティの事象は、攻撃者が消せない置き場へすぐ送って残し、少数の強い兆候に警報を付ける](./security/security-event-trail.md) | 既定 | [security](./security/README.md) |
+| [守る資産、想定する攻撃者、信頼境界を脅威モデルに書き、境界を変える変更で更新する](./security/threat-model.md) | 既定 | [security](./security/README.md) |
 
 ### インターネット
 
@@ -77,8 +86,15 @@
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
 | [拒否の応答に、内部の情報と対象の存在を漏らさない](./authorization/opaque-denial.md) | 必須 | [authorization](./authorization/README.md) |
+| [公開の入口からの自動の大量取得は、取れる量と範囲を限って抑え、表明を防御とみなさない](./security/automated-access-defense.md) | 既定 | [security](./security/README.md) |
+| [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
 | [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
+| [ページで動く script の出所を限り、ブラウザに宣言で強制させる](./security/page-script-sources.md) | 既定 | [security](./security/README.md) |
+| [セキュリティの事象は、攻撃者が消せない置き場へすぐ送って残し、少数の強い兆候に警報を付ける](./security/security-event-trail.md) | 既定 | [security](./security/README.md) |
+| [守る資産、想定する攻撃者、信頼境界を脅威モデルに書き、境界を変える変更で更新する](./security/threat-model.md) | 既定 | [security](./security/README.md) |
+| [法令が届け出を求める製品は、対象かを役割と除外で判定し、悪用された脆弱性と重大な事故ごとに届け先と期限を前もって手順に持つ](./supply-chain/statutory-vulnerability-reporting.md) | 必須 | [supply-chain](./supply-chain/README.md) |
+| [外からの脆弱性の報告を受ける窓口と開示の方針を公開する](./supply-chain/vulnerability-intake.md) | 既定 | [supply-chain](./supply-chain/README.md) |
 
 ## 呼び出し元
 
@@ -100,6 +116,7 @@
 | [生存は自身の状態だけで判定し、外部依存は準備で示す](./lifecycle/liveness-vs-readiness.md) | 既定 | [lifecycle](./lifecycle/README.md) |
 | [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./observability/structured-events.md) | 既定 | [observability](./observability/README.md) |
 | [系が止まったことには、系の外から主な経路と定時の仕事の合図と通知の経路を確かめて気づく](./reliability/outside-in-monitoring.md) | 既定 | [reliability](./reliability/README.md) |
+| [セキュリティの事象は、攻撃者が消せない置き場へすぐ送って残し、少数の強い兆候に警報を付ける](./security/security-event-trail.md) | 既定 | [security](./security/README.md) |
 
 ### 呼ばれて終わる
 
@@ -197,6 +214,7 @@
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
 | [個人情報は目的に要る項目だけを持ち、観測には識別子で載せる](./privacy/minimize-personal-data.md) | 必須 | [privacy](./privacy/README.md) |
 | [個人情報には保持の期限を定め、全ての写しから消せる形に置く](./privacy/retention-and-erasure.md) | 必須 | [privacy](./privacy/README.md) |
+| [保存の暗号化は守る脅威に合う層で行い、鍵は暗号文と別の場所と権限で持つ](./security/encryption-at-rest.md) | 既定 | [security](./security/README.md) |
 
 ## 法令や契約の要求
 
