@@ -41,13 +41,13 @@ principles/separation/effects-at-boundaries.md	norms/effects/effects-at-boundari
 concerns/effect/transitive-effect-classification.md	norms/effects/transitive-effect-classification.md	移動	領域 concerns を廃し、判断の主題の群 effects に置いた
 concerns/effect/effect-system.md	norms/effects/effect-system.md	移動	領域 concerns を廃し、判断の主題の群 effects に置いた
 principles/construction/immutable-transformations.md	norms/effects/immutable-transformations.md	移動	領域 principles を廃し、判断の主題の群 effects に置いた
-principles/construction/total-functions.md	norms/failures/total-functions.md	移動	領域 principles を廃し、判断の主題の群 failures に置いた
+principles/construction/total-functions.md	norms/failures/typed-expected-failures.md	統合	領域 principles を廃し、群 failures に置いた。引数を狭めて失敗を消すことと、起きる失敗だけを戻り値の型に現すことは同じ判断なので、一つの規範にした
 concerns/effect/typed-expected-failures.md	norms/failures/typed-expected-failures.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
 concerns/effect/failure-defect-cancellation.md	norms/failures/failure-defect-cancellation.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
 concerns/effect/value-origin-classification.md	norms/failures/value-origin-classification.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
 concerns/effect/validation-accumulation.md	norms/failures/validation-accumulation.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
 concerns/concurrency/cooperative-cancellation.md	norms/concurrency/cooperative-cancellation.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/deadline-propagation.md	norms/concurrency/deadline-propagation.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
+concerns/concurrency/deadline-propagation.md	norms/concurrency/deadline-propagation.md、norms/concurrency/single-termination.md	分割	領域 concerns を廃し、判断の主題の群 concurrency に置いた。期限の超過を設けた側では想定内の失敗、内側では取り消しとする区別は、実行の終わり方の判断なので single-termination へ移した
 concerns/concurrency/delegate-to-language-async.md	norms/concurrency/delegate-to-language-async.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
 concerns/concurrency/no-shared-mutable-state.md	norms/concurrency/no-shared-mutable-state.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
 concerns/concurrency/non-abandonable-effects.md	norms/concurrency/non-abandonable-effects.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
@@ -121,7 +121,7 @@ concerns/configuration/typed-config.md	norms/configuration/typed-config.md	移�
 principles/construction/instance-knowledge-in-declarations.md	norms/configuration/instance-knowledge-in-declarations.md	移動	領域 principles を廃し、判断の主題の群 configuration に置いた
 concerns/observability/non-invasive-observation.md	norms/observability/non-invasive-observation.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
 concerns/observability/structured-events.md	norms/observability/structured-events.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
-concerns/observability/shell-instrumentation.md	norms/observability/shell-instrumentation.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
+concerns/observability/shell-instrumentation.md	norms/effects/effects-at-boundaries.md、norms/types/parse-at-boundary.md	分割	領域 concerns を廃した。ログと計測を核に置かないことは入出力を殻に置く判断の一つの場合なので、効果の置き場の規範へ移した。端末からの観測の検証は parse-at-boundary が持つ
 concerns/context-propagation/carrier-contents.md	norms/observability/carrier-contents.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
 concerns/context-propagation/unified-request-context.md	norms/observability/unified-request-context.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
 concerns/observability/service-level-objectives.md	norms/reliability/service-level-objectives.md	移動	領域 concerns を廃し、判断の主題の群 reliability に置いた
@@ -226,7 +226,7 @@ concerns/experience/README.md	norms/experience/README.md	移動	群を norms へ
 concerns/lifecycle/README.md	norms/lifecycle/README.md	移動	群を norms へ移した
 concerns/messaging/README.md	norms/compatibility/README.md、norms/idempotency/README.md、norms/messaging/README.md	分割	規範を判断の主題ごとの群（compatibility、idempotency、messaging）に分けた
 concerns/migration/README.md	norms/change/README.md、norms/migration/README.md	分割	規範を判断の主題ごとの群（change、migration）に分けた
-concerns/observability/README.md	norms/observability/README.md、norms/reliability/README.md	分割	規範を判断の主題ごとの群（observability、reliability）に分けた
+concerns/observability/README.md	norms/observability/README.md、norms/reliability/README.md、norms/effects/README.md	分割	規範を判断の主題ごとの群（observability、reliability、effects）に分けた
 concerns/persistence/README.md	norms/apis/README.md、norms/consistency/README.md、norms/facts/README.md、norms/migration/README.md、norms/persistence/README.md、norms/privacy/README.md、norms/reliability/README.md、norms/time/README.md	分割	規範を判断の主題ごとの群（apis、consistency、facts、migration、persistence、privacy、reliability、time）に分けた。データを分ける語の表は facts へ移した
 concerns/privacy/README.md	norms/privacy/README.md	統合	concerns/persistence の規範とともに群 privacy にまとめた
 concerns/resilience/README.md	norms/idempotency/README.md、norms/messaging/README.md、norms/resilience/README.md、norms/workflow/README.md	分割	規範を判断の主題ごとの群（idempotency、messaging、resilience、workflow）に分けた

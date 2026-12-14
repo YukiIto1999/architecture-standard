@@ -72,7 +72,7 @@ rejection が中断かは、渡した signal が aborted で、`name` が `Abort
 
 viewer のメインスレッドと extension の host のイベントループは単一で、同期の計算が続く間は描画、入力、editor の応答が止まる。`async` で包んだだけの同期の計算は、実行の間やはりスレッドを塞ぐ。計測で入力から描画までを塞ぐと分かった計算は Worker へ移し、受け渡しは値のメッセージで行う。
 
-- 実現する: [immediate-feedback](../../norms/experience/immediate-feedback.md)
+- 実現する: [immediate-feedback](../../norms/experience/immediate-feedback.md)、[isolate-blocking-work](../../norms/concurrency/isolate-blocking-work.md)
 - 判定: 入力から描画までを塞ぐと計測で分かった計算がメインスレッドかイベントループで動いているか、`async` で包んだだけで退避したとしている。
 
 ## 購読と資源の解除は onCleanup か Disposable に登録する

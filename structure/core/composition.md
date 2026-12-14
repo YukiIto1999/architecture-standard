@@ -25,5 +25,5 @@ core の composition は、業務のコンテキストが二つ以上あると�
 
 ## 観測の仕込みは composition と infrastructure の殻に置く
 
-- 実現する: [shell-instrumentation](../../norms/observability/shell-instrumentation.md)
+- 実現する: [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)
 - 判定: domain か application が、観測の機構を直接呼んでいる。

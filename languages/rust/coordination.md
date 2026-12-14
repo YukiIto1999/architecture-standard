@@ -14,12 +14,14 @@ workspace の非同期の runtime を [Tokio](./tokio.md) に固定する。runt
 
 spawn する子は所有者の `JoinSet` に登録し、`join_next` が `None` を返すまで回収する。失敗、取り消し、`JoinError` のどの経路でも、所有者の `CancellationToken` で兄弟へ取り消しを伝えてから回収を続け、業務の結果、取り消し、panic（`JoinError::is_panic`）を分けて持ち、組の終了を [single-termination](../../norms/concurrency/single-termination.md) の順で決める。
 同じ task の中の固定数の分岐は、失敗を共有の token へ通知して `join!` ですべての終了を待つ。所有者自身の future も、host の停止経路で完了まで await する。
+`JoinSet::spawn` と `tokio::spawn` に渡す future は `Send + 'static` を要する。子は所有者の stack より長く生きうるうえ、multi-thread の runtime では await のたびに別のスレッドへ移りうるからである。そこで子へは借用でなく所有した値か `Arc` を move し、`!Send` な値（`Rc`、`RefCell` の借用、`std::sync::MutexGuard` など）を await の向こうへ持ち越さない。所有者の中で直接 await するか `join!` で待つ future にはこの制約が無いので、借用で済む処理を spawn に変えるときにだけ所有と `Send` の形へ直す。`!Send` を避けられない処理を並行にするなら、`LocalSet` の上で `JoinSet::spawn_local` を使う。
 
 - 実現する: [structured-concurrency](../../norms/concurrency/structured-concurrency.md)、[single-termination](../../norms/concurrency/single-termination.md)
 - 判定:
   - `tokio::spawn` の `JoinHandle` を捨てているか、要求か host の長寿命の所有者の `JoinSet` に入れていない。
   - すべての子の結果か非同期の後始末を待つべき終了経路で、`JoinSet::shutdown`、`abort_all` の後の drop、`try_join!` を使っている。
   - 所有者の future を、timeout、`select!`、abort で drop している。
+  - spawn に渡す future の `'static` を、`Box::leak` などで値を leak して満たしている。
 
 ## 取り消しの token と期限は、入口より内側のすべての async API へ引数で渡す
 
@@ -82,7 +84,7 @@ reqwest や OS の timeout が返す `Err` は通信の失敗であり、自身�
 `spawn_blocking` は、`Semaphore` の permit を取ってから起動する一つの共通 wrapper からだけ呼ぶ。permit 待ちは取り消しを先頭に置いた `biased` の `select!` で競わせ、permit を取った後にも token を確かめてから起動する。長い処理は取り消しを確かめる短い chunk か、別の process に分ける。
 非同期の task の中で同期の入出力を直接呼ばない。
 
-- 実現する: [bounded-concurrency-backpressure](../../norms/resilience/bounded-concurrency-backpressure.md)
+- 実現する: [isolate-blocking-work](../../norms/concurrency/isolate-blocking-work.md)、[bounded-concurrency-backpressure](../../norms/resilience/bounded-concurrency-backpressure.md)
 - 前提: 同期の入出力か CPU を占める処理を、非同期のコードから呼ぶ。
 - 判定:
   - [connection](./connection.md) の `--force-warn` の照合で、共通 wrapper のファイルの外に `spawn_blocking` の呼び出しが見つかる。

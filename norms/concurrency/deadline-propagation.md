@@ -1,8 +1,8 @@
-## 期限の超過は内側では取り消し、設けた側だけで想定内の失敗とする
+## 期限は入口で一度だけ決めて下流へ渡し、残りの時間は単調な時計で計る
 
-期限を設けた側は、超過を自分が持つ期限の状態で判定し、想定内の失敗として受けて応答や再試行を決める。内側の処理には超過を取り消しとして伝え、内側は取り消しで終える。判定の時点で、結果を待つ側の取り消しと自分の期限の超過がともに成り立つなら、超過を受け取る者がもういないので取り消しとする。他の理由で中断したことから超過を推測せず、その終了は [single-termination](./single-termination.md) の帰属しない中断として扱う。
+期限は、外からの要求や仕事を受けた入口で一度だけ決め、文脈で下流へ渡す。各層や各試行に相対の時間を配らず、一回の呼び出しの中の再試行も入口で決めた同じ期限を使う。言語や基盤に期限の標準の形があれば、それを使う。受け取った期限より長く待たないことは [cooperative-cancellation](./cooperative-cancellation.md)、超過を誰が想定内の失敗として受け、誰が取り消しとして受けるかは [single-termination](./single-termination.md) が持つ。
 
-既定のやり方は、期限を入口で一度だけ絶対時刻として決めて文脈で下流へ渡すことである。各層や各試行に相対の時間を配らず、一回の呼び出しの中の再試行も入口で決めた同じ期限を使う。言語や基盤に期限の標準の形があれば、それを使う。受け取った期限より長く待たないことは [cooperative-cancellation](./cooperative-cancellation.md) が持つ。
+プロセスの中では、期限と残りの時間を単調な時計で計り、壁時計で計らない。壁時計は時刻の補正で進むか戻るので、残りの時間が跳ぶ。プロセスの境界を越えるときは、残りの時間として渡し、受け側が自分の単調な時計で期限を作り直す。壁時計の絶対時刻で渡すしかない経路では、送り手と受け手の時計のずれの分だけ短く見積もる。
 
 - 強さ: 既定
 - 前提: 期限を持つ処理が、層やプロセスの境界を越えて下流を呼ぶ場合。
@@ -10,9 +10,14 @@
 - 実現する: [cooperative-cancellation](./cooperative-cancellation.md)
 - 対立する: [retry-budget](../resilience/retry-budget.md)
 - 判定:
-  - 期限を設けた側が自分の超過を取り消しとして扱うか、内側の処理が超過を想定内の失敗として返している。
-  - 各層や各試行に、受け取った絶対時刻の期限の代わりに相対の時間の上限を配っている。
-  - 他の理由による中断を、期限の超過として報告している。
+  - 各層や各試行に、受け取った期限の代わりに相対の時間の上限を配っている。
+  - 期限や経過の時間を、壁時計の時刻の差で計っている。
+  - プロセスの境界を越えて壁時計の絶対時刻で期限を渡し、時計のずれを見込んでいない。
+
+### 依る事実
+
+- POSIX の `CLOCK_MONOTONIC` は `clock_settime()` で設定できず、設定の試みは失敗する（[POSIX.1-2024 clock_getres](https://pubs.opengroup.org/onlinepubs/9799919799/functions/clock_getres.html)、2026-12-15 確認）
+- gRPC は期限を `grpc-timeout` の header で残りの時間（値と単位）として送る（[gRPC over HTTP2](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)、2026-12-15 確認）
 
 ### 例
 
@@ -22,9 +27,9 @@
 fetch(url); read(socket, timeout=10); parse(timeout=10)
 ```
 
-入口で決めた絶対時刻の期限を下流へ渡す。入口は超過を想定内の失敗として受け、`handle` と `fetch` は取り消しで終える。
+入口で決めた期限を下流へ渡す。別のプロセスへは残りの時間で送る。
 
 ```text
-entry(request) = withDeadline(deadline, handle(request, context))
-handle(request, context) = fetch(url, context)
+entry(request) = withDeadline(monotonicNow() + budget, handle(request, context))
+handle(request, context) = call(service, request, timeout = context.deadline - monotonicNow())
 ```

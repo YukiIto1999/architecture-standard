@@ -86,7 +86,7 @@ design token は entry の CSS の `@theme` に置き、entry の CSS は `@them
 
 OpenTelemetry の SDK の登録と exporter の構成は host の adapter に置き、コンポーネントは telemetry の ui port（API の型だけに依存する）を呼ぶ。UI の event は同じ active span の span event として記録して trace と相関させる。
 
-- 実現する: [shell-instrumentation](../../norms/observability/shell-instrumentation.md)、[non-invasive-observation](../../norms/observability/non-invasive-observation.md)
+- 実現する: [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)、[non-invasive-observation](../../norms/observability/non-invasive-observation.md)
 - 判定:
   - コンポーネントが SDK か exporter を import している。
   - 収集の失敗が、UI の操作の失敗になる。

@@ -14,7 +14,6 @@ observability は、何をどの形で観測し、観測を業務とどう切り
 |---|---|---|
 | [伝播する文脈に secret と個人情報を載せず、要る処理へ引数で渡す](./carrier-contents.md) | 必須 | `呼び出し元: 別のプロセスか計算機がある` か、外部のサービスを呼ぶ系。 |
 | [業務は業務の値だけで判断し、観測の出力は業務から切り離して、その成否を業務へ伝えない](./non-invasive-observation.md) | 必須 | 観測（ログ、計測、トレース、エラー報告）を出す系。 |
-| [ログと計測の呼び出しは殻に置き、核は判断と途中の事実を値で返す](./shell-instrumentation.md) | 既定 | 業務の判断を核に集めている系（[effects-at-boundaries](../effects/effects-at-boundaries.md) が効く系）。 |
 | [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./structured-events.md) | 既定 | `動き方: 常駐する`、`寿命: 継続する`。 |
 | [実行のメタデータだけを入口で一度作り、由来と寿命を保って伝える](./unified-request-context.md) | 既定 | 実行が層、プロセス、ネットワークの hop を越える場合。 |
 
@@ -22,9 +21,6 @@ observability は、何をどの形で観測し、観測を業務とどう切り
 
 - [non-invasive-observation](./non-invasive-observation.md)
   - [viewer の telemetry は ui port の背後で収集し、SDK を host の adapter に閉じる](../../languages/typescript/viewer.md#viewer-の-telemetry-は-ui-port-の背後で収集しsdk-を-host-の-adapter-に閉じる)（languages/typescript/viewer.md）
-- [shell-instrumentation](./shell-instrumentation.md)
-  - [viewer の telemetry は ui port の背後で収集し、SDK を host の adapter に閉じる](../../languages/typescript/viewer.md#viewer-の-telemetry-は-ui-port-の背後で収集しsdk-を-host-の-adapter-に閉じる)（languages/typescript/viewer.md）
-  - [観測の仕込みは composition と infrastructure の殻に置く](../../structure/core/composition.md#観測の仕込みは-composition-と-infrastructure-の殻に置く)（structure/core/composition.md）
 - [structured-events](./structured-events.md)
   - [環境変数の直読と常駐するプロセスの自由文の出力を、BannedApiAnalyzers で解決の一箇所と出力層の外で止める](../../languages/csharp/inspection.md#環境変数の直読と常駐するプロセスの自由文の出力をbannedapianalyzers-で解決の一箇所と出力層の外で止める)（languages/csharp/inspection.md）
   - [常駐する server と worker の crate では、print 系のマクロを lint で止めて観測を構造化した事象で出す](../../languages/rust/inspection.md#常駐する-server-と-worker-の-crate-ではprint-系のマクロを-lint-で止めて観測を構造化した事象で出す)（languages/rust/inspection.md）

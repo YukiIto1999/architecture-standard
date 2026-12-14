@@ -81,7 +81,7 @@ catch (OperationCanceledException exception) when (!cancellationToken.IsCancella
 
 `.Result`、`.Wait()`、`GetAwaiter().GetResult()` を [banned-api-analyzers](./banned-api-analyzers.md) で禁止する。
 
-- 実現する: [delegate-to-language-async](../../norms/concurrency/delegate-to-language-async.md)
+- 実現する: [delegate-to-language-async](../../norms/concurrency/delegate-to-language-async.md)、[isolate-blocking-work](../../norms/concurrency/isolate-blocking-work.md)
 - 判定: 非同期の経路に、禁止した待機の呼び出しがある。
 
 ## コミット、送信、補償、後始末は CancellationToken.None で完了させ、合図を観測しない処理は終わるまで所有する

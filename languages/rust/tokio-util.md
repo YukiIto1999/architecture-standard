@@ -7,7 +7,7 @@
 ## 採用
 
 tokio-util を既定にする。前提は、取り消しを伝える非同期の処理を Tokio の上で持つこと。
-token と期限の使い方は [coordination](./coordination.md)、終了の種類の判定は [deadline-propagation](../../norms/concurrency/deadline-propagation.md) と [single-termination](../../norms/concurrency/single-termination.md) が扱う。
+token と期限の使い方は [coordination](./coordination.md)、終了の種類の判定は [single-termination](../../norms/concurrency/single-termination.md) が扱う。
 
 ## 判断基準
 

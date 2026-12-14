@@ -64,7 +64,7 @@ host が所有する技術操作（設定、要求の中継と取り消しなど
 
 生成したクライアントの結果は、契約が宣言した結果（成功と想定内の失敗）、契約に無い応答と decode の失敗（欠陥）、通信の失敗、時間上限の超過、取り消しを区別して返す。
 利用側はこの区別を失敗の分類へそのまま写し、一つの例外や一つのエラー型に潰さず、生の応答を decode し直して結果を選び直さない。
-時間上限の超過と取り消しの区別は [deadline-propagation](../../norms/concurrency/deadline-propagation.md) が持つ。
+時間上限の超過と取り消しの区別は [single-termination](../../norms/concurrency/single-termination.md) が持つ。
 
 - 実現する: [failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)
 - 前提: generated のクライアントを使う系。

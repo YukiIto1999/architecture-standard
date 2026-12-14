@@ -27,14 +27,17 @@ concurrency は、非同期と並行の実行の所有、終了、取り消し�
 
 | 規範 | 強さ | 前提 |
 |---|---|---|
+| [起動した子プロセスは、出力を並行に読み切り、プロセスグループごと止め、終了を回収する](./child-process-reaping.md) | 必須 | 子プロセスを起動する処理。 |
 | [取り消しと期限は下流へ渡し、受けた処理は新しい外部効果を始めない](./cooperative-cancellation.md) | 必須 | 取り消しや期限を受け得る非同期の処理。 |
 | [複数の実行が書く可変状態は、一つの同期の仕組みの内側に閉じる](./no-shared-mutable-state.md) | 必須 | 並行に走る実行が同じ状態に触れる場合。 |
 | [途中で捨てられない効果と取り消しで止まらない処理は、捨てずに終わらせて結果を観測する](./non-abandonable-effects.md) | 必須 | 取り消しや期限を受け得る実行の中で、外部に残る効果を起こすか、取り消しの合図を観測しない処理を呼ぶ場合。 |
 | [資源はすべての終了経路で、使う子の合流の後に解放する](./resource-release.md) | 必須 | 解放が要る資源を取得するコード。 |
 | [実行の終了は一つに決め、後から書き換えない](./single-termination.md) | 必須 | 結果を返す実行と、並行の組。 |
 | [始めた処理は所有者を持ち、所有者はすべての子に合流してから終わる](./structured-concurrency.md) | 必須 | 非同期または並行に処理を始めるコード。 |
-| [期限の超過は内側では取り消し、設けた側だけで想定内の失敗とする](./deadline-propagation.md) | 既定 | 期限を持つ処理が、層やプロセスの境界を越えて下流を呼ぶ場合。 |
+| [期限は入口で一度だけ決めて下流へ渡し、残りの時間は単調な時計で計る](./deadline-propagation.md) | 既定 | 期限を持つ処理が、層やプロセスの境界を越えて下流を呼ぶ場合。 |
 | [並行の駆動は言語か採用したランタイムに委ね、スケジューラを自作しない](./delegate-to-language-async.md) | 既定 | 非同期と並行を扱うコード。 |
+| [非同期の実行の中でブロックせず、ブロッキングの処理と長い計算は上限のある別の実行単位へ隔離する](./isolate-blocking-work.md) | 既定 | 非同期の実行（イベントループか、少数のスレッドで多くの task を回すランタイム）の上で動く処理。 |
+| [複数の lock を同時に持つ処理は、決めた一つの順で取る](./lock-ordering.md) | 既定 | 一つの処理が、複数の lock か排他の資源を同時に持つ場合。 |
 
 ### 手段
 
@@ -44,7 +47,7 @@ concurrency は、非同期と並行の実行の所有、終了、取り消し�
   - [取り消しは AbortSignal で、下流の全ての I/O と待機へ渡す](../../languages/typescript/coordination.md#取り消しは-abortsignal-で下流の全ての-io-と待機へ渡す)（languages/typescript/coordination.md）
   - [期限は実行境界の wrapper で一度だけ作り、絶対時刻のまま下流へ渡す](../../languages/typescript/coordination.md#期限は実行境界の-wrapper-で一度だけ作り絶対時刻のまま下流へ渡す)（languages/typescript/coordination.md）
   - [remote の読み口の compute は同期の関数にし、run ごとの AbortController に結ぶ](../../languages/typescript/viewer.md#remote-の読み口の-compute-は同期の関数にしrun-ごとの-abortcontroller-に結ぶ)（languages/typescript/viewer.md）
-  - [期限の超過は内側では取り消し、設けた側だけで想定内の失敗とする](./deadline-propagation.md)（norms/concurrency/deadline-propagation.md）
+  - [期限は入口で一度だけ決めて下流へ渡し、残りの時間は単調な時計で計る](./deadline-propagation.md)（norms/concurrency/deadline-propagation.md）
   - [並行の駆動は言語か採用したランタイムに委ね、スケジューラを自作しない](./delegate-to-language-async.md)（norms/concurrency/delegate-to-language-async.md）
   - [実行のメタデータだけを入口で一度作り、由来と寿命を保って伝える](../observability/unified-request-context.md)（norms/observability/unified-request-context.md）
 - [no-shared-mutable-state](./no-shared-mutable-state.md)
@@ -91,5 +94,9 @@ concurrency は、非同期と並行の実行の所有、終了、取り消し�
   - [非同期の経路は await でつなぎ、同期的に待たない](../../languages/csharp/coordination.md#非同期の経路は-await-でつなぎ同期的に待たない)（languages/csharp/coordination.md）
   - [SynchronizationContext を持つ host から呼ばれるライブラリの await には ConfigureAwait(false) を付ける](../../languages/csharp/coordination.md#synchronizationcontext-を持つ-host-から呼ばれるライブラリの-await-には-configureawaitfalse-を付ける)（languages/csharp/coordination.md）
   - [非同期の runtime は Tokio 一つにする](../../languages/rust/coordination.md#非同期の-runtime-は-tokio-一つにする)（languages/rust/coordination.md）
+- [isolate-blocking-work](./isolate-blocking-work.md)
+  - [非同期の経路は await でつなぎ、同期的に待たない](../../languages/csharp/coordination.md#非同期の経路は-await-でつなぎ同期的に待たない)（languages/csharp/coordination.md）
+  - [spawn_blocking は permit を取る共通 wrapper からだけ呼ぶ](../../languages/rust/coordination.md#spawn_blocking-は-permit-を取る共通-wrapper-からだけ呼ぶ)（languages/rust/coordination.md）
+  - [重い同期の計算は Web Worker へ移す](../../languages/typescript/coordination.md#重い同期の計算は-web-worker-へ移す)（languages/typescript/coordination.md）
 
 <!-- generated:end -->

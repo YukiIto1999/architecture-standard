@@ -2,7 +2,7 @@
 
 外部依存への呼び出しの時間の上限、一回の実行の中の再試行、遮断は、port を包む層に置き、業務の判断へ持ち込まない。
 業務の判断は呼び出しの結果（成功、想定内の失敗、結果不明）だけを受け取り、層は時間の上限の超過を通信の失敗と取り消しから区別して返す。
-受け取った期限より長く待たないことは [cooperative-cancellation](../concurrency/cooperative-cancellation.md)、超過、取り消し、どちらにも帰属しない中断の分類は [deadline-propagation](../concurrency/deadline-propagation.md) と [single-termination](../concurrency/single-termination.md)、再試行の階層と上限は [retry-budget](./retry-budget.md) が持つ。
+受け取った期限より長く待たないことは [cooperative-cancellation](../concurrency/cooperative-cancellation.md)、超過、取り消し、どちらにも帰属しない中断の分類は [single-termination](../concurrency/single-termination.md)、再試行の階層と上限は [retry-budget](./retry-budget.md) が持つ。
 
 - 強さ: 既定
 - 前提: プロセスの外の依存（ネットワークの先のサービス、データストア、broker）を、止まりうるか失敗しうる呼び出しで使う箇所。非適用: プロセスの中で完結する呼び出し。
