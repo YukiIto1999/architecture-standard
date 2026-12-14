@@ -55,15 +55,44 @@ hardware、計算機の利用者、接続の経路、共有する listener、計
 - 前提: `tenant: 複数` で、顧客ごとに専有の配備を提供する業務モデル。複数の顧客が一つの配備を共有する系は、[tenant-isolation](../../norms/authorization/tenant-isolation.md) と [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md) を行で実現する。
 - 判定: 顧客ごとに専有とした配備のデータストアに、別の顧客の行がある。
 
-## サービスの起動、監視、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない
+## サービスの起動、監督、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない
 
 宣言は `deploy/infrastructure/` に置き、起動する入口と設定は成果物の起動と設定の公開契約を入力にする。プログラムは停止の合図を受けた後の受付の停止と期限内の終了を自分で受け持つ。実行基盤の採用は [tools/platforms/nixos](../../tools/platforms/nixos.md) が、worker の定時の入口は [worker](../surfaces/worker/layout.md) が持つ。
+再起動の繰り返しには回数の上限と間隔の伸びを置き、上限に達したら再起動をやめて止まったことを観測に出す。
+資源の上限と要求の値は、計測した使用量の分布と余裕から決め、決めた根拠を宣言の傍に書く。管理された実行時（JVM、.NET、Node.js など）は、heap と thread の数を実行基盤の資源の上限から決めるので、実行時がその上限を読むことを確かめるか、上限に合わせた値を起動の設定で渡す。
+台数を自動で伸縮するなら、発動の条件は [capacity-headroom](../../norms/performance/capacity-headroom.md) に従って処理が詰まる場所の測定値（要求を同期で処理するなら CPU の使用率か同時の要求の数、queue から取って処理するなら滞留の量か最も古い仕事の待ち時間）で宣言し、伸縮の上限と下限、増えた台数が処理を始めるまでの時間を同じ宣言に書く。伸縮で増える台数が依存先（データストアの接続など）の上限を超えないようにする。
+停止の期限は、プログラムの停止の猶予に後始末の時間を足した値にする。
 
-- 実現する: [reuse-before-new](../../norms/scope/reuse-before-new.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)
+- 実現する: [reuse-before-new](../../norms/scope/reuse-before-new.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)、[capacity-headroom](../../norms/performance/capacity-headroom.md)
 - 前提: 主体が運用する配備先で、サービスを宣言で管理できる実行基盤を使う。
 - 判定:
   - アプリケーションが、自分の再起動の loop、資源の上限の強制、固定の時刻の scheduler を持つ。
   - 再起動か資源の上限の設定が、実行基盤の宣言とアプリケーションの両方にある。
+  - 再起動の繰り返しに上限が無く、落ち続けても止まったことが観測に出ない。
+  - 資源の上限の値に、計測した使用量の根拠が無い。
+  - 管理された実行時の heap か thread の数が、実行基盤の資源の上限と食い違う。
+  - queue から取って処理する worker の自動伸縮を、滞留でなく CPU の使用率だけで発動している。
+  - 自動伸縮の上限まで増えた台数が、依存先の接続の上限を超える。
+
+## 入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない
+
+外から届く要求の TLS の終端、流入の上限、要求の大きさの上限、入口の観測は、実行基盤の reverse proxy か API gateway の宣言に置く。
+gateway の終端は、外の利用側から gateway までの区間を守るだけで、暗号化の範囲を決めない。gateway から受けるサービスまでの区間が計算機の外へ出るか、受け手以外の主体が読める経路を通るなら、その区間も受けるサービスを認証する暗号化経路で結ぶ（[encrypted-transport](../../norms/security/encrypted-transport.md)）。サービスは、その経路で来た要求だけを受け付ける。
+gateway の流入の上限は入口全体の上限で、明示的に拒む規律は [admission-control](../../norms/resilience/admission-control.md)、本文と集合の大きさの上限の値は契約の上限（[bounded-operations](../../norms/apis/bounded-operations.md)）から決める。呼び出しの主体ごとの上限は認証の後でないと数えられないので、[server](../surfaces/server/layout.md#流入制限のカウンタは-bffthrottle-の-adapter-から一時データの-store-に置き超えた要求は-429-で拒む) の throttle に置き、gateway に写さない。
+gateway に置くのは要求の業務の意味に依らない処理だけにする。業務の値の検証と変換、業務の状態による振り分け、複数のサービスの応答の合成を置くと、業務の変更のたびに gateway の宣言も変わり、どこで決まったかがコードから見えない結合になる。
+gateway の認証は前段の絞り込みであり、操作と個々の対象の認可はサービスが自分で評価する。
+サービスメッシュ（サービスの間の通信の暗号、再試行、観測を、各サービスの傍の proxy へ移す基盤）は、サービスの間の経路が増え、各サービスの library と実行基盤の宣言ではそれらを揃えきれなくなってから置く。置くなら、一回の実行の中の再試行はメッシュかアプリケーションのどちらか一方に置く。
+
+- 実現する: [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)、[evaluate-at-entry](../../norms/authorization/evaluate-at-entry.md)、[encrypted-transport](../../norms/security/encrypted-transport.md)、[admission-control](../../norms/resilience/admission-control.md)、[retry-budget](../../norms/resilience/retry-budget.md)、[no-speculation](../../norms/scope/no-speculation.md)
+- 前提: 外へ公開する入口を持つか、主体が運用する複数のサービスが互いに呼ぶ。
+- 判定:
+  - gateway が受けるサービスと別の計算機にあるか、二つの間の経路を他の主体が読めるのに、その区間が平文か、サービスを認証しない経路である。
+  - サービスが、gateway を経ない経路から届く要求も受け付ける。
+  - gateway の本文の大きさの上限が、契約に書いた上限と食い違う。
+  - gateway の宣言か script に、業務の値の検証、業務の状態による振り分け、応答の合成がある。
+  - サービスが、gateway を通ったことを根拠に対象ごとの認可を省いている。
+  - サービスの数と経路が少ないのに、サービスメッシュを運用している。
+  - 同じ呼び出しの再試行が、メッシュとアプリケーションの両方にある。
 
 ## 手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる
 
@@ -126,10 +155,16 @@ deploy は core の業務型や operation を参照しない。スキーマの�
 ## 配備先は宣言で定義し、同じ宣言から同じ配備先を再現する
 
 一つの配備先の宣言を一つの単位にまとめ、複数の配備先の定義を一つの単位に混ぜない。手で変えた構成を作らない。
+配備先の定義と、一度に計画して反映する単位は別である。同じ配備先の中でも、所有者、変更の頻度、壊れたときの影響の範囲が違う資源（ネットワークと共有の入口、データストア、各サービス）は別の反映の単位に分け、一回の計画に変更の多い資源と影響の大きい資源を混ぜない。単位の間は、渡す側が公開した出力（識別子、接続先）を受ける側が参照して受け渡し、他の単位の内部の資源を名前で直に指さない。
+宣言と実際の配備先のずれを定期に検出し、宣言を再び適用して戻す。障害の対応で手で直したら、直したことを宣言へ反映してから次の反映を行う。
 
-- 実現する: [one-source-per-fact](../../norms/facts/one-source-per-fact.md)
+- 実現する: [one-source-per-fact](../../norms/facts/one-source-per-fact.md)、[rebuild-from-loss](../../norms/reliability/rebuild-from-loss.md)、[split-by-change-reason](../../norms/modularity/split-by-change-reason.md)
 - 前提: 主体が運用する配備先がある。
-- 判定: 配備先の構成に、宣言に無い手作業の変更がある。
+- 判定:
+  - サービスの設定を変えるたびの計画に、共有の入口かデータストアの資源が入る。
+  - 反映の単位が、別の単位の内部の資源を、公開した出力でなく名前で直に指している。
+  - 配備先の構成に、宣言に無い手作業の変更がある。
+  - 宣言と実際の配備先のずれを検出する仕組みが無い。
 
 ## delivery は版を付けた不変の成果物を desired state として反映し、戻すときは前の版の宣言へ戻す
 

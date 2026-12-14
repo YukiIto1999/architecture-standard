@@ -23,6 +23,8 @@ security は、信頼境界の外の主体から資産（個人情報、資格�
 
 ### 手段
 
+- [encrypted-transport](./encrypted-transport.md)
+  - [入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない](../../structure/deploy/layout.md#入口の横断の処理は-reverse-proxy-か-gateway-の宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで置かない)（structure/deploy/layout.md）
 - [least-privilege](./least-privilege.md)
   - [Chromium の権限は操作に要るものに限り、メッセージは sender と内容の両方を検証する](../../languages/typescript/publication.md#chromium-の権限は操作に要るものに限りメッセージは-sender-と内容の両方を検証する)（languages/typescript/publication.md）
   - [一つの配備先に複数の配備を載せるなら、配備ごとに隔離した実行環境を持ち、反映は自分の配備だけを変える](../../structure/deploy/layout.md#一つの配備先に複数の配備を載せるなら配備ごとに隔離した実行環境を持ち反映は自分の配備だけを変える)（structure/deploy/layout.md）

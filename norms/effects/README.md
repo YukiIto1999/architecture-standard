@@ -43,6 +43,7 @@ effects は、副作用をどこに置き、どう表すかを決める規範の
   - [観測の仕込みは composition と infrastructure の殻に置く](../../structure/core/composition.md#観測の仕込みは-composition-と-infrastructure-の殻に置く)（structure/core/composition.md）
   - [domain は値と純粋な関数だけで書き、record、wire の型、公開契約の型を参照しない](../../structure/core/domain.md#domain-は値と純粋な関数だけで書きrecordwire-の型公開契約の型を参照しない)（structure/core/domain.md）
   - [adapter は port を実装し、DB driver、HTTP client、ファイルシステム、時刻、乱数、外部 SDK はこの層でだけ使う](../../structure/core/infrastructure.md#adapter-は-port-を実装しdb-driverhttp-clientファイルシステム時刻乱数外部-sdk-はこの層でだけ使う)（structure/core/infrastructure.md）
+  - [入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない](../../structure/deploy/layout.md#入口の横断の処理は-reverse-proxy-か-gateway-の宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで置かない)（structure/deploy/layout.md）
   - [ide は core をプロセス内に組み立てず、ローカルの関心は同梱した埋め込みの surface に任せる](../../structure/runtimes/ide/layout.md#ide-は-core-をプロセス内に組み立てずローカルの関心は同梱した埋め込みの-surface-に任せる)（structure/runtimes/ide/layout.md）
   - [業務の判断を値と純粋な関数に置き、I/O を adapter と入口に置く](../../structure/skeleton.md#業務の判断を値と純粋な関数に置きio-を-adapter-と入口に置く)（structure/skeleton.md）
   - [host は要求を振り分けるだけで、業務判断と写像を複製しない](../../structure/surfaces/embedded/layout.md#host-は要求を振り分けるだけで業務判断と写像を複製しない)（structure/surfaces/embedded/layout.md）

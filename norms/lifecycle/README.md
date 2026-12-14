@@ -23,7 +23,7 @@ lifecycle は、プロセスの起動、停止、生存と準備をどう扱う�
   - [Chromium の service worker は listener を同期で登録し、状態を worker の global に置かない](../../languages/typescript/publication.md#chromium-の-service-worker-は-listener-を同期で登録し状態を-worker-の-global-に置かない)（languages/typescript/publication.md）
   - [OS による中断と強制終了の後は、コミット済みの状態から回復する](../../structure/runtimes/mobile/layout.md#os-による中断と強制終了の後はコミット済みの状態から回復する)（structure/runtimes/mobile/layout.md）
 - [graceful-shutdown](./graceful-shutdown.md)
-  - [サービスの起動、監視、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない](../../structure/deploy/layout.md#サービスの起動監視再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない)（structure/deploy/layout.md）
+  - [サービスの起動、監督、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない](../../structure/deploy/layout.md#サービスの起動監督再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない)（structure/deploy/layout.md）
   - [host は準備の完了を確かめてから要求を振り分け、停止では実行中の要求を待つ](../../structure/surfaces/embedded/layout.md#host-は準備の完了を確かめてから要求を振り分け停止では実行中の要求を待つ)（structure/surfaces/embedded/layout.md）
   - [deploy の実行基盤への委譲は、systemd の unit の設定で宣言する](../../tools/platforms/nixos.md#deploy-の実行基盤への委譲はsystemd-の-unit-の設定で宣言する)（tools/platforms/nixos.md）
 - [liveness-vs-readiness](./liveness-vs-readiness.md)

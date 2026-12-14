@@ -8,6 +8,7 @@ secret は設定に値を置かない（[secret-storage](../secrets/secret-stora
 - 強さ: 既定
 - 前提: 設定を外から受け取るプロセス。道具や実行基盤が慣習として環境変数で受ける値（`PATH`、`HOME`、`XDG_*`、`NO_COLOR`、`RUST_LOG`、`OTEL_*` など）は非適用。
 - 引き換え: 設定ファイルを置いて配備する手間が増える。
+- 詳細化する: [one-source-per-fact](../facts/one-source-per-fact.md)
 - 判定:
   - 解決の一箇所の外で、環境変数や設定の源を読んでいる。
   - 優先順位が、読み込みの順序や各所の判定に散っている。

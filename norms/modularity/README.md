@@ -72,6 +72,7 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
 - [split-by-change-reason](./split-by-change-reason.md)
   - [canonical は、公開の変わる理由、公開先、互換を管理する単位で分ける](../../structure/contracts/canonical.md#canonical-は公開の変わる理由公開先互換を管理する単位で分ける)（structure/contracts/canonical.md）
   - [use-case は一つの業務動作を一つのファイルに置き、別の use-case を呼ばない](../../structure/core/application.md#use-case-は一つの業務動作を一つのファイルに置き別の-use-case-を呼ばない)（structure/core/application.md）
+  - [配備先は宣言で定義し、同じ宣言から同じ配備先を再現する](../../structure/deploy/layout.md#配備先は宣言で定義し同じ宣言から同じ配備先を再現する)（structure/deploy/layout.md）
   - [自分の実行ファイルを子プロセスとして使う技術機構は、子の入口を機構の公開面に置く](../../structure/libs/layout.md#自分の実行ファイルを子プロセスとして使う技術機構は子の入口を機構の公開面に置く)（structure/libs/layout.md）
   - [core をコンテキストごとに分け、組み立てを core/composition に置く](../../structure/skeleton.md#core-をコンテキストごとに分け組み立てを-corecomposition-に置く)（structure/skeleton.md）
   - [自作する業務を知らない技術契約は libs/\<mechanism\> に置き、各消費側が直接依存する](../../structure/skeleton.md#自作する業務を知らない技術契約は-libsmechanism-に置き各消費側が直接依存する)（structure/skeleton.md）

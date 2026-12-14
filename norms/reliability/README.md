@@ -34,6 +34,8 @@ reliability は、可用性と復旧の目標を何で決め、どう守り、�
 
 ### 手段
 
+- [rebuild-from-loss](./rebuild-from-loss.md)
+  - [配備先は宣言で定義し、同じ宣言から同じ配備先を再現する](../../structure/deploy/layout.md#配備先は宣言で定義し同じ宣言から同じ配備先を再現する)（structure/deploy/layout.md）
 - [service-level-objectives](./service-level-objectives.md)
   - [性能の計測と構造の静的検査は、機能の合否のテストと別の区画に置く](../../structure/tests/layout.md#性能の計測と構造の静的検査は機能の合否のテストと別の区画に置く)（structure/tests/layout.md）
 

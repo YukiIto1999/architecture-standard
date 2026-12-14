@@ -24,6 +24,7 @@ resilience は、遠隔の依存の障害と過負荷にどう耐えるかを決
 ### 手段
 
 - [admission-control](./admission-control.md)
+  - [入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない](../../structure/deploy/layout.md#入口の横断の処理は-reverse-proxy-か-gateway-の宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで置かない)（structure/deploy/layout.md）
   - [流入制限のカウンタは bff/throttle の adapter から一時データの store に置き、超えた要求は 429 で拒む](../../structure/surfaces/server/layout.md#流入制限のカウンタは-bffthrottle-の-adapter-から一時データの-store-に置き超えた要求は-429-で拒む)（structure/surfaces/server/layout.md）
 - [bounded-concurrency-backpressure](./bounded-concurrency-backpressure.md)
   - [並行の数に上限を置き、permit を取ってから仕事を開始する](../../languages/csharp/coordination.md#並行の数に上限を置きpermit-を取ってから仕事を開始する)（languages/csharp/coordination.md）
@@ -37,5 +38,6 @@ resilience は、遠隔の依存の障害と過負荷にどう耐えるかを決
 - [retry-budget](./retry-budget.md)
   - [apalis の handler は、業務の結果と処理済みの記録を同じ Transaction に書き、鍵は job の識別子でなく意図の識別子にする](../../languages/rust/connection.md#apalis-の-handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする)（languages/rust/connection.md）
   - [外部の副作用は port を通し、停止をまたぐ再試行の状態は進行の状態として port から永続化する](../../structure/core/application.md#外部の副作用は-port-を通し停止をまたぐ再試行の状態は進行の状態として-port-から永続化する)（structure/core/application.md）
+  - [入口の横断の処理は reverse proxy か gateway の宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで置かない](../../structure/deploy/layout.md#入口の横断の処理は-reverse-proxy-か-gateway-の宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで置かない)（structure/deploy/layout.md）
 
 <!-- generated:end -->

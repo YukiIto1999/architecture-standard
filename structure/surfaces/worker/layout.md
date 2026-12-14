@@ -25,7 +25,7 @@ worker/
 jobs、queue、schedule は composition を参照しない。job は業務判断を持たず、queue の機構の型を core へ持ち込まない。
 payload の decode と契約の検証は生成した codec で行い、同じ意味の DTO を手書きしない。
 派生した読みモデルの定常・定期の再構築も job として起動する。
-サービスの起動、監視、再起動、資源の制限、固定の時刻と間隔による起動は [deploy](../../deploy/layout.md) の手段が実行基盤の宣言に置き、worker はそれを作り直さない。worker が受け持つのは、durable な job の queue、業務のデータが決める時刻の予約、再配送、効果の冪等な反映である。
+サービスの起動、監督、再起動、資源の制限、固定の時刻と間隔による起動は [deploy](../../deploy/layout.md) の手段が実行基盤の宣言に置き、worker はそれを作り直さない。worker が受け持つのは、durable な job の queue、業務のデータが決める時刻の予約、再配送、効果の冪等な反映である。
 
 - 実現する: [consistent-patterns](../../../norms/code/consistent-patterns.md)、[composition-root](../../../norms/modularity/composition-root.md)
 - 判定: job が queue の機構の型（job の封筒、ack の handle）を core の入口へ渡している。

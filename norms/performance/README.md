@@ -16,4 +16,13 @@ performance は、性能をどの負荷と状態で測り、退行をどう見�
 | [性能は目標の指標で、本番に近い負荷の形と状態で測り、目標を外れ始める負荷を知る](./performance-measurement.md) | 既定 | `寿命: 継続する` で、性能か容量の目標を持つ系か、性能を理由に変更する系。 |
 | [性能の退行は、変更の無い走行の揺れの幅を測ってから閾値を置き、揺れの小さい量だけを受入の判定に使う](./performance-regression-detection.md) | 既定 | `寿命: 継続する` で、性能の目標を持ち、変更を継続的に入れる系。 |
 
+### 手段
+
+- [capacity-headroom](./capacity-headroom.md)
+  - [サービスの起動、監督、再起動、資源の制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない](../../structure/deploy/layout.md#サービスの起動監督再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない)（structure/deploy/layout.md）
+- [performance-measurement](./performance-measurement.md)
+  - [性能の計測と構造の静的検査は、機能の合否のテストと別の区画に置く](../../structure/tests/layout.md#性能の計測と構造の静的検査は機能の合否のテストと別の区画に置く)（structure/tests/layout.md）
+- [performance-regression-detection](./performance-regression-detection.md)
+  - [性能の計測と構造の静的検査は、機能の合否のテストと別の区画に置く](../../structure/tests/layout.md#性能の計測と構造の静的検査は機能の合否のテストと別の区画に置く)（structure/tests/layout.md）
+
 <!-- generated:end -->

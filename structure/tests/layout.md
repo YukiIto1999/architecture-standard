@@ -58,7 +58,7 @@ tests/
 
 性能の計測（SLO の確認、操作ごとの経過時間、変更前後の比較）は `performance/` に、依存の向きと参照の禁止の検査は `arch/` に置く。どちらも size の分類はそのまま使い、機能の合否を判定するテストの区画に混ぜない。受入と分析のどちらで走らせるかは [process/verification](../../process/verification.md) が持つ。
 
-- 実現する: [behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)、[service-level-objectives](../../norms/reliability/service-level-objectives.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [behavioral-safety-net](../../norms/verification/behavioral-safety-net.md)、[service-level-objectives](../../norms/reliability/service-level-objectives.md)、[performance-measurement](../../norms/performance/performance-measurement.md)、[performance-regression-detection](../../norms/performance/performance-regression-detection.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
 - 判定:
   - 経過時間を測るテストが、機能の合否を判定する e2e か integration の中にある。
   - 依存の向きの検査が、機能のテストと同じ区画に置かれている。
