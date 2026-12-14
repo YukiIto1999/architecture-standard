@@ -127,6 +127,7 @@
 | [画面の語を利用者の業務の語にし、操作名から効果を予測できるようにする](./experience/user-vocabulary-affordance.md) | 既定 | [experience](./experience/README.md) |
 | [同じ操作の意味を状態で変えるモードは減らし、残すなら今のモードを常に見せて抜けた先を一つにそろえ、modal は続ける前に答えが要る判断に限る](./experience/visible-modes.md) | 既定 | [experience](./experience/README.md) |
 | [画面の構成と遷移を作業の流れに沿わせ、戻っても作業の文脈を失わせない](./experience/workflow-aligned-navigation.md) | 既定 | [experience](./experience/README.md) |
+| [利用者や外の系から来た文字列を文言に埋めるときは、周りの文から書字の方向で隔離し、方向は付いた情報か最初の強い文字で決める](./localization/direction-isolation.md) | 既定 | [localization](./localization/README.md) |
 | [日付、時刻、数、通貨は値のまま持ち、表示の時点で利用者の地域の規則で書式にし、手で書式を組まない](./localization/locale-formatting.md) | 既定 | [localization](./localization/README.md) |
 | [表示の言語と書式の地域は利用者が明示的に選べるようにし、ブラウザや端末の設定は初期値にだけ使う](./localization/locale-selection.md) | 既定 | [localization](./localization/README.md) |
 | [利用者面の文言は部品のコードから分けて一つの資源に集め、文言の変更を部品の変更と別に直して確かめられるようにする](./localization/message-resources.md) | 既定 | [localization](./localization/README.md) |
@@ -140,6 +141,7 @@
 | 規律 | 強さ | 群 |
 |---|---|---|
 | [表示の言語と書式の地域は利用者が明示的に選べるようにし、ブラウザや端末の設定は初期値にだけ使う](./localization/locale-selection.md) | 既定 | [localization](./localization/README.md) |
+| [系の間で渡す自然言語の文字列には言語と基本方向を持たせ、受け手は推測より付いた情報を使う](./localization/string-language-direction.md) | 既定 | [localization](./localization/README.md) |
 | [変数を含む文言は連結でなく一文のメッセージの書式で書き、翻訳者に文脈を渡し、擬似翻訳で未抽出とはみ出しを先に見つける](./localization/translatable-messages.md) | 既定 | [localization](./localization/README.md) |
 
 ## 成果物の流通
@@ -378,6 +380,7 @@
 | [外の利用側との契約の型は業務モデルの型と別に持ち、境界で写す](./contracts/contract-model-separation.md) | 既定 | [contracts](./contracts/README.md) |
 | [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
 | [主体の外へ配るものの利用者向けの文書は英語を正本にし、訳は同じ変更で合わせる](./documentation/published-docs-in-english.md) | 既定 | [documentation](./documentation/README.md) |
+| [系の間で渡す自然言語の文字列には言語と基本方向を持たせ、受け手は推測より付いた情報を使う](./localization/string-language-direction.md) | 既定 | [localization](./localization/README.md) |
 | [外へ送る webhook は少なくとも一度の配達と順序の無さを契約に書き、取りこぼしを取り戻す一覧を併せて出す](./messaging/outbound-webhook-delivery.md) | 既定 | [messaging](./messaging/README.md) |
 | [外の利用側に出る名前は出す前に決め、それ以外の名前は理解が深まるたびに直す](./naming/rename-cost-by-scope.md) | 既定 | [naming](./naming/README.md) |
 
