@@ -448,6 +448,25 @@
 | [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
 | [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |
 
+## 確率的な部品
+
+### あり
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [確率的な部品で作る機能は、受入の基準を数で先に決め、使わない基準の実装と比べて採否と方式を決める](./ai/adoption-against-baseline.md) | 既定 | [ai](./ai/README.md) |
+| [agent の長期記憶は、書き手と読み手、残してよい内容、出所、用途ごとの失効を決め、失効した記憶を後の実行の判断に使わない](./ai/agent-memory.md) | 既定 | [ai](./ai/README.md) |
+| [評価の集合は本番で受ける入力の分布から取り、調整と学習に使った例と分け、版を固定して結果に結びつける](./ai/eval-data-separation.md) | 既定 | [ai](./ai/README.md) |
+| [model の出力の評価は、実際の出力の誤り分析で失敗の種類を決め、種類ごとに合否と理由で判定する](./ai/evals-from-error-analysis.md) | 既定 | [ai](./ai/README.md) |
+| [誤りうる model の出力は、AI の出力であることと根拠を示し、利用者が確かめて直せる形で出す](./ai/fallible-output-presentation.md) | 既定 | [ai](./ai/README.md) |
+| [model の呼び出しは期限と再試行と費用に上限を置き、token と費用を呼び出しごとに記録する](./ai/model-call-limits.md) | 既定 | [ai](./ai/README.md) |
+| [model と素材の利用は、利用条件、法令、任意の指針を分けて、立場と用途ごとに当たるものを確かめ、確かめた版と日とともに記録する](./ai/model-terms-and-obligations.md) | 既定 | [ai](./ai/README.md) |
+| [本番の model の質は入力と出力の分布と利用者の反応で観測し、本番の失敗を評価の集合へ戻す](./ai/production-quality-monitoring.md) | 既定 | [ai](./ai/README.md) |
+| [model の出力は構造で受けて境界で検証し、業務の語へ訳してから業務の判断に使う](./ai/structured-model-output.md) | 既定 | [ai](./ai/README.md) |
+| [信頼できない内容を読んだ model の出力で起こせる操作を設計で絞り、私的なデータと外への送信を同じ実行に揃えない](./ai/untrusted-content-capability-limits.md) | 既定 | [ai](./ai/README.md) |
+| [model とプロンプトと生成の設定の組を版にし、替えるときは旧と新を同じ回帰の評価で比べて段階的に切り替える](./ai/versioned-model-changes.md) | 既定 | [ai](./ai/README.md) |
+| [手順を事前に決められる仕事は固定の workflow で作り、自律の agent には反復と権限の上限と、取り消せない操作の前の人の承認を置く](./ai/workflow-before-autonomy.md) | 既定 | [ai](./ai/README.md) |
+
 ## 金額
 
 ### 扱う

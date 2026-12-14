@@ -88,6 +88,7 @@
 ### 実現の機構を選ぶ
 
 実現の機構を選ぶ。[reuse-before-new](../norms/scope/reuse-before-new.md) の段の順に選び、[languages](../languages/) と [tools](../tools/) の採用を使う。採用の無い依存、製品、道具を足すなら、候補と版を [dependency-adoption](../norms/scope/dependency-adoption.md) で選ぶ。
+機能を LLM か学習した model で作るか、採るならどう評価し、替え、観測し、守るかは [ai](../norms/ai/README.md) で決める。
 
 ### 決定を記録する
 
