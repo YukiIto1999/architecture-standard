@@ -1,7 +1,7 @@
 # レビューの順序
 
 レビューは、変更を書いた実行者から独立した実行者が、変更とその影響先を、変更が触れる規律に照らして確かめる。
-いつ独立したレビューを行うかは [independent-review](./rules/independent-review.md)、再レビューの範囲と終える時点は [re-review-limits](./rules/re-review-limits.md)、指摘の形は [finding-reports](./rules/finding-reports.md) が持つ。
+いつ独立したレビューを行うかは [independent-review](./rules/independent-review.md)、再レビューの範囲と終える時点は [re-review-limits](./rules/re-review-limits.md)、指摘の形は [finding-reports](./rules/finding-reports.md)、指摘に同意しないときの扱いは [review-disagreements](./rules/review-disagreements.md) が持つ。
 判定は、確認できる事実（差分、リポジトリの現在の内容、検証の結果、規律の本文）から導き、書いた実行者の説明や記憶を根拠にしない。
 
 ## 順序
@@ -26,11 +26,17 @@
 照合する。
 追加された型、関数、ファイル、抽象、設定、依存を変更の要求に対応付け、既存の要素で足りなかったかを確かめる（[scope](../norms/scope/README.md) の群。再利用の判定は [reuse-before-new](../norms/scope/reuse-before-new.md)）。
 既定からの逸脱は、決定の記録に理由と見直しの契機があるかを確かめ、契機が成立していれば標準へ戻す指摘を返す。
+読んで照合する時間は、実行した検証が判定しない種類の欠陥に使う。要求との不一致、書かれなかった場合（拒否、失敗、空、境界の経路の欠落）、到達できる入口から守るものへ届く経路、読み手が取り違える名前と構造である。成立した判定がある性質を、コードを読んで確かめ直さない。
 
 ### 指摘を返す
 
 指摘を返す。機械で判定できる指摘は、判定できる最も内側の手段で検査を足す提案として返す（[machine-enforced-constraints](../norms/verification/machine-enforced-constraints.md)）。
+critical と major が無ければ変更を通し、minor と提案は一覧で返して変更を止めない。規律に当たらない好みの扱いは [finding-reports](./rules/finding-reports.md) による。
 現在の要求に対応しない将来用の抽象、設定、依存を、改善案として求めない。
+
+### 同意しない指摘を上げる
+
+書いた実行者が指摘に同意しなければ、初回の指摘でも、往復で決めずに変更の要求を決める者へ上げる（[review-disagreements](./rules/review-disagreements.md)）。
 
 ### 修正の差分を再レビューする
 
@@ -39,6 +45,7 @@
 ## 止める条件
 
 - 終える時点と止める時点は、[re-review-limits](./rules/re-review-limits.md) による。
+- 同意しない指摘が決まっていない: 変更を完了としない。
 - 書いた実行者の自己照合で、レビューを代えない。
 
 ## 戻り先

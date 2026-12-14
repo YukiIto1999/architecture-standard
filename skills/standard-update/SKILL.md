@@ -14,7 +14,7 @@ architecture-standard の本文（root README、CONTRIBUTING.md、norms、proces
 - 改訂の要否や採否を問われた: 1 から 3 で裁定を返し、利用者が書くと決めるまで本文を編集しない。
 - 監査を依頼された: 下の「監査」を行い、編集も起票もしない。
 
-subagent の上限、独立したレビュー、再レビューの止め方は `process/rules/` の作業の規律（delegation-limits、independent-review、re-review-limits）に従い、改訂と監査のどちらにも効く。
+subagent の上限、独立したレビュー、再レビューの止め方、同意しない指摘の扱いは `process/rules/` の作業の規律（delegation-limits、independent-review、re-review-limits、review-disagreements）に従い、改訂と監査のどちらにも効く。
 
 ## 標準のルートと道具
 
@@ -94,7 +94,7 @@ subagent の上限、独立したレビュー、再レビューの止め方は `
 ### 6. 一回だけ独立に監査する
 
 変更の経緯を持たない subagent（無ければ新しいセッション）に、差分、2 で見つけた同じ判断を担う未編集の箇所、1 の例を渡し、下の「監査」の観点で見させる。
-指摘を直した後の再監査と止め方は、`process/README.md` の再レビューの規律に従う。独立した実行者を使えなければ、独立した監査を行えなかったと報告する。
+指摘を直した後の再監査と止め方は `process/rules/re-review-limits.md` に、同意しない指摘の扱いは `process/rules/review-disagreements.md` に従う。独立した実行者を使えなければ、独立した監査を行えなかったと報告する。
 
 ### 7. 閉じる
 
