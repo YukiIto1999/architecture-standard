@@ -29,6 +29,7 @@ security は、信頼境界の外の主体から資産（個人情報、資格�
   - [Chromium の権限は操作に要るものに限り、メッセージは sender と内容の両方を検証する](../../languages/typescript/publication.md#chromium-の権限は操作に要るものに限りメッセージは-sender-と内容の両方を検証する)（languages/typescript/publication.md）
   - [一つの配備先に複数の配備を載せるなら、配備ごとに隔離した実行環境を持ち、反映は自分の配備だけを変える](../../structure/deploy/layout.md#一つの配備先に複数の配備を載せるなら配備ごとに隔離した実行環境を持ち反映は自分の配備だけを変える)（structure/deploy/layout.md）
   - [手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる](../../structure/deploy/layout.md#手元で使う成果物と配る成果物は一つの実装にし配布の経路ごとの違いはビルドの入力で組み立てる)（structure/deploy/layout.md）
+  - [成果物をコンテナのイメージで配備するなら、最終のイメージに実行に要るものだけを入れ、root でない利用者で動かす](../../structure/deploy/layout.md#成果物をコンテナのイメージで配備するなら最終のイメージに実行に要るものだけを入れroot-でない利用者で動かす)（structure/deploy/layout.md）
   - [資格情報を持つ adapter は host が信頼する実行 context に置き、content script、ページ、extension、viewer へ渡さない](../../structure/runtimes/browser-extension/layout.md#資格情報を持つ-adapter-は-host-が信頼する実行-context-に置きcontent-scriptページextensionviewer-へ渡さない)（structure/runtimes/browser-extension/layout.md）
   - [配るなら、shell、native ライブラリ、その依存物を一組の成果物にし、開発環境の無い端末で確かめる](../../structure/runtimes/mobile/layout.md#配るならshellnative-ライブラリその依存物を一組の成果物にし開発環境の無い端末で確かめる)（structure/runtimes/mobile/layout.md）
   - [所有者だけが使う extension は、host が認めるローカルの読み込みで導入し、そのために権限を広げない](../../structure/surfaces/extension/layout.md#所有者だけが使う-extension-はhost-が認めるローカルの読み込みで導入しそのために権限を広げない)（structure/surfaces/extension/layout.md）

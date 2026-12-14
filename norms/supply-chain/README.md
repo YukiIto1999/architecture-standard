@@ -27,6 +27,8 @@ supply-chain は、依存と成果物の出所と改竄をどう防ぐかを決�
 - [immutable-published-versions](./immutable-published-versions.md)
   - [配る版は版番号と digest で一意にし、タグを付け直さず、直すときは新しい版を作る](../../structure/deploy/layout.md#配る版は版番号と-digest-で一意にしタグを付け直さず直すときは新しい版を作る)（structure/deploy/layout.md）
 - [known-vulnerabilities](./known-vulnerabilities.md)
+  - [主体の外へ配る実行ファイルは配布先の共有ライブラリの版に依らない形で作り、結んだ依存の修正は再ビルドした版で届ける](../../structure/deploy/layout.md#主体の外へ配る実行ファイルは配布先の共有ライブラリの版に依らない形で作り結んだ依存の修正は再ビルドした版で届ける)（structure/deploy/layout.md）
+  - [成果物をコンテナのイメージで配備するなら、最終のイメージに実行に要るものだけを入れ、root でない利用者で動かす](../../structure/deploy/layout.md#成果物をコンテナのイメージで配備するなら最終のイメージに実行に要るものだけを入れroot-でない利用者で動かす)（structure/deploy/layout.md）
   - [主体が運用する配備先へは成果物を digest で指定して配備し、配備する成果物の SBOM を脆弱性の検査に使う](../../structure/deploy/layout.md#主体が運用する配備先へは成果物を-digest-で指定して配備し配備する成果物の-sbom-を脆弱性の検査に使う)（structure/deploy/layout.md）
   - [検出で止め、許容は ID ごとに理由と期限を付けて記録する](../../tools/build/osv-scanner.md#検出で止め許容は-id-ごとに理由と期限を付けて記録する)（tools/build/osv-scanner.md）
   - [検査は依存を変えたとき、リリースの前、定期の三つの時点で動かす](../../tools/build/osv-scanner.md#検査は依存を変えたときリリースの前定期の三つの時点で動かす)（tools/build/osv-scanner.md）
@@ -44,6 +46,7 @@ supply-chain は、依存と成果物の出所と改竄をどう防ぐかを決�
   - [署名の鍵はビルド基盤の secret に置き、受け取る側は鍵と builder を照合して検証する](../../tools/build/cosign.md#署名の鍵はビルド基盤の-secret-に置き受け取る側は鍵と-builder-を照合して検証する)（tools/build/cosign.md）
 - [fix-delivery-for-distributed](./fix-delivery-for-distributed.md)
   - [配布の経路が更新を持たない Tauri の desktop は、updater plugin の署名を検証する自動更新で修正を届ける](../../languages/rust/publication.md#配布の経路が更新を持たない-tauri-の-desktop-はupdater-plugin-の署名を検証する自動更新で修正を届ける)（languages/rust/publication.md）
+  - [主体の外へ配る実行ファイルは配布先の共有ライブラリの版に依らない形で作り、結んだ依存の修正は再ビルドした版で届ける](../../structure/deploy/layout.md#主体の外へ配る実行ファイルは配布先の共有ライブラリの版に依らない形で作り結んだ依存の修正は再ビルドした版で届ける)（structure/deploy/layout.md）
   - [配布の経路が更新を届けるならそれに任せ、届けない成果物には署名を検証する自動更新の配布先を宣言する](../../structure/deploy/layout.md#配布の経路が更新を届けるならそれに任せ届けない成果物には署名を検証する自動更新の配布先を宣言する)（structure/deploy/layout.md）
   - [shell と同梱するバックエンドは一組の配布と更新の単位にする](../../structure/runtimes/desktop/layout.md#shell-と同梱するバックエンドは一組の配布と更新の単位にする)（structure/runtimes/desktop/layout.md）
 
