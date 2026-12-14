@@ -4,6 +4,7 @@
 期限を過ぎた受領済みの仕事も捨てず、冪等に完了させるか行き止まりへ送る。
 再試行の上限に達した仕事と、再試行しても成功しない失敗（検証の失敗、契約の不一致）は行き止まりへ送り、後続の処理を止めない。
 行き止まりへの到達は監視し、再投入は原因を直した後に行う。再投入は再実行の一つで、[idempotent-operations](../idempotency/idempotent-operations.md) が効く。
+鍵も照会も無い効果の再投入は [unverifiable-effect-outcome](../idempotency/unverifiable-effect-outcome.md) の決定に従い、重複も欠落も許さない効果は、相手の側で起きたかを確かめてから再投入する。
 
 - 強さ: 必須
 - 前提: 受領を呼び出し側へ返した仕事か、受領を前提に上流が記録を消した仕事。非適用: 未着手で取り消せ、省略しても状態を変えない読み取りと、新しい仕事に置き換えられた仕事（期限切れで捨ててよい）。受領前の拒否は [admission-control](../resilience/admission-control.md) が持つ。

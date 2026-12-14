@@ -248,6 +248,7 @@
 | [外の利用側との契約の型は業務モデルの型と別に持ち、境界で写す](./contracts/contract-model-separation.md) | 既定 | [contracts](./contracts/README.md) |
 | [契約と保存の表現は、値の範囲、精度、不在、変種を業務の値のまま保ち、黙って狭めない](./contracts/unambiguous-values.md) | 必須 | [contracts](./contracts/README.md) |
 | [主体の外へ配るものの利用者向けの文書は英語を正本にし、訳は同じ変更で合わせる](./documentation/published-docs-in-english.md) | 既定 | [documentation](./documentation/README.md) |
+| [外へ送る webhook は少なくとも一度の配達と順序の無さを契約に書き、取りこぼしを取り戻す一覧を併せて出す](./messaging/outbound-webhook-delivery.md) | 既定 | [messaging](./messaging/README.md) |
 | [外の利用側に出る名前は出す前に決め、それ以外の名前は理解が深まるたびに直す](./naming/rename-cost-by-scope.md) | 既定 | [naming](./naming/README.md) |
 
 ## 停止

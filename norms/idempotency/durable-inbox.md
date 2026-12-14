@@ -1,6 +1,6 @@
 ## 消費の重複は、consumer のデータストアに置く処理済みの記録の挿入で見分ける
 
-durable inbox は、consumer のデータストアに、消費の契約の範囲と event の識別子の組を一意にした処理済みの記録を置く仕組みである。
+消費の重複は、consumer のデータストアに、消費の契約の範囲と event の識別子の組を一意にした処理済みの記録（durable inbox）を置いて見分ける。
 consumer は処理の初めに記録を挿入して処理権を取り、挿入できた場合だけ結果を書く。
 記録が結果と同じデータストアにあるので、記録と結果を一つのコミットにでき、broker や queue の重複排除の機能の期間と範囲に頼らずに済む。
 鍵の組の決め方と外部効果を伴う場合の記録の順序は [idempotent-operations](./idempotent-operations.md)、記録の寿命は [applied-record-lifetime](./applied-record-lifetime.md) が持つ。

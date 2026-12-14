@@ -16,6 +16,7 @@ idempotency は、重複した要求と再実行をどう見分け、効果を�
 | [適用済みの記録は、同じ鍵の再実行が届きうる最長の期間が過ぎるまで刈り取らない](./applied-record-lifetime.md) | 必須 | [idempotent-operations](./idempotent-operations.md) の適用済みの記録か、消費の処理済みの記録を刈り取る系。 |
 | [呼び出し側が指定する冪等の鍵は、操作と要求者の範囲で一意にし、内容の違う再利用を conflict で拒む](./idempotency-key-scope.md) | 必須 | 呼び出し側が鍵を指定する操作（公開の API、配布したクライアント、browser 拡張からの要求）。 |
 | [同じ意図の再実行では、意図を識別する鍵で重複を見分け、効果を一度分にする](./idempotent-operations.md) | 必須 | 再実行の経路を持つ書き込みか外部効果。 |
+| [鍵も照会も無い外部効果は、結果不明のときに重複と欠落のどちらを許すかを効果ごとに一か所で決め、再送と配送はその決定に従う](./unverifiable-effect-outcome.md) | 必須 | [idempotent-operations](./idempotent-operations.md) が効く外部効果のうち、相手が意図の鍵を受け付けず、結果を照会する手段も無いもの。 |
 | [消費の重複は、consumer のデータストアに置く処理済みの記録の挿入で見分ける](./durable-inbox.md) | 既定 | idempotent-operations が効く消費（broker、job の queue、webhook の受信）で、処理が元から冪等ではなく、重複した効果が consumer の状態か外部に残ること。 |
 
 ### 手段
