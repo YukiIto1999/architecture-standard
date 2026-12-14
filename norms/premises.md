@@ -447,6 +447,7 @@
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [性能は目標の指標で、本番に近い負荷の形と状態で測り、目標を外れ始める負荷を知る](./performance/performance-measurement.md) | 既定 | [performance](./performance/README.md) |
 | [性能の退行は、変更の無い走行の揺れの幅を測ってから閾値を置き、揺れの小さい量だけを受入の判定に使う](./performance/performance-regression-detection.md) | 既定 | [performance](./performance/README.md) |
+| [運用の警報は失敗と回復の移り変わりで一件ずつ送り、続く失敗で増やさず、失敗と回復の記録から状態を示す](./reliability/alert-lifecycle.md) | 既定 | [reliability](./reliability/README.md) |
 | [系が届く公開の名前（ドメイン）は、登録の期限、支払いの経路、更新の担当を決め、自動の更新と別に期限を監視する](./reliability/domain-registration-continuity.md) | 既定 | [reliability](./reliability/README.md) |
 | [系が止まったことには、系の外から主な経路と定時の仕事の合図と通知の経路を確かめて気づく](./reliability/outside-in-monitoring.md) | 既定 | [reliability](./reliability/README.md) |
 | [配備先を丸ごと失っても別の場所に作り直せるよう、作り直しに要るものと道具を、失う配備先の外に置く](./reliability/rebuild-from-loss.md) | 既定 | [reliability](./reliability/README.md) |
