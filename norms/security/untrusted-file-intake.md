@@ -5,6 +5,8 @@
 保存の名前とパスは系が決め、送り手が付けた名前は表示の値として別に持つ。置き場は、系がそのファイルを実行も解釈もしない場所にする。
 受け取ったファイルを利用者へ配るときは、系の画面と別の origin から配るか、ダウンロードとして配り（`Content-Disposition: attachment`）、種類を受け付けた種類に固定する。系の origin で HTML や script として解釈させない。
 他の利用者へ渡すか、系が開いて処理するファイルは、悪性の検査を通してから渡す。
+受け取ったファイルを系が自分で書いた処理（構文解析、復号、展開）で読むなら、その処理を fuzz で確かめる（[choose-technique-by-property](../verification/choose-technique-by-property.md)）。
+種類の判定、悪性の検査、展開の上限の検査が結論を出せないファイルは受け付けない（[fail-closed-security-checks](./fail-closed-security-checks.md)）。
 
 - 強さ: 必須
 - 前提: 信頼境界の外の主体からファイルを受け取り、保存するか処理する系。

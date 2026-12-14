@@ -3,6 +3,7 @@
 flag の値、規則、分類表、許可や拒否の一覧のように、成果物を作り直さずに実行中の系へ配る設定とデータは、一度に全体へ届くので、コードの変更より速く広く壊す。
 作る側は、配る前に型、件数と大きさ、読む側の上限を検証し、[progressive-exposure](./progressive-exposure.md) と同じく範囲を段階的に広げる。配った版を記録し、前の版へ戻せるようにする。
 読む側は、自分の主体が作った設定でも外からの入力として検証し（[parse-at-boundary](../types/parse-at-boundary.md)）、不正なら受け取らずに前の正しい版で動き続け、検証の失敗を観測に出す。上限を超えた入力でプロセスを止めない。
+前の版で動き続けるのは、前の版がまだ有効な間（期限か失効の条件を持つ一覧なら、その内）に限る。認可、安全の検査、拒否の一覧のように操作を通す結論に要る設定を失うか期限が切れたら、その設定に依る操作を閉じ（[default-deny](../authorization/default-deny.md)、[fail-closed-security-checks](../security/fail-closed-security-checks.md)）、依らない処理は続ける。プロセスを止めないことと、確かめられない操作を通すことは別である。
 起動時に決まる設定と flag の分け方は [config-vs-flags](../configuration/config-vs-flags.md)、起動時の検証は [fast-validated-startup](../lifecycle/fast-validated-startup.md) が持つ。
 
 - 強さ: 既定

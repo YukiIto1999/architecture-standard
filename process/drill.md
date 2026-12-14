@@ -15,12 +15,13 @@
 
 自己ペネトレーションとして、[threat-model](../norms/security/threat-model.md) の信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、secret の扱いを突く。確かめる要件の一覧は、Web のアプリケーションと API なら OWASP ASVS の水準から選ぶ。Top 10 は順位で、確かめる一覧ではない。
 突いた攻撃が、セキュリティの事象の記録と警報で検知されたかも確かめる（[security-event-trail](../norms/security/security-event-trail.md)）。
+既知の型の脆弱性は配備の前の自動の走査（[dynamic-security-testing](../norms/security/dynamic-security-testing.md)）に任せ、演習は自動の走査で見えない業務の論理、認可の抜け、操作の組み合わせを突く。
 作った人の想定の外は自己の診断では見えないので、公開の前と信頼境界を変えた大きな変更の後、失ったときの影響の大きい資産を持つ系では、外部の診断を足す。
 
 ### 運用を演じる
 
 一人か少数だけが知る手順と資格情報の所在は、その人を除いた人が書かれた手順だけで行えるかを演じ、行えなかった箇所を手順と資格情報の置き場へ戻す（[rebuild-from-loss](../norms/reliability/rebuild-from-loss.md)）。
-運用のロールプレイとして、[incident](./incident.md) の段を、権限の剥奪、secret の失効、backup からの復元、配備先の作り直しの場面で演じ、手順、警報、観測、回復の経路の穴を確かめる（[reliability](../norms/reliability/README.md)）。復元と作り直しは実際に別の環境へ行い、かかった時間を約束した時間と比べる（[restorable-backups](../norms/reliability/restorable-backups.md)、[rebuild-from-loss](../norms/reliability/rebuild-from-loss.md)）。
+運用のロールプレイとして、[incident](./incident.md) の段を、権限の剥奪、secret の失効、IdP と昇格の仕組みが止まったときの緊急の経路での操作（[short-lived-credentials](../norms/secrets/short-lived-credentials.md)）、backup からの復元、配備先の作り直しの場面で演じ、手順、警報、観測、回復の経路の穴を確かめる（[reliability](../norms/reliability/README.md)）。復元と作り直しは実際に別の環境へ行い（復元は最も古い基点から戻す経路を含める）、かかった時間を約束した時間と比べる（[restorable-backups](../norms/reliability/restorable-backups.md)、[rebuild-from-loss](../norms/reliability/rebuild-from-loss.md)）。
 
 ### 障害を注入する
 

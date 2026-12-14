@@ -174,6 +174,7 @@
 | [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
 | [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
+| [安全の検査が結論を出せないときは拒否し、途中の処理を戻す](./security/fail-closed-security-checks.md) | 必須 | [security](./security/README.md) |
 | [ページで動く script の出所を限り、ブラウザに宣言で強制させる](./security/page-script-sources.md) | 既定 | [security](./security/README.md) |
 | [セキュリティの事象は、攻撃者が消せない置き場へすぐ送って残し、少数の強い兆候に警報を付ける](./security/security-event-trail.md) | 既定 | [security](./security/README.md) |
 | [守る資産、想定する攻撃者、信頼境界を脅威モデルに書き、境界を変える変更で更新する](./security/threat-model.md) | 既定 | [security](./security/README.md) |
@@ -191,7 +192,9 @@
 | [公開の入口からの自動の大量取得は、取れる量と範囲を限って抑え、表明を防御とみなさない](./security/automated-access-defense.md) | 既定 | [security](./security/README.md) |
 | [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [取り返せない資産を守る対策は、失ったときの影響に比例させて重ねる](./security/defense-in-depth.md) | 既定 | [security](./security/README.md) |
+| [動作する系への自動の脆弱性の走査を配備の前の検証に置き、手の侵入試験と分ける](./security/dynamic-security-testing.md) | 既定 | [security](./security/README.md) |
 | [信頼境界を越える伝送は相手を認証する暗号化経路で行う](./security/encrypted-transport.md) | 必須 | [security](./security/README.md) |
+| [安全の検査が結論を出せないときは拒否し、途中の処理を戻す](./security/fail-closed-security-checks.md) | 必須 | [security](./security/README.md) |
 | [ページで動く script の出所を限り、ブラウザに宣言で強制させる](./security/page-script-sources.md) | 既定 | [security](./security/README.md) |
 | [セキュリティの事象は、攻撃者が消せない置き場へすぐ送って残し、少数の強い兆候に警報を付ける](./security/security-event-trail.md) | 既定 | [security](./security/README.md) |
 | [守る資産、想定する攻撃者、信頼境界を脅威モデルに書き、境界を変える変更で更新する](./security/threat-model.md) | 既定 | [security](./security/README.md) |
@@ -207,6 +210,7 @@
 | [サービス間の呼び出しは、基盤が発行する短命の workload の識別子で呼び出し元を特定する](./authentication/workload-identity.md) | 既定 | [authentication](./authentication/README.md) |
 | [判定できない要求と、保護の定めのない入口は拒否する](./authorization/default-deny.md) | 必須 | [authorization](./authorization/README.md) |
 | [伝播する文脈に secret と個人情報を載せず、要る処理へ引数で渡す](./observability/carrier-contents.md) | 必須 | [observability](./observability/README.md) |
+| [安全の検査が結論を出せないときは拒否し、途中の処理を戻す](./security/fail-closed-security-checks.md) | 必須 | [security](./security/README.md) |
 
 ## 動き方
 

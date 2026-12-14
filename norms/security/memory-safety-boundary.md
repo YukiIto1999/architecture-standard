@@ -2,7 +2,7 @@
 
 言語がメモリ安全を保証する範囲の外に出る操作（Rust の `unsafe`、C# の `unsafe` と P/Invoke、FFI、ネイティブのライブラリの呼び出し、生のポインタ）は、その操作が要る最小の範囲に閉じ、どんな入力でも前提（境界、寿命、整列、別名、スレッド）を守る安全な公開面の裏に置く。呼び出し側に、その前提を守る責任を渡さない。
 言語やランタイムの境界（FFI の関数、コールバック）を panic や例外が越えないようにし、境界の内側で捕まえて値やエラーの符号に変える。越えた先の動作は未定義で、壊れたメモリのまま処理が続きうる。
-外に出る操作の一つずつに、それが安全である前提（Rust の `// SAFETY:` の注記）を書き、未定義の動作を検出する道具（Miri、sanitizer）で検査する。
+外に出る操作の一つずつに、それが安全である前提（Rust の `// SAFETY:` の注記）を書き、未定義の動作を検出する道具（Miri、sanitizer）で検査する。外から形を制御できるバイト列がその操作に届くなら、sanitizer を判定器にした fuzz で確かめる（[choose-technique-by-property](../verification/choose-technique-by-property.md)）。
 
 - 強さ: 必須
 - 前提: メモリ安全な言語の系が、上の操作を自分のコードで使う系。採用したライブラリの内部にだけある操作は、[pinned-dependencies](../supply-chain/pinned-dependencies.md) と [known-vulnerabilities](../supply-chain/known-vulnerabilities.md) が扱う。
