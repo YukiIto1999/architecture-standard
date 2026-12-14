@@ -140,6 +140,7 @@ deploy は core の業務型や operation を参照しない。スキーマの�
 - 実現する: [incremental-reversible-change](../../norms/change/incremental-reversible-change.md)、[migration-applier](../../norms/migration/migration-applier.md)
 - 判定:
   - 戻すために新しい版を切るか、動いている配備先を手で書き換えている。
+  - 戻す先の版の成果物か宣言が保持の規則で消える設定のまま、戻せる段として反映している。
   - 複数の所有者の移行が、delivery の中の一つのファイルに写されている。
 
 ## secret は deploy/secrets に暗号化して置き、宣言には参照を置く

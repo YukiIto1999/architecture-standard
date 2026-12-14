@@ -7,7 +7,7 @@
 
 ### 対象とシナリオを決める
 
-演習の対象、シナリオ、時間枠、影響を許す範囲を決める。突く規範は、[security](../norms/security/README.md) と [authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
+演習の対象、シナリオ、時間枠、影響を許す範囲を決め、稼働する系に影響しうる演習は系の所有者の許可を得る（[confirm-irreversible-operations](./rules/confirm-irreversible-operations.md)）。突く規範は、[security](../norms/security/README.md) と [authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) の規範のうち、系の性質で前提が成り立つものから選ぶ。
 
 ### 攻撃者の視点で突く
 
@@ -15,7 +15,11 @@
 
 ### 運用を演じる
 
-運用のロールプレイとして、障害からの復旧、権限の剥奪、secret の失効、backup からの復元を演じ、runbook、観測、回復の経路の穴を確かめる。
+運用のロールプレイとして、[incident](./incident.md) の段を、権限の剥奪、secret の失効、backup からの復元、配備先の作り直しの場面で演じ、手順、警報、観測、回復の経路の穴を確かめる（[reliability](../norms/reliability/README.md)）。復元と作り直しは実際に別の環境へ行い、かかった時間を約束した時間と比べる（[restorable-backups](../norms/reliability/restorable-backups.md)、[rebuild-from-loss](../norms/reliability/rebuild-from-loss.md)）。
+
+### 障害を注入する
+
+稼働する系に障害（依存の停止、遅延、プロセスの停止、資源の枯渇）を入れるときは、先に正常な状態を利用者から見た指標で定め、注入の間その指標が保たれるかを確かめる（[service-level-objectives](../norms/reliability/service-level-objectives.md)、[resilience](../norms/resilience/README.md)）。影響の範囲を小さく始め、指標が外れたら止めて戻す。
 
 ### 発見を列挙する
 

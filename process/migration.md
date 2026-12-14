@@ -17,6 +17,7 @@
 ### 切り替えの方式を選ぶ
 
 切り替えの方式を選ぶ（[migration](../norms/migration/README.md)）。系の `停止` の性質と、旧い構造を使う経路をすべて止められるかで、停止切替か段階の切替かを決める（[schema-change-cutover](../norms/migration/schema-change-cutover.md)）。
+利用者に見える停止を伴う停止切替を選んだら、この時点で停止の窓を決めて前もって告知する（[release の「計画した停止の窓と告知を揃える」](./release.md#計画した停止の窓と告知を揃える)）。告知の期限は窓から逆に数えるので、データを移す段で決めると間に合わない。
 
 ### 移行の段を決める
 
@@ -26,7 +27,7 @@
 ### データを移す
 
 データを移す。当たるものだけを、次の順で行う。
-- 停止切替: すべての経路の停止を確かめる → 適用履歴を含む復旧点を取る → 変更を適用する → 意味と値を照合する → 通過した後に受付を再開する（[verify-before-no-return](../norms/change/verify-before-no-return.md)）。
+- 停止切替: 利用者に見える停止なら、告知した窓に入ったことを確かめる → すべての経路の停止を確かめる → 適用履歴を含む復旧点を取る → 変更を適用する → 意味と値を照合する → 通過した後に受付を再開する（[verify-before-no-return](../norms/change/verify-before-no-return.md)）。
 - 併存する互換の無い変更: 新しい構造を足す → 新旧の両方へ反映して既存のデータを移す → 照合して読み出しを切り替える → 旧い構造を落とす（[schema-change-cutover](../norms/migration/schema-change-cutover.md)）。
 - 別のデータストアへの切替: 移送と追随 → 同じ時点での照合 → 読み書きを一度に移す（[datastore-cutover](../norms/migration/datastore-cutover.md)）。
 - 保存済みの事実と配送中の旧い版のイベントは、[fact-preserving-migrations](../norms/migration/fact-preserving-migrations.md) と [event-contract-versioning](../norms/compatibility/event-contract-versioning.md) の保証を保って移す。
@@ -53,6 +54,7 @@
 
 - 段の撤退条件に当たった: 次の段へ進まず、その段を戻す。
 - 安全網が赤、または安全網が違反を検出できない: 適用しない。
+- 停止切替で、利用者に見える停止の窓か前もった告知が揃っていない: 経路を止めない。
 - 不可逆点の手前の観測で、守る契約の違反や意図しない差が出た: 不可逆点を越えない。
 - 新しい正本への昇格を確かめられない: 旧い正本と旧い経路を消さない。
 - 移行の完了は、適用した規範の判定、旧い経路の削除、安全網の緑で判断する。標準へ揃える移行では、audit をやり直して残る差が記録された逸脱だけであることで判断する。

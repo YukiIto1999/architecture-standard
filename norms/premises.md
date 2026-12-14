@@ -13,7 +13,9 @@
 | [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
-| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
+| [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
+| [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
 | [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
 
 ### 不特定
@@ -23,7 +25,9 @@
 | [すべての操作に keyboard で届かせ、フォーカスを閉じ込めない](./accessibility/keyboard-operation.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [他者が使う視覚的な UI は、WCAG 2.2 の適合レベル AA を満たす](./accessibility/wcag-conformance.md) | 既定 | [accessibility](./accessibility/README.md) |
 | [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](./authentication/reconfirm-high-impact-operations.md) | 既定 | [authentication](./authentication/README.md) |
-| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
+| [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
+| [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
 | [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
 
 ## 権限の差
@@ -95,7 +99,7 @@
 | [停止の合図で受付をやめ、仕事をコミット済みか再実行できる状態にして終える](./lifecycle/graceful-shutdown.md) | 必須 | [lifecycle](./lifecycle/README.md) |
 | [生存は自身の状態だけで判定し、外部依存は準備で示す](./lifecycle/liveness-vs-readiness.md) | 既定 | [lifecycle](./lifecycle/README.md) |
 | [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./observability/structured-events.md) | 既定 | [observability](./observability/README.md) |
-| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [系が止まったことには、系の外から主な経路と定時の仕事の合図と通知の経路を確かめて気づく](./reliability/outside-in-monitoring.md) | 既定 | [reliability](./reliability/README.md) |
 
 ### 呼ばれて終わる
 
@@ -150,7 +154,7 @@
 | [関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./persistence/relational-constraints.md) | 既定 | [persistence](./persistence/README.md) |
 | [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./persistence/resource-identity.md) | 既定 | [persistence](./persistence/README.md) |
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別の関係に置く](./privacy/erasable-values-apart.md) | 既定 | [privacy](./privacy/README.md) |
-| [作り直せない正本は、別の故障の範囲に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
+| [作り直せない正本は、別の故障の範囲と別の権限に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
 | [記録の時刻は一つの時計で、書き込みの経路が値を渡せない形で、行を書く時点の時刻にする](./time/record-time-source.md) | 既定 | [time](./time/README.md) |
 | [活動の時刻、記録の時刻、適用の始まりを別の値にし、業務事実には活動の時刻を一つだけ持たせる](./time/time-axes.md) | 既定 | [time](./time/README.md) |
 
@@ -160,7 +164,7 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
-| [作り直せない正本は、別の故障の範囲に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
+| [作り直せない正本は、別の故障の範囲と別の権限に置いたバックアップから実際に復元できることを確かめる](./reliability/restorable-backups.md) | 必須 | [reliability](./reliability/README.md) |
 
 ### 系の外の既存の置き場
 
@@ -229,6 +233,14 @@
 
 前提の最初の文でこの性質を使う規律はない。
 
+## 可用性の合意
+
+### あり
+
+| 規律 | 強さ | 群 |
+|---|---|---|
+| [利用者と合意した可用性は、合意の定義どおりに測り、それより厳しい内部の目標と停止の扱いで守る](./reliability/availability-agreements.md) | 必須 | [reliability](./reliability/README.md) |
+
 ## 同時に書く主体
 
 ### 複数
@@ -275,8 +287,16 @@
 | [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
 | [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./code/declaration-contracts.md) | 既定 | [code](./code/README.md) |
 | [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/readability-and-scannability.md) | 既定 | [code](./code/README.md) |
+| [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [判断の理由は Git のコミットとコードの注釈に置き、今も効く既定からの逸脱だけを、系の性質と同じ一か所に現在の一覧として保つ](./documentation/decision-records.md) | 既定 | [documentation](./documentation/README.md) |
 | [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](./documentation/separate-document-types.md) | 既定 | [documentation](./documentation/README.md) |
 | [観測は名前と型の揃ったフィールドを持つ事象として出し、事後に絞り込める文脈と相関の識別子を載せる](./observability/structured-events.md) | 既定 | [observability](./observability/README.md) |
-| [運用する系は、性能、容量、可用性の目標を観測できる指標で定め、対策の要否をその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
+| [性能は目標の指標で、本番に近い負荷の形と状態で測り、目標を外れ始める負荷を知る](./performance/performance-measurement.md) | 既定 | [performance](./performance/README.md) |
+| [性能の退行は、変更の無い走行の揺れの幅を測ってから閾値を置き、揺れの小さい量だけを受入の判定に使う](./performance/performance-regression-detection.md) | 既定 | [performance](./performance/README.md) |
+| [系が届く公開の名前（ドメイン）は、登録の期限、支払いの経路、更新の担当を決め、自動の更新と別に期限を監視する](./reliability/domain-registration-continuity.md) | 既定 | [reliability](./reliability/README.md) |
+| [系が止まったことには、系の外から主な経路と定時の仕事の合図と通知の経路を確かめて気づく](./reliability/outside-in-monitoring.md) | 既定 | [reliability](./reliability/README.md) |
+| [配備先を丸ごと失っても別の場所に作り直せるよう、作り直しに要るものと道具を、失う配備先の外に置く](./reliability/rebuild-from-loss.md) | 既定 | [reliability](./reliability/README.md) |
+| [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [人を呼ぶ警報は利用者に見える症状と目標を消費する速さで出し、すぐ動かなくてよい兆候は作業票へ回す](./reliability/symptom-based-alerts.md) | 既定 | [reliability](./reliability/README.md) |
 | [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |

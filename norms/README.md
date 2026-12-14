@@ -39,7 +39,9 @@ norms は、設計、実装、運用で下す判断の基準と既定（規範�
 | 運用 | [lifecycle](./lifecycle/README.md) | 起動、停止、生存と準備をどう扱うか |
 | 運用 | [configuration](./configuration/README.md) | 環境、顧客、時期で変わる値と知識をどこに置き、どう渡すか |
 | 運用 | [observability](./observability/README.md) | 何をどの形で観測し、業務とどう切り離すか |
-| 運用 | [reliability](./reliability/README.md) | 可用性と復旧の目標を何で決め、どう守るか |
+| 運用 | [reliability](./reliability/README.md) | 可用性と復旧の目標を何で決め、どう守り、どう気づき、失ったものをどう取り戻すか |
+| 運用 | [delivery](./delivery/README.md) | 変更を稼働する系の利用者へどう段階的に届け、どう止めて戻すか |
+| 運用 | [performance](./performance/README.md) | 性能をどう測り、退行をどう見つけ、容量をどれだけ用意するか |
 | セキュリティ | [security](./security/README.md) | 攻撃面、伝送、権限、暗号、解釈系への入力をどう守るか |
 | セキュリティ | [supply-chain](./supply-chain/README.md) | 依存と成果物の出所と改竄をどう防ぐか |
 | セキュリティ | [authentication](./authentication/README.md) | 主体をどう確かめ、セッションをどう持つか |

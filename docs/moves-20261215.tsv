@@ -124,7 +124,7 @@ concerns/observability/structured-events.md	norms/observability/structured-event
 concerns/observability/shell-instrumentation.md	norms/effects/effects-at-boundaries.md、norms/types/parse-at-boundary.md	分割	領域 concerns を廃した。ログと計測を核に置かないことは入出力を殻に置く判断の一つの場合なので、効果の置き場の規範へ移した。端末からの観測の検証は parse-at-boundary が持つ
 concerns/context-propagation/carrier-contents.md	norms/observability/carrier-contents.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
 concerns/context-propagation/unified-request-context.md	norms/observability/unified-request-context.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
-concerns/observability/service-level-objectives.md	norms/reliability/service-level-objectives.md	移動	領域 concerns を廃し、判断の主題の群 reliability に置いた
+concerns/observability/service-level-objectives.md	norms/reliability/service-level-objectives.md、norms/performance/capacity-headroom.md、norms/performance/performance-measurement.md	分割	領域 concerns を廃し、判断の主題の群 reliability に置いた。容量の用意と、cache が空の状態を含めた性能の計測は、目標を定めることと別の判断なので、群 performance の規範に分けた
 concerns/persistence/restorable-backups.md	norms/reliability/restorable-backups.md	移動	領域 concerns を廃し、判断の主題の群 reliability に置いた
 concerns/security/defense-in-depth.md	norms/security/defense-in-depth.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
 concerns/security/encrypted-transport.md	norms/security/encrypted-transport.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
