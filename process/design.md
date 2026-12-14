@@ -19,6 +19,7 @@
 
 目的と必須の要件を言葉にし（[requirements](../norms/requirements/README.md)、[purpose-driven-requirements](../norms/requirements/purpose-driven-requirements.md)）、作る前に、既製のものと既にあるもので満たせるかを目的の具体例で試す（[reuse-before-new](../norms/scope/reuse-before-new.md) の段 1）。満たせれば、この後の段は使い方と足りない部分の設計だけにする。
 何を作り何を作らないか、作るものをどの形と重さにするかは [scope](../norms/scope/README.md) の規範で決める。
+利用者の行動か業務の結果を変えるための機能なら、成果の仮説として、期待する指標の変化、測り方、判定の線と時期を書く（[outcome-hypotheses](../norms/requirements/outcome-hypotheses.md)）。
 
 ### 要件と受入条件を定める
 
@@ -55,7 +56,7 @@
 [実装言語の選択](../languages/selection.md) で各単位の言語を決め、言語をまたぐ箇所を確かめてから、パッケージの分け方と [host から core への接続](../structure/runtimes/README.md) を決める。
 現行を残す案に加え、責務や工程をなくす、統合する、実行時の検査を型や静的検査へ移す、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行の費用である。
 公開契約の置き方は [contracts](../structure/contracts/layout.md)、信頼境界と認証と認可を強制する入口は [authentication](../norms/authentication/README.md) と [authorization](../norms/authorization/README.md) の規範のうち、前提が成り立つものに従って決める。
-切り替えまでの併存や復旧にだけ要る構造は、目標の構造と分けて [migration](./migration.md) へ渡す。
+切り替えまでの併存や復旧にだけ要る構造は、目標の構造と分けて [migration](./migration.md) へ渡す。稼働中の系を置き換える設計なら、旧系の振る舞いの回収、忠実さの線、機能ごとの切り替えの順を決める（[legacy-replacement](../norms/change/legacy-replacement.md)）。
 
 ### 単位の間の連携を決める
 
@@ -79,7 +80,7 @@
 
 ### 実現の機構を選ぶ
 
-実現の機構を選ぶ。[reuse-before-new](../norms/scope/reuse-before-new.md) の段の順に選び、[languages](../languages/) と [tools](../tools/) の採用を使う。
+実現の機構を選ぶ。[reuse-before-new](../norms/scope/reuse-before-new.md) の段の順に選び、[languages](../languages/) と [tools](../tools/) の採用を使う。採用の無い依存、製品、道具を足すなら、候補と版を [dependency-adoption](../norms/scope/dependency-adoption.md) で選ぶ。
 
 ### 決定を記録する
 

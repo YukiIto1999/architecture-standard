@@ -19,11 +19,11 @@
 
 ### 開発環境を再現できるようにする
 
-開発環境を再現できるようにする（[devenv](../tools/build/devenv.md)）。server か worker を置くなら、実行基盤とアプリケーションの分担を [worker](../structure/surfaces/worker/layout.md) の手段で決める。
+ソースと文書を版管理し、開発環境と開発用の依存サービスを宣言と lock から再現できるようにする（[pinned-dependencies](../norms/supply-chain/pinned-dependencies.md)）。使う道具は [tools の採用の一覧](../tools/README.md#採用の一覧) から、前提が成り立つものを選ぶ。server か worker を置くなら、実行基盤とアプリケーションの分担を [worker](../structure/surfaces/worker/layout.md) の手段で決める。
 
 ### 要る機構を置く
 
-要る機構を [libs](../structure/libs/layout.md) の手段で置く。独立したリポジトリから共有する機構は [vendoring](../tools/build/vendoring.md) で取り込む。
+要る機構を [libs](../structure/libs/layout.md) の手段で置く。独立したリポジトリから共有する機構の取り込み方は、libs の手段と [tools の採用の一覧](../tools/README.md#採用の一覧) に従う。
 
 ### 最も薄い一本の経路を通す
 

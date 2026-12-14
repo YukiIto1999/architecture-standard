@@ -16,6 +16,7 @@
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
 | [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
 
 ### 不特定
@@ -28,6 +29,7 @@
 | [変更は配備と公開を分け、影響を受ける範囲を段階的に広げ、各段で目標の指標を見て進めるか戻すかを決める](./delivery/progressive-exposure.md) | 既定 | [delivery](./delivery/README.md) |
 | [容量は測った限界点と需要の見込みから余裕を持って用意し、基盤の上限も容量として同じ一覧で扱う](./performance/capacity-headroom.md) | 既定 | [performance](./performance/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
+| [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
 | [外から形を制御できる入力の処理は、最悪の場合の計算量と記憶量に上限を置く](./security/bounded-input-cost.md) | 必須 | [security](./security/README.md) |
 | [利用者が付けて他の利用者に見せる名前は、見た目で取り違える名前を登録させない](./security/visible-identifier-spoofing.md) | 既定 | [security](./security/README.md) |
 | [業務の受入条件は、拒否と境界値を含めて、テストの前に期待結果を決めた実行可能な例に書き、修正では同じ例を更新する](./verification/executable-specification.md) | 既定 | [verification](./verification/README.md) |
@@ -282,12 +284,6 @@
 
 ## 寿命
 
-### 使い捨て
-
-| 規律 | 強さ | 群 |
-|---|---|---|
-| [使い捨ての実験は根拠を得るためだけに使い、採る案は設計へ戻して検証し、実験でも承認と信頼境界を緩めない](./change/throwaway-experiments.md) | 必須 | [change](./change/README.md) |
-
 ### 期限つき
 
 | 規律 | 強さ | 群 |
@@ -302,6 +298,7 @@
 
 | 規律 | 強さ | 群 |
 |---|---|---|
+| [稼働中の系の置き換えは、旧系の振る舞いを回収して照合の基準にし、忠実さの線を決めてから、機能ごとに経路を切り替えて移す](./change/legacy-replacement.md) | 既定 | [change](./change/README.md) |
 | [現在の意味はコメントでなくコードの構造と名前で表し、名前が示さない副作用を持たせない](./code/code-as-documentation.md) | 既定 | [code](./code/README.md) |
 | [ドキュメントコメントは、公開面の宣言と、名前と型から契約が読めない非公開の宣言に、契約を書く](./code/declaration-contracts.md) | 既定 | [code](./code/README.md) |
 | [分割は凝集で決め、大きさのしきい値は見直しの契機に使う](./code/readability-and-scannability.md) | 既定 | [code](./code/README.md) |
@@ -317,4 +314,5 @@
 | [配備先を丸ごと失っても別の場所に作り直せるよう、作り直しに要るものと道具を、失う配備先の外に置く](./reliability/rebuild-from-loss.md) | 既定 | [reliability](./reliability/README.md) |
 | [運用する系は、利用者から見た成功、遅延、容量の目標を観測できる比で定め、対策と変更の速さをその目標で決める](./reliability/service-level-objectives.md) | 既定 | [reliability](./reliability/README.md) |
 | [人を呼ぶ警報は利用者に見える症状と目標を消費する速さで出し、すぐ動かなくてよい兆候は作業票へ回す](./reliability/symptom-based-alerts.md) | 既定 | [reliability](./reliability/README.md) |
+| [利用者の行動を変えるための機能は成果の仮説として扱い、作る前に期待する指標の変化と判定の線を書き、比べられる測り方で判定する](./requirements/outcome-hypotheses.md) | 既定 | [requirements](./requirements/README.md) |
 | [主体の外へ配った成果物には、修正を受け取る側へ届ける経路を持つ](./supply-chain/fix-delivery-for-distributed.md) | 既定 | [supply-chain](./supply-chain/README.md) |
