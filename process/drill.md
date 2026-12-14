@@ -19,6 +19,7 @@
 
 ### 運用を演じる
 
+一人か少数だけが知る手順と資格情報の所在は、その人を除いた人が書かれた手順だけで行えるかを演じ、行えなかった箇所を手順と資格情報の置き場へ戻す（[rebuild-from-loss](../norms/reliability/rebuild-from-loss.md)）。
 運用のロールプレイとして、[incident](./incident.md) の段を、権限の剥奪、secret の失効、backup からの復元、配備先の作り直しの場面で演じ、手順、警報、観測、回復の経路の穴を確かめる（[reliability](../norms/reliability/README.md)）。復元と作り直しは実際に別の環境へ行い、かかった時間を約束した時間と比べる（[restorable-backups](../norms/reliability/restorable-backups.md)、[rebuild-from-loss](../norms/reliability/rebuild-from-loss.md)）。
 
 ### 障害を注入する

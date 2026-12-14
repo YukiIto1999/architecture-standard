@@ -8,6 +8,8 @@
 ### 受入の判定を照合する
 
 リリースする Git のコミットの受入の判定を、[verification](./verification.md) の条件で照合する。成立した判定を再利用し、リリースの直前に全量の検証を走らせ直すことや、mutation の分析の完了を待つことを条件にしない。
+利用者に見える振る舞いを変えるリリースは、受入に加えて、変更の効果と害を見る指標が観測に出ること（[service-level-objectives](../norms/reliability/service-level-objectives.md)）と、変わることを利用者と問い合わせの窓口へ知らせる準備を揃えてから出す。
+問い合わせの窓口を持つ系では、窓口へ知らせることと別に、窓口が変更の後の問い合わせに答えられること（変わる操作と結果、既知の制約、戻した場合の案内、答えられない問い合わせを開発へ渡す経路）を確かめる。知らせただけの窓口は、困った利用者に変更の後の答えを返せない。
 
 ### 成果物を版として固定する
 
@@ -40,6 +42,7 @@
 ### 戻すか前進の修正かを決める
 
 配備の後に不具合を確かめたら、戻すか前進の修正かを [incremental-reversible-change](../norms/change/incremental-reversible-change.md) の基準で決める。
+戻す先は、脆弱性を直した版を出した後に記録した最小の版か、それより新しい版から選ぶ（[known-vulnerabilities](../norms/supply-chain/known-vulnerabilities.md#誤りやすい点)）。
 
 ## 止める条件
 
