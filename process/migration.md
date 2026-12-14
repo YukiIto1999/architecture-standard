@@ -9,6 +9,7 @@
 
 現行と目標を定める。
 現行の意味、状態の正本、実行経路が分からなければ [recovery](./recovery.md)、目標の形が決まっていなければ [design](./design.md) を先に行う。標準との差は [audit](./audit.md) の順序で出す。
+稼働中の系を別の実装か基盤で置き換える移行は、旧系を変える前の段（旧系の安定化と振る舞いの回収）を [legacy-replacement](../norms/change/legacy-replacement.md) に従って先に置く。
 
 ### 守る契約と照合の対象を決める
 
