@@ -5,7 +5,7 @@ migration は、スキーマとデータストアをどう移行するかを決�
 移した後の新旧を何で比べるかは [migration-reconciliation](./migration-reconciliation.md) だけが定め、バージョンの混在する保存データの読み方は [self-describing-versions](./self-describing-versions.md) が定める。
 
 [change](../change/README.md) の段階的で戻せる変更と、戻れなくなるステップの前の照合（[verify-before-no-return](../change/verify-before-no-return.md)）を、スキーマとデータストアの切り替えとして詳細化する。
-作業の順序と止める条件は [process/migration](../../process/migration.md) が定める。
+移す作業の実践と止める条件は [process/data-and-contracts](../../process/data-and-contracts.md) が定める。
 無停止での移行は `計画停止: 許さない` のシステムの条件であり、このグループの前提ではない。
 
 ## 規範

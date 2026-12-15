@@ -7,7 +7,7 @@ forward-only の SQL のマイグレーションを、アプリの起動とは�
 ## 採用
 
 sqlx-cli を既定にする。前提は、[sqlx](./sqlx.md) で SQL のスキーマを管理すること。
-マイグレーションの所有と forward-only の適用は [structure/core/infrastructure](../../structure/core/infrastructure.md)、適用の順序は [process/release](../../process/release.md)、履歴の移設は [process/migration](../../process/migration.md) にある。
+マイグレーションの所有と forward-only の適用は [structure/core/infrastructure](../../structure/core/infrastructure.md)、適用の順序は [process/release](../../process/release.md)、履歴の移設は [process/data-and-contracts](../../process/data-and-contracts.md#スキーマの移行は適用者が適用し適用履歴を移すときはバージョンとチェックサムを先に引き継ぐ) にある。
 
 現行の設定（2026-12-02 確認、sqlx 0.9.1、sqlx-cli 0.9.1）:
 

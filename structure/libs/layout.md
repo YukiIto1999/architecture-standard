@@ -69,7 +69,7 @@ libs/
 
 ## 独立したリポジトリの機構は、出所、固定した Git のコミット、libs/\<mechanism\> のパスで取り込む
 
-クリーンなクローンが追加の取得なしに、記録した Git コミットのコードを同じパスで使える状態にする。リポジトリ名は、一つの言語で使う機構では機構名に言語の接尾辞を付け、複数の言語へ出力する機構では機構名にする。取得の機構は [tools/build/vendoring](../../tools/build/vendoring.md) が、初期化の順序は [process/bootstrap](../../process/bootstrap.md) が定める。対象プロジェクトの中で管理する機構には、外部の出所を求めない。
+クリーンなクローンが追加の取得なしに、記録した Git コミットのコードを同じパスで使える状態にする。リポジトリ名は、一つの言語で使う機構では機構名に言語の接尾辞を付け、複数の言語へ出力する機構では機構名にする。取得の機構は [tools/build/vendoring](../../tools/build/vendoring.md) が、クローンからの再現は [process/new-system](../../process/new-system.md#開発環境と依存サービスを宣言とロックファイルから再現できるようにする) が定める。対象プロジェクトの中で管理する機構には、外部の出所を求めない。
 
 - 実現する: [pinned-dependencies](../../norms/supply-chain/pinned-dependencies.md)、[consistent-patterns](../../norms/code/consistent-patterns.md)
 - 判定: 取り込んだ機構のコードが、固定した Git のコミットでなく可変の参照（ブランチ）で取得されている。

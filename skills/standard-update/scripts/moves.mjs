@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 // 移動表の連鎖を辿る。古いパス（ベースラインや古い報告が指す規範）ごとに、docs/moves-*.tsv の行を、現存する途中の移動先の分割の行と、
-// 分割で元のパスに残った部分まで辿り、行き先の葉を、規範、作業の規律、手段、それ以外に分けて示す。
+// 分割で元のパスに残った部分まで辿り、行き先の葉を、規範、手段、それ以外に分けて示す。
 // 分割の葉が二つ以上なら、どれに当たるかは古い判定と該当箇所で選ぶ。
 // 照合の単位は規範（norms/<グループ>/<規範>.md）だけで、ほかの種類の葉は規範の違反として比べない。
 // 今の標準に無い葉が一つでもあれば exit 1、引数の誤りは exit 2。
 // usage: moves.mjs [--standard-root ROOT] PATH...
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MEANS_AREAS, NORMS_DIR, RULES_DIR, isDirectory, makeReader, movePathExists, readMoveTables } from "./standard-model.mjs";
+import { MEANS_AREAS, NORMS_DIR, isDirectory, makeReader, movePathExists, readMoveTables } from "./standard-model.mjs";
 
-/** 移動表のパスの種類。規範と作業の規律だけが照合の単位になる。 */
+/** 移動表のパスの種類。規範だけが照合の単位になる。 */
 export function pathKind(target) {
   const file = target.replace(/#.*$/, "");
   const parts = file.split("/");
   if (parts[0] === NORMS_DIR && parts.length === 3 && file.endsWith(".md") && parts[2] !== "README.md") return "規範";
-  if (file.startsWith(`${RULES_DIR}/`) && file.endsWith(".md") && !file.endsWith("/README.md")) return "作業の規律";
   if (MEANS_AREAS.includes(parts[0])) return "手段";
   return "それ以外";
 }

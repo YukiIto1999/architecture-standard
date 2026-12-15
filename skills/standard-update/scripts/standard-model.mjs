@@ -3,10 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// 規範は norms/<グループ>/<slug>.md、作業の規律は process/rules/<slug>.md に一つずつ置き、書式は同じ。
+// 規範は norms/<グループ>/<slug>.md に一つずつ置く。
 export const NORMS_DIR = "norms";
 export const PROCESS_DIR = "process";
-export const RULES_DIR = "process/rules";
 export const MEANS_AREAS = ["structure", "tools", "languages"];
 export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "詳細化する", "対立する", "判定", "適用"];
 const VOCABULARY_HEADING = "前提の語彙";
@@ -408,12 +407,11 @@ export function movePathExists(root, read, target) {
 }
 
 /**
- * norms の各グループの規範と、process/rules の作業の規律を集める。両者は書式が同じなので同じ記録にする。
- * 識別子はファイルのパスで、slug（basename）は両者をまたいで一意にする。
+ * norms の各グループの規範を集める。識別子はファイルのパスで、slug（basename）はグループをまたいで一意にする。
  */
 export function collectNorms(root, read) {
   const norms = new Map();
-  for (const dir of [...childDirectories(root, NORMS_DIR), RULES_DIR]) {
+  for (const dir of childDirectories(root, NORMS_DIR)) {
     for (const file of memberFiles(root, dir)) {
       const doc = read(file);
       const h2s = doc.headings.filter((heading) => heading.level === 2);

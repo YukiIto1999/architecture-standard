@@ -36,20 +36,24 @@ const adoption = (omit = null, extra = "") =>
     .map((heading) => `## ${heading}\n\n本文。${heading === "採用" ? extra : ""}\n`)
     .join("\n")}`;
 
-const STAGES = "### 性質を確かめる\n\n[g](../norms/g/README.md) と [c](../norms/c/) を読む。\n";
+const PRACTICES = "### 性質を確かめる\n\n[g](../norms/g/README.md) と [c](../norms/c/) を読む。\n";
 
-const processDoc = (omit = null, order = STAGES) =>
-  `# 作業\n\n${["順序", "止める条件", "戻り先", "範囲外"]
+/** process の性質のファイル。omit の H2 は書かない。 */
+const processDoc = (omit = null, practices = PRACTICES) =>
+  `# 性質\n\n${["実践", "止める条件"]
     .filter((heading) => heading !== omit)
-    .map((heading) => `## ${heading}\n\n${heading === "順序" ? order : "本文。\n"}`)
+    .map((heading) => `## ${heading}\n\n${heading === "実践" ? practices : "本文。\n"}`)
     .join("\n")}`;
 
-const workRule = (fields = {}) =>
+/** CONTRIBUTING の改訂の規律の節。 */
+const revisionRule = (fields = {}) =>
   `## 委譲は四体までにする\n\n本文。\n\n${fieldLines({ 強さ: "既定", 前提: "委譲する。", トレードオフ: "並行の速さを失う。", 判定: "五体目を作る。", ...fields })}\n`;
 
-/** process/README.md の一覧。行は [題, slug, 強さ]。 */
-const processReadme = (rows = [["委譲は四体までにする", "delegate-limit", "既定"], ["検査を飛ばさない", "run-checks", "必須"]], extra = "") =>
-  `# process\n\n[review](./review.md)\n\n| 作業の規律 | 強さ |\n| --- | --- |\n${rows.map(([title, slug, strength]) => `| [${title}](./rules/${slug}.md) | ${strength} |\n`).join("")}${extra}`;
+const CONTRACTS = "### 観測で主張を支える\n\n本文。\n\n- 判定: 観測の無い主張がある。\n";
+
+/** process/README.md。contracts は `## 契約` の中身（null なら節を書かない）、rows は `## 変更の性質` の表に載せる性質のファイルの名。 */
+const processReadme = ({ contracts = CONTRACTS, rows = ["review"], extra = "" } = {}) =>
+  `# process\n\n${contracts === null ? "" : `## 契約\n\n${contracts}\n`}## 変更の性質\n\n| 性質 | 実践 |\n| --- | --- |\n${rows.map((name) => `| 調べる | [${name}](./${name}.md) |\n`).join("")}${extra}`;
 
 const skill = (name, description) => `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${name}\n`;
 
@@ -65,7 +69,7 @@ const rootReadme = (rows = VOCABULARY_ROWS, header = "| 性質 | 値 | 意味 |"
     "# 標準",
     "",
     "[規範](./norms/) [グループの索引](./norms/README.md) [外部](https://example.com/x.md) [節](#用語) [二つ目](#用語-1) [API](#api-の形を決める) [型](#型操作失敗を決める)",
-    `[リンク付き](#x-と-y) [符号化](#${encodeURIComponent("用語")}) [フォルダの見出し](./norms/g/#規範) [md 以外](./skills/demo/scripts/run.sh#L1) [索引](./norms/premises.md#外部の利用者)`,
+    `[リンク付き](#x-と-y) [符号化](#${encodeURIComponent("用語")}) [フォルダの見出し](./norms/g/#規範) [md 以外](./skills/demo/scripts/run.sh#L1)`,
     "",
     "```markdown",
     "[壊れたリンクでも fence の中は見ない](./missing.md#無い)",
@@ -95,11 +99,11 @@ const rootReadme = (rows = VOCABULARY_ROWS, header = "| 性質 | 値 | 意味 |"
 
 const groupReadme = (name) => `# ${name}\n\n説明。\n\n## 規範\n\n<!-- generated:begin -->\n<!-- generated:end -->\n\n## グループの外\n\n本文。\n`;
 
-/** 検査を通る最小の標準（グループの README の生成部分と norms/premises.md は makeStandard が書く）。 */
+/** 検査を通る最小の標準（グループの README の生成部分は makeStandard が書く）。 */
 function validStandard() {
   return {
     "README.md": rootReadme(),
-    "CONTRIBUTING.md": `# 貢献\n\n[README の節](./README.md#用語)\n\n${workRule()}`,
+    "CONTRIBUTING.md": `# 貢献\n\n[README の節](./README.md#用語)\n\n${revisionRule()}`,
     "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n- [c](c/README.md)\n",
     "norms/g/README.md": groupReadme("g"),
     "norms/g/a.md": `${required("規範 a を言い切る")}\n${NORM_A_SUBSECTIONS}`,
@@ -119,8 +123,6 @@ function validStandard() {
     "languages/rust/axum.md": adoption(),
     "process/README.md": processReadme(),
     "process/review.md": processDoc(),
-    "process/rules/delegate-limit.md": workRule({ 詳細化する: "[e](../../norms/g/e.md)" }),
-    "process/rules/run-checks.md": required("検査を飛ばさない", { 前提: "`利用者: 不特定` に変更を渡す。", 守るもの: "正しさ。検査を飛ばした変更が壊れたまま渡る。" }),
     "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nnorms/c/old.md\tnorms/c/d.md\t統合\t同じ保証を言っていた\nnorms/c/gone.md\t\t削除\t規範の外の知識\nnorms/c/split.md\tnorms/c/b.md、norms/c/d.md#保証-d-を言い切る\t分割\t強さが違う二つを持っていた\n",
     "skills/demo/SKILL.md": skill("demo", "あ".repeat(100)),
     "skills/demo/scripts/run.mjs": "export const ok = 1;\n",
@@ -238,15 +240,13 @@ test("規範の欄の欠落、強さの不正な値、欄の重複を拒否す�
   expectRejected({ "norms/g/a.md": `${required("規範 a")}- 判定: 二つ目。\n` }, /「規範 a」に `- 判定:` が複数ある/);
   expectRejected({ "norms/g/a.md": `${required("規範 a")}\n## 二つ目\n` }, /H2 はちょうど一つにする（2 個ある）/);
   expectRejected({ "norms/g/a.md": required("規範 a", { 前提: null, 適用: "常に。" }) }, /`- 適用:` は `- 前提:` に改めた/);
-  expectRejected({ "process/rules/run-checks.md": required("検査を飛ばさない", { 判定: null }) }, /process\/rules\/run-checks\.md:1: 「検査を飛ばさない」に `- 判定:` の欄がない/);
 });
 
-test("規範と作業の規律の H1、決まった H3 の外、H3 の重複と順序の誤りを拒否する", () => {
+test("規範の H1、決まった H3 の外、H3 の重複と順序の誤りを拒否する", () => {
   expectRejected({ "norms/g/a.md": `# 題\n\n${required("規範 a")}` }, /norms\/g\/a\.md:1: H1 を置かない/);
   expectRejected({ "norms/g/a.md": `${required("規範 a")}\n### 背景\n\n本文。\n` }, /norms\/g\/a\.md:\d+: H3 は .*だけにする（「背景」がある）/);
   expectRejected({ "norms/g/a.md": `${required("規範 a")}\n### 例\n\n一つ目。\n\n### 例\n\n二つ目。\n` }, /`### 例` が複数ある/);
   expectRejected({ "norms/g/a.md": `${required("規範 a")}\n### 例\n\n本文。\n\n### 誤りやすい点\n\n本文。\n` }, /H3 は 誤りやすい点、根拠となる事実、例 の順に置く（`### 誤りやすい点` が `### 例` より後にある）/);
-  expectRejected({ "process/rules/run-checks.md": `${required("検査を飛ばさない")}\n### 理由\n\n本文。\n` }, /process\/rules\/run-checks\.md:\d+: H3 は/);
 });
 
 test("根拠となる事実の項が出典と確認日で終わらないか、箇条でない行を持てば拒否する", () => {
@@ -266,22 +266,17 @@ test("必須は守るものを目的の語で持ち、既定は守るものを�
   expectRejected({ "norms/c/b.md": defaulted("保証 b", { 守るもの: "正しさ。壊れる。" }) }, /既定の規範は `- 守るもの:` を持たない/);
   expectRejected({ "norms/c/b.md": defaulted("保証 b", { トレードオフ: null }) }, /既定の「保証 b」に `- トレードオフ:` がない/);
   expectRejected({ "norms/g/a.md": required("規範 a", { 実現する: "[d](../c/d.md)" }) }, /`- 実現する:` は既定のやり方を書く既定の規範だけが持つ/);
-  expectRejected({ "process/rules/run-checks.md": required("検査を飛ばさない", { 守るもの: null }) }, /process\/rules\/run-checks\.md:1: 必須の「検査を飛ばさない」に `- 守るもの:` がない/);
 });
 
 test("規範の識別子は norms のグループをまたいで一意にする", () => {
   expectRejected({ "norms/c/a.md": defaulted("同名の規範") }, /識別子 a が .* と重なる/);
 });
 
-test("規範と作業の規律の識別子は norms と process/rules をまたいで一意にする", () => {
-  expectRejected({ "norms/c/run-checks.md": defaulted("同名の規範") }, /process\/rules\/run-checks\.md: 識別子 run-checks が norms\/c\/run-checks\.md と重なる/);
-});
-
 test("前提の語彙の外の性質と値、使われない性質、語彙の表の欠落を拒否する", () => {
   expectRejected({ "norms/g/a.md": required("規範 a", { 前提: "`保存: あり`。" }) }, /norms\/g\/a\.md:\d+: 前提の `保存: あり` の性質「保存」が前提の語彙にない/);
   expectRejected({ "norms/g/a.md": required("規範 a", { 前提: "`永続データ: ある`。" }) }, /norms\/g\/a\.md:\d+: `永続データ: ある` の値「ある」は性質「永続データ」の値（なし \/ 作り直せる \/ 作り直せない）にない/);
   expectRejected({ "norms/c/d.md": required("保証 d", { 前提: "`外部の利用者: いる`\n  か `利用者: 誰でも`。" }) }, /norms\/c\/d\.md:\d+: `利用者: 誰でも` の値「誰でも」/);
-  expectRejected({ "process/rules/run-checks.md": required("検査", { 前提: "`利用者: 不特定 / 全員` に渡す。" }) }, /process\/rules\/run-checks\.md:\d+: `利用者: 不特定 \/ 全員` の値「全員」/);
+  expectRejected({ "process/review.md": processDoc(null, `${PRACTICES}\n### 渡す\n\n\`利用者: 不特定 / 全員\` に渡す。\n`) }, /process\/review\.md:\d+: `利用者: 不特定 \/ 全員` の値「全員」/);
   expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 前提: "`共有: ある`。" })}` }, /languages\/rust\/formation\.md:\d+: 前提の `共有: ある` の性質「共有」が前提の語彙にない/);
   expectRejected({ "tools/README.md": "# tools\n\n`計画停止: 許可` のシステムでは止めない。\n" }, /tools\/README\.md:3: `計画停止: 許可` の値「許可」は性質「計画停止」の値/);
   expectRejected({ "README.md": rootReadme([...VOCABULARY_ROWS, "| テナント | 一つ / 複数 | 顧客の単位 |"]) }, /README\.md: 前提の語彙の性質「テナント」を norms、process、structure、tools、languages のどこも `テナント: <値>` で使っていない/);
@@ -290,7 +285,7 @@ test("前提の語彙の外の性質と値、使われない性質、語彙の�
   expectAccepted({ "tools/README.md": "# tools\n\n`Content-Type: application/json` と ```計画停止: 不明``` の外の `key: value` は照合しない。\n\n```text\n`計画停止: 不明`\n```\n" }, "--only", "premises");
 });
 
-test("index.mjs はグループの README の marker の間と norms/premises.md を決まった形で書く", () => {
+test("index.mjs はグループの README の marker の間を決まった形で書く", () => {
   withStandard({}, {}, (root) => {
     const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
     assert.equal(
@@ -343,48 +338,6 @@ test("index.mjs はグループの README の marker の間と norms/premises.md
         "",
       ].join("\n"),
     );
-    const table = (...rows) => ["| 規律 | 強さ | グループ |", "|---|---|---|", ...rows];
-    assert.equal(
-      read("norms/premises.md"),
-      [
-        "# 前提の語彙から規範へ",
-        "",
-        "この索引は [index.mjs](../skills/standard-update/scripts/index.mjs) が、規範と作業の規律の前提の欄から生成する。手で直さない。",
-        "規律は、前提の最初の文に書いた語彙の項の値の下に載る。効くかどうかは、規律の前提の欄の全体で確かめる。",
-        "前提の最初の文に語彙の項を持たない規律はここに載らない。作業の種類から [process](../process/README.md) のステップで引く。",
-        "",
-        "## 永続データ",
-        "",
-        "### なし",
-        "",
-        ...table("| [規範 e を言い切る](./g/e.md) | 既定 | [g](./g/README.md) |"),
-        "",
-        "### 作り直せない",
-        "",
-        ...table("| [規範 a を言い切る](./g/a.md) | 必須 | [g](./g/README.md) |"),
-        "",
-        "## 利用者",
-        "",
-        "### 所有者だけ",
-        "",
-        ...table("| [規範 e を言い切る](./g/e.md) | 既定 | [g](./g/README.md) |"),
-        "",
-        "### 不特定",
-        "",
-        ...table("| [規範 e を言い切る](./g/e.md) | 既定 | [g](./g/README.md) |", "| [検査を飛ばさない](../process/rules/run-checks.md) | 必須 | [作業の規律](../process/README.md) |"),
-        "",
-        "## 外部の利用者",
-        "",
-        "### いる",
-        "",
-        ...table("| [保証 d を言い切る](./c/d.md) | 必須 | [c](./c/README.md) |"),
-        "",
-        "## 計画停止",
-        "",
-        "前提の最初の文でこの性質を使う規律はない。",
-        "",
-      ].join("\n"),
-    );
   });
 });
 
@@ -394,8 +347,7 @@ test("index.mjs は生成と違うファイルを STALE で示し、--write の�
     const stale = index();
     assert.equal(stale.status, 1, stale.output);
     assert.match(stale.output, /^STALE norms\/c\/README\.md$/m);
-    assert.match(stale.output, /^STALE norms\/premises\.md$/m);
-    assert.match(verify(root, "--only", "indexes").output, /norms\/premises\.md: 生成した索引がない（node skills\/standard-update\/scripts\/index\.mjs --write で作る）/);
+    assert.match(verify(root, "--only", "indexes").output, /norms\/g\/README\.md:7: 生成部分が規範と合わない（node skills\/standard-update\/scripts\/index\.mjs --write で書き直す）/);
 
     const written = index("--write");
     assert.equal(written.status, 0, written.output);
@@ -408,11 +360,10 @@ test("index.mjs は生成と違うファイルを STALE で示し、--write の�
     const changed = verify(root, "--only", "indexes");
     assert.equal(changed.status, 1, changed.output);
     assert.match(changed.output, /norms\/g\/README\.md:7: 生成部分が規範と合わない（node skills\/standard-update\/scripts\/index\.mjs --write で書き直す）/);
-    assert.match(changed.output, /norms\/premises\.md: 生成部分が規範と合わない/);
     assert.match(index().output, /^STALE norms\/g\/README\.md$/m);
     assert.equal(index("--write").status, 0);
     assert.equal(verify(root, "--only", "indexes").status, 0);
-    assert.match(fs.readFileSync(path.join(root, "norms/premises.md"), "utf8"), /## 計画停止\n\n### 許さない\n\n\| 規律 \| 強さ \| グループ \|\n\|---\|---\|---\|\n\| \[規範 f を言い切る\]\(\.\/g\/f\.md\)/);
+    assert.match(fs.readFileSync(path.join(root, "norms/g/README.md"), "utf8"), /\| \[規範 f を言い切る\]\(\.\/f\.md\) \| 既定 \| `計画停止: 許さない`。 \|/);
   });
 });
 
@@ -421,7 +372,7 @@ test("index.mjs --write は marker の無いグループの README を示して�
     const result = run("index.mjs", ["--standard-root", root, "--write"]);
     assert.equal(result.status, 2, result.output);
     assert.match(result.output, /FAIL norms\/c\/README\.md: `<!-- generated:begin -->` と `<!-- generated:end -->` の行がない/);
-    assert.equal(fs.existsSync(path.join(root, "norms/premises.md")), false);
+    assert.match(fs.readFileSync(path.join(root, "norms/g/README.md"), "utf8"), /<!-- generated:begin -->\n<!-- generated:end -->/);
     assert.match(run("index.mjs", ["--standard-root", root]).output, /STALE norms\/c\/README\.md: `<!-- generated:begin -->` と/);
     assert.equal(run("index.mjs", ["--standard-root", root, "--unknown"]).status, 2);
   });
@@ -433,7 +384,6 @@ test("グループの README の marker の欠け、重複、順序の誤りと�
   expectRejected({ "norms/c/README.md": "# c\n\n## 規範\n\n<!-- generated:end -->\n<!-- generated:begin -->\n" }, /norms\/c\/README\.md:5: `<!-- generated:end -->` が `<!-- generated:begin -->` より前にある/);
   expectRejected({ "norms/c/README.md": null }, /norms\/c\/README\.md: README\.md がない/);
   expectRejectedWith({}, { after: { "norms/c/README.md": "# c\n\n## 規範\n\n<!-- generated:begin -->\n| 規範 | 強さ | 前提 |\n|---|---|---|\n<!-- generated:end -->\n" } }, /norms\/c\/README\.md:5: 生成部分が規範と合わない/);
-  expectRejectedWith({}, { after: { "norms/premises.md": "# 前提の語彙から規範へ\n" } }, /norms\/premises\.md: 生成部分が規範と合わない/);
 });
 
 test("グループの README の marker は `## 規範` の節の、code fence の外に置く", () => {
@@ -458,14 +408,6 @@ test("グループの README の marker は `## 規範` の節の、code fence �
   });
 });
 
-test("process のステップからグループへのリンクが無ければ拒否する", () => {
-  expectRejected({ "process/review.md": processDoc(null, "### 性質を確かめる\n\n[g](../norms/g/README.md) を読む。\n") }, /norms\/c: グループ c へ process のステップからのリンクがない/);
-  expectRejected({ "process/review.md": processDoc(null, "[c](../norms/c/README.md) はステップの前。\n\n### 性質を確かめる\n\n[g](../norms/g/) を読む。\n") }, /グループ c へ process のステップからのリンクがない/);
-  expectRejected({ "process/review.md": `${processDoc(null, "### 性質を確かめる\n\n[g](../norms/g/) を読む。\n")}\n## 補足\n\n[c](../norms/c/README.md)\n` }, /グループ c へ process のステップからのリンクがない/);
-  expectRejected({ "process/README.md": processReadme(undefined, "\n[c](../norms/c/README.md)\n"), "process/review.md": processDoc(null, "### 性質を確かめる\n\n[g](../norms/g/) を読む。\n") }, /グループ c へ process のステップからのリンクがない/);
-  expectAccepted({ "process/review.md": processDoc(null, "### 性質を確かめる\n\n[g](../norms/g/README.md#規範)\n\n#### 細目\n\n[c](../norms/c)\n") }, "--only", "reach");
-});
-
 test("手段の節は実現すると判定を持ち、強さと守るものを持たない", () => {
   expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: null })}` }, /languages\/rust\/formation\.md:3: 手段の節「型で封じる」に `- 実現する:` がない/);
   expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 判定: null })}` }, /手段の節「型で封じる」に `- 判定:` がない/);
@@ -474,12 +416,12 @@ test("手段の節は実現すると判定を持ち、強さと守るものを�
   expectRejected({ "tools/build/x.md": `${adoption()}\n### 規律\n\n- 適用: 常に。\n- 判定: 兆候。\n- 実現する: [a](../../norms/g/a.md)\n` }, /tools\/build\/x\.md:\d+: `- 適用:` は `- 前提:` に改めた/);
 });
 
-test("関係の先は規範か作業の規律でなければならず、リンクを持つ", () => {
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: "[core](../../structure/core/layout.md)" })}` }, /`- 実現する:` の先 \.\.\/\.\.\/structure\/core\/layout\.md が norms の規範か process\/rules の作業の規律ではない/);
+test("関係の先は規範でなければならず、リンクを持つ", () => {
+  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: "[core](../../structure/core/layout.md)" })}` }, /`- 実現する:` の先 \.\.\/\.\.\/structure\/core\/layout\.md が norms の規範ではない/);
   expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: "冪等の規範" })}` }, /`- 実現する:` に規範へのリンクがない/);
   expectRejected({ "norms/c/b.md": defaulted("保証 b", { 詳細化する: "[b](./b.md)" }) }, /`- 詳細化する:` が自分自身を指す/);
-  expectRejected({ "process/rules/delegate-limit.md": workRule({ 実現する: "[g](../../norms/g/README.md)" }) }, /process\/rules\/delegate-limit\.md:\d+: `- 実現する:` の先 .* が norms の規範か process\/rules の作業の規律ではない/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${workRule({ 実現する: "[review](./process/review.md)" })}` }, /CONTRIBUTING\.md:\d+: `- 実現する:` の先 .* が norms の規範か process\/rules の作業の規律ではない/);
+  expectRejected({ "norms/c/b.md": defaulted("保証 b", { 詳細化する: "[g](../g/README.md)" }) }, /norms\/c\/b\.md:\d+: `- 詳細化する:` の先 \.\.\/g\/README\.md が norms の規範ではない/);
+  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ 実現する: "[review](./process/review.md)" })}` }, /CONTRIBUTING\.md:\d+: `- 実現する:` の先 .* が norms の規範ではない/);
 });
 
 test("詳細化するの循環と、片側だけの対立、必須との対立を拒否する", () => {
@@ -490,9 +432,9 @@ test("詳細化するの循環と、片側だけの対立、必須との対立�
 });
 
 test("norms/README.md がグループのフォルダを一覧の行に載せていないと拒否する", () => {
-  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n" }, /norms\/README\.md: グループのフォルダ norms\/c\/ へのリンクを一覧（箇条か表の行）に載せていない/);
-  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n\n説明の文から [c](./c/) を指すだけでは載せたことにならない。\n" }, /グループのフォルダ norms\/c\/ へのリンクを一覧/);
-  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n\n## グループどうしの関係\n\n- [c](./c/) は別の節の箇条。\n" }, /グループのフォルダ norms\/c\/ へのリンクを一覧/);
+  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n" }, /norms\/README\.md: グループ norms\/c\/ へのリンクを `## グループ` の一覧（箇条か表の行）に載せていない/);
+  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n\n説明の文から [c](./c/) を指すだけでは載せたことにならない。\n" }, /グループ norms\/c\/ へのリンクを `## グループ` の一覧/);
+  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n\n## グループどうしの関係\n\n- [c](./c/) は別の節の箇条。\n" }, /グループ norms\/c\/ へのリンクを `## グループ` の一覧/);
   expectRejected({ "norms/README.md": null }, /norms\/README\.md: README\.md がない/);
   expectAccepted({ "norms/README.md": "# norms\n\n## グループ\n\n| グループ | 問い |\n|---|---|\n| [g](./g/README.md) | 問い |\n| [c](./c/) | 問い |\n" }, "--only", "ledgers");
 });
@@ -500,23 +442,22 @@ test("norms/README.md がグループのフォルダを一覧の行に載せて�
 test("norms/README.md の `## グループ` の一覧は各グループを一度だけ載せる", () => {
   expectRejected(
     { "norms/README.md": "# norms\n\n## グループ\n\n| 主題 | グループ |\n|---|---|\n| 甲 | [g](./g/) |\n| 乙 | [g](./g/README.md) |\n| 乙 | [c](./c/) |\n" },
-    /norms\/README\.md:8: グループ norms\/g を `## グループ` の一覧の 2 行に載せている（一度だけ載せる）/,
+    /norms\/README\.md:8: グループ norms\/g\/ を `## グループ` の一覧の 2 行に載せている（一度だけ載せる）/,
   );
   expectRejected({ "norms/README.md": "# norms\n\n- [g](./g/)\n- [c](./c/)\n" }, /norms\/README\.md: 見出し `## グループ` がない/);
   expectAccepted({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n- [c](./c/)\n\n## グループどうしの関係\n\n- [g](./g/) は [c](./c/README.md) を詳細化する。\n" }, "--only", "ledgers");
 });
 
-test("process/README.md が process/rules の作業の規律を強さ付きで一覧に載せていないと拒否する", () => {
-  expectRejected({ "process/README.md": processReadme([["委譲は四体までにする", "delegate-limit", "既定"]]) }, /process\/README\.md: 作業の規律 run-checks\.md を一覧（箇条か表の行）に載せていない/);
+test("process/README.md の `## 変更の性質` が性質のファイルを一度ずつ載せていないと拒否する", () => {
+  expectRejected({ "process/README.md": processReadme({ rows: [] }) }, /process\/README\.md: 性質のファイル review\.md へのリンクを `## 変更の性質` の一覧（箇条か表の行）に載せていない/);
   expectRejected(
-    { "process/README.md": processReadme([["委譲は四体までにする", "delegate-limit", "既定"]], "\n本文から [検査](./rules/run-checks.md) を指すだけでは載せたことにならない。\n") },
-    /作業の規律 run-checks\.md を一覧（箇条か表の行）に載せていない/,
+    { "process/README.md": processReadme({ rows: [], extra: "\n本文から [review](./review.md) を指すだけでは載せたことにならない。\n" }) },
+    /性質のファイル review\.md へのリンクを `## 変更の性質` の一覧/,
   );
-  expectRejected({ "process/README.md": processReadme([["委譲は四体までにする", "delegate-limit", "既定"], ["検査を飛ばさない", "run-checks", "既定"]]) }, /process\/README\.md:\d+: run-checks\.md の強さを 必須 と書いていない/);
-  expectRejected(
-    { "process/README.md": processReadme([["委譲は四体までにする", "delegate-limit", "既定"], ["検査を飛ばさない", "run-checks", "必須"], ["消えた規律", "gone", "既定"]]) },
-    /存在しない作業の規律をリンクしている: \.\/rules\/gone\.md/,
-  );
+  expectRejected({ "process/README.md": processReadme({ contracts: `${CONTRACTS}- [review](./review.md) は契約の節の箇条。\n`, rows: [] }) }, /性質のファイル review\.md へのリンクを `## 変更の性質` の一覧/);
+  expectRejected({ "process/README.md": processReadme({ rows: ["review", "review"] }) }, /process\/README\.md:\d+: 性質のファイル review\.md を `## 変更の性質` の一覧の 2 行に載せている（一度だけ載せる）/);
+  expectRejected({ "process/README.md": `# process\n\n## 契約\n\n${CONTRACTS}\n- [review](./review.md)\n` }, /process\/README\.md: 見出し `## 変更の性質` がない/);
+  expectAccepted({ "process/README.md": processReadme({ rows: [], extra: "- [review](./review.md#実践)\n" }) }, "--only", "ledgers");
 });
 
 test("採用ファイルの見出しの欠落と、日付とバージョンのない現行の設定を拒否する", () => {
@@ -526,23 +467,23 @@ test("採用ファイルの見出しの欠落と、日付とバージョンの�
 });
 
 test("process の見出しの欠落と、改訂の規律の欄の誤りを拒否する", () => {
-  expectRejected({ "process/review.md": processDoc("戻り先") }, /process\/review\.md: 見出し `## 戻り先` がない/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${workRule({ 強さ: "必須" })}` }, /改訂の規律「委譲は四体までにする」の強さは既定にする/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${workRule({ トレードオフ: null })}` }, /CONTRIBUTING\.md:3: 「委譲は四体までにする」に `- トレードオフ:` の欄がない/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${workRule({ 守るもの: "正しさ。壊れる。" })}` }, /改訂の規律「委譲は四体までにする」は `- 守るもの:` を持たない/);
+  expectRejected({ "process/review.md": processDoc("止める条件") }, /process\/review\.md: 見出し `## 止める条件` がない/);
+  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ 強さ: "必須" })}` }, /改訂の規律「委譲は四体までにする」の強さは既定にする/);
+  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ トレードオフ: null })}` }, /CONTRIBUTING\.md:3: 「委譲は四体までにする」に `- トレードオフ:` の欄がない/);
+  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ 守るもの: "正しさ。壊れる。" })}` }, /改訂の規律「委譲は四体までにする」は `- 守るもの:` を持たない/);
 });
 
-test("process の `## 順序` にステップの見出しが無いか、ステップ名に番号、リンク、逆引用符があれば拒否する", () => {
-  expectRejected({ "process/review.md": processDoc(null, "1. [g](../norms/g/README.md) と [c](../norms/c/) を読む。\n") }, /process\/review\.md:3: `## 順序` にステップの見出し（`### <ステップ名>`）がない/);
-  for (const name of ["1. 性質を確かめる", "`verify` を走らせる", "[g](../norms/g/README.md) を読む"]) {
-    expectRejected({ "process/review.md": processDoc(null, `${STAGES}\n### ${name}\n\n本文。\n`) }, /process\/review\.md:\d+: ステップ名「.*」に番号、リンク、逆引用符を入れない/, "--only", "processes");
-  }
-  expectAccepted({ "process/review.md": `${processDoc()}\n### 範囲外の H3 はステップでない\n\n### 1 の補足\n` }, "--only", "processes");
+test("process の契約に判定が無いか、契約と実践の見出しが無ければ拒否する", () => {
+  expectRejected({ "process/README.md": processReadme({ contracts: "### 観測で主張を支える\n\n本文。\n" }) }, /process\/README\.md:5: 契約「観測で主張を支える」に `- 判定:` の欄がない/, "--only", "processes");
+  expectRejected({ "process/README.md": processReadme({ contracts: null }) }, /process\/README\.md: 見出し `## 契約` がない/, "--only", "processes");
+  expectRejected({ "process/README.md": processReadme({ contracts: "契約を文で書く。\n" }) }, /process\/README\.md: `## 契約` に契約の見出し（`### <契約>`）がない/, "--only", "processes");
+  expectRejected({ "process/review.md": processDoc(null, "実践を文で書く。\n") }, /process\/review\.md: `## 実践` に実践の見出し（`### <実践>`）がない/, "--only", "processes");
+  expectAccepted({ "process/review.md": `${processDoc()}\n## 範囲外\n\n### 範囲外の H3 は実践でない\n` }, "--only", "processes");
 });
 
-test("process/README.md と process/<work>.md に `- 強さ:` の節があると拒否する", () => {
-  expectRejected({ "process/README.md": `${processReadme()}\n${workRule()}` }, /process\/README\.md:\d+: 「委譲は四体までにする」が `- 強さ:` を持つ（作業の規律は process\/rules\/ に一規律一ファイルで置く）/);
-  expectRejected({ "process/review.md": `${processDoc()}\n### 規律\n\n- 強さ: 既定\n- 前提: 常に。\n- トレードオフ: 費用。\n- 判定: 兆候。\n` }, /process\/review\.md:\d+: 「規律」が `- 強さ:` を持つ（作業の規律は process\/rules\/ に一規律一ファイルで置く）/);
+test("process/README.md と性質のファイルに `- 強さ:` の節があると拒否する", () => {
+  expectRejected({ "process/README.md": processReadme({ extra: `\n${revisionRule()}` }) }, /process\/README\.md:\d+: 「委譲は四体までにする」が `- 強さ:` を持つ（process は契約と実践だけを置き/);
+  expectRejected({ "process/review.md": processDoc(null, `${PRACTICES}\n### 規律\n\n- 強さ: 既定\n- 前提: 常に。\n- トレードオフ: 費用。\n- 判定: 兆候。\n`) }, /process\/review\.md:\d+: 「規律」が `- 強さ:` を持つ（process は契約と実践だけを置き/);
 });
 
 test("移動表の残った古いパス、無い新しいパス、不正な状態、理由の欠落を拒否する", () => {
@@ -603,7 +544,7 @@ test("moves.mjs は現存する途中の移動先の同じ表の分割と、フ�
   const moves = {
     "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/older.md\tconcerns/c/old.md\t統合\t同じ保証\n",
     "docs/moves-20261215.tsv":
-      "旧パス\t新パス\t状態\t理由\nconcerns/c/old.md\tnorms/c/d.md\t移動\tグループに置いた\nnorms/c/d.md\tnorms/c/d.md、norms/g/a.md\t分割\t判断ごとに分けた\ntools/build/x.md#古い規律\tprocess/rules/run-checks.md\t移動\t作業の規律にした\nconcerns/c/gone.md\t\t削除\t規範の外\n",
+      "旧パス\t新パス\t状態\t理由\nconcerns/c/old.md\tnorms/c/d.md\t移動\tグループに置いた\nnorms/c/d.md\tnorms/c/d.md、norms/g/a.md\t分割\t判断ごとに分けた\ntools/build/x.md#古い規律\tprocess/review.md\t移動\t作業の実践にした\nconcerns/c/gone.md\t\t削除\t規範の外\n",
   };
   withStandard(moves, {}, (root) => {
     const trace = (...paths) => run("moves.mjs", ["--standard-root", root, ...paths]);
@@ -615,8 +556,8 @@ test("moves.mjs は現存する途中の移動先の同じ表の分割と、フ�
     assert.match(trace("norms/c/d.md").output, /SPLIT 行き先が 2 つある/);
     const section = trace("tools/build/x.md");
     assert.equal(section.status, 0, section.output);
-    assert.match(section.output, /LEAF 作業の規律 ある process\/rules\/run-checks\.md\n {2}LEAF 手段 ある tools\/build\/x\.md（分割の元に残る部分）/);
-    assert.match(section.output, /OUTSIDE 規範でない行き先が 2 つある（作業の規律、手段）/);
+    assert.match(section.output, /LEAF それ以外 ある process\/review\.md\n {2}LEAF 手段 ある tools\/build\/x\.md（分割の元に残る部分）/);
+    assert.match(section.output, /OUTSIDE 規範でない行き先が 2 つある（それ以外、手段）/);
     assert.match(trace("concerns/c/gone.md").output, /LEAF それ以外 削除 concerns\/c\/gone\.md/);
     const missing = trace("concerns/c/none.md");
     assert.equal(missing.status, 1, missing.output);

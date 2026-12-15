@@ -2,7 +2,7 @@
 
 ## 用途
 
-テストの検出力を評価し改善するミューテーション分析。結果の使い方は [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md) が、分析する範囲の選び方と判定の再利用は [process/verification](../../process/verification.md) が定める。
+テストの検出力を評価し改善するミューテーション分析。結果の使い方は [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md) が、分析する範囲の選び方と、受入から切り離した走らせ方は [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) にある。
 
 ## 採用
 

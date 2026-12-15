@@ -7,7 +7,7 @@
 ## 採用
 
 cargo-mutants を既定にする。前提は、プロジェクトがミューテーション分析を使うこと。
-分析の範囲の選び方と、結果を改善に反映する時点は [process/verification](../../process/verification.md) にある。
+分析の範囲の選び方と、結果を作業者へ戻す時点は [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) にある。
 
 ## 判断基準
 

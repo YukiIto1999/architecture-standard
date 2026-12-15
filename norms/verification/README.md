@@ -4,8 +4,8 @@ verification は、何をどの技法とどの期待値で確かめ、何を受�
 
 検証は次の四つの問いに答える。
 最初の問いは [requirements](../requirements/README.md) が扱い、このグループは残りの三つと、重さと待ち時間の規律を定める。
-検証義務の決め方、判定を得る時点、止める条件は [process/verification](../../process/verification.md) が定める。
-作業者がテストオラクルと受入の観測をどう扱い、判定の成立をどう確かめるかは、作業の規律の [protected-judges](../../process/rules/protected-judges.md)、[user-facing-acceptance](../../process/rules/user-facing-acceptance.md)、[no-vacuous-pass](../../process/rules/no-vacuous-pass.md) が定める。
+判定を得る時点と受入の回数は process の契約の [作業中は触れた性質の速い検査だけを実行し、受入は送る候補に一回だけ行う](../../process/README.md#作業中は触れた性質の速い検査だけを実行し受入は送る候補に一回だけ行う) が、受入と分析の仕組みは [process/checks](../../process/checks.md) が定める。
+作業者がテストオラクルを判定される変更の中でどう扱うかは契約の [テストオラクルは実装と別の出所から作り、判定される変更の中で黙って変えない](../../process/README.md#テストオラクルは実装と別の出所から作り判定される変更の中で黙って変えない) が、UI の受入の観測は [process/ui](../../process/ui.md) が定める。
 
 | 問い | 何で答えるか |
 |---|---|
@@ -58,6 +58,8 @@ verification は、何をどの技法とどの期待値で確かめ、何を受�
 - [executable-specification](./executable-specification.md)
   - [TypeScript が所有する公開 API の仕様は Cucumber.js で一度だけ実行し、ステップバインディングを突き合わせる](../../languages/typescript/inspection.md#typescript-が所有する公開-api-の仕様は-cucumberjs-で一度だけ実行しステップバインディングを突き合わせる)（languages/typescript/inspection.md）
   - [業務の受入の例は conformance に置き、公開エントリポイント越しに実行する](../../structure/tests/layout.md#業務の受入の例は-conformance-に置き公開エントリポイント越しに実行する)（structure/tests/layout.md）
+- [independent-oracle](./independent-oracle.md)
+  - [テストの置き場の外にあるテストオラクルは、ルートの `.gitattributes` に `judge` 属性で宣言する](../../structure/tests/layout.md#テストの置き場の外にあるテストオラクルはルートの-gitattributes-に-judge-属性で宣言する)（structure/tests/layout.md）
 - [machine-enforced-constraints](./machine-enforced-constraints.md)
   - [Nullable を有効にし、コンパイラとアナライザーの警告を検証のコマンドでエラーにする](../../languages/csharp/inspection.md#nullable-を有効にしコンパイラとアナライザーの警告を検証のコマンドでエラーにする)（languages/csharp/inspection.md）
   - [共有のアナライザーは Directory.Build.props から一度だけ取り込み、出荷する構成ごとにソリューションをビルドして確かめる](../../languages/csharp/inspection.md#共有のアナライザーは-directorybuildprops-から一度だけ取り込み出荷する構成ごとにソリューションをビルドして確かめる)（languages/csharp/inspection.md）

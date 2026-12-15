@@ -5,7 +5,7 @@ requirements は、何を作るかを決める規範のグループである。
 利用者の行動を変えるための機能は成果の仮説として扱い、作る前に書いた判定基準で確かめる。
 
 定めた要件をどの技法で確かめるかは [verification](../verification/README.md) で定める。
-判断を左右する主張の根拠の扱いは、作業の規律の [evidence-decision-separation](../../process/rules/evidence-decision-separation.md) で定める。
+判断を左右する主張の根拠の扱いは、process の契約の [主張には観測を対応させ、確かめられなかったことは未確認と書く](../../process/README.md#主張には観測を対応させ確かめられなかったことは未確認と書く) で定める。
 
 ## 規範
 

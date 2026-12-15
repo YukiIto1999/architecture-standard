@@ -6,7 +6,7 @@
 
 ## 採用
 
-@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。ミューテーション分析を使うかは [proportional-verification](../../norms/verification/proportional-verification.md) が決める。レポートの読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/verification](../../process/verification.md) にある。採用する @mizchi/mutator と `vite-plus` のバージョンの組は、既知の欠陥を埋め込んだ確認でそのミュータントが検出されることを確かめてから固定する。
+@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。ミューテーション分析を使うかは [proportional-verification](../../norms/verification/proportional-verification.md) が決める。レポートの読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) にある。採用する @mizchi/mutator と `vite-plus` のバージョンの組は、既知の欠陥を埋め込んだ確認でそのミュータントが検出されることを確かめてから固定する。
 
 現行の設定（2026-12-02 確認、@mizchi/mutator 0.5.5）:
 

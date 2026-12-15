@@ -13,7 +13,7 @@ description: 公開契約の不変条件、境界入力、操作列を生成で�
 
 1. 対象プロジェクト、公開のエントリポイント、検査する保証、作るのか読むだけか、実行してよい範囲を決める。標準のルートとシステムの性質の扱いは standard-apply の入口に従う。
 2. 次を読む。
-   - 規範: `norms/verification/` の choose-technique-by-property、generate-input-domains、model-based-state-testing、independent-oracle、exploratory-testing、judges-fail-on-violation、deterministic-tests と、`process/rules/` の no-vacuous-pass。
+   - 規範: `norms/verification/` の choose-technique-by-property、generate-input-domains、model-based-state-testing、independent-oracle、exploratory-testing、judges-fail-on-violation、deterministic-tests。狙った条件に当たる入力が 0 件の実行を合格にしない扱いは `process/README.md` の契約にある。
    - 手段と採用: 対象の言語の採用ファイル（`languages/rust/proptest.md`、`languages/typescript/fast-check.md`、`languages/csharp/cscheck.md`）と、テストの置き場の `structure/tests/layout.md`。
 3. 対象の公開契約、入力のチャネル、プロデューサーとコンシューマー、関連するテスト、マニフェストとロックファイル、検証のタスクを読む。ジェネレーターとランナーの API は、使っているバージョンのもので確かめる。
 

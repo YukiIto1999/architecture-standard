@@ -1,13 +1,12 @@
 #!/usr/bin/env node
-// 索引の生成。グループの README の `## 規範` の節の、code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間と、norms/premises.md の全体を、
-// 規範と作業の規律の欄（強さ、前提、実現する）と手段の節から書く。verify.mjs の indexes は同じ関数で照合する。
+// 索引の生成。グループの README の `## 規範` の節の、code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間を、
+// 規範の欄（強さ、前提、実現する）と手段の節から書く。verify.mjs の indexes は同じ関数で照合する。
 // usage: index.mjs [--standard-root ROOT] [--write]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   NORMS_DIR,
-  RULES_DIR,
   childDirectories,
   collectMeans,
   collectNorms,
@@ -17,14 +16,11 @@ import {
   isDirectory,
   makeReader,
   parseMarkdown,
-  readVocabulary,
   resolveFrom,
-  vocabularyItems,
 } from "./standard-model.mjs";
 
 export const BEGIN = "<!-- generated:begin -->";
 export const END = "<!-- generated:end -->";
-export const PREMISES_FILE = `${NORMS_DIR}/premises.md`;
 export const REWRITE = "node skills/standard-update/scripts/index.mjs --write";
 
 const STRENGTH_ORDER = ["必須", "既定"];
@@ -106,49 +102,6 @@ function groupLines(group, norms, realizers) {
   return lines;
 }
 
-/** norms/premises.md の全体。前提の最初の文の語彙の項の値ごとに、規範と作業の規律を載せる。 */
-export function premisesDocument(norms, vocabulary) {
-  const listed = new Map();
-  for (const norm of [...norms.values()].sort((a, b) => byCodePoint(a.file, b.file))) {
-    for (const item of vocabularyItems(premiseSentence(norm))) {
-      const known = vocabulary.get(item.property);
-      if (!known) continue;
-      for (const value of item.values) {
-        if (!known.includes(value)) continue;
-        const key = `${item.property}\u0000${value}`;
-        if (!listed.has(key)) listed.set(key, []);
-        if (!listed.get(key).includes(norm)) listed.get(key).push(norm);
-      }
-    }
-  }
-  const lines = [
-    "# 前提の語彙から規範へ",
-    "",
-    "この索引は [index.mjs](../skills/standard-update/scripts/index.mjs) が、規範と作業の規律の前提の欄から生成する。手で直さない。",
-    "規律は、前提の最初の文に書いた語彙の項の値の下に載る。効くかどうかは、規律の前提の欄の全体で確かめる。",
-    "前提の最初の文に語彙の項を持たない規律はここに載らない。作業の種類から [process](../process/README.md) のステップで引く。",
-  ];
-  for (const [property, values] of vocabulary) {
-    lines.push("", `## ${property}`);
-    const present = values.filter((value) => listed.has(`${property}\u0000${value}`));
-    if (present.length === 0) {
-      lines.push("", "前提の最初の文でこの性質を使う規律はない。");
-      continue;
-    }
-    for (const value of present) {
-      lines.push("", `### ${value}`, "", "| 規律 | 強さ | グループ |", "|---|---|---|");
-      for (const norm of listed.get(`${property}\u0000${value}`)) {
-        const isRule = norm.file.startsWith(`${RULES_DIR}/`);
-        const group = path.posix.basename(path.posix.dirname(norm.file));
-        const href = isRule ? `../${norm.file}` : `./${group}/${slugOf(norm.file)}.md`;
-        const groupCell = isRule ? "[作業の規律](../process/README.md)" : `[${group}](./${group}/README.md)`;
-        lines.push(`| [${escapeCell(titleOf(norm))}](${href}) | ${escapeCell(norm.strength ?? "")} | ${groupCell} |`);
-      }
-    }
-  }
-  return `${lines.join("\n")}\n`;
-}
-
 const SECTION = "規範";
 
 /**
@@ -206,10 +159,6 @@ export function planIndexes(root, read = makeReader(root), model = {}) {
     const next = [...lines.slice(0, markers.begin + 1), ...groupBlock(group, norms, realizers), ...lines.slice(markers.end)].join("\n");
     plan.push({ file, line: markers.begin + 1, current, next, error: null });
   }
-  const vocabulary = model.vocabulary === undefined ? readVocabulary(root, read) : model.vocabulary;
-  const current = readText(root, PREMISES_FILE);
-  if (vocabulary === null) plan.push({ file: PREMISES_FILE, line: 0, current, next: null, error: "README.md に前提の語彙の表がないので生成できない" });
-  else plan.push({ file: PREMISES_FILE, line: 0, current, next: premisesDocument(norms, vocabulary), error: null });
   return plan;
 }
 
@@ -254,7 +203,7 @@ function main(argv) {
     const { errors, written } = writeIndexes(root);
     if (errors.length > 0) {
       for (const entry of errors) process.stderr.write(`FAIL ${entry.file}${entry.line ? `:${entry.line}` : ""}: ${entry.error}\n`);
-      process.stderr.write("何も書いていない。marker と前提の語彙の表を直してから再実行する。\n");
+      process.stderr.write("何も書いていない。marker を直してから再実行する。\n");
       process.exit(2);
     }
     for (const file of written) process.stdout.write(`WROTE ${file}\n`);

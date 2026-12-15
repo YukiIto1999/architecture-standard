@@ -12,7 +12,7 @@
 - 強さ: 既定
 - 前提: `寿命: 期限つき / 継続する`。前提が成り立たないために適用されない規範（非適用）と、既定どおりの選択は、逸脱の一覧に載せない。
 - トレードオフ: 逸脱を一覧に書き、覆したら消す手間。判断ごとの文書、件数の下限、標準の引用を固定する検査、記録の書き換えの禁止は、読まれない管理の成果物を増やすので選ばない。
-- 詳細化する: [information-owners](./information-owners.md)、[evidence-decision-separation](../../process/rules/evidence-decision-separation.md)
+- 詳細化する: [information-owners](./information-owners.md)
 - 判定:
   - 既定からの逸脱に、理由（不明ならそう書いたもの）、決めた者、見直しの契機のどれかが無い。
   - 理由が分からなくなった既存の差に、確かめずに推測した理由を書いている。

@@ -5,7 +5,7 @@
 利用者の移行にかかるコストは、止める側が負担する。止めると告げるだけでなく、移行先と移行の手順を用意し、残っている利用者に働きかける。
 止める前に、古い契約と機能の利用を測り、残っている利用者を特定できるかを確かめる。残っている利用者がいれば、止める日を延ばすか、その利用者と合意したうえで止める。
 使われない機能を除くかどうかは、利用の記録と目的の指標で価値を見直して判断し、維持のコストに見合わないときに、この順で告知して除く。
-止めた後に互換の仕組みを撤去することは [compatibility-only-for-real-consumers](./compatibility-only-for-real-consumers.md) が、作業の順序は [retirement](../../process/retirement.md) が扱う。
+止めた後に互換の仕組みを撤去することは [compatibility-only-for-real-consumers](./compatibility-only-for-real-consumers.md) が、止める作業のやり方は [process/data-and-contracts](../../process/data-and-contracts.md#外部の利用者がいる契約は利用を測り移行先を公開し人と機械の両方へ告げてから止める) が扱う。
 
 - 強さ: 既定
 - 前提: `外部の利用者: いる`。公開した契約、バージョン、経路か、利用者が使う機能を止める。

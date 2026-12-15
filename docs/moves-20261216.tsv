@@ -37,6 +37,68 @@ structure/skeleton.md#検証は同じタスク名でリポジトリの入口の�
 structure/skeleton.md#製品がライブラリなら公開-api-を呼び出し側への公開-api-にし入口と-deploy-を置かない	structure/skeleton.md#製品がライブラリなら公開-api-を製品の契約にしエントリポイントと-deploy-を置かない	移動	見出しの造語と不自然な訳語を、一般の技術用語に直した
 structure/skeleton.md#依存は入口と-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表の辺を既定にする	structure/skeleton.md#依存はエントリポイントと-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表の辺を既定にする	移動	見出しの造語と不自然な訳語を、一般の技術用語に直した
 structure/surfaces/embedded/layout.md#host-はレディネスを確かめてから要求を振り分け停止時には実行中の要求の完了を待つ	structure/surfaces/embedded/layout.md#host-は-readiness-を確かめてから要求を振り分け停止時には実行中の要求の完了を待つ	移動	見出しの造語と不自然な訳語を、一般の技術用語に直した
+process/audit.md	process/unknown-meaning.md、skills/standard-conformance/SKILL.md	分割	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。照合の範囲の決め方と違反の重さの決め方は意味が分からない変更の実践へ、標準との照合の手順は standard-conformance へ移した
+process/bootstrap.md	process/new-system.md	移動	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。新しいプロジェクトに限らず、システムの境界、単位、データの持ち方を新しく決める変更に当てる
+process/design.md	process/new-system.md、process/ui.md	分割	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。構造を決める実践は新しいシステムの性質へ、UI を組む実践は UI に届く変更の性質へ移した
+process/implementation.md	process/README.md#契約	統合	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。実装の手順はどの作業にも成り立たせる契約と同じなので、契約にまとめた
+process/refactoring.md	process/behavior-preserving.md	移動	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した
+process/migration.md	process/data-and-contracts.md、process/behavior-preserving.md	分割	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。データと外部の契約を移す実践は永続データと外部の契約の性質へ、標準へ揃える構造の変更は振る舞いを変えない変更の性質へ移した
+process/retirement.md	process/data-and-contracts.md	統合	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。外部の利用者がいる契約を止めることは、契約を変えることと同じ確かめ方なので、一つの性質にまとめた
+process/recovery.md	process/unknown-meaning.md	移動	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した
+process/dependency-update.md	process/dependencies.md	移動	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。依存を足すことと外すことも同じ確かめ方なので、更新に限らない性質にした
+process/verification.md	process/checks.md、process/README.md#作業中は触れた性質の速い検査だけを実行し受入は送る候補に一回だけ行う	分割	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。作業中と送る候補の検査の範囲は契約へ、検査と受入の仕組みを作る実践は検査と受入の仕組みの性質へ移した
+process/review.md	process/README.md#テストオラクルは実装と別の出所から作り判定される変更の中で黙って変えない	統合	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。独立したレビューは、テストオラクルを実装と別の出所から作る契約の一部としてまとめた。レビューの往復の作法は作業者の環境が定める
+process/drill.md	process/incident.md	統合	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。演習は稼働中の障害と同じ判断と役割を試すので、一つの性質にまとめた
+process/rules/scoped-reading.md	process/unknown-meaning.md#読む範囲を後に続く判断に要るものに限る、process/README.md#変更の性質	分割	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。標準の読む範囲は変更の性質の一覧が決め、コードとシステムの読む範囲は意味が分からない変更の実践が決める
+process/rules/decide-or-ask.md	process/README.md#未決の点は決める仮定して進める尋ねるのどれかに振り分け尋ねるのは所有者にしか決められない点だけにする	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
+process/rules/confirm-irreversible-operations.md	process/README.md#戻せる手順は止まらずに進め戻せないか外部に及ぶ手順は許可と戻し方を用意してから行う	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
+process/rules/evidence-decision-separation.md	process/README.md#主張には観測を対応させ確かめられなかったことは未確認と書く	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。根拠の種類を分けることと、確かめられなかったことを未確認と書くことは、一つの契約の両面である
+process/rules/evidence-labels.md	process/README.md#主張には観測を対応させ確かめられなかったことは未確認と書く	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
+process/rules/no-vacuous-pass.md	process/README.md#主張には観測を対応させ確かめられなかったことは未確認と書く	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。判定まで至らなかった検証を合格と書かないことは、主張に観測を対応させる契約の一部である
+process/rules/protected-judges.md	process/README.md#テストオラクルは実装と別の出所から作り判定される変更の中で黙って変えない、process/checks.md#テストオラクルを宣言し変えたテストオラクルは比較元の宣言から挙げる	分割	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。テストオラクルを黙って変えない契約は README へ、テストオラクルを宣言する仕組みは検査と受入の仕組みの性質へ移した
+process/rules/independent-review.md	process/README.md#テストオラクルは実装と別の出所から作り判定される変更の中で黙って変えない	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
+process/rules/fix-recurring-errors.md	process/README.md#欠陥は仕組みを説明できる原因で直し同じ種類の誤りが二度出たらそれを生んだものを直す	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
+process/rules/understood-changes.md	process/README.md#一つの概念の変更が多くの箇所に及ぶなら先に構造を変えてから変更する	統合	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。理解できる大きさに分けることは、構造を先に変える契約の一部としてまとめた
+process/rules/finding-reports.md	process/unknown-meaning.md#照合で見つけた違反の重さは守るものが壊れる経路を示せるかで決める	移動	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。違反の重さの決め方は、意味が分からないシステムを照合するときの実践に置いた
+process/rules/baseline-ledger.md	process/checks.md#標準の本文を読む機械検査は標準の現在のコミットを読みそのコミットを結果に含める	移動	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。ベースラインは検査の仕組みなので、検査と受入の仕組みの性質に置いた
+process/rules/user-facing-acceptance.md	process/ui.md	移動	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた。利用者が使う面の受入は UI に届く変更の性質に置いた
+process/rules/delegation-limits.md		削除	作業者の作法で、作業者の環境（エージェントなら指示と harness）が定める。process/README.md の範囲外に挙げた
+process/rules/re-review-limits.md		削除	作業者の作法で、作業者の環境（エージェントなら指示と harness）が定める。process/README.md の範囲外に挙げた
+process/rules/review-disagreements.md		削除	作業者の作法で、作業者の環境（エージェントなら指示と harness）が定める。process/README.md の範囲外に挙げた
+process/rules/session-handoff.md		削除	作業者の作法で、作業者の環境（エージェントなら指示と harness）が定める。process/README.md の範囲外に挙げた
+process/README.md#作業の規律	process/README.md#契約	移動	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
+process/README.md#作業の一覧	process/README.md#変更の性質	移動	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した
+process/README.md#どの作業から始めるか	process/README.md#変更の性質	統合	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。始める作業を選ぶ代わりに、当たる性質のファイルをすべて読む
+process/release.md#受入の判定を照合する	process/release.md#送る候補の受入の判定を再利用し成果物でしか壊れない義務だけを成果物で確かめる	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/release.md#成果物をバージョンとして固定する	process/release.md#成果物をバージョンとして固定し署名と出所を同じビルドで作って受け取る側で検証する	統合	固定と署名は同じビルドで作るので、一つの実践にまとめた
+process/release.md#署名と出所を作って検証する	process/release.md#成果物をバージョンとして固定し署名と出所を同じビルドで作って受け取る側で検証する	統合	固定と署名は同じビルドで作るので、一つの実践にまとめた
+process/release.md#計画停止のメンテナンスウィンドウと告知を揃える	process/release.md#計画停止はメンテナンスウィンドウと事前の告知を揃えてから行う	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/release.md#スキーマの移行を適用する	process/data-and-contracts.md#スキーマの移行は適用者が適用し適用履歴を移すときはバージョンとチェックサムを先に引き継ぐ	移動	スキーマの移行はリリースに限らず永続データを変える性質の実践なので、永続データと外部の契約へ移した
+process/release.md#デプロイ先へ反映する	process/release.md#振り分けの前にreadiness-とデプロイ先でしか壊れない義務をデプロイ先で示す	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/release.md#段階的に公開する	process/release.md#新しい振る舞いは段階ごとに広げ段階ごとに決めた条件で進めるか戻すかを決める	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/release.md#ロールバックかロールフォワードかを決める	process/release.md#新しい振る舞いは段階ごとに広げ段階ごとに決めた条件で進めるか戻すかを決める	統合	戻すか進めるかの判断は段階ごとの公開の判断と同じ基準なので、一つの実践にまとめた
+process/performance.md#調査のきっかけを分けて確かめる	process/performance.md#きっかけごとに調べ続ける基準を分ける	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/performance.md#測る条件を決める	process/performance.md#本番の形を再現する条件で修正の前の値を測る	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/performance.md#原因を測って絞る	process/performance.md#原因は測って絞り推測で箇所を決めない	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/performance.md#直して前後を比べる	process/performance.md#設計で選ぶべき形を先に直し単純な形を崩す最適化は計測で示してから入れる	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/performance.md#劣化の検出に組み込む	process/performance.md#設計で選ぶべき形を先に直し単純な形を崩す最適化は計測で示してから入れる	統合	直した経路を劣化の検出に加えることは、直して前後を比べる実践の最後の一歩なので、一つにまとめた
+process/incident.md#障害を宣言して役割を分ける	process/incident.md#宣言の基準宣言してよい人その代わりを障害の前に決め迷うときは宣言する、process/incident.md#宣言したら指揮連絡作業記録を別の人に割り当てる	分割	障害の前に決めることと、宣言の後に行うことを別の実践にした
+process/incident.md#法令の届け出を始める	process/incident.md#法令の届け出は気付いた時点から期限を数え宣言と別に始める	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/incident.md#影響を止める	process/incident.md#原因の特定より先に影響を止める、process/incident.md#証拠は消す操作の前に消えやすい順に取り侵害されたマシンは作り直す	分割	影響を止めることと、証拠を取って侵害されたマシンを作り直すことを別の実践にした
+process/incident.md#利用者に知らせる	process/incident.md#利用者へは障害の起きたシステムに依存しない経路で次に知らせる時刻とともに知らせる	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/incident.md#復旧を確かめる	process/incident.md#復旧は利用者から見た指標で確かめ誤って書いた一部の値は別の場所へ戻してから書き戻す	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+process/incident.md#振り返る	process/incident.md#振り返りには障害を許した仕組みの欠けを書き対策は終わるまで追う	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
+norms/premises.md		削除	前提ごとに規範を並べた生成の索引。規範はシステムの性質でなく判断の題目から引くので、norms/README.md のグループの一覧に一つにした
+README.md#規律の型	CONTRIBUTING.md#規律の型	移動	規律の書き方と索引の作り方は書き手の規則なので、標準を適用する読み手の入口から改訂の規約へ移した
 CONTRIBUTING.md#標準を保守するツールと本文の検査は依頼の範囲で作り読み手の判断を誤らせる壊れ方を防ぐものに限る	CONTRIBUTING.md#標準の本文の検査は読み手の判断を誤らせる壊れ方を防ぐものに限る	移動	保守のツールを作る前の承認をやめ、本文の検査に足すものの範囲だけを残した
 CONTRIBUTING.md#指摘から改訂するときは変わる判断を復元し変えない削除統合一般化の順に試してから規律を足す	CONTRIBUTING.md#指摘から改訂するときは変わる判断を特定し変えない削除統合一般化の順に試してから規律を足す	移動	見出しの造語を一般の語に直し、「復元し」を「特定し」にした
 CONTRIBUTING.md#実例も実測も無い大きな提案と新しい必須は根拠と所有者の承認を得るまで本文に入れない	CONTRIBUTING.md#実例も実測も無い大きな提案と必須の規範を足すか強める改訂は根拠と所有者の承認を得るまで本文に入れない	移動	「新しい必須」が指すものを、必須の規範を足すか強める改訂と書いた
+process/incident.md#順序	process/incident.md#実践	移動	作業の種類ごとの手順をやめ、順序の段を、確かめることと判断の基準を書く実践にした
+process/performance.md#順序	process/performance.md#実践	移動	作業の種類ごとの手順をやめ、順序の段を、確かめることと判断の基準を書く実践にした
+process/release.md#順序	process/release.md#実践	移動	作業の種類ごとの手順をやめ、順序の段を、確かめることと判断の基準を書く実践にした
+process/incident.md#戻り先	process/README.md#変更の性質	統合	作業の種類ごとの手順をやめ、次に当たる実践は変更の性質の一覧から選ぶようにした
+process/performance.md#戻り先	process/README.md#変更の性質	統合	作業の種類ごとの手順をやめ、次に当たる実践は変更の性質の一覧から選ぶようにした
+process/release.md#戻り先	process/README.md#変更の性質	統合	作業の種類ごとの手順をやめ、次に当たる実践は変更の性質の一覧から選ぶようにした
+process/incident.md#範囲外	process/README.md#範囲外、process/incident.md#実践	分割	作業の種類ごとの範囲外をやめた。オンコールの体制はプロジェクトの運営として process/README.md の範囲外に含め、演習は障害対応の実践に入れた
+process/performance.md#範囲外		削除	作業の種類ごとの範囲外をやめた。障害として影響を止めることは障害対応の実践が扱う
+process/release.md#範囲外		削除	作業の種類ごとの範囲外をやめた。配布するかと配るチャネルの選択は deploy の手段が扱う

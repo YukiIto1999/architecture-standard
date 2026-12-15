@@ -1,7 +1,7 @@
 # tests の構造
 
 ルートの `tests/` は、複数のパッケージかプロセスをまたぐテストと、ルートの単位をまたぐ検査の置き場である。
-何をどの技法で確かめるかは [norms/verification](../../norms/verification/README.md)、いつどの範囲を実行するかは [process/verification](../../process/verification.md) にある。
+何をどの技法で確かめるかは [norms/verification](../../norms/verification/README.md)、いつどの範囲を実行するかは process の契約の [作業中は触れた性質の速い検査だけを実行し、受入は送る候補に一回だけ行う](../../process/README.md#作業中は触れた性質の速い検査だけを実行し受入は送る候補に一回だけ行う) にある。
 
 ## ルートの tests は区分の下をサイズで分け、区分もサイズのフォルダもテストがあるときだけ作る
 
@@ -56,7 +56,7 @@ tests/
 
 ## 性能の計測と構造の静的検査は、機能の合否を判定するテストと別の区分に置く
 
-性能の計測（SLO の確認、操作ごとの経過時間、変更前後の比較）は `performance/` に、依存の向きと参照の禁止の検査は `arch/` に置く。どちらもサイズの分類はそのまま使い、機能の合否を判定するテストの区分に混ぜない。受入と分析のどちらで実行するかは [process/verification](../../process/verification.md) で定める。
+性能の計測（SLO の確認、操作ごとの経過時間、変更前後の比較）は `performance/` に、依存の向きと参照の禁止の検査は `arch/` に置く。どちらもサイズの分類はそのまま使い、機能の合否を判定するテストの区分に混ぜない。受入と分析のどちらで実行するかは [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) で定める。
 
 - 実現する: [test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)、[service-level-objectives](../../norms/reliability/service-level-objectives.md)、[performance-measurement](../../norms/performance/performance-measurement.md)、[performance-regression-detection](../../norms/performance/performance-regression-detection.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
 - 判定:
@@ -82,7 +82,7 @@ libs の機構が提供するテストダブル（testing のパッケージ）�
 テストの規約の置き場の外にあるテストオラクル（依存の規則の設定、ベースライン、既知の違反や抑制の一覧、判定のスクリプト、テストランナーの設定）は、リポジトリのルートの `.gitattributes` に `judge` 属性で宣言する。テストの置き場の中にあってテストオラクルでないもの（期待値を持たない入力の生データなど）は `-judge` で外す。
 Git の属性はバージョン管理の中にあり、`git diff -- ':(attr:judge)'` で差分から宣言したテストオラクルを選べる。宣言は `--attr-source=<比較元>` で比較元のバージョンのものを使うので、同じ変更で宣言を外しても、比較元で宣言していたテストオラクルの変更は挙がる。変えたテストオラクルの全体は、宣言したテストオラクル、規約の置き場のテストオラクル（比較元で `-judge` としたものを除く）、`.gitattributes` 自体の変更を合わせたものであり、属性で絞った差分だけを全体にしない。宣言するファイルはテストオラクルだけを含むものにし、製品のコードと同じファイルにあるテストオラクル（Rust の `#[cfg(test)]` など）は差分のアサーションで確かめる。新しい様式やレジストリは作らない。
 
-- 実現する: [protected-judges](../../process/rules/protected-judges.md)
+- 実現する: [independent-oracle](../../norms/verification/independent-oracle.md)
 - 判定:
   - テストの置き場の外にあるテストオラクルが `.gitattributes` に宣言されていない。
   - 変えたテストオラクルを、変更後のバージョンの `.gitattributes` で選んでいる。
