@@ -2,18 +2,18 @@
 
 ## 用途
 
-worker の durable な queue と、業務のデータが決める時刻の予約。
+worker の永続化したキューと、業務データが決める時刻での予約実行。
 
 ## 採用
 
-Wolverine を、PostgreSQL を backend にした queue と予約に限って既定にする。前提は、C# の worker を持ち、永続化の正本が [PostgreSQL](../../tools/platforms/postgresql.md) にあることである。broker、durable workflow、外部のメッセージ bus としては使わない。durable な受信、予約、検証の位置は [publication](./publication.md) が扱う。
+Wolverine を、PostgreSQL をバックエンドにしたキューと予約に限って既定にする。前提は、C# の worker があり、永続化の正本が [PostgreSQL](../../tools/platforms/postgresql.md) にあることである。ブローカー、durable workflow、外部のメッセージバスとしては使わない。永続化した受信、予約、検証の位置は [publication](./publication.md) が扱う。
 
 ## 判断基準
 
-- queue と予約を既存のデータストアに閉じ、外部の broker を開かない。
+- キューと予約を既存のデータストアの中で完結させ、外部のブローカーを導入しない。
 - 予約したメッセージが停止をまたいで残り、再配送の対象になる。
 
 ## 撤回の契機
 
-- PostgreSQL を backend にした queue の支援が終わる。
-- 保守の停止、または採用している .NET の版を target しなくなる。
+- PostgreSQL をバックエンドにしたキューのサポートが終わる。
+- 保守が停止する、または採用している .NET のバージョンをターゲットにしなくなる。

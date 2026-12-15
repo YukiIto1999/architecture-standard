@@ -2,34 +2,34 @@
 
 ## 用途
 
-PostgreSQL に閉じた durable な job の queue と、業務のデータが決める時刻の予約。
+PostgreSQL で完結する永続的なジョブキューと、業務データが決める時刻の予約。
 
 ## 採用
 
-apalis と apalis-postgres を既定にする。前提は、PostgreSQL を持ち、背景処理を Rust の worker で行うこと。
-外部の broker、durable workflow の基盤、message bus としては使わない。
-固定の時刻と間隔の起動は apalis-cron などの cron の scheduler で組まず、実行基盤の定時起動から [worker](../../structure/surfaces/worker/layout.md) の schedule の入口が受ける。
-handler の依存は `Data` の extractor で受け、handler の中で生成しない。
-worker の並行度、panic、停止は [coordination](./coordination.md)、payload の decode は [translation](./translation.md)、queue の migration の適用は [sqlx-cli](./sqlx-cli.md) にある。
+apalis と apalis-postgres を既定にする。前提は、PostgreSQL を使い、バックグラウンド処理を Rust の worker で行うこと。
+外部のブローカー、durable workflow の基盤、メッセージバスとしては使わない。
+固定の時刻と間隔での起動は、apalis-cron などの cron のスケジューラで組まない。実行基盤の定時起動を [worker](../../structure/surfaces/worker/layout.md) の schedule のエントリポイントが受ける。
+ハンドラーの依存は `Data` のエクストラクターで受け取り、ハンドラーの中で生成しない。
+worker の並行度、パニック、停止は [coordination](./coordination.md)、ペイロードのデコードは [translation](./translation.md)、キューのマイグレーションの適用は [sqlx-cli](./sqlx-cli.md) で扱う。
 
 現行の設定（2026-12-02 確認、apalis 1.3.0、apalis-postgres 1.2.0）:
 
-- worker は handler の future を自身の中で並行に poll し、`concurrency` の層を付けない限り上限を持たない。上限に達すると backend からの取り出しが止まる。
-- `.parallelize(tokio::spawn)` を付けると handler ごとに task が分かれ、一つの handler の panic が同じ worker の他の handler を止めない。
-- `catch_panic` の層は panic を `AbortError` に写し、retry の層は `AbortError` と `Killed` の job を再試行しない。
-- `Monitor::shutdown_timeout` を設定すると、その時間で実行中の handler を残して run が返る。
-- apalis-postgres は試行の回数を job の表の `attempts` と `max_attempts`（既定 25）に持ち、停止で取り残された job の再投入でも `attempts` を増やす。実行をまたぐ再実行の回数は、停止をまたいでこの表が数える。
-- job の表は `(job_type, idempotency_key)` の一意索引を持ち、同じ `idempotency_key` の二度目の push を一意違反で拒む。task の識別子は、push で指定しなければ ulid で振られる。
-- queue の migration は `PostgresStorage::migrations()` の `Migrator` で、worker の起動でなく配備の task から適用する。
+- worker はハンドラーの `Future` を自身の中で並行にポーリングし、`concurrency` のレイヤーを付けない限り並行数に上限はない。上限に達するとバックエンドからの取り出しが止まる。
+- `.parallelize(tokio::spawn)` を付けるとハンドラーごとにタスクが分かれ、一つのハンドラーのパニックが同じ worker の他のハンドラーを止めない。
+- `catch_panic` のレイヤーはパニックを `AbortError` に変換し、再試行のレイヤーは `AbortError` と `Killed` のジョブを再試行しない。
+- `Monitor::shutdown_timeout` を設定すると、その時間が過ぎた時点で実行中のハンドラーを残したまま `run` が返る。
+- apalis-postgres は試行回数をジョブのテーブルの `attempts` と `max_attempts`（既定 25）で管理し、停止で取り残されたジョブを再投入するときも `attempts` を増やす。実行をまたぐ再実行の回数は、停止をまたいでこのテーブルが数える。
+- ジョブのテーブルには `(job_type, idempotency_key)` の一意インデックスがあり、同じ `idempotency_key` での二度目のプッシュを一意制約違反で拒否する。タスクの識別子は、プッシュで指定しなければ ULID で割り当てられる。
+- キューのマイグレーションは `PostgresStorage::migrations()` の `Migrator` を使い、worker の起動時ではなくデプロイのタスクで適用する。
 
 ## 判断基準
 
-- queue と予約を既存の PostgreSQL に閉じ、外部の broker を開かないこと。
-- backend が [sqlx](./sqlx.md) と同じ系の SQL クライアントを使うこと。
-- handler の並行度、panic の扱い、停止の合流を worker の設定で所有できること。
+- キューと予約を既存の PostgreSQL で完結させ、外部のブローカーを導入しないこと。
+- バックエンドが [sqlx](./sqlx.md) と同じ系統の SQL クライアントを使うこと。
+- ハンドラーの並行度、パニックの扱い、停止時の待ち合わせ（join）を worker の設定で制御できること。
 
 ## 撤回の契機
 
 - 保守の停止。
-- PostgreSQL の backend の提供の終了。
-- major の版の変更（worker と backend の API が変わる）。
+- PostgreSQL のバックエンドの提供の終了。
+- メジャーバージョンの変更（worker とバックエンドの API が変わる）。

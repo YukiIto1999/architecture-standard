@@ -2,7 +2,7 @@
 
 ## 用途
 
-ドキュメントコメントを TSDoc の構文として parse し、構造検査に渡す。
+ドキュメントコメントを TSDoc の構文としてパースし、構造検査に渡す。
 
 ## 採用
 
@@ -10,8 +10,8 @@
 
 ## 判断基準
 
-コメントを TSDoc の構文として parse でき、`{@link ErrorType}` を link として読めて、compiler API の semantic model で参照先と throw 式の型を照合できること。
+コメントを TSDoc の構文としてパースでき、`{@link ErrorType}` をリンクとして読めて、compiler API のセマンティックモデルで参照先と `throw` 式の型を照合できること。
 
 ## 撤回の契機
 
-保守の停止。構造検査に使う compiler API のパッケージとの互換の変化。
+保守の停止。構造検査に使う compiler API のパッケージとの互換性の変化。

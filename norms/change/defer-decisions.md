@@ -6,7 +6,7 @@
 
 - 強さ: 既定
 - 前提: 設計の判断を下す場面。機能の先送りは非適用で、必要な決定の放置や、変更を容易にする手間を先送りと呼ばない。
-- 引き換え: 戻せる形に組み替える費用。no-speculation、simplicity-by-default とぶつかる場面では、抽象を置くのは決める時点と外す条件を書いたときだけで、それ以外は将来に備える抽象を置かない側を優先する。決めるときに案を比べることは [simplicity-by-default](../scope/simplicity-by-default.md) が、何を記録するかは [decision-records](../documentation/decision-records.md) が決める。
+- トレードオフ: 戻せる形に組み替えるコスト。no-speculation、simplicity-by-default とぶつかる場面では、抽象を置くのは決める時点と外す条件を書いたときだけで、それ以外は将来に備える抽象を置かない側を優先する。決めるときに案を比べることは [simplicity-by-default](../scope/simplicity-by-default.md) が、何を記録するかは [decision-records](../documentation/decision-records.md) が決める。
 - 対立する: [no-speculation](../scope/no-speculation.md)、[simplicity-by-default](../scope/simplicity-by-default.md)
 - 判定:
   - 根拠の足りない段階で、戻せない決定を固定した。

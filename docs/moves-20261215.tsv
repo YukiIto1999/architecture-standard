@@ -1,250 +1,250 @@
 旧パス	新パス	状態	理由
-principles/construction/no-speculation.md	norms/scope/no-speculation.md	移動	領域 principles を廃し、判断の主題の群 scope に置いた
-principles/construction/simplicity-by-default.md	norms/scope/simplicity-by-default.md	移動	領域 principles を廃し、判断の主題の群 scope に置いた
-principles/construction/reuse-before-new.md	norms/scope/reuse-before-new.md	移動	領域 principles を廃し、判断の主題の群 scope に置いた
-principles/construction/proportional-mechanisms.md	norms/scope/proportional-mechanisms.md	移動	領域 principles を廃し、判断の主題の群 scope に置いた
-principles/construction/optimize-after-measurement.md	norms/scope/optimize-after-measurement.md	移動	領域 principles を廃し、判断の主題の群 scope に置いた
-principles/evolution/defer-decisions.md	norms/change/defer-decisions.md	移動	領域 principles を廃し、判断の主題の群 change に置いた
-principles/evolution/incremental-reversible-change.md	norms/change/incremental-reversible-change.md	移動	領域 principles を廃し、判断の主題の群 change に置いた
-principles/evolution/consistent-propagation.md	norms/change/consistent-propagation.md	移動	領域 principles を廃し、判断の主題の群 change に置いた
-principles/evolution/improve-touched-scope.md	norms/change/improve-touched-scope.md	移動	領域 principles を廃し、判断の主題の群 change に置いた
-principles/evolution/throwaway-experiments.md	norms/change/throwaway-experiments.md	移動	領域 principles を廃し、判断の主題の群 change に置いた
-concerns/migration/verify-before-no-return.md	norms/change/verify-before-no-return.md	移動	領域 concerns を廃し、判断の主題の群 change に置いた
-principles/requirements/purpose-driven-requirements.md	norms/requirements/purpose-driven-requirements.md	移動	領域 principles を廃し、判断の主題の群 requirements に置いた
-principles/requirements/specification-quality.md	norms/requirements/specification-quality.md	移動	領域 principles を廃し、判断の主題の群 requirements に置いた
-principles/requirements/verifiable-requirements.md	norms/requirements/verifiable-requirements.md	移動	領域 principles を廃し、判断の主題の群 requirements に置いた
-principles/modeling/meaning-in-types.md	norms/types/meaning-in-types.md	移動	領域 principles を廃し、判断の主題の群 types に置いた
-principles/modeling/knowledge-in-types.md	norms/types/knowledge-in-types.md	移動	領域 principles を廃し、判断の主題の群 types に置いた
-principles/modeling/illegal-states-unrepresentable.md	norms/types/illegal-states-unrepresentable.md	移動	領域 principles を廃し、判断の主題の群 types に置いた
-principles/modeling/decisions-as-types.md	norms/types/decisions-as-types.md	移動	領域 principles を廃し、判断の主題の群 types に置いた
-principles/modeling/named-collection-operations.md	norms/types/named-collection-operations.md	移動	領域 principles を廃し、判断の主題の群 types に置いた
-principles/modeling/parse-at-boundary.md	norms/types/parse-at-boundary.md	移動	領域 principles を廃し、判断の主題の群 types に置いた
-principles/modeling/contract-model-separation.md	norms/contracts/contract-model-separation.md	移動	領域 principles を廃し、判断の主題の群 contracts に置いた
-principles/modeling/single-contract-source.md	norms/contracts/single-contract-source.md	移動	領域 principles を廃し、判断の主題の群 contracts に置いた
-principles/modeling/logical-physical-separation.md	norms/contracts/logical-physical-separation.md	移動	領域 principles を廃し、判断の主題の群 contracts に置いた
-principles/modeling/unambiguous-values.md	norms/contracts/unambiguous-values.md	移動	領域 principles を廃し、判断の主題の群 contracts に置いた
-principles/evolution/keep-contracts-for-real-consumers.md	norms/compatibility/keep-contracts-for-real-consumers.md	移動	領域 principles を廃し、判断の主題の群 compatibility に置いた
-principles/evolution/compatibility-only-for-real-consumers.md	norms/compatibility/compatibility-only-for-real-consumers.md	移動	領域 principles を廃し、判断の主題の群 compatibility に置いた
-principles/separation/compatibility-isolation.md	norms/compatibility/compatibility-isolation.md	移動	領域 principles を廃し、判断の主題の群 compatibility に置いた
-concerns/messaging/event-contract-versioning.md	norms/compatibility/event-contract-versioning.md	移動	領域 concerns を廃し、判断の主題の群 compatibility に置いた
-concerns/effect/public-error-shape.md	norms/apis/public-error-shape.md	移動	領域 concerns を廃し、判断の主題の群 apis に置いた
-concerns/persistence/stable-pagination.md	norms/apis/stable-pagination.md	移動	領域 concerns を廃し、判断の主題の群 apis に置いた
-principles/separation/split-by-change-reason.md	norms/modularity/split-by-change-reason.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/stable-abstract-dependencies.md	norms/modularity/stable-abstract-dependencies.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/coupling-by-distance.md	norms/modularity/coupling-by-distance.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/information-hiding.md	norms/modularity/information-hiding.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/purpose-driven-ports.md	norms/modularity/purpose-driven-ports.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/composition-root.md	norms/modularity/composition-root.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/classification-granularity.md	norms/modularity/classification-granularity.md	移動	領域 principles を廃し、判断の主題の群 modularity に置いた
-principles/separation/context-relationships.md	norms/architecture/context-relationships.md	移動	領域 principles を廃し、判断の主題の群 architecture に置いた
-principles/separation/effects-at-boundaries.md	norms/effects/effects-at-boundaries.md	移動	領域 principles を廃し、判断の主題の群 effects に置いた
-concerns/effect/transitive-effect-classification.md	norms/effects/transitive-effect-classification.md	移動	領域 concerns を廃し、判断の主題の群 effects に置いた
-concerns/effect/effect-system.md	norms/effects/effect-system.md	移動	領域 concerns を廃し、判断の主題の群 effects に置いた
-principles/construction/immutable-transformations.md	norms/effects/immutable-transformations.md	移動	領域 principles を廃し、判断の主題の群 effects に置いた
-principles/construction/total-functions.md	norms/failures/typed-expected-failures.md	統合	領域 principles を廃し、群 failures に置いた。引数を狭めて失敗を消すことと、起きる失敗だけを戻り値の型に現すことは同じ判断なので、一つの規範にした
-concerns/effect/typed-expected-failures.md	norms/failures/typed-expected-failures.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
-concerns/effect/failure-defect-cancellation.md	norms/failures/failure-defect-cancellation.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
-concerns/effect/value-origin-classification.md	norms/failures/value-origin-classification.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
-concerns/effect/validation-accumulation.md	norms/failures/validation-accumulation.md	移動	領域 concerns を廃し、判断の主題の群 failures に置いた
-concerns/concurrency/cooperative-cancellation.md	norms/concurrency/cooperative-cancellation.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/deadline-propagation.md	norms/concurrency/deadline-propagation.md、norms/concurrency/single-termination.md	分割	領域 concerns を廃し、判断の主題の群 concurrency に置いた。期限の超過を設けた側では想定内の失敗、内側では取り消しとする区別は、実行の終わり方の判断なので single-termination へ移した
-concerns/concurrency/delegate-to-language-async.md	norms/concurrency/delegate-to-language-async.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/no-shared-mutable-state.md	norms/concurrency/no-shared-mutable-state.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/non-abandonable-effects.md	norms/concurrency/non-abandonable-effects.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/resource-release.md	norms/concurrency/resource-release.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/single-termination.md	norms/concurrency/single-termination.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-concerns/concurrency/structured-concurrency.md	norms/concurrency/structured-concurrency.md	移動	領域 concerns を廃し、判断の主題の群 concurrency に置いた
-principles/data/one-source-per-fact.md	norms/facts/one-source-per-fact.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
-principles/data/derive-state-from-facts.md	norms/facts/derive-state-from-facts.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
-principles/data/source-stays-in-place.md	norms/facts/source-stays-in-place.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた
-principles/data/preserve-facts-and-current-state.md	norms/facts/retained-facts-unchanged.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた。名が「事実と現在値を残す」を指し主張と合わなかったので、保持の義務がある事実を変えないことを名にした
-concerns/persistence/append-only-facts.md	norms/facts/append-only-facts.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
-concerns/persistence/fact-state-time-relations.md	norms/facts/fact-state-time-relations.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
-concerns/persistence/period-state-views.md	norms/facts/period-state-views.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
-concerns/persistence/deterministic-rebuild.md	norms/facts/deterministic-rebuild.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
-principles/data/precedence.md	norms/facts/data-optimization-order.md	移動	領域 principles を廃し、判断の主題の群 facts に置いた。何の優先かが名から読めなかったので、データの最適化どうしの順であることを名にした
-concerns/persistence/retention-deletion.md	norms/facts/retention-deletion.md	移動	領域 concerns を廃し、判断の主題の群 facts に置いた
-principles/data/aggregate-integrity.md	norms/consistency/aggregate-integrity.md	移動	領域 principles を廃し、判断の主題の群 consistency に置いた
-concerns/transaction/single-write-path.md	norms/consistency/single-write-path.md	移動	領域 concerns を廃し、判断の主題の群 consistency に置いた
-concerns/transaction/application-owned-transactions.md	norms/consistency/application-owned-transactions.md	移動	領域 concerns を廃し、判断の主題の群 consistency に置いた
-concerns/transaction/state-event-atomicity.md	norms/consistency/state-event-atomicity.md	移動	領域 concerns を廃し、判断の主題の群 consistency に置いた
-concerns/transaction/commit-outcome.md	norms/consistency/commit-outcome.md	移動	領域 concerns を廃し、判断の主題の群 consistency に置いた
-principles/data/write-decisions-on-current-facts.md	norms/consistency/write-decisions-on-current-facts.md	移動	領域 principles を廃し、判断の主題の群 consistency に置いた
-principles/modeling/observation-validity.md	norms/consistency/observation-validity.md	移動	領域 principles を廃し、判断の主題の群 consistency に置いた
-concerns/persistence/versioned-state-copy.md	norms/consistency/versioned-state-copy.md	移動	領域 concerns を廃し、判断の主題の群 consistency に置いた
-concerns/persistence/normalization.md	norms/persistence/normalization.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/relational-constraints.md	norms/persistence/relational-constraints.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/resource-identity.md	norms/persistence/resource-identity.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/definitions-by-migration.md	norms/persistence/definitions-by-migration.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/no-datastore-procedures.md	norms/persistence/no-datastore-procedures.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/measured-physical-optimization.md	norms/persistence/measured-physical-optimization.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/bounded-query-count.md	norms/persistence/bounded-query-count.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/persistence/tenant-scoped-rows.md	norms/persistence/tenant-scoped-rows.md	移動	領域 concerns を廃し、判断の主題の群 persistence に置いた
-concerns/migration/migration-applier.md	norms/migration/migration-applier.md	移動	領域 concerns を廃し、判断の主題の群 migration に置いた
-concerns/migration/schema-change-cutover.md	norms/migration/schema-change-cutover.md	移動	領域 concerns を廃し、判断の主題の群 migration に置いた
-concerns/migration/datastore-cutover.md	norms/migration/datastore-cutover.md	移動	領域 concerns を廃し、判断の主題の群 migration に置いた
-concerns/persistence/fact-preserving-migrations.md	norms/migration/fact-preserving-migrations.md	移動	領域 concerns を廃し、判断の主題の群 migration に置いた
-concerns/caching/bounded-staleness.md	norms/caching/bounded-staleness.md	移動	領域 concerns を廃し、判断の主題の群 caching に置いた
-concerns/caching/deterministic-memo.md	norms/caching/deterministic-memo.md	移動	領域 concerns を廃し、判断の主題の群 caching に置いた
-concerns/persistence/time-axes.md	norms/time/time-axes.md、norms/time/record-time-source.md	分割	領域 concerns を廃し、判断の主題の群 time に置いた。記録の時刻をどの時計でいつ採るかは軸を分けることと別の判断なので、record-time-source に分けた
-concerns/messaging/async-only-events.md	norms/messaging/async-only-events.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/messaging/domain-integration-events.md	norms/messaging/domain-integration-events.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/messaging/durable-receipt.md	norms/messaging/durable-receipt.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/messaging/per-aggregate-ordering.md	norms/messaging/per-aggregate-ordering.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/resilience/transactional-outbox.md	norms/messaging/transactional-outbox.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/resilience/post-commit-effects.md	norms/messaging/post-commit-effects.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/resilience/dead-letter-exit.md	norms/messaging/dead-letter-exit.md	移動	領域 concerns を廃し、判断の主題の群 messaging に置いた
-concerns/resilience/idempotent-operations.md	norms/idempotency/idempotent-operations.md	移動	領域 concerns を廃し、判断の主題の群 idempotency に置いた
-concerns/resilience/idempotency-key-scope.md	norms/idempotency/idempotency-key-scope.md	移動	領域 concerns を廃し、判断の主題の群 idempotency に置いた
-concerns/resilience/applied-record-lifetime.md	norms/idempotency/applied-record-lifetime.md	移動	領域 concerns を廃し、判断の主題の群 idempotency に置いた
-concerns/messaging/durable-inbox.md	norms/idempotency/durable-inbox.md	移動	領域 concerns を廃し、判断の主題の群 idempotency に置いた
-concerns/workflow/orchestration-choreography.md	norms/workflow/orchestration-choreography.md	移動	領域 concerns を廃し、判断の主題の群 workflow に置いた
-concerns/workflow/intermediate-state-exposure.md	norms/workflow/intermediate-state-exposure.md	移動	領域 concerns を廃し、判断の主題の群 workflow に置いた
-concerns/workflow/resumable-progress.md	norms/workflow/resumable-progress.md	移動	領域 concerns を廃し、判断の主題の群 workflow に置いた
-concerns/resilience/compensation.md	norms/workflow/compensation.md	移動	領域 concerns を廃し、判断の主題の群 workflow に置いた
-concerns/resilience/missed-schedule-recovery.md	norms/workflow/missed-schedule-recovery.md	移動	領域 concerns を廃し、判断の主題の群 workflow に置いた
-concerns/resilience/dependency-call-control.md	norms/resilience/dependency-call-control.md	移動	領域 concerns を廃し、判断の主題の群 resilience に置いた
-concerns/resilience/failure-containment.md	norms/resilience/failure-containment.md	移動	領域 concerns を廃し、判断の主題の群 resilience に置いた
-concerns/resilience/retry-budget.md	norms/resilience/retry-budget.md	移動	領域 concerns を廃し、判断の主題の群 resilience に置いた
-concerns/resilience/no-untested-fallback.md	norms/resilience/no-untested-fallback.md	移動	領域 concerns を廃し、判断の主題の群 resilience に置いた
-concerns/resilience/admission-control.md	norms/resilience/admission-control.md	移動	領域 concerns を廃し、判断の主題の群 resilience に置いた
-concerns/concurrency/bounded-concurrency-backpressure.md	norms/resilience/bounded-concurrency-backpressure.md	移動	領域 concerns を廃し、判断の主題の群 resilience に置いた
-concerns/lifecycle/crash-tolerance.md	norms/lifecycle/crash-tolerance.md	移動	領域 concerns を廃し、判断の主題の群 lifecycle に置いた
-concerns/lifecycle/fast-validated-startup.md	norms/lifecycle/fast-validated-startup.md	移動	領域 concerns を廃し、判断の主題の群 lifecycle に置いた
-concerns/lifecycle/graceful-shutdown.md	norms/lifecycle/graceful-shutdown.md	移動	領域 concerns を廃し、判断の主題の群 lifecycle に置いた
-concerns/lifecycle/liveness-vs-readiness.md	norms/lifecycle/liveness-vs-readiness.md	移動	領域 concerns を廃し、判断の主題の群 lifecycle に置いた
-concerns/configuration/config-vs-flags.md	norms/configuration/config-vs-flags.md	移動	領域 concerns を廃し、判断の主題の群 configuration に置いた
-concerns/configuration/environment-as-values.md	norms/configuration/environment-as-values.md	移動	領域 concerns を廃し、判断の主題の群 configuration に置いた
-concerns/configuration/per-customer-settings.md	norms/configuration/per-customer-settings.md	移動	領域 concerns を廃し、判断の主題の群 configuration に置いた
-concerns/configuration/single-config-source.md	norms/configuration/single-config-source.md	移動	領域 concerns を廃し、判断の主題の群 configuration に置いた
-concerns/configuration/typed-config.md	norms/configuration/typed-config.md	移動	領域 concerns を廃し、判断の主題の群 configuration に置いた
-principles/construction/instance-knowledge-in-declarations.md	norms/configuration/instance-knowledge-in-declarations.md	移動	領域 principles を廃し、判断の主題の群 configuration に置いた
-concerns/observability/non-invasive-observation.md	norms/observability/non-invasive-observation.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
-concerns/observability/structured-events.md	norms/observability/structured-events.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
-concerns/observability/shell-instrumentation.md	norms/effects/effects-at-boundaries.md、norms/types/parse-at-boundary.md	分割	領域 concerns を廃した。ログと計測を核に置かないことは入出力を殻に置く判断の一つの場合なので、効果の置き場の規範へ移した。端末からの観測の検証は parse-at-boundary が持つ
-concerns/context-propagation/carrier-contents.md	norms/observability/carrier-contents.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
-concerns/context-propagation/unified-request-context.md	norms/observability/unified-request-context.md	移動	領域 concerns を廃し、判断の主題の群 observability に置いた
-concerns/observability/service-level-objectives.md	norms/reliability/service-level-objectives.md、norms/performance/capacity-headroom.md、norms/performance/performance-measurement.md	分割	領域 concerns を廃し、判断の主題の群 reliability に置いた。容量の用意と、cache が空の状態を含めた性能の計測は、目標を定めることと別の判断なので、群 performance の規範に分けた
-concerns/persistence/restorable-backups.md	norms/reliability/restorable-backups.md	移動	領域 concerns を廃し、判断の主題の群 reliability に置いた
-concerns/security/defense-in-depth.md	norms/security/defense-in-depth.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/encrypted-transport.md	norms/security/encrypted-transport.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/least-privilege.md	norms/security/least-privilege.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/memory-safety-boundary.md	norms/security/memory-safety-boundary.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/minimal-attack-surface.md	norms/security/minimal-attack-surface.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/standard-cryptography.md	norms/security/standard-cryptography.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/structured-interpreter-input.md	norms/security/structured-interpreter-input.md	移動	領域 concerns を廃し、判断の主題の群 security に置いた
-concerns/security/build-cache-integrity.md	norms/supply-chain/build-cache-integrity.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/security/distributed-artifact-provenance.md	norms/supply-chain/distributed-artifact-provenance.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/security/fix-delivery-for-distributed.md	norms/supply-chain/fix-delivery-for-distributed.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/security/immutable-published-versions.md	norms/supply-chain/immutable-published-versions.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/security/pinned-dependencies.md	norms/supply-chain/pinned-dependencies.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/security/supply-chain-assurance.md	norms/supply-chain/supply-chain-assurance.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/security/known-vulnerabilities.md	norms/supply-chain/known-vulnerabilities.md	移動	領域 concerns を廃し、判断の主題の群 supply-chain に置いた
-concerns/authentication/browser-session.md	norms/authentication/browser-session.md、norms/authentication/session-lifetime.md、norms/security/page-script-sources.md	分割	領域 concerns を廃し、判断の主題の群 authentication に置いた。セッションの期限は cookie と CSRF の扱いと別の判断なので、session-lifetime に分けた。CSP の判定は page-script-sources へ移し、強さを必須から既定に、前提を cookie で認証する系からブラウザの画面を組織のネットワークかインターネットへ配る系に変え、ヘッダーの有無でなく出所の限定の中身で判定する
-concerns/authentication/credential-to-subject.md	norms/authentication/credential-to-subject.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
-concerns/authentication/idp-logout-bounds-session.md	norms/authentication/idp-logout-bounds-session.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
-concerns/authentication/oidc-client.md	norms/authentication/oidc-client.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
-concerns/authentication/reconfirm-high-impact-operations.md	norms/authentication/reconfirm-high-impact-operations.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
-concerns/authentication/subject-as-business-input.md	norms/authentication/subject-as-business-input.md	移動	領域 concerns を廃し、判断の主題の群 authentication に置いた
-concerns/authorization/business-rule-separation.md	norms/authorization/business-rule-separation.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/declarative-access-guards.md	norms/authorization/declarative-access-guards.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/default-deny.md	norms/authorization/default-deny.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/evaluate-at-entry.md	norms/authorization/evaluate-at-entry.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/filter-collections.md	norms/authorization/filter-collections.md	移動	領域 concerns を廃し、判断の主題の群 authorization に置いた
-concerns/authorization/opaque-denial.md	norms/authorization/opaque-denial.md、norms/apis/public-error-shape.md	分割	領域 concerns を廃し、判断の主題の群 authorization に置いた。外へ返す応答から内部の詳細を除き、詳細をサーバー側の記録に残すことは拒否に限らないので、public-error-shape へ移した
-concerns/authorization/tenant-isolation.md	norms/tenancy/tenant-isolation.md	移動	領域 concerns を廃し、tenant を分ける形と受け入れから退去までの規範とともに、判断の主題の群 tenancy に置いた
-concerns/secrets/credential-issuance.md	norms/secrets/credential-issuance.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
-concerns/secrets/sealed-secret-type.md	norms/secrets/sealed-secret-type.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
-concerns/secrets/secret-lifecycle.md	norms/secrets/secret-lifecycle.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
-concerns/secrets/secret-storage.md	norms/secrets/secret-storage.md	移動	領域 concerns を廃し、判断の主題の群 secrets に置いた
-concerns/privacy/minimize-personal-data.md	norms/privacy/minimize-personal-data.md	移動	領域 concerns を廃し、判断の主題の群 privacy に置いた
-concerns/privacy/retention-and-erasure.md	norms/privacy/retention-and-erasure.md	移動	領域 concerns を廃し、判断の主題の群 privacy に置いた
-concerns/persistence/erasable-values-apart.md	norms/privacy/erasable-values-apart.md	移動	領域 concerns を廃し、判断の主題の群 privacy に置いた
-concerns/audit-trail/append-accountable-operations.md	norms/audit-trail/append-accountable-operations.md	移動	領域 concerns を廃し、判断の主題の群 audit-trail に置いた
-concerns/audit-trail/commit-with-operation.md	norms/audit-trail/commit-with-operation.md	移動	領域 concerns を廃し、判断の主題の群 audit-trail に置いた
-concerns/experience/consistent-components.md	norms/experience/consistent-components.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/constrained-input.md	norms/experience/constrained-input.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/decision-simplicity.md	norms/experience/decision-context-colocation.md、norms/experience/presentation-priority.md	分割	領域 concerns を廃して群 experience に置き、判断の材料と操作を同じ場所に置く判断と、表示の強さを判断への寄与で決める判断が一つの規範に混ざっていたので分けた
-concerns/experience/error-prevention-recovery.md	norms/experience/error-prevention-recovery.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/honest-capability-display.md	norms/experience/honest-capability-display.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/immediate-feedback.md	norms/experience/immediate-feedback.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/non-interactive-callers.md	norms/experience/non-interactive-callers.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/predictable-defaults.md	norms/experience/predictable-defaults.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/primary-action-defaults.md	norms/experience/primary-action-defaults.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/stable-layout.md	norms/experience/stable-layout.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/user-vocabulary-affordance.md	norms/experience/user-vocabulary-affordance.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/experience/workflow-aligned-navigation.md	norms/experience/workflow-aligned-navigation.md	移動	領域 concerns を廃し、判断の主題の群 experience に置いた
-concerns/accessibility/cjk-text-contrast.md	norms/accessibility/cjk-text-contrast.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
-concerns/accessibility/keyboard-operation.md	norms/accessibility/keyboard-operation.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
-concerns/accessibility/mandated-conformance.md	norms/accessibility/mandated-conformance.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
-concerns/accessibility/wcag-conformance.md	norms/accessibility/wcag-conformance.md	移動	領域 concerns を廃し、判断の主題の群 accessibility に置いた
-principles/verification/behavioral-safety-net.md	norms/verification/tests-before-implementation.md、norms/verification/public-behavior-tests.md、norms/verification/test-scope-by-failure-causes.md、norms/verification/test-doubles-at-external-edges.md、norms/verification/characterize-before-change.md、norms/verification/self-explaining-tests.md	分割	一つの見出しに六つの判断（書く順、単位、範囲、ダブル、既存コードの固定、読める失敗）が束ねられていたので、判断ごとの規範に分けて群 verification に置いた
-principles/verification/choose-technique-by-property.md	norms/verification/choose-technique-by-property.md、norms/verification/generate-input-domains.md、norms/verification/model-based-state-testing.md、norms/verification/formal-model-scope.md	分割	技法の選択と、入力の生成、状態の操作列、形式モデルの書き方を分け、群 verification に置いた
-principles/verification/executable-specification.md	norms/verification/executable-specification.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/exploratory-testing.md	norms/verification/exploratory-testing.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/independent-oracle.md	norms/verification/independent-oracle.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/machine-enforced-constraints.md	norms/verification/machine-enforced-constraints.md、norms/verification/enumerate-required-elements.md	分割	機械検査への固定と、要件が存在を定める要素の一覧の突き合わせを分けて、群 verification に置いた
-principles/verification/no-vacuous-pass.md	process/rules/no-vacuous-pass.md、norms/verification/deterministic-tests.md、norms/verification/environment-bound-baselines.md	分割	揺れないテストの書き方と、環境で変わる baseline の比べ方（手段の節から上げた）は規範として群 verification に置き、判定の成立を受入の報告で確かめる部分は作業の記録を見て判定するので作業の規律に置いた
-principles/verification/proportional-verification.md	norms/verification/proportional-verification.md	移動	領域 principles を廃し、判断の主題の群 verification に置いた
-principles/verification/test-reliability.md	norms/verification/judges-fail-on-violation.md、norms/verification/coverage-and-mutation-as-leads.md	分割	見出しと slug がずれ、判定器の検出力の確認とカバレッジと mutation の結果の読み方の二つを束ねていたので分けて、群 verification に置いた
-principles/naming/english-identifiers.md	norms/naming/english-identifiers.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/naming/rename-cost-by-scope.md	norms/naming/rename-cost-by-scope.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/naming/representation-suffixes.md	norms/naming/representation-suffixes.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/naming/restrict-generic-names.md	norms/naming/restrict-generic-names.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/naming/role-and-concreteness.md	norms/naming/role-and-concreteness.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/naming/test-names-as-specs.md	norms/naming/test-names-as-specs.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/naming/unified-vocabulary.md	norms/naming/unified-vocabulary.md	移動	領域 principles を廃し、判断の主題の群 naming に置いた
-principles/comment/declaration-contracts.md	norms/code/declaration-contracts.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
-principles/comment/no-history-in-source.md	norms/code/no-history-in-source.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
-principles/comment/rejected-alternatives.md	norms/code/rejected-alternatives.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
-principles/legibility/code-as-documentation.md	norms/code/code-as-documentation.md、norms/naming/names-reveal-effects.md	分割	領域 principles を廃し、判断の主題の群 code に置いた。名前が副作用を偽らないことは名付けの判断なので、群 naming の規範に分けた
-principles/legibility/readability-and-scannability.md	norms/code/split-by-cohesion.md	移動	領域 principles を廃し、判断の主題の群 code に置いた。読みやすさでなく凝集で分けることを決める規範なので、名を内容に合わせた
-principles/construction/consistent-patterns.md	norms/code/consistent-patterns.md	移動	領域 principles を廃し、判断の主題の群 code に置いた
-principles/documentation/decision-records.md	norms/documentation/decision-records.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
-principles/documentation/information-owners.md	norms/documentation/information-owners.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
-principles/documentation/information-scope.md	norms/documentation/information-scope.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
-principles/documentation/minimal-high-signal.md	norms/documentation/minimal-high-signal.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
-principles/documentation/sentence-endings.md	norms/documentation/sentence-endings.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
-principles/documentation/separate-document-types.md	norms/documentation/separate-document-types.md	移動	領域 principles を廃し、判断の主題の群 documentation に置いた
+principles/construction/no-speculation.md	norms/scope/no-speculation.md	移動	領域 principles を廃し、判断の主題のグループ scope に置いた
+principles/construction/simplicity-by-default.md	norms/scope/simplicity-by-default.md	移動	領域 principles を廃し、判断の主題のグループ scope に置いた
+principles/construction/reuse-before-new.md	norms/scope/reuse-before-new.md	移動	領域 principles を廃し、判断の主題のグループ scope に置いた
+principles/construction/proportional-mechanisms.md	norms/scope/proportional-mechanisms.md	移動	領域 principles を廃し、判断の主題のグループ scope に置いた
+principles/construction/optimize-after-measurement.md	norms/scope/optimize-after-measurement.md	移動	領域 principles を廃し、判断の主題のグループ scope に置いた
+principles/evolution/defer-decisions.md	norms/change/defer-decisions.md	移動	領域 principles を廃し、判断の主題のグループ change に置いた
+principles/evolution/incremental-reversible-change.md	norms/change/incremental-reversible-change.md	移動	領域 principles を廃し、判断の主題のグループ change に置いた
+principles/evolution/consistent-propagation.md	norms/change/consistent-propagation.md	移動	領域 principles を廃し、判断の主題のグループ change に置いた
+principles/evolution/improve-touched-scope.md	norms/change/improve-touched-scope.md	移動	領域 principles を廃し、判断の主題のグループ change に置いた
+principles/evolution/throwaway-experiments.md	norms/change/throwaway-experiments.md	移動	領域 principles を廃し、判断の主題のグループ change に置いた
+concerns/migration/verify-before-no-return.md	norms/change/verify-before-no-return.md	移動	領域 concerns を廃し、判断の主題のグループ change に置いた
+principles/requirements/purpose-driven-requirements.md	norms/requirements/purpose-driven-requirements.md	移動	領域 principles を廃し、判断の主題のグループ requirements に置いた
+principles/requirements/specification-quality.md	norms/requirements/specification-quality.md	移動	領域 principles を廃し、判断の主題のグループ requirements に置いた
+principles/requirements/verifiable-requirements.md	norms/requirements/verifiable-requirements.md	移動	領域 principles を廃し、判断の主題のグループ requirements に置いた
+principles/modeling/meaning-in-types.md	norms/types/meaning-in-types.md	移動	領域 principles を廃し、判断の主題のグループ types に置いた
+principles/modeling/knowledge-in-types.md	norms/types/knowledge-in-types.md	移動	領域 principles を廃し、判断の主題のグループ types に置いた
+principles/modeling/illegal-states-unrepresentable.md	norms/types/illegal-states-unrepresentable.md	移動	領域 principles を廃し、判断の主題のグループ types に置いた
+principles/modeling/decisions-as-types.md	norms/types/decisions-as-types.md	移動	領域 principles を廃し、判断の主題のグループ types に置いた
+principles/modeling/named-collection-operations.md	norms/types/named-collection-operations.md	移動	領域 principles を廃し、判断の主題のグループ types に置いた
+principles/modeling/parse-at-boundary.md	norms/types/parse-at-boundary.md	移動	領域 principles を廃し、判断の主題のグループ types に置いた
+principles/modeling/contract-model-separation.md	norms/contracts/contract-model-separation.md	移動	領域 principles を廃し、判断の主題のグループ contracts に置いた
+principles/modeling/single-contract-source.md	norms/contracts/single-contract-source.md	移動	領域 principles を廃し、判断の主題のグループ contracts に置いた
+principles/modeling/logical-physical-separation.md	norms/contracts/logical-physical-separation.md	移動	領域 principles を廃し、判断の主題のグループ contracts に置いた
+principles/modeling/unambiguous-values.md	norms/contracts/unambiguous-values.md	移動	領域 principles を廃し、判断の主題のグループ contracts に置いた
+principles/evolution/keep-contracts-for-real-consumers.md	norms/compatibility/keep-contracts-for-real-consumers.md	移動	領域 principles を廃し、判断の主題のグループ compatibility に置いた
+principles/evolution/compatibility-only-for-real-consumers.md	norms/compatibility/compatibility-only-for-real-consumers.md	移動	領域 principles を廃し、判断の主題のグループ compatibility に置いた
+principles/separation/compatibility-isolation.md	norms/compatibility/compatibility-isolation.md	移動	領域 principles を廃し、判断の主題のグループ compatibility に置いた
+concerns/messaging/event-contract-versioning.md	norms/compatibility/event-contract-versioning.md	移動	領域 concerns を廃し、判断の主題のグループ compatibility に置いた
+concerns/effect/public-error-shape.md	norms/apis/public-error-shape.md	移動	領域 concerns を廃し、判断の主題のグループ apis に置いた
+concerns/persistence/stable-pagination.md	norms/apis/stable-pagination.md	移動	領域 concerns を廃し、判断の主題のグループ apis に置いた
+principles/separation/split-by-change-reason.md	norms/modularity/split-by-change-reason.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/stable-abstract-dependencies.md	norms/modularity/stable-abstract-dependencies.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/coupling-by-distance.md	norms/modularity/coupling-by-distance.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/information-hiding.md	norms/modularity/information-hiding.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/purpose-driven-ports.md	norms/modularity/purpose-driven-ports.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/composition-root.md	norms/modularity/composition-root.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/classification-granularity.md	norms/modularity/classification-granularity.md	移動	領域 principles を廃し、判断の主題のグループ modularity に置いた
+principles/separation/context-relationships.md	norms/architecture/context-relationships.md	移動	領域 principles を廃し、判断の主題のグループ architecture に置いた
+principles/separation/effects-at-boundaries.md	norms/effects/effects-at-boundaries.md	移動	領域 principles を廃し、判断の主題のグループ effects に置いた
+concerns/effect/transitive-effect-classification.md	norms/effects/transitive-effect-classification.md	移動	領域 concerns を廃し、判断の主題のグループ effects に置いた
+concerns/effect/effect-system.md	norms/effects/effect-system.md	移動	領域 concerns を廃し、判断の主題のグループ effects に置いた
+principles/construction/immutable-transformations.md	norms/effects/immutable-transformations.md	移動	領域 principles を廃し、判断の主題のグループ effects に置いた
+principles/construction/total-functions.md	norms/failures/typed-expected-failures.md	統合	領域 principles を廃し、グループ failures に置いた。引数を狭めて失敗を消すことと、起きる失敗だけを戻り値の型に現すことは同じ判断なので、一つの規範にした
+concerns/effect/typed-expected-failures.md	norms/failures/typed-expected-failures.md	移動	領域 concerns を廃し、判断の主題のグループ failures に置いた
+concerns/effect/failure-defect-cancellation.md	norms/failures/failure-defect-cancellation.md	移動	領域 concerns を廃し、判断の主題のグループ failures に置いた
+concerns/effect/value-origin-classification.md	norms/failures/value-origin-classification.md	移動	領域 concerns を廃し、判断の主題のグループ failures に置いた
+concerns/effect/validation-accumulation.md	norms/failures/validation-accumulation.md	移動	領域 concerns を廃し、判断の主題のグループ failures に置いた
+concerns/concurrency/cooperative-cancellation.md	norms/concurrency/cooperative-cancellation.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+concerns/concurrency/deadline-propagation.md	norms/concurrency/deadline-propagation.md、norms/concurrency/single-termination.md	分割	領域 concerns を廃し、判断の主題のグループ concurrency に置いた。期限の超過を設けた側では想定内の失敗、内側ではキャンセルとする区別は、実行の終わり方の判断なので single-termination へ移した
+concerns/concurrency/delegate-to-language-async.md	norms/concurrency/delegate-to-language-async.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+concerns/concurrency/no-shared-mutable-state.md	norms/concurrency/no-shared-mutable-state.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+concerns/concurrency/non-abandonable-effects.md	norms/concurrency/non-abandonable-effects.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+concerns/concurrency/resource-release.md	norms/concurrency/resource-release.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+concerns/concurrency/single-termination.md	norms/concurrency/single-termination.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+concerns/concurrency/structured-concurrency.md	norms/concurrency/structured-concurrency.md	移動	領域 concerns を廃し、判断の主題のグループ concurrency に置いた
+principles/data/one-source-per-fact.md	norms/facts/one-source-per-fact.md	移動	領域 principles を廃し、判断の主題のグループ facts に置いた
+principles/data/derive-state-from-facts.md	norms/facts/derive-state-from-facts.md	移動	領域 principles を廃し、判断の主題のグループ facts に置いた
+principles/data/source-stays-in-place.md	norms/facts/source-stays-in-place.md	移動	領域 principles を廃し、判断の主題のグループ facts に置いた
+principles/data/preserve-facts-and-current-state.md	norms/facts/retained-facts-unchanged.md	移動	領域 principles を廃し、判断の主題のグループ facts に置いた。名が「事実と現在値を残す」を指し主張と合わなかったので、保存義務がある事実を変えないことを名にした
+concerns/persistence/append-only-facts.md	norms/facts/append-only-facts.md	移動	領域 concerns を廃し、判断の主題のグループ facts に置いた
+concerns/persistence/fact-state-time-relations.md	norms/facts/fact-state-time-relations.md	移動	領域 concerns を廃し、判断の主題のグループ facts に置いた
+concerns/persistence/period-state-views.md	norms/facts/period-state-views.md	移動	領域 concerns を廃し、判断の主題のグループ facts に置いた
+concerns/persistence/deterministic-rebuild.md	norms/facts/deterministic-rebuild.md	移動	領域 concerns を廃し、判断の主題のグループ facts に置いた
+principles/data/precedence.md	norms/facts/data-optimization-order.md	移動	領域 principles を廃し、判断の主題のグループ facts に置いた。何の優先かが名から読めなかったので、データの最適化どうしの順であることを名にした
+concerns/persistence/retention-deletion.md	norms/facts/retention-deletion.md	移動	領域 concerns を廃し、判断の主題のグループ facts に置いた
+principles/data/aggregate-integrity.md	norms/consistency/aggregate-integrity.md	移動	領域 principles を廃し、判断の主題のグループ consistency に置いた
+concerns/transaction/single-write-path.md	norms/consistency/single-write-path.md	移動	領域 concerns を廃し、判断の主題のグループ consistency に置いた
+concerns/transaction/application-owned-transactions.md	norms/consistency/application-owned-transactions.md	移動	領域 concerns を廃し、判断の主題のグループ consistency に置いた
+concerns/transaction/state-event-atomicity.md	norms/consistency/state-event-atomicity.md	移動	領域 concerns を廃し、判断の主題のグループ consistency に置いた
+concerns/transaction/commit-outcome.md	norms/consistency/commit-outcome.md	移動	領域 concerns を廃し、判断の主題のグループ consistency に置いた
+principles/data/write-decisions-on-current-facts.md	norms/consistency/write-decisions-on-current-facts.md	移動	領域 principles を廃し、判断の主題のグループ consistency に置いた
+principles/modeling/observation-validity.md	norms/consistency/observation-validity.md	移動	領域 principles を廃し、判断の主題のグループ consistency に置いた
+concerns/persistence/versioned-state-copy.md	norms/consistency/versioned-state-copy.md	移動	領域 concerns を廃し、判断の主題のグループ consistency に置いた
+concerns/persistence/normalization.md	norms/persistence/normalization.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/relational-constraints.md	norms/persistence/relational-constraints.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/resource-identity.md	norms/persistence/resource-identity.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/definitions-by-migration.md	norms/persistence/definitions-by-migration.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/no-datastore-procedures.md	norms/persistence/no-datastore-procedures.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/measured-physical-optimization.md	norms/persistence/measured-physical-optimization.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/bounded-query-count.md	norms/persistence/bounded-query-count.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/persistence/tenant-scoped-rows.md	norms/persistence/tenant-scoped-rows.md	移動	領域 concerns を廃し、判断の主題のグループ persistence に置いた
+concerns/migration/migration-applier.md	norms/migration/migration-applier.md	移動	領域 concerns を廃し、判断の主題のグループ migration に置いた
+concerns/migration/schema-change-cutover.md	norms/migration/schema-change-cutover.md	移動	領域 concerns を廃し、判断の主題のグループ migration に置いた
+concerns/migration/datastore-cutover.md	norms/migration/datastore-cutover.md	移動	領域 concerns を廃し、判断の主題のグループ migration に置いた
+concerns/persistence/fact-preserving-migrations.md	norms/migration/fact-preserving-migrations.md	移動	領域 concerns を廃し、判断の主題のグループ migration に置いた
+concerns/caching/bounded-staleness.md	norms/caching/bounded-staleness.md	移動	領域 concerns を廃し、判断の主題のグループ caching に置いた
+concerns/caching/deterministic-memo.md	norms/caching/deterministic-memo.md	移動	領域 concerns を廃し、判断の主題のグループ caching に置いた
+concerns/persistence/time-axes.md	norms/time/time-axes.md、norms/time/record-time-source.md	分割	領域 concerns を廃し、判断の主題のグループ time に置いた。記録の時刻をどの時計でいつ採るかは軸を分けることと別の判断なので、record-time-source に分けた
+concerns/messaging/async-only-events.md	norms/messaging/async-only-events.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/messaging/domain-integration-events.md	norms/messaging/domain-integration-events.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/messaging/durable-receipt.md	norms/messaging/durable-receipt.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/messaging/per-aggregate-ordering.md	norms/messaging/per-aggregate-ordering.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/resilience/transactional-outbox.md	norms/messaging/transactional-outbox.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/resilience/post-commit-effects.md	norms/messaging/post-commit-effects.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/resilience/dead-letter-exit.md	norms/messaging/dead-letter-exit.md	移動	領域 concerns を廃し、判断の主題のグループ messaging に置いた
+concerns/resilience/idempotent-operations.md	norms/idempotency/idempotent-operations.md	移動	領域 concerns を廃し、判断の主題のグループ idempotency に置いた
+concerns/resilience/idempotency-key-scope.md	norms/idempotency/idempotency-key-scope.md	移動	領域 concerns を廃し、判断の主題のグループ idempotency に置いた
+concerns/resilience/applied-record-lifetime.md	norms/idempotency/applied-record-lifetime.md	移動	領域 concerns を廃し、判断の主題のグループ idempotency に置いた
+concerns/messaging/durable-inbox.md	norms/idempotency/durable-inbox.md	移動	領域 concerns を廃し、判断の主題のグループ idempotency に置いた
+concerns/workflow/orchestration-choreography.md	norms/workflow/orchestration-choreography.md	移動	領域 concerns を廃し、判断の主題のグループ workflow に置いた
+concerns/workflow/intermediate-state-exposure.md	norms/workflow/intermediate-state-exposure.md	移動	領域 concerns を廃し、判断の主題のグループ workflow に置いた
+concerns/workflow/resumable-progress.md	norms/workflow/resumable-progress.md	移動	領域 concerns を廃し、判断の主題のグループ workflow に置いた
+concerns/resilience/compensation.md	norms/workflow/compensation.md	移動	領域 concerns を廃し、判断の主題のグループ workflow に置いた
+concerns/resilience/missed-schedule-recovery.md	norms/workflow/missed-schedule-recovery.md	移動	領域 concerns を廃し、判断の主題のグループ workflow に置いた
+concerns/resilience/dependency-call-control.md	norms/resilience/dependency-call-control.md	移動	領域 concerns を廃し、判断の主題のグループ resilience に置いた
+concerns/resilience/failure-containment.md	norms/resilience/failure-containment.md	移動	領域 concerns を廃し、判断の主題のグループ resilience に置いた
+concerns/resilience/retry-budget.md	norms/resilience/retry-budget.md	移動	領域 concerns を廃し、判断の主題のグループ resilience に置いた
+concerns/resilience/no-untested-fallback.md	norms/resilience/no-untested-fallback.md	移動	領域 concerns を廃し、判断の主題のグループ resilience に置いた
+concerns/resilience/admission-control.md	norms/resilience/admission-control.md	移動	領域 concerns を廃し、判断の主題のグループ resilience に置いた
+concerns/concurrency/bounded-concurrency-backpressure.md	norms/resilience/bounded-concurrency-backpressure.md	移動	領域 concerns を廃し、判断の主題のグループ resilience に置いた
+concerns/lifecycle/crash-tolerance.md	norms/lifecycle/crash-tolerance.md	移動	領域 concerns を廃し、判断の主題のグループ lifecycle に置いた
+concerns/lifecycle/fast-validated-startup.md	norms/lifecycle/fast-validated-startup.md	移動	領域 concerns を廃し、判断の主題のグループ lifecycle に置いた
+concerns/lifecycle/graceful-shutdown.md	norms/lifecycle/graceful-shutdown.md	移動	領域 concerns を廃し、判断の主題のグループ lifecycle に置いた
+concerns/lifecycle/liveness-vs-readiness.md	norms/lifecycle/liveness-vs-readiness.md	移動	領域 concerns を廃し、判断の主題のグループ lifecycle に置いた
+concerns/configuration/config-vs-flags.md	norms/configuration/config-vs-flags.md	移動	領域 concerns を廃し、判断の主題のグループ configuration に置いた
+concerns/configuration/environment-as-values.md	norms/configuration/environment-as-values.md	移動	領域 concerns を廃し、判断の主題のグループ configuration に置いた
+concerns/configuration/per-customer-settings.md	norms/configuration/per-customer-settings.md	移動	領域 concerns を廃し、判断の主題のグループ configuration に置いた
+concerns/configuration/single-config-source.md	norms/configuration/single-config-source.md	移動	領域 concerns を廃し、判断の主題のグループ configuration に置いた
+concerns/configuration/typed-config.md	norms/configuration/typed-config.md	移動	領域 concerns を廃し、判断の主題のグループ configuration に置いた
+principles/construction/instance-knowledge-in-declarations.md	norms/configuration/instance-knowledge-in-declarations.md	移動	領域 principles を廃し、判断の主題のグループ configuration に置いた
+concerns/observability/non-invasive-observation.md	norms/observability/non-invasive-observation.md	移動	領域 concerns を廃し、判断の主題のグループ observability に置いた
+concerns/observability/structured-events.md	norms/observability/structured-events.md	移動	領域 concerns を廃し、判断の主題のグループ observability に置いた
+concerns/observability/shell-instrumentation.md	norms/effects/effects-at-boundaries.md、norms/types/parse-at-boundary.md	分割	領域 concerns を廃した。ログと計測をコアに置かないことは入出力をシェルに置く判断の一つの場合なので、副作用の置き場の規範へ移した。端末からの観測の検証は parse-at-boundary が持つ
+concerns/context-propagation/carrier-contents.md	norms/observability/carrier-contents.md	移動	領域 concerns を廃し、判断の主題のグループ observability に置いた
+concerns/context-propagation/unified-request-context.md	norms/observability/unified-request-context.md	移動	領域 concerns を廃し、判断の主題のグループ observability に置いた
+concerns/observability/service-level-objectives.md	norms/reliability/service-level-objectives.md、norms/performance/capacity-headroom.md、norms/performance/performance-measurement.md	分割	領域 concerns を廃し、判断の主題のグループ reliability に置いた。容量の用意と、cache が空の状態を含めた性能の計測は、目標を定めることと別の判断なので、グループ performance の規範に分けた
+concerns/persistence/restorable-backups.md	norms/reliability/restorable-backups.md	移動	領域 concerns を廃し、判断の主題のグループ reliability に置いた
+concerns/security/defense-in-depth.md	norms/security/defense-in-depth.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/encrypted-transport.md	norms/security/encrypted-transport.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/least-privilege.md	norms/security/least-privilege.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/memory-safety-boundary.md	norms/security/memory-safety-boundary.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/minimal-attack-surface.md	norms/security/minimal-attack-surface.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/standard-cryptography.md	norms/security/standard-cryptography.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/structured-interpreter-input.md	norms/security/structured-interpreter-input.md	移動	領域 concerns を廃し、判断の主題のグループ security に置いた
+concerns/security/build-cache-integrity.md	norms/supply-chain/build-cache-integrity.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/security/distributed-artifact-provenance.md	norms/supply-chain/distributed-artifact-provenance.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/security/fix-delivery-for-distributed.md	norms/supply-chain/fix-delivery-for-distributed.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/security/immutable-published-versions.md	norms/supply-chain/immutable-published-versions.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/security/pinned-dependencies.md	norms/supply-chain/pinned-dependencies.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/security/supply-chain-assurance.md	norms/supply-chain/supply-chain-assurance.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/security/known-vulnerabilities.md	norms/supply-chain/known-vulnerabilities.md	移動	領域 concerns を廃し、判断の主題のグループ supply-chain に置いた
+concerns/authentication/browser-session.md	norms/authentication/browser-session.md、norms/authentication/session-lifetime.md、norms/security/page-script-sources.md	分割	領域 concerns を廃し、判断の主題のグループ authentication に置いた。セッションの期限は cookie と CSRF の扱いと別の判断なので、session-lifetime に分けた。CSP の判定は page-script-sources へ移し、強さを必須から既定に、前提を cookie で認証するシステムからブラウザの画面を組織のネットワークかインターネットへ配るシステムに変え、ヘッダーの有無でなく出所の限定の中身で判定する
+concerns/authentication/credential-to-subject.md	norms/authentication/credential-to-subject.md	移動	領域 concerns を廃し、判断の主題のグループ authentication に置いた
+concerns/authentication/idp-logout-bounds-session.md	norms/authentication/idp-logout-bounds-session.md	移動	領域 concerns を廃し、判断の主題のグループ authentication に置いた
+concerns/authentication/oidc-client.md	norms/authentication/oidc-client.md	移動	領域 concerns を廃し、判断の主題のグループ authentication に置いた
+concerns/authentication/reconfirm-high-impact-operations.md	norms/authentication/reconfirm-high-impact-operations.md	移動	領域 concerns を廃し、判断の主題のグループ authentication に置いた
+concerns/authentication/subject-as-business-input.md	norms/authentication/subject-as-business-input.md	移動	領域 concerns を廃し、判断の主題のグループ authentication に置いた
+concerns/authorization/business-rule-separation.md	norms/authorization/business-rule-separation.md	移動	領域 concerns を廃し、判断の主題のグループ authorization に置いた
+concerns/authorization/declarative-access-guards.md	norms/authorization/declarative-access-guards.md	移動	領域 concerns を廃し、判断の主題のグループ authorization に置いた
+concerns/authorization/default-deny.md	norms/authorization/default-deny.md	移動	領域 concerns を廃し、判断の主題のグループ authorization に置いた
+concerns/authorization/evaluate-at-entry.md	norms/authorization/evaluate-at-entry.md	移動	領域 concerns を廃し、判断の主題のグループ authorization に置いた
+concerns/authorization/filter-collections.md	norms/authorization/filter-collections.md	移動	領域 concerns を廃し、判断の主題のグループ authorization に置いた
+concerns/authorization/opaque-denial.md	norms/authorization/opaque-denial.md、norms/apis/public-error-shape.md	分割	領域 concerns を廃し、判断の主題のグループ authorization に置いた。外へ返す応答から内部の詳細を除き、詳細をサーバー側の記録に残すことは拒否に限らないので、public-error-shape へ移した
+concerns/authorization/tenant-isolation.md	norms/tenancy/tenant-isolation.md	移動	領域 concerns を廃し、テナントを分ける形と受け入れから退去までの規範とともに、判断の主題のグループ tenancy に置いた
+concerns/secrets/credential-issuance.md	norms/secrets/credential-issuance.md	移動	領域 concerns を廃し、判断の主題のグループ secrets に置いた
+concerns/secrets/sealed-secret-type.md	norms/secrets/sealed-secret-type.md	移動	領域 concerns を廃し、判断の主題のグループ secrets に置いた
+concerns/secrets/secret-lifecycle.md	norms/secrets/secret-lifecycle.md	移動	領域 concerns を廃し、判断の主題のグループ secrets に置いた
+concerns/secrets/secret-storage.md	norms/secrets/secret-storage.md	移動	領域 concerns を廃し、判断の主題のグループ secrets に置いた
+concerns/privacy/minimize-personal-data.md	norms/privacy/minimize-personal-data.md	移動	領域 concerns を廃し、判断の主題のグループ privacy に置いた
+concerns/privacy/retention-and-erasure.md	norms/privacy/retention-and-erasure.md	移動	領域 concerns を廃し、判断の主題のグループ privacy に置いた
+concerns/persistence/erasable-values-apart.md	norms/privacy/erasable-values-apart.md	移動	領域 concerns を廃し、判断の主題のグループ privacy に置いた
+concerns/audit-trail/append-accountable-operations.md	norms/audit-trail/append-accountable-operations.md	移動	領域 concerns を廃し、判断の主題のグループ audit-trail に置いた
+concerns/audit-trail/commit-with-operation.md	norms/audit-trail/commit-with-operation.md	移動	領域 concerns を廃し、判断の主題のグループ audit-trail に置いた
+concerns/experience/consistent-components.md	norms/experience/consistent-components.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/constrained-input.md	norms/experience/constrained-input.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/decision-simplicity.md	norms/experience/decision-context-colocation.md、norms/experience/presentation-priority.md	分割	領域 concerns を廃してグループ experience に置き、判断の材料と操作を同じ場所に置く判断と、表示の強さを判断への寄与で決める判断が一つの規範に混ざっていたので分けた
+concerns/experience/error-prevention-recovery.md	norms/experience/error-prevention-recovery.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/honest-capability-display.md	norms/experience/honest-capability-display.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/immediate-feedback.md	norms/experience/immediate-feedback.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/non-interactive-callers.md	norms/experience/non-interactive-callers.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/predictable-defaults.md	norms/experience/predictable-defaults.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/primary-action-defaults.md	norms/experience/primary-action-defaults.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/stable-layout.md	norms/experience/stable-layout.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/user-vocabulary-affordance.md	norms/experience/user-vocabulary-affordance.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/experience/workflow-aligned-navigation.md	norms/experience/workflow-aligned-navigation.md	移動	領域 concerns を廃し、判断の主題のグループ experience に置いた
+concerns/accessibility/cjk-text-contrast.md	norms/accessibility/cjk-text-contrast.md	移動	領域 concerns を廃し、判断の主題のグループ accessibility に置いた
+concerns/accessibility/keyboard-operation.md	norms/accessibility/keyboard-operation.md	移動	領域 concerns を廃し、判断の主題のグループ accessibility に置いた
+concerns/accessibility/mandated-conformance.md	norms/accessibility/mandated-conformance.md	移動	領域 concerns を廃し、判断の主題のグループ accessibility に置いた
+concerns/accessibility/wcag-conformance.md	norms/accessibility/wcag-conformance.md	移動	領域 concerns を廃し、判断の主題のグループ accessibility に置いた
+principles/verification/behavioral-safety-net.md	norms/verification/tests-before-implementation.md、norms/verification/public-behavior-tests.md、norms/verification/test-scope-by-failure-causes.md、norms/verification/test-doubles-at-external-edges.md、norms/verification/characterize-before-change.md、norms/verification/self-explaining-tests.md	分割	一つの見出しに六つの判断（書く順、テストの単位、範囲、テストダブル、既存コードの固定、読める失敗）が束ねられていたので、判断ごとの規範に分けてグループ verification に置いた
+principles/verification/choose-technique-by-property.md	norms/verification/choose-technique-by-property.md、norms/verification/generate-input-domains.md、norms/verification/model-based-state-testing.md、norms/verification/formal-model-scope.md	分割	技法の選択と、入力の生成、状態の操作列、形式モデルの書き方を分け、グループ verification に置いた
+principles/verification/executable-specification.md	norms/verification/executable-specification.md	移動	領域 principles を廃し、判断の主題のグループ verification に置いた
+principles/verification/exploratory-testing.md	norms/verification/exploratory-testing.md	移動	領域 principles を廃し、判断の主題のグループ verification に置いた
+principles/verification/independent-oracle.md	norms/verification/independent-oracle.md	移動	領域 principles を廃し、判断の主題のグループ verification に置いた
+principles/verification/machine-enforced-constraints.md	norms/verification/machine-enforced-constraints.md、norms/verification/enumerate-required-elements.md	分割	機械検査への固定と、要件が存在を定める要素の一覧の突き合わせを分けて、グループ verification に置いた
+principles/verification/no-vacuous-pass.md	process/rules/no-vacuous-pass.md、norms/verification/deterministic-tests.md、norms/verification/environment-bound-baselines.md	分割	フレーキーにならないテストの書き方と、環境で変わる baseline の比べ方（手段の節から上げた）は規範としてグループ verification に置き、判定の成立を受入の報告で確かめる部分は作業の記録を見て判定するので作業の規律に置いた
+principles/verification/proportional-verification.md	norms/verification/proportional-verification.md	移動	領域 principles を廃し、判断の主題のグループ verification に置いた
+principles/verification/test-reliability.md	norms/verification/judges-fail-on-violation.md、norms/verification/coverage-and-mutation-as-leads.md	分割	見出しと slug がずれ、テストオラクルの検出力の確認とカバレッジと mutation の結果の読み方の二つを束ねていたので分けて、グループ verification に置いた
+principles/naming/english-identifiers.md	norms/naming/english-identifiers.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/naming/rename-cost-by-scope.md	norms/naming/rename-cost-by-scope.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/naming/representation-suffixes.md	norms/naming/representation-suffixes.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/naming/restrict-generic-names.md	norms/naming/restrict-generic-names.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/naming/role-and-concreteness.md	norms/naming/role-and-concreteness.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/naming/test-names-as-specs.md	norms/naming/test-names-as-specs.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/naming/unified-vocabulary.md	norms/naming/unified-vocabulary.md	移動	領域 principles を廃し、判断の主題のグループ naming に置いた
+principles/comment/declaration-contracts.md	norms/code/declaration-contracts.md	移動	領域 principles を廃し、判断の主題のグループ code に置いた
+principles/comment/no-history-in-source.md	norms/code/no-history-in-source.md	移動	領域 principles を廃し、判断の主題のグループ code に置いた
+principles/comment/rejected-alternatives.md	norms/code/rejected-alternatives.md	移動	領域 principles を廃し、判断の主題のグループ code に置いた
+principles/legibility/code-as-documentation.md	norms/code/code-as-documentation.md、norms/naming/names-reveal-effects.md	分割	領域 principles を廃し、判断の主題のグループ code に置いた。名前が副作用を偽らないことは名付けの判断なので、グループ naming の規範に分けた
+principles/legibility/readability-and-scannability.md	norms/code/split-by-cohesion.md	移動	領域 principles を廃し、判断の主題のグループ code に置いた。読みやすさでなく凝集で分けることを決める規範なので、名を内容に合わせた
+principles/construction/consistent-patterns.md	norms/code/consistent-patterns.md	移動	領域 principles を廃し、判断の主題のグループ code に置いた
+principles/documentation/decision-records.md	norms/documentation/decision-records.md	移動	領域 principles を廃し、判断の主題のグループ documentation に置いた
+principles/documentation/information-owners.md	norms/documentation/information-owners.md	移動	領域 principles を廃し、判断の主題のグループ documentation に置いた
+principles/documentation/information-scope.md	norms/documentation/information-scope.md	移動	領域 principles を廃し、判断の主題のグループ documentation に置いた
+principles/documentation/minimal-high-signal.md	norms/documentation/minimal-high-signal.md	移動	領域 principles を廃し、判断の主題のグループ documentation に置いた
+principles/documentation/sentence-endings.md	norms/documentation/sentence-endings.md	移動	領域 principles を廃し、判断の主題のグループ documentation に置いた
+principles/documentation/separate-document-types.md	norms/documentation/separate-document-types.md	移動	領域 principles を廃し、判断の主題のグループ documentation に置いた
 principles/documentation/commit-purpose.md	tools/build/git.md#コミットの件名には変更の対象とそこで成り立つ結果を書く	移動	領域 principles を廃した。Git のコミットの件名はどのリポジトリにも効く Git の使い方なので、規範でなく Git の採用ファイルの手段に置いた
-principles/requirements/evidence-decision-separation.md	process/rules/evidence-decision-separation.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
-principles/requirements/evidence-labels.md	process/rules/evidence-labels.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
-principles/verification/protected-judges.md	process/rules/protected-judges.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
-principles/verification/user-facing-acceptance.md	process/rules/user-facing-acceptance.md	移動	判定が作業の記録を見て下す作業の規律なので、規範の群でなく process の作業の規律に置いた
-principles/README.md	norms/README.md	統合	領域 principles と concerns の索引を、主題ごとの群の索引 norms/README.md に一つにした
-concerns/README.md	norms/README.md	統合	領域 principles と concerns の索引を、主題ごとの群の索引 norms/README.md に一つにした
-concerns/accessibility/README.md	norms/accessibility/README.md	移動	群を norms へ移した
-concerns/audit-trail/README.md	norms/audit-trail/README.md	移動	群を norms へ移した
-concerns/authentication/README.md	norms/authentication/README.md	移動	群を norms へ移した
-concerns/authorization/README.md	norms/authorization/README.md、norms/tenancy/README.md	分割	群を norms へ移し、tenant の分離の規範を群 tenancy に分けた
-concerns/caching/README.md	norms/caching/README.md	移動	群を norms へ移した
-concerns/concurrency/README.md	norms/concurrency/README.md、norms/resilience/README.md	分割	規範を判断の主題ごとの群（concurrency、resilience）に分けた
-concerns/configuration/README.md	norms/configuration/README.md	統合	principles/construction の規範とともに群 configuration にまとめた
-concerns/context-propagation/README.md	norms/observability/README.md	統合	concerns/observability の規範とともに群 observability にまとめた
-concerns/effect/README.md	norms/apis/README.md、norms/effects/README.md、norms/failures/README.md	分割	規範を判断の主題ごとの群（apis、effects、failures）に分けた
-concerns/experience/README.md	norms/experience/README.md	移動	群を norms へ移した
-concerns/lifecycle/README.md	norms/lifecycle/README.md	移動	群を norms へ移した
-concerns/messaging/README.md	norms/compatibility/README.md、norms/idempotency/README.md、norms/messaging/README.md	分割	規範を判断の主題ごとの群（compatibility、idempotency、messaging）に分けた
-concerns/migration/README.md	norms/change/README.md、norms/migration/README.md	分割	規範を判断の主題ごとの群（change、migration）に分けた
-concerns/observability/README.md	norms/observability/README.md、norms/reliability/README.md、norms/effects/README.md	分割	規範を判断の主題ごとの群（observability、reliability、effects）に分けた
-concerns/persistence/README.md	norms/apis/README.md、norms/consistency/README.md、norms/facts/README.md、norms/migration/README.md、norms/persistence/README.md、norms/privacy/README.md、norms/reliability/README.md、norms/time/README.md	分割	規範を判断の主題ごとの群（apis、consistency、facts、migration、persistence、privacy、reliability、time）に分けた。データを分ける語の表は facts へ移した
-concerns/privacy/README.md	norms/privacy/README.md	統合	concerns/persistence の規範とともに群 privacy にまとめた
-concerns/resilience/README.md	norms/idempotency/README.md、norms/messaging/README.md、norms/resilience/README.md、norms/workflow/README.md	分割	規範を判断の主題ごとの群（idempotency、messaging、resilience、workflow）に分けた
-concerns/secrets/README.md	norms/secrets/README.md	移動	群を norms へ移した
-concerns/security/README.md	norms/security/README.md、norms/supply-chain/README.md	分割	規範を判断の主題ごとの群（security、supply-chain）に分けた
-concerns/transaction/README.md	norms/consistency/README.md	統合	concerns/persistence、principles/data、principles/modeling の規範とともに群 consistency にまとめた
-concerns/workflow/README.md	norms/workflow/README.md	統合	concerns/resilience の規範とともに群 workflow にまとめた
-principles/comment/README.md	norms/code/README.md	統合	principles/construction、principles/legibility の規範とともに群 code にまとめた
-principles/construction/README.md	norms/code/README.md、norms/configuration/README.md、norms/effects/README.md、norms/failures/README.md、norms/scope/README.md	分割	規範を判断の主題ごとの群（code、configuration、effects、failures、scope）に分けた
-principles/data/README.md	norms/consistency/README.md、norms/facts/README.md	分割	規範を判断の主題ごとの群（consistency、facts）に分けた
-principles/documentation/README.md	norms/documentation/README.md、tools/build/git.md#コミットの件名には変更の対象とそこで成り立つ結果を書く	分割	群を norms へ移した。Git のコミットの件名の約束は、Git の採用ファイルの手段へ移した
-principles/evolution/README.md	norms/change/README.md、norms/compatibility/README.md	分割	規範を判断の主題ごとの群（change、compatibility）に分けた
-principles/legibility/README.md	norms/code/README.md	統合	principles/comment、principles/construction の規範とともに群 code にまとめた
-principles/modeling/README.md	norms/consistency/README.md、norms/contracts/README.md、norms/types/README.md	分割	規範を判断の主題ごとの群（consistency、contracts、types）に分けた
-principles/naming/README.md	norms/naming/README.md	移動	群を norms へ移した
-principles/requirements/README.md	norms/requirements/README.md、process/README.md	分割	規範は群 requirements へ移し、作業の規律は process/README.md の作業の規律の一覧へ移した
-principles/separation/README.md	norms/architecture/README.md、norms/compatibility/README.md、norms/effects/README.md、norms/modularity/README.md	分割	規範を判断の主題ごとの群（architecture、compatibility、effects、modularity）に分けた
-principles/verification/README.md	norms/verification/README.md、process/README.md	分割	規範は群 verification へ移し、作業の規律は process/README.md の作業の規律の一覧へ移した
+principles/requirements/evidence-decision-separation.md	process/rules/evidence-decision-separation.md	移動	判定が作業の記録を見て下す作業の規律なので、規範のグループでなく process の作業の規律に置いた
+principles/requirements/evidence-labels.md	process/rules/evidence-labels.md	移動	判定が作業の記録を見て下す作業の規律なので、規範のグループでなく process の作業の規律に置いた
+principles/verification/protected-judges.md	process/rules/protected-judges.md	移動	判定が作業の記録を見て下す作業の規律なので、規範のグループでなく process の作業の規律に置いた
+principles/verification/user-facing-acceptance.md	process/rules/user-facing-acceptance.md	移動	判定が作業の記録を見て下す作業の規律なので、規範のグループでなく process の作業の規律に置いた
+principles/README.md	norms/README.md	統合	領域 principles と concerns の索引を、主題ごとのグループの索引 norms/README.md に一つにした
+concerns/README.md	norms/README.md	統合	領域 principles と concerns の索引を、主題ごとのグループの索引 norms/README.md に一つにした
+concerns/accessibility/README.md	norms/accessibility/README.md	移動	グループを norms へ移した
+concerns/audit-trail/README.md	norms/audit-trail/README.md	移動	グループを norms へ移した
+concerns/authentication/README.md	norms/authentication/README.md	移動	グループを norms へ移した
+concerns/authorization/README.md	norms/authorization/README.md、norms/tenancy/README.md	分割	グループを norms へ移し、テナントの分離の規範をグループ tenancy に分けた
+concerns/caching/README.md	norms/caching/README.md	移動	グループを norms へ移した
+concerns/concurrency/README.md	norms/concurrency/README.md、norms/resilience/README.md	分割	規範を判断の主題ごとのグループ（concurrency、resilience）に分けた
+concerns/configuration/README.md	norms/configuration/README.md	統合	principles/construction の規範とともにグループ configuration にまとめた
+concerns/context-propagation/README.md	norms/observability/README.md	統合	concerns/observability の規範とともにグループ observability にまとめた
+concerns/effect/README.md	norms/apis/README.md、norms/effects/README.md、norms/failures/README.md	分割	規範を判断の主題ごとのグループ（apis、effects、failures）に分けた
+concerns/experience/README.md	norms/experience/README.md	移動	グループを norms へ移した
+concerns/lifecycle/README.md	norms/lifecycle/README.md	移動	グループを norms へ移した
+concerns/messaging/README.md	norms/compatibility/README.md、norms/idempotency/README.md、norms/messaging/README.md	分割	規範を判断の主題ごとのグループ（compatibility、idempotency、messaging）に分けた
+concerns/migration/README.md	norms/change/README.md、norms/migration/README.md	分割	規範を判断の主題ごとのグループ（change、migration）に分けた
+concerns/observability/README.md	norms/observability/README.md、norms/reliability/README.md、norms/effects/README.md	分割	規範を判断の主題ごとのグループ（observability、reliability、effects）に分けた
+concerns/persistence/README.md	norms/apis/README.md、norms/consistency/README.md、norms/facts/README.md、norms/migration/README.md、norms/persistence/README.md、norms/privacy/README.md、norms/reliability/README.md、norms/time/README.md	分割	規範を判断の主題ごとのグループ（apis、consistency、facts、migration、persistence、privacy、reliability、time）に分けた。データを分ける語の表は facts へ移した
+concerns/privacy/README.md	norms/privacy/README.md	統合	concerns/persistence の規範とともにグループ privacy にまとめた
+concerns/resilience/README.md	norms/idempotency/README.md、norms/messaging/README.md、norms/resilience/README.md、norms/workflow/README.md	分割	規範を判断の主題ごとのグループ（idempotency、messaging、resilience、workflow）に分けた
+concerns/secrets/README.md	norms/secrets/README.md	移動	グループを norms へ移した
+concerns/security/README.md	norms/security/README.md、norms/supply-chain/README.md	分割	規範を判断の主題ごとのグループ（security、supply-chain）に分けた
+concerns/transaction/README.md	norms/consistency/README.md	統合	concerns/persistence、principles/data、principles/modeling の規範とともにグループ consistency にまとめた
+concerns/workflow/README.md	norms/workflow/README.md	統合	concerns/resilience の規範とともにグループ workflow にまとめた
+principles/comment/README.md	norms/code/README.md	統合	principles/construction、principles/legibility の規範とともにグループ code にまとめた
+principles/construction/README.md	norms/code/README.md、norms/configuration/README.md、norms/effects/README.md、norms/failures/README.md、norms/scope/README.md	分割	規範を判断の主題ごとのグループ（code、configuration、effects、failures、scope）に分けた
+principles/data/README.md	norms/consistency/README.md、norms/facts/README.md	分割	規範を判断の主題ごとのグループ（consistency、facts）に分けた
+principles/documentation/README.md	norms/documentation/README.md、tools/build/git.md#コミットの件名には変更の対象とそこで成り立つ結果を書く	分割	グループを norms へ移した。Git のコミットの件名の規約は、Git の採用ファイルの手段へ移した
+principles/evolution/README.md	norms/change/README.md、norms/compatibility/README.md	分割	規範を判断の主題ごとのグループ（change、compatibility）に分けた
+principles/legibility/README.md	norms/code/README.md	統合	principles/comment、principles/construction の規範とともにグループ code にまとめた
+principles/modeling/README.md	norms/consistency/README.md、norms/contracts/README.md、norms/types/README.md	分割	規範を判断の主題ごとのグループ（consistency、contracts、types）に分けた
+principles/naming/README.md	norms/naming/README.md	移動	グループを norms へ移した
+principles/requirements/README.md	norms/requirements/README.md、process/README.md	分割	規範はグループ requirements へ移し、作業の規律は process/README.md の作業の規律の一覧へ移した
+principles/separation/README.md	norms/architecture/README.md、norms/compatibility/README.md、norms/effects/README.md、norms/modularity/README.md	分割	規範を判断の主題ごとのグループ（architecture、compatibility、effects、modularity）に分けた
+principles/verification/README.md	norms/verification/README.md、process/README.md	分割	規範はグループ verification へ移し、作業の規律は process/README.md の作業の規律の一覧へ移した
 process/README.md#作業に共通の規律	process/README.md#作業の規律	移動	作業に共通の規律を一つずつのファイルにし、process/README.md には作業の一覧と作業の規律の一覧を置いた
 process/README.md#作業の初めに系の性質を読み作業の手順と性質で前提が成り立つ規律だけを読む	process/rules/scoped-reading.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
 process/README.md#標準と確かめた事実で決まる判断はエージェントが決め利用者にしか決められない判断は選択肢と推奨を添えて尋ねる	process/rules/decide-or-ask.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
@@ -256,26 +256,29 @@ process/README.md#指摘と違反の報告には規律のファイル当たる�
 process/README.md#標準本文を読む機械検査は台帳の版を読み版との照合は更新を取り込む時点に一回だけ行い受入は変更が持ち込んだ違反で決める	process/rules/baseline-ledger.md	移動	作業に共通の規律を、規範と同じ型の一つずつのファイルにした
 structure/runtimes/web/layout.md	structure/runtimes/README.md#web-は-core-を-remote-で使いブラウザの中で動かす要件があるときだけプロセス内の形を使う	統合	host ごとの節が数行で、runtimes の README の構成の表と同じ単位の説明だったので、README の節にまとめた
 structure/runtimes/ide/layout.md	structure/runtimes/README.md#ide-は-core-をプロセス内に組み立てずローカルの関心は同梱した埋め込みの-surface-に任せる	統合	host ごとの節が数行で、runtimes の README の構成の表と同じ単位の説明だったので、README の節にまとめた
-structure/libs/layout.md#他のプロジェクトへ配るライブラリは英語の-readme-を正本にし日本語版を同じ変更で合わせchangelog-を英語で書く	norms/documentation/published-docs-in-english.md	移動	文書の言語の判断で、libs に限らず主体の外へ配るもの全部に効くので、群 documentation の規範にした
-structure/contracts/canonical.md#増えうる集合を返す公開操作は最初の版で頁を持たせる	norms/apis/bounded-operations.md	移動	頁を持たせることは HTTP と canonical の形に限らない公開操作の判断なので、規範 bounded-operations に置いた
-structure/contracts/http.md#method-は-http-の意味論のとおりに選び名前が示さない効果を持たせない	structure/contracts/http.md#操作は資源のパスと標準の-method-で表しmethod-の安全と冪等の意味を効果と一致させる	移動	資源のパスで操作を表すことと method の選び方を一つの節にした
-structure/deploy/layout.md#サービスの起動監視再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	structure/deploy/layout.md#サービスの起動監督再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	移動	観測の意味の監視と分けるため、プロセスを見張って起こし直す役を監督と呼んだ
+structure/libs/layout.md#他のプロジェクトへ配るライブラリは英語の-readme-を正本にし日本語版を同じ変更で合わせchangelog-を英語で書く	norms/documentation/published-docs-in-english.md	移動	文書の言語の判断で、libs に限らず主体の外へ配るもの全部に効くので、グループ documentation の規範にした
+structure/contracts/canonical.md#増えうる集合を返す公開操作は最初の版で頁を持たせる	norms/apis/bounded-operations.md	移動	ページを持たせることは HTTP と canonical の形に限らない公開操作の判断なので、規範 bounded-operations に置いた
+structure/contracts/http.md#method-は-http-の意味論のとおりに選び名前が示さない効果を持たせない	structure/contracts/http.md#操作はリソースのパスと標準のメソッドで表しメソッドの安全と冪等の意味を副作用と一致させる	移動	リソースのパスで操作を表すことと method の選び方を一つの節にした
+structure/deploy/layout.md#サービスの起動監視再起動資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	structure/deploy/layout.md#サービスの起動監督再起動リソースの制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	移動	観測の意味の監視と分けるため、プロセスを見張って起こし直す役を監督と呼んだ
 structure/skeleton.md#背景の処理を-worker-のプロセスに分けるかはworker-の構造の節で決める	structure/skeleton.md#応答の後も続く処理を別のプロセスに分けるかはworker-の構造の前提で決める	移動	時刻で始まる処理も含めるため、背景の処理を応答の後も続く処理と呼び直した
 structure/skeleton.md#root-の単位	structure/README.md#地図	統合	root の単位の一覧は structure の README の地図の表と同じだったので、地図にまとめた
 README.md#規範の読み方	README.md#規律の読み方	移動	規範と作業の規律の読み方を一つの節にした
 README.md#領域と関係	README.md#置き場、README.md#規律の関係	分割	領域の置き場と、規律どうしの関係を別の節にした
 README.md#規律の書式	README.md#規律の型	移動	書式に加えて主張の種類、強さ、前提の語彙を、規律の型として一つの節にした
-CONTRIBUTING.md#版に依存する事実は一次資料で確かめてから採用ファイルに書く	CONTRIBUTING.md#判断が依る事実は一次資料で確かめてから出典と確かめた日を添えて書く	移動	一次資料で確かめる対象を、採用ファイルの版に依存する事実から、規律が依るすべての事実へ広げた
-CONTRIBUTING.md#変更の選別	tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す、CONTRIBUTING.md#追跡するもの	分割	作業ツリーから目的の差分を選ぶ手順は Git の採用ファイルの手段へ移し、追跡するものと秘密情報の扱いだけをこのリポジトリの約束として残した
-CONTRIBUTING.md#git-のコミットの粒度	tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す	移動	コミットの分け方は Git を使う系に共通の手段なので、Git の採用ファイルへ移した
-CONTRIBUTING.md#履歴の整理と-push	CONTRIBUTING.md#git-履歴の役割、CONTRIBUTING.md#公開済みの履歴の書き換え	分割	主幹を線形に保つ約束を履歴の役割の節に移し、公開済みの履歴の書き換えを独立した節にした
-CONTRIBUTING.md#線形の履歴	CONTRIBUTING.md#git-履歴の役割、tools/build/git.md#採用	分割	主幹を線形に保つ約束は履歴の役割の節に残し、公開の前に rebase で一本にする手順は Git の採用ファイルへ移した
-languages/rust/apalis.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す	languages/rust/publication.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
-languages/rust/apalis.md#handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする	languages/rust/connection.md#apalis-の-handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
-languages/rust/cargo-llvm-cov.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない	languages/rust/inspection.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
-languages/rust/cargo-mutants.md#report-の-status-を分けて読み未検出の件数を門にしない	languages/rust/inspection.md#report-の-status-を分けて読み未検出の件数を門にしない	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
-languages/rust/sqlx-cli.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける	languages/rust/connection.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+CONTRIBUTING.md#版に依存する事実は一次資料で確かめてから採用ファイルに書く	CONTRIBUTING.md#判断の根拠となる事実は一次資料で確かめてから出典と確かめた日を添えて書く	移動	一次資料で確かめる対象を、採用ファイルのバージョンに依存する事実から、規律が依るすべての事実へ広げた
+CONTRIBUTING.md#変更の選別	tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す、CONTRIBUTING.md#追跡するもの	分割	作業ツリーから目的の差分を選ぶ手順は Git の採用ファイルの手段へ移し、追跡するものと秘密情報の扱いだけをこのリポジトリの規約として残した
+CONTRIBUTING.md#git-のコミットの粒度	tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す	移動	コミットの分け方は Git を使うシステムに共通の手段なので、Git の採用ファイルへ移した
+CONTRIBUTING.md#履歴の整理と-push	CONTRIBUTING.md#git-履歴の役割、CONTRIBUTING.md#公開済みの履歴の書き換え	分割	メインブランチを線形に保つ規約を履歴の役割の節に移し、公開済みの履歴の書き換えを独立した節にした
+CONTRIBUTING.md#線形の履歴	CONTRIBUTING.md#git-履歴の役割、tools/build/git.md#採用	分割	メインブランチを線形に保つ規約は履歴の役割の節に残し、公開の前に rebase で一本にする手順は Git の採用ファイルへ移した
+languages/rust/apalis.md#上流の再配送に頼れない受信はapalis-postgres-へ-push-してコミットしてから受領を返す	languages/rust/publication.md#上流の再配送に頼れない受信はapalis-postgres-へプッシュしてコミットしてから受領を返す	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/apalis.md#handler-は業務の結果と処理済みの記録を同じ-transaction-に書き鍵は-job-の識別子でなく意図の識別子にする	languages/rust/connection.md#apalis-のハンドラーは業務の結果と処理済みの記録を同じ-transaction-に書きキーはジョブの識別子でなく意図の識別子にする	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/cargo-llvm-cov.md#未実行の-region-を検証の見直しの手掛かりに読み--fail-under-を門にしない	languages/rust/inspection.md#未実行のリージョンを検証を見直す手掛かりとして読み--fail-under-をゲートにしない	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/cargo-mutants.md#report-の-status-を分けて読み未検出の件数を門にしない	languages/rust/inspection.md#レポートの結果の種類を分けて読み未検出の件数をゲートにしない	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/sqlx-cli.md#同じ-db-に適用する-migration-の集合ごとに適用履歴の表を分ける	languages/rust/connection.md#同じ-db-に適用するマイグレーションの集合ごとに適用履歴のテーブルを分ける	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
 languages/rust/sqlx.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う	languages/rust/connection.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
-languages/rust/sqlx.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める	languages/rust/connection.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
+languages/rust/sqlx.md#tenant-は-repository-の引数で受けすべての-query-の条件に含める	languages/rust/connection.md#テナントはリポジトリの引数で受けすべての-query-の条件に含める	移動	採用ファイルに置いていた手段の規律を、言語の実現の軸のファイルへ移した
 languages/rust/conventions.md#-の契約は-rustdoc-の節で書きerrorspanicssafety-の節の欠落だけを-lint-で止める	languages/rust/conventions.md#-の契約は-rustdoc-の節で書きpanics-と-safety-の節の欠落だけを-lint-で止める	移動	# Errors の節の全件の強制をやめ、lint で止める節を Panics と Safety に限った
-languages/typescript/inspection.md#識別子と呼び出しの形で判定できる規範はoxlint-の規則で止める	languages/typescript/inspection.md#汎用名を-oxlint-の-id-denylist-で拒む、languages/typescript/inspection.md#viewer-と-extension-ではconsole-の出力を-oxlint-で止めて観測を-telemetry-の-port-から出す	分割	一つの見出しにまとめていた二つの判定を、実現する規範ごとの見出しに分けた
+languages/typescript/inspection.md#識別子と呼び出しの形で判定できる規範はoxlint-の規則で止める	languages/typescript/inspection.md#汎用名を-oxlint-の-id-denylist-で拒む、languages/typescript/inspection.md#viewer-と-extension-ではconsole-への出力を-oxlint-で止め観測データをテレメトリの-port-から出す	分割	一つの見出しにまとめていた二つの判定を、実現する規範ごとの見出しに分けた
+CONTRIBUTING.md#従うプロジェクトの多くを違反にする改訂は改訂する側が変えた判定影響移し方を示しプロジェクトに版の照合を負わせない	CONTRIBUTING.md#従うプロジェクトの多くを違反にする改訂は改訂する側が変えた判定影響移し方を示しプロジェクトにバージョンの照合を課さない	移動	見出しの語を一般の技術用語に直し、「版」を「バージョン」に、「負わせない」を「課さない」にした
+CONTRIBUTING.md#標準を保守する道具と本文の検査は依頼の範囲で作り読み手の判断に効く壊れ方を防ぐものに限る	CONTRIBUTING.md#標準を保守するツールと本文の検査は依頼の範囲で作り読み手の判断を誤らせる壊れ方を防ぐものに限る	移動	見出しの独自の訳語と言い回しを直し、「道具」を「ツール」に、「判断に効く」を「判断を誤らせる」にした
+CONTRIBUTING.md#所有者の自作の道具とライブラリは採用と利用側が守る契約だけを標準に置く	CONTRIBUTING.md#所有者が自作したツールとライブラリは採用と利用者が守る契約だけを標準に置く	移動	見出しの独自の訳語と言い回しを直し、「道具」を「ツール」に、「利用側」を「利用者」にした

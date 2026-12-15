@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 標準本文の機械検査。入口は verify.sh、回帰テストは verify.test.mjs。本文の読み取りは standard-model.mjs、索引の生成は index.mjs と共有する。
 // 検査するのは、読み手に見える壊れ方と、実際に起きた不整合（強さの逆転、関係の向き、前提の欠落と語彙の外の値、
-// 一覧と生成した索引のずれ、手順の段から辿れない群、古い知識、移動先の喪失）だけ。
+// 一覧と生成した索引のずれ、手順のステップから辿れないグループ、古い知識、移動先の喪失）だけ。
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,7 +41,7 @@ const VOCABULARY_DIRS = [NORMS_DIR, PROCESS_DIR, ...MEANS_AREAS];
 const ADOPTION_HEADINGS = ["用途", "採用", "判断基準", "撤回の契機"];
 const PROCESS_HEADINGS = ["順序", "止める条件", "戻り先", "範囲外"];
 // 規範と作業の規律が持てる H3。各一回まで、この順。
-const NORM_SUBHEADINGS = ["誤りやすい点", "依る事実", "例"];
+const NORM_SUBHEADINGS = ["誤りやすい点", "根拠となる事実", "例"];
 const FACT_SOURCE = /（[^（）]+、\d{4}-\d{2}-\d{2} 確認）。?$/;
 const RELATION_FIELDS = ["実現する", "詳細化する", "対立する"];
 const PURPOSES = ["正しさ", "安全とセキュリティ", "法令と個人情報", "契約"];
@@ -84,8 +84,8 @@ function duplicateFields(fields, check, file, title, report) {
 }
 
 /**
- * 相対リンクの先があることと、anchor が先の Markdown の見出しにあること。
- * フォルダへのリンクの anchor は README.md の見出しと照合し、.md 以外の先の anchor は見ない。
+ * 相対リンクの先があることと、アンカーが先の Markdown の見出しにあること。
+ * フォルダへのリンクのアンカーは README.md の見出しと照合し、.md 以外の先のアンカーは見ない。
  */
 function checkLinks(root, read, report) {
   const files = [...BODY_ROOT_FILES.filter((file) => fs.existsSync(path.join(root, file))), ...BODY_DIRS.flatMap((dir) => markdownFiles(root, dir))];
@@ -121,7 +121,7 @@ function checkLinks(root, read, report) {
   }
 }
 
-/** 規範と作業の規律の H3 は誤りやすい点、依る事実、例だけで、各一回まで、この順。依る事実の各項は出典と確認日で終える。 */
+/** 規範と作業の規律の H3 は誤りやすい点、根拠となる事実、例だけで、各一回まで、この順。根拠となる事実の各項は出典と確認日で終える。 */
 function checkNormSubheadings(norm, report) {
   const { doc, file } = norm;
   for (const heading of doc.headings) {
@@ -137,16 +137,16 @@ function checkNormSubheadings(norm, report) {
     if (rank < 0 || seen.has(rank)) continue;
     seen.add(rank);
     last = Math.max(last, rank);
-    if (heading.text !== "依る事実") continue;
+    if (heading.text !== "根拠となる事実") continue;
     const items = [];
     for (const { text, line } of sectionLines(doc, heading)) {
       if (text.trim() === "") continue;
       if (text.startsWith("- ")) items.push({ line, parts: [text.slice(2).trim()] });
       else if (/^\s+\S/.test(text) && items.length > 0) items.at(-1).parts.push(text.trim());
-      else report.fail("norms", file, line, "`### 依る事実` の下は箇条（`- `）と字下げの続きだけにする");
+      else report.fail("norms", file, line, "`### 根拠となる事実` の下は箇条（`- `）と字下げの続きだけにする");
     }
     for (const item of items) {
-      if (!FACT_SOURCE.test(item.parts.join(" "))) report.fail("norms", file, item.line, "依る事実の項は `（<出典>、YYYY-MM-DD 確認）` で終える（出典に全角の括弧を含めない）");
+      if (!FACT_SOURCE.test(item.parts.join(" "))) report.fail("norms", file, item.line, "根拠となる事実の項は `（<出典>、YYYY-MM-DD 確認）` で終える（出典に全角の括弧を含めない）");
     }
   }
 }
@@ -184,7 +184,7 @@ function checkNorms(norms, report) {
     }
     if (norm.strength === "既定") {
       if (purpose) report.fail("norms", norm.file, purpose.line, "既定の規範は `- 守るもの:` を持たない（守るものに効くなら必須にする）");
-      if (!fields.has("引き換え")) report.fail("norms", norm.file, heading.line, `既定の「${title}」に \`- 引き換え:\` がない`);
+      if (!fields.has("トレードオフ")) report.fail("norms", norm.file, heading.line, `既定の「${title}」に \`- トレードオフ:\` がない`);
     }
   }
 }
@@ -339,16 +339,16 @@ function checkLedger(root, read, norms, readme, folder, noun, report) {
 }
 
 /**
- * norms/README.md の `## 群` の節が全群を一覧の行から一度ずつリンクし、process/README.md が作業の規律を強さ付きで一覧に載せる。
- * 群の README の一覧は index.mjs が生成し、indexes が照合する。
+ * norms/README.md の `## グループ` の節がすべてのグループを一覧の行から一度ずつリンクし、process/README.md が作業の規律を強さ付きで一覧に載せる。
+ * グループの README の一覧は index.mjs が生成し、indexes が照合する。
  */
 function checkLedgers(root, read, norms, report) {
   const index = `${NORMS_DIR}/README.md`;
   if (!fs.existsSync(path.join(root, index))) report.fail("ledgers", index, 0, "README.md がない");
   else {
     const doc = read(index);
-    const section = doc.headings.findIndex((heading) => heading.level === 2 && heading.text === "群");
-    if (section < 0) report.fail("ledgers", index, 0, "見出し `## 群` がない（群の一覧はその節に置く）");
+    const section = doc.headings.findIndex((heading) => heading.level === 2 && heading.text === "グループ");
+    if (section < 0) report.fail("ledgers", index, 0, "見出し `## グループ` がない（グループの一覧はその節に置く）");
     else {
       const start = doc.headings[section].line;
       const next = doc.headings.slice(section + 1).find((heading) => heading.level <= 2);
@@ -357,15 +357,15 @@ function checkLedgers(root, read, norms, report) {
       );
       for (const group of childDirectories(root, NORMS_DIR)) {
         const rows = [...new Set(listed.filter((link) => link.resolved === group || link.resolved === `${group}/README.md`).map((link) => link.line))];
-        if (rows.length === 0) report.fail("ledgers", index, 0, `群のフォルダ ${group}/ へのリンクを一覧（箇条か表の行）に載せていない`);
-        else if (rows.length > 1) report.fail("ledgers", index, rows[1], `群 ${group} を \`## 群\` の一覧の ${rows.length} 行に載せている（一度だけ載せる）`);
+        if (rows.length === 0) report.fail("ledgers", index, 0, `グループのフォルダ ${group}/ へのリンクを一覧（箇条か表の行）に載せていない`);
+        else if (rows.length > 1) report.fail("ledgers", index, rows[1], `グループ ${group} を \`## グループ\` の一覧の ${rows.length} 行に載せている（一度だけ載せる）`);
       }
     }
   }
   checkLedger(root, read, norms, `${PROCESS_DIR}/README.md`, RULES_DIR, "作業の規律", report);
 }
 
-/** 群の README の marker の間と norms/premises.md が、index.mjs の生成と一致する。 */
+/** グループの README の marker の間と norms/premises.md が、index.mjs の生成と一致する。 */
 function checkIndexes(root, read, model, report) {
   for (const entry of planIndexes(root, read, model)) {
     if (entry.error) report.fail("indexes", entry.file, entry.line, entry.error);
@@ -374,7 +374,7 @@ function checkIndexes(root, read, model, report) {
   }
 }
 
-/** process/<work>.md の `## 順序` の節の、最初の段（H3）から次の H2 までの行。 */
+/** process/<work>.md の `## 順序` の節の、最初のステップ（H3）から次の H2 までの行。 */
 function stageLines(doc) {
   const order = doc.headings.find((heading) => heading.level === 2 && heading.text === "順序");
   if (!order) return null;
@@ -384,7 +384,7 @@ function stageLines(doc) {
   return { first: stage.line + 1, lines: doc.body.slice(stage.line, end ? end.line - 1 : doc.body.length) };
 }
 
-/** norms の各群が、process の手順の段のどれかからリンクされる。 */
+/** norms の各グループが、process の手順のステップのどれかからリンクされる。 */
 function checkReach(root, read, report) {
   const reached = new Set();
   for (const file of memberFiles(root, PROCESS_DIR)) {
@@ -397,7 +397,7 @@ function checkReach(root, read, report) {
   }
   for (const group of childDirectories(root, NORMS_DIR)) {
     const name = path.posix.basename(group);
-    if (!reached.has(group)) report.fail("reach", group, 0, `群 ${name} へ process の段からのリンクがない（手順の \`## 順序\` の段から ../norms/${name}/README.md を指す）`);
+    if (!reached.has(group)) report.fail("reach", group, 0, `グループ ${name} へ process のステップからのリンクがない（手順の \`## 順序\` のステップから ../norms/${name}/README.md を指す）`);
   }
 }
 
@@ -417,7 +417,7 @@ function checkAdoptions(root, read, report) {
     if (missing.length > 0) report.fail("adoptions", file, 0, `見出し ${missing.map((text) => `\`## ${text}\``).join(" ")} がない`);
     doc.body.forEach((text, index) => {
       if (CURRENT_SETTINGS.test(text) && !CURRENT_SETTINGS_DATED.test(text)) {
-        report.fail("adoptions", file, index + 1, "「現行の設定」に確かめた日付と版を書く（例: 現行の設定（2026-12-02 確認、tokio 1.54.1）:）");
+        report.fail("adoptions", file, index + 1, "「現行の設定」に確かめた日付とバージョンを書く（例: 現行の設定（2026-12-02 確認、tokio 1.54.1）:）");
       }
     });
   }
@@ -431,14 +431,14 @@ function checkProcesses(root, read, revisionRules, report) {
     const order = doc.headings.find((heading) => heading.level === 2 && heading.text === "順序");
     if (!order) continue;
     if (!stageLines(doc)) {
-      report.fail("processes", file, order.line, "`## 順序` に段の見出し（`### <段の名>`）がない");
+      report.fail("processes", file, order.line, "`## 順序` にステップの見出し（`### <ステップ名>`）がない");
       continue;
     }
     const end = doc.headings.find((heading) => heading.line > order.line && heading.level <= 2);
     for (const heading of doc.headings) {
       if (heading.level !== 3 || heading.line < order.line || (end && heading.line > end.line)) continue;
       if (/^[0-9０-９]|[`[\]]/.test(heading.text)) {
-        report.fail("processes", file, heading.line, `段の名「${heading.text}」に番号、リンク、逆引用符を入れない（段は anchor のリンクで指す）`);
+        report.fail("processes", file, heading.line, `ステップ名「${heading.text}」に番号、リンク、逆引用符を入れない（ステップは見出しのアンカーへのリンクで指す）`);
       }
     }
   }
@@ -456,7 +456,7 @@ function checkProcesses(root, read, revisionRules, report) {
     duplicateFields(fields, "processes", file, title, report);
     const strength = fields.get("強さ")[0];
     if (strength.value !== "既定") report.fail("processes", file, strength.line, `改訂の規律「${title}」の強さは既定にする`);
-    for (const name of ["前提", "引き換え", "判定"]) {
+    for (const name of ["前提", "トレードオフ", "判定"]) {
       if (!fields.has(name)) report.fail("processes", file, heading.line, `「${title}」に \`- ${name}:\` の欄がない`);
     }
     for (const name of ["守るもの", "適用"]) {
@@ -467,7 +467,7 @@ function checkProcesses(root, read, revisionRules, report) {
 
 function checkMoves(root, read, report) {
   const tables = readMoveTables(root);
-  // パスは `file` か `file#anchor`。anchor は先のファイルの見出しの anchor と照合する。
+  // パスは `file` か `file#anchor`。アンカーは先のファイルの見出しのアンカーと照合する。
   // 無い新しいパスは、ファイル名順で後の表がそれを旧パスとして移していれば、その行の行き先で解決する。
   // 節（#anchor）は同じ節を旧パスにした行で、ファイルが無ければファイルを旧パスにした行でも解決する。
   // 辿るたびに表の位置が後ろへ進むので、連鎖は循環せず必ず終わる。
@@ -487,8 +487,8 @@ function checkMoves(root, read, report) {
   tables.forEach(({ file, header, rows }, tableIndex) => {
     if (header !== MOVES_HEADER) report.fail("moves", file, 1, `見出しの行は「${MOVES_HEADER.replaceAll("\t", " ⇥ ")}」にする`);
     for (const { at, oldPath, targets, state, reason } of rows) {
-      // 分割では旧い識別子が一部を持ち続けてよい。それ以外の状態では旧い識別子（ファイルか節）は残らない。
-      if (state !== "分割" && exists(oldPath)) report.fail("moves", file, at, `旧いパス ${oldPath} がまだある（一部を残して分けたなら状態を分割にする）`);
+      // 分割では古い識別子が一部を持ち続けてよい。それ以外の状態では古い識別子（ファイルか節）は残らない。
+      if (state !== "分割" && exists(oldPath)) report.fail("moves", file, at, `古いパス ${oldPath} がまだある（一部を残して分けたなら状態を分割にする）`);
       if (!MOVE_STATES.has(state)) report.fail("moves", file, at, `状態「${state}」は ${[...MOVE_STATES].join("・")} のどれかにする`);
       if (reason.trim() === "") report.fail("moves", file, at, "理由がない");
       if (state === "削除") continue;
@@ -572,17 +572,17 @@ export function verifyStandard(root, { only = CHECKS } = {}) {
 }
 
 const CHECK_TITLES = {
-  links: "相対リンクの先と、anchor の先の見出しが存在する",
-  norms: "規範と作業の規律の欄（強さ、前提、判定。必須は守るもの、既定は引き換え）、見出し（H1 なし、H3 は誤りやすい点・依る事実・例）、依る事実の出典、識別子の一意性",
+  links: "相対リンクの先と、アンカーが指す見出しが存在する",
+  norms: "規範と作業の規律の欄（強さ、前提、判定。必須は守るもの、既定はトレードオフ）、見出し（H1 なし、H3 は誤りやすい点・根拠となる事実・例）、根拠となる事実の出典、識別子の一意性",
   premises: "前提の語彙の項（`性質: 値`）の性質と値が README の語彙にあり、語彙の性質がどれも使われる",
   means: "手段の節は実現すると判定を持ち、強さと守るものを持たない",
   relations: "実現する・詳細化する・対立するの先が規範か作業の規律で、詳細化は循環せず、対立は両側にある",
-  ledgers: "norms の README の `## 群` が群を一度ずつ、process の README が作業の規律をすべて一覧に載せ、強さが一致する",
-  indexes: "群の README の生成部分と norms/premises.md が index.mjs の生成と一致する",
-  reach: "norms の各群へ、process の手順の段からリンクがある",
-  adoptions: "採用ファイルの見出しと、現行の設定の確認日と版",
-  processes: "process の見出しと順序の段、作業の規律の置き場（process/rules）、改訂の規律の欄",
-  moves: "移動表の旧いパス（節なら見出し）が無く、新しいパス（節なら見出し）が（後の移動表を辿って）あり、状態と理由がある",
+  ledgers: "norms の README の `## グループ` がグループを一度ずつ、process の README が作業の規律をすべて一覧に載せ、強さが一致する",
+  indexes: "グループの README の生成部分と norms/premises.md が index.mjs の生成と一致する",
+  reach: "norms の各グループへ、process の手順のステップからリンクがある",
+  adoptions: "採用ファイルの見出しと、現行の設定の確認日とバージョン",
+  processes: "process の見出しと順序のステップ、作業の規律の置き場（process/rules）、改訂の規律の欄",
+  moves: "移動表の古いパス（節なら見出し）が無く、新しいパス（節なら見出し）が（後の移動表を辿って）あり、状態と理由がある",
   skills: "Skill の frontmatter（name とディレクトリ名、description の長さ）",
 };
 

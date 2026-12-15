@@ -2,15 +2,15 @@
 
 ## 用途
 
-extension と、それが接続する core のプロセスの間の JSON-RPC の接続。
+extension と、extension が接続する core のプロセスとの間の JSON-RPC 接続。
 
 ## 採用
 
-vscode-jsonrpc。method は `RequestType` と `NotificationType` で型として宣言し、framing と protocol を手書きしない。extension が別プロセスの core に接続するプロジェクトに効く。
+vscode-jsonrpc。メソッドは `RequestType` と `NotificationType` で型として宣言し、フレーミングとプロトコルを手書きしない。extension が別プロセスの core に接続するプロジェクトに適用される。
 
 ## 判断基準
 
-protocol と transport をライブラリが担い、自前で書くのを method の振る舞いだけにできること。
+プロトコルとトランスポートをライブラリが担い、自前で書くのをメソッドの振る舞いだけにできること。
 
 ## 撤回の契機
 

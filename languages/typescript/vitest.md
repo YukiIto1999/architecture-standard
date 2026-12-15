@@ -2,18 +2,18 @@
 
 ## 用途
 
-単体、性質、結合のテストの実行系と、テストが実行していない箇所を見つけるカバレッジの計測。
+単体テスト、プロパティベーステスト、結合テストを実行するテストランナーと、テストで実行されていない箇所を見つけるカバレッジの計測。
 
 ## 採用
 
-[vite-plus](./vite-plus.md) の `vp test` が駆動する Vitest と、Vitest のカバレッジ（v8 provider）。業務語彙の受入の例は、言語のテストの例か表、または表のデータと実行器なら Vitest で、Gherkin を選ぶ系では [cucumber-js](./cucumber-js.md) の前提が成り立つ場合だけ cucumber-js で、UI の E2E smoke と visual は [playwright](./playwright.md) で別に実行する。Vitest を使うことは cucumber-js を求めない。カバレッジの手段は [inspection](./inspection.md) にある。
+[vite-plus](./vite-plus.md) の `vp test` が駆動する Vitest と、Vitest のカバレッジ（v8 のプロバイダー）。業務語彙で書く受入の例は、言語のテストの例か表で書くか、表のデータとランナーで書く場合は Vitest で実行する。Gherkin を選ぶシステムでは、[cucumber-js](./cucumber-js.md) の前提が成り立つ場合だけ Cucumber.js で実行する。UI の E2E のスモークテストとビジュアルテストは [playwright](./playwright.md) で別に実行する。Vitest を使うからといって Cucumber.js が必要になるわけではない。カバレッジの手段は [inspection](./inspection.md) にある。
 
-現行の設定（2026-12-02 確認、vite-plus 1.8.0、vitest 5.1.1）: vite-plus 1.8.0 が同梱する Vitest は 5.1.1 で、カバレッジの provider `@vitest/coverage-v8` も 5.1.1 に固定する。npm の `vitest` の latest（5.1.2）に合わせない。
+現行の設定（2026-12-02 確認、vite-plus 1.8.0、vitest 5.1.1）: vite-plus 1.8.0 が同梱する Vitest は 5.1.1 で、カバレッジのプロバイダー `@vitest/coverage-v8` も 5.1.1 に固定する。npm の `vitest` の `latest` タグ（5.1.2）に合わせない。
 
 ## 判断基準
 
-ビルドの設定をテストと共有して変換の前提がずれず、watch に入らない一度きりの実行を検証入口で速く決定的に回せ、機械可読のカバレッジを branch まで出せること。
+ビルドの設定をテストと共有して変換の前提がずれないこと。ウォッチモードに入らない一度きりの実行を検証のコマンドで速く決定的に実行でき、機械可読のカバレッジを分岐（branch）単位まで出力できること。
 
 ## 撤回の契機
 
-`vite-plus` が同梱する Vitest の major の変化。カバレッジの report の形式、branch を数える設定、runner との統合の方法の変化。保守の停止。
+`vite-plus` が同梱する Vitest のメジャーバージョンの変化。カバレッジのレポートの形式、分岐を数える設定、ランナーとの統合方法の変化。保守の停止。

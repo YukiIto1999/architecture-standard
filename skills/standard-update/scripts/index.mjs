@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 索引の生成。群の README の `## 規範` の節の、code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間と、norms/premises.md の全体を、
+// 索引の生成。グループの README の `## 規範` の節の、code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間と、norms/premises.md の全体を、
 // 規範と作業の規律の欄（強さ、前提、実現する）と手段の節から書く。verify.mjs の indexes は同じ関数で照合する。
 // usage: index.mjs [--standard-root ROOT] [--write]
 import fs from "node:fs";
@@ -79,7 +79,7 @@ function realizersByNorm(norms, means, read) {
 }
 
 /**
- * 群の README の marker の間に置く行。先頭と末尾に空行を一つずつ置き、end の marker の行が表の行として描かれるのを避ける。
+ * グループの README の marker の間に置く行。先頭と末尾に空行を一つずつ置き、end の marker の行が表の行として描かれるのを避ける。
  */
 export function groupBlock(group, norms, realizers) {
   return ["", ...groupLines(group, norms, realizers), ""];
@@ -126,7 +126,7 @@ export function premisesDocument(norms, vocabulary) {
     "",
     "この索引は [index.mjs](../skills/standard-update/scripts/index.mjs) が、規範と作業の規律の前提の欄から生成する。手で直さない。",
     "規律は、前提の最初の文に書いた語彙の項の値の下に載る。効くかどうかは、規律の前提の欄の全体で確かめる。",
-    "前提の最初の文に語彙の項を持たない規律はここに載らない。作業の種類から [process](../process/README.md) の段で引く。",
+    "前提の最初の文に語彙の項を持たない規律はここに載らない。作業の種類から [process](../process/README.md) のステップで引く。",
   ];
   for (const [property, values] of vocabulary) {
     lines.push("", `## ${property}`);
@@ -136,7 +136,7 @@ export function premisesDocument(norms, vocabulary) {
       continue;
     }
     for (const value of present) {
-      lines.push("", `### ${value}`, "", "| 規律 | 強さ | 群 |", "|---|---|---|");
+      lines.push("", `### ${value}`, "", "| 規律 | 強さ | グループ |", "|---|---|---|");
       for (const norm of listed.get(`${property}\u0000${value}`)) {
         const isRule = norm.file.startsWith(`${RULES_DIR}/`);
         const group = path.posix.basename(path.posix.dirname(norm.file));

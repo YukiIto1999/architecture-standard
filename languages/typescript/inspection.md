@@ -2,147 +2,147 @@
 
 TypeScript の検査の手段を置く。個々の規範の破れを見つける検査は、その手段の判定に書く。
 
-## Vite+ は built-in のコマンドだけを Nx の target から呼び、部品の設定を vite.config.ts に集める
+## Vite+ は組み込みのコマンドだけを Nx のターゲットから呼び、コンポーネントの設定を `vite.config.ts` に集める
 
-task の定義、依存の順序、cache は [nx](../../tools/build/nx.md) が持ち、[vite-plus](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` block を task の編成に使わない。使うと task の正本が二つになる。
-部品の設定は `vite.config.ts` の `lint`、`fmt`、`test` の block に置き、部品ごとの設定ファイルを置かない。プロジェクトの devDependency の `vp` を呼び、global の `vp` CLI と `vp env` を前提にしない。
+タスクの定義、依存の順序、キャッシュは [nx](../../tools/build/nx.md) が管理する。[vite-plus](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` ブロックはタスクの編成に使わない。使うとタスクの正本が二つになる。
+コンポーネントの設定は `vite.config.ts` の `lint`、`fmt`、`test` のブロックに置き、コンポーネントごとの設定ファイルを置かない。プロジェクトの `devDependencies` に入れた `vp` を呼び、グローバルの `vp` CLI と `vp env` を前提にしない。
 
 - 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)
 - 判定:
-  - `vp run` か `vite.config.ts` の `run` block に、task の依存か順序が定義されている。
-  - `.oxlintrc.json`、`.oxfmtrc.json`、`vitest.config.ts` などの部品ごとの設定ファイルがある。
-  - 検証入口か Nx の target が、global の `vp` か `vp env` に依っている。
+  - `vp run` か `vite.config.ts` の `run` ブロックに、タスクの依存か順序が定義されている。
+  - `.oxlintrc.json`、`.oxfmtrc.json`、`vitest.config.ts` などのコンポーネントごとの設定ファイルがある。
+  - 検証のコマンドか Nx のターゲットが、グローバルの `vp` か `vp env` に依存している。
 
-## 型検査は TypeScript の tsc で行い、型検査と lint の警告を検証入口でエラーにする
+## 型検査は TypeScript の `tsc` で行い、型検査と lint の警告を検証のコマンドでエラーにする
 
-検証入口は TypeScript の `tsc --noEmit` を実行する。`vp check` の型検査は TypeScript の移植（[tsrs](./tsrs.md)）が行うので、型検査の正本にはしない。
+検証のコマンドは TypeScript の `tsc --noEmit` を実行する。`vp check` の型検査は TypeScript の移植（[tsrs](./tsrs.md)）が行うので、型検査の正本にはしない。
 
 - 実現する: [machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
 - 判定:
-  - tsconfig で `strict`、`noUncheckedIndexedAccess`、`exactOptionalPropertyTypes` のどれかが無効になっている。
-  - `vp check` の診断だけで型検査を済ませているか、`tsc` で emit している。
-  - lint を型情報なしで実行しているか、警告を検証入口で通している。
+  - `tsconfig.json` で `strict`、`noUncheckedIndexedAccess`、`exactOptionalPropertyTypes` のどれかが無効になっている。
+  - `vp check` の診断だけで型検査を済ませているか、`tsc` でファイルを出力している。
+  - lint を型情報なしで実行しているか、警告があっても検証のコマンドを通している。
 
-## テストのファイルの集合を一つに定め、製品のコードの検査から外す
+## テストファイルの集合を一つに定め、製品コードの検査から外す
 
-テストのファイルは、テストの runner が発見するファイルと、プロジェクトが構造検査の設定に列挙したテストの支援のファイルである。それ以外が製品のコードである。呼び出し位置の検査、host API の lint、`unwrap` の検査など、テストを除外する検査は全てこの一つの集合を使う。
+テストファイルは、テストランナーが発見するファイルと、プロジェクトが構造検査の設定に列挙したテスト支援ファイルである。それ以外が製品コードである。呼び出し位置の検査、host API の lint、`unwrap` の検査など、テストを除外する検査は全てこの一つの集合を使う。
 
 - 実現する: [consistent-patterns](../../norms/code/consistent-patterns.md)
-- 判定: 構造検査、lint の override、runner の設定が、別々の集合をテストとして扱っているか、runner が発見しない支援のファイルが列挙されていない。
+- 判定: 構造検査、lint のオーバーライド、ランナーの設定が別々の集合をテストとして扱っているか、ランナーが発見しないテスト支援ファイルが列挙されていない。
 
-## 依存の向きと公開面は、解決した import の edge に規則を当てて止める
+## 依存の向きと公開 API は、解決したインポートのエッジに規則を適用して止める
 
-[typescript-compiler-api](./typescript-compiler-api.md) の構造検査で、import 宣言と export 宣言のモジュール specifier を採用している TypeScript の解決規則でファイルへ解決し、別名、再輸出、パッケージの公開面を経た参照も同じ edge として扱う。edge は型だけの import と実行時の import に分け、[skeleton](../../structure/skeleton.md) の依存表から生成した許可の edge と照合する。import を介さない参照（global の API）は lint の `no-restricted-*` が扱う。
+[typescript-compiler-api](./typescript-compiler-api.md) の構造検査で、インポート宣言とエクスポート宣言のモジュール指定子を、採用している TypeScript の解決規則でファイルへ解決する。別名、再エクスポート、パッケージの公開 API を経た参照も同じエッジとして扱う。エッジは型だけのインポートと実行時のインポートに分け、[skeleton](../../structure/skeleton.md) の依存表から生成した許可エッジと照合する。インポートを介さない参照（グローバルの API）は lint の `no-restricted-*` が扱う。
 
 - 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)
-- 前提: 層や root を持つリポジトリ。
+- 前提: レイヤーやルートの単位があるリポジトリ。
 - 判定:
-  - 許可の edge に無い import を構造検査が拒否しない。
-  - ビルドとテストのソース依存が製品の成果物の依存の閉包に入っても、構造検査が失敗しない。
+  - 許可エッジに無いインポートを構造検査が拒否しない。
+  - ビルドとテストのソース依存が製品の成果物の推移的な依存に入っても、構造検査が失敗しない。
 
 ## 環境変数は設定を解決する一つのモジュールでだけ読む
 
-構造検査で、設定を解決するモジュールの外の参照を拒む。Vite が埋め込む `import.meta.env` の値もビルド時の設定の源として同じモジュールで読む。道具が慣習として読む値は対象にしない。
+構造検査で、設定を解決するモジュールの外からの参照を拒む。Vite が埋め込む `import.meta.env` の値も、ビルド時の設定のソースとして同じモジュールで読む。ツールが慣習として読む値は対象にしない。
 
 - 実現する: [single-config-source](../../norms/configuration/single-config-source.md)
 - 判定: 設定を解決するモジュールの外で、`process.env` か `import.meta.env` を読んでいる。
 
 ## 大きさと複雑さのしきい値を lint で止め、緩めるときは理由を残す
 
-oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) の `sonarjs/cognitive-complexity` を使う。既存の違反の抑止は、その関数の直前の理由つきの `oxlint-disable-next-line` に限り、`reportUnusedDisableDirectives` をエラーにして、直した後に残った抑止で検証入口を止める。既定から緩めたしきい値は逸脱として、理由と見直しの契機を残す。
+Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) の `sonarjs/cognitive-complexity` を使う。既存の違反の抑制は、その関数の直前に置く理由つきの `oxlint-disable-next-line` に限る。`reportUnusedDisableDirectives` をエラーにして、違反を直した後に残った抑制で検証のコマンドを止める。既定から緩めたしきい値は逸脱として扱い、理由と見直しの契機を残す。
 
 - 実現する: [split-by-cohesion](../../norms/code/split-by-cohesion.md)
 - 前提: 手で書く TypeScript のコード。生成物は対象にしない。
 - 判定:
-  - oxlint の `complexity`（cyclomatic complexity を測る別の尺度）を有効にしている。
-  - ファイル単位の抑止か、理由の無い `oxlint-disable-next-line` がある。`reportUnusedDisableDirectives` がエラーになっていない。
+  - Oxlint の `complexity`（循環的複雑度を測る別の尺度）を有効にしている。
+  - ファイル単位の抑制か、理由の無い `oxlint-disable-next-line` がある。`reportUnusedDisableDirectives` がエラーになっていない。
   - 既定から緩めたしきい値に、理由と見直しの契機が無い。
 
-## 汎用名を oxlint の id-denylist で拒む
+## 汎用的な名前を Oxlint の `id-denylist` で拒む
 
-汎用名は [oxlint](./oxlint.md) の `id-denylist` の一覧で止める。
+汎用的な名前は [oxlint](./oxlint.md) の `id-denylist` の一覧で止める。
 
 - 実現する: [restrict-generic-names](../../norms/naming/restrict-generic-names.md)
 - 判定: `id-denylist` の一覧が空である。
 
-## viewer と extension では、console の出力を oxlint で止めて観測を telemetry の port から出す
+## viewer と extension では、`console` への出力を Oxlint で止め、観測データをテレメトリの port から出す
 
-`no-console` は viewer と extension で有効にし、telemetry の port の adapter だけを外す。人が読む CLI の出力層は対象にしない。
+`no-console` は viewer と extension で有効にし、テレメトリの port の adapter だけを除外する。人が読む CLI の出力レイヤーは対象にしない。
 
 - 実現する: [structured-events](../../norms/observability/structured-events.md)
-- 判定: viewer か extension のコードで、telemetry の port の外から `console` に出力している。
+- 判定: viewer か extension のコードで、テレメトリの port の外から `console` に出力している。
 
-## 未使用のファイル、export、依存を、entry からの到達可能性で止める
+## 未使用のファイル、エクスポート、依存を、エントリポイントからの到達可能性で止める
 
-[knip](./knip.md) を使う。局所の参照数では、相互に参照し合う孤立した島を見つけられない。
+[knip](./knip.md) を使う。局所的な参照数では、相互に参照し合う孤立した島を見つけられない。
 
 - 実現する: [no-speculation](../../norms/scope/no-speculation.md)
-- 前提: entry を宣言できるパッケージ。
-- 判定: knip の entry が設定に宣言されていないか、検出が検証入口を止めない。
+- 前提: エントリポイントを宣言できるパッケージ。
+- 判定: Knip のエントリポイントが設定に宣言されていないか、検出結果が検証のコマンドを止めない。
 
-## TypeScript が所有する公開面の仕様は cucumber-js で一度だけ実行し、binding を突き合わせる
+## TypeScript が所有する公開 API の仕様は Cucumber.js で一度だけ実行し、ステップバインディングを突き合わせる
 
-[cucumber-js](./cucumber-js.md) を使い、feature の step、step binding、それが呼ぶ公開面の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証入口に置く。公開面を他の言語（core の Rust など）が所有するなら、Vitest を使っていても cucumber-js は要らない。
+[cucumber-js](./cucumber-js.md) を使う。フィーチャーファイルのステップ、ステップバインディング、ステップバインディングが呼ぶ公開 API の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証のコマンドに置く。公開 API を他の言語（core の Rust など）が所有するなら、Vitest を使っていても Cucumber.js は要らない。
 
 - 実現する: [executable-specification](../../norms/verification/executable-specification.md)、[enumerate-required-elements](../../norms/verification/enumerate-required-elements.md)
-- 前提: TypeScript の実装単位が、業務語彙の scenario で検証される公開面を所有し、[executable-specification](../../norms/verification/executable-specification.md) が Gherkin を選ぶ系である。
+- 前提: TypeScript の実装単位が、業務語彙のシナリオで検証される公開 API を所有し、[executable-specification](../../norms/verification/executable-specification.md) が Gherkin を選ぶシステムである。
 - 判定:
-  - 他の言語の実行系で実行する scenario を、cucumber-js でも実行している。
-  - feature、step binding、公開面の対応の欠落か余剰を、突き合わせの検査が失敗にしない。
+  - 他の言語のランタイムで実行するシナリオを、Cucumber.js でも実行している。
+  - フィーチャーファイル、ステップバインディング、公開 API の対応の欠落か余剰を、突き合わせの検査が失敗にしない。
 
-## カバレッジは branch まで数え、未実行の箇所を探すために読む
+## カバレッジは分岐まで数え、未実行の箇所を探すために読む
 
 [vitest](./vitest.md) のカバレッジを使う。
 
 - 実現する: [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)
 - 判定:
-  - カバレッジの下限で検証入口かリリースを止めている。
-  - line だけを数え、実行した行の中の未実行の分岐が見えない。
+  - カバレッジの下限で検証のコマンドかリリースを止めている。
+  - 行だけを数えていて、実行した行の中にある未実行の分岐が見えない。
 
-## mutation の report は、原因を確かめてから未検出として扱う
+## ミューテーションテストのレポートは、原因を確かめてから未検出として扱う
 
-[mutator](./mutator.md) の report の `Survived` と `NoCoverage` には、テストの不足のほか、分析が成り立たなかった変異、型として成立しない変異、等価な変異が混ざりうる。被覆するテストが実行されたことと、変異が型として成立することを確かめたものだけを未検出として扱い、report、要約、log、終了 status は生のまま残す。
+[mutator](./mutator.md) のレポートの `Survived` と `NoCoverage` には、テストの不足のほか、分析が成り立たなかったミュータント、型として成立しないミュータント、等価ミュータントが混ざりうる。カバーするテストが実行されたことと、ミュータントが型として成立することを確かめたものだけを未検出として扱う。レポート、要約、ログ、終了ステータスは生のまま残す。
 
 - 実現する: [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)
 - 判定:
-  - 変異の型検査を無効にした実行の結果を使っているか、`Survived` と `NoCoverage` の件数をそのまま未検出として数えている。
-  - 道具の承認機能で status を書き換えているか、品質 gate（score や生存数のしきい値）で終了 status を失敗にしている。
+  - ミュータントの型検査を無効にした実行の結果を使っているか、`Survived` と `NoCoverage` の件数をそのまま未検出として数えている。
+  - ツールの承認機能でステータスを書き換えているか、品質ゲート（スコアや生存数のしきい値）で終了ステータスを失敗にしている。
 
-## 継続するブラウザの検査は Playwright Test に直接書き、結果は web-first assertion で待つ
+## 継続して行うブラウザの検査は Playwright Test に直接書き、結果は web-first assertion で待つ
 
-[playwright](./playwright.md) の Playwright Test に操作と assertion を直接書き、Gherkin から変換する層を置かない。locator は role、label、text で一意に決める。
+[playwright](./playwright.md) の Playwright Test に操作とアサーションを直接書き、Gherkin から変換するレイヤーを置かない。ロケーターはロール、ラベル、テキストで一意に決める。
 
 - 実現する: [deterministic-tests](../../norms/verification/deterministic-tests.md)
 - 前提: 継続して守る UI の経路がある viewer。
-- 判定: 固定の待機（`waitForTimeout` など）で結果を待っているか、CSS の構造に依存した locator で要素を選んでいる。
+- 判定: 固定の待機（`waitForTimeout` など）で結果を待っているか、CSS の構造に依存したロケーターで要素を選んでいる。
 
-## 表示までの時間は、ブラウザで入力と表示の時刻を測る integration のテストで判定する
+## 表示までの時間は、ブラウザで入力と表示の時刻を測る結合テストで判定する
 
-Playwright でブラウザに入力し、状態や feedback が表示された時刻を測る。
+Playwright でブラウザに入力し、状態やフィードバックが表示された時刻を測る。
 
 - 実現する: [immediate-feedback](../../norms/experience/immediate-feedback.md)
 - 判定:
-  - handler の起動やサーバーの完了の時刻を、表示の時刻として扱っている。
-  - 表示時刻の計測を、e2e の smoke に加えている。
+  - ハンドラーの起動やサーバーの完了の時刻を、表示の時刻として扱っている。
+  - 表示時刻の計測を、e2e のスモークテストに加えている。
 
-## visual の baseline 画像は実行環境の指紋と組で版管理し、指紋が違えば比較しない
+## ビジュアルテストのベースライン画像は実行環境のフィンガープリントと組でバージョン管理し、フィンガープリントが違えば比較しない
 
-baseline 画像（または同じ環境を使う画像の集合）は、実行 image の digest、OS、arch、hardware rendering の分類、Playwright とブラウザの版、headless mode、font manifest の digest、viewport の metadata と組で版管理する。metadata と現在の環境を同じ canonical serialization から指紋にし、`toHaveScreenshot` の前に照合する。指紋が無いと、baseline との差が環境の差か退行かを判別できない。
+ベースライン画像（または同じ環境を使う画像の集合）は、実行イメージのダイジェスト、OS、アーキテクチャ、ハードウェアレンダリングの分類、Playwright とブラウザのバージョン、ヘッドレスモード、フォントマニフェストのダイジェスト、ビューポートのメタデータと組でバージョン管理する。メタデータと現在の環境を同じ正規のシリアライズ形式からフィンガープリントにし、`toHaveScreenshot` の前に照合する。フィンガープリントが無いと、ベースラインとの差が環境の差かリグレッションかを判別できない。
 
 - 実現する: [environment-bound-baselines](../../norms/verification/environment-bound-baselines.md)
-- 前提: visual の差分を継続して検査する場合。
+- 前提: ビジュアルの差分を継続して検査する場合。
 - 判定:
-  - metadata の無い baseline 画像があるか、metadata が上の項目のどれかを欠く。
-  - 指紋が一致しないまま screenshot を比較している。
-  - 画像か metadata の片方だけを更新しているか、その更新をレビューせずに取り込んでいる。
-  - baseline を新しく作っただけの実行（`--update-snapshots=missing` など）を、visual の合格に数えている。
+  - メタデータの無いベースライン画像があるか、メタデータが上の項目のどれかを欠く。
+  - フィンガープリントが一致しないままスクリーンショットを比較している。
+  - 画像かメタデータの片方だけを更新しているか、その更新をレビューせずに取り込んでいる。
+  - ベースラインを新しく作っただけの実行（`--update-snapshots=missing` など）を、ビジュアルテストの合格に数えている。
 
-## accessibility は、axe の機械判定と Playwright の実測を描画の状態ごとに行う
+## アクセシビリティは、axe の自動検査と Playwright の実測を描画の状態ごとに行う
 
-実ブラウザの描画で [axe-core-playwright](./axe-core-playwright.md) を操作の後の各状態に適用し、axe が判定し切れないもの（keyboard の到達性、pointer target の大きさ、例外を含む contrast）を Playwright の操作と表示後の値の実測で確かめる。コンポーネントと page の描画は integration、route と実際の応答を通す性質は e2e に置く（[test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)）。
+実ブラウザの描画で、操作後の各状態に [axe-core-playwright](./axe-core-playwright.md) を適用する。axe が判定し切れないもの（キーボードでの到達性、ポインターターゲットの大きさ、例外を含むコントラスト）は、Playwright での操作と表示後の値の実測で確かめる。コンポーネントとページの描画は結合テスト、ルートと実際の応答を通す性質は e2e に置く（[test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)）。
 
 - 実現する: [wcag-conformance](../../norms/accessibility/wcag-conformance.md)、[keyboard-operation](../../norms/accessibility/keyboard-operation.md)
 - 判定:
-  - 操作の後の状態に axe を適用していないか、違反が検証入口を止めない。layout と style を計算しない描画の代替で、focus、contrast、pointer target を検査している。
-  - pointer target の大きさや contrast を、表示後の値でなく設計の値で判定しているか、対象と理由の無い例外で検査から外している。
-  - 機械検査の通過だけで accessibility を満たしたとしている。
+  - 操作後の状態に axe を適用していないか、違反しても検証のコマンドが失敗しない。レイアウトとスタイルを計算しない描画の代替で、フォーカス、コントラスト、ポインターターゲットを検査している。
+  - ポインターターゲットの大きさやコントラストを、表示後の値でなく設計上の値で判定しているか、対象と理由の無い例外で検査から外している。
+  - 自動検査に通っただけでアクセシビリティを満たしたとしている。

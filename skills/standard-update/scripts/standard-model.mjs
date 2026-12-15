@@ -1,14 +1,14 @@
 // 標準本文の読み取り。verify.mjs（検査）と index.mjs（索引の生成）が共有する。
-// Markdown の行と見出し、相対リンク、節の欄、見出しの anchor、逆引用符の項、前提の語彙、規範と手段の集まりを読む。
+// Markdown の行と見出し、相対リンク、節の欄、見出しのアンカー、逆引用符の項、前提の語彙、規範と手段の集まりを読む。
 import fs from "node:fs";
 import path from "node:path";
 
-// 規範は norms/<群>/<slug>.md、作業の規律は process/rules/<slug>.md に一つずつ置き、書式は同じ。
+// 規範は norms/<グループ>/<slug>.md、作業の規律は process/rules/<slug>.md に一つずつ置き、書式は同じ。
 export const NORMS_DIR = "norms";
 export const PROCESS_DIR = "process";
 export const RULES_DIR = "process/rules";
 export const MEANS_AREAS = ["structure", "tools", "languages"];
-export const FIELDS = ["強さ", "前提", "守るもの", "引き換え", "実現する", "詳細化する", "対立する", "判定", "適用"];
+export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "詳細化する", "対立する", "判定", "適用"];
 const VOCABULARY_HEADING = "前提の語彙";
 const VOCABULARY_HEADER = ["性質", "値", "意味"];
 
@@ -92,7 +92,7 @@ function referencedChar(codePoint) {
 }
 
 /**
- * 見出しの inline Markdown を、描いた後の文字にする（GitHub が anchor を作る元の文字）。
+ * 見出しの inline Markdown を、描いた後の文字にする（GitHub がアンカーを作る元の文字）。
  * code span の中身はそのまま、バックスラッシュの escape は後ろの文字に、リンクと画像は表示の文字に、autolink は URL に、HTML のタグは除き、
  * `*` と `_` の強調は CommonMark の delimiter run の規則（左右の flanking、`_` の語中、3 の倍数の規則）で対になったものだけを除く。
  */
@@ -190,7 +190,7 @@ export function renderInline(text) {
 }
 
 /**
- * 見出しの文字列を GitHub 式の anchor にする（github-slugger の slug）。
+ * 見出しの文字列を GitHub 式のアンカーにする（github-slugger の slug）。
  * inline Markdown を描いた後の文字を小文字にし、文字、結合文字、数字、連結子と半角空白と `-` 以外を除き、半角空白を `-` に替える。
  */
 export function headingSlug(text) {
@@ -201,7 +201,7 @@ export function headingSlug(text) {
 }
 
 /**
- * 見出しごとの anchor（doc.headings と同じ順）。github-slugger と同じく、すでに割り当てた anchor と重なれば
+ * 見出しごとのアンカー（doc.headings と同じ順）。github-slugger と同じく、すでに割り当てたアンカーと重なれば
  * 元の slug の回数を一つ進めて `slug-n` を作り、それも割り当て済みならさらに進める。
  */
 export function headingAnchors(doc) {
@@ -389,14 +389,14 @@ export function readMoveTables(root) {
         if (line === "") return [];
         const [oldPath, newPaths = "", state = "", reason = ""] = line.split("\t");
         const targets = newPaths.split(/[、;]\s*/).map((entry) => entry.trim()).filter(Boolean);
-        return [{ at: index + 2, raw: line, oldPath, targets, state, reason }];
+        return [{ at: index + 2, oldPath, targets, state, reason }];
       });
       return { file, header: lines[0], rows };
     });
 }
 
 /**
- * 移動表のパス（`file` か `file#anchor`）が今の標準にあるか。anchor があれば、そのファイルの見出しの anchor と照合する。
+ * 移動表のパス（`file` か `file#anchor`）が今の標準にあるか。アンカーがあれば、そのファイルの見出しのアンカーと照合する。
  */
 export function movePathExists(root, read, target) {
   const hash = target.indexOf("#");
@@ -408,7 +408,7 @@ export function movePathExists(root, read, target) {
 }
 
 /**
- * norms の各群の規範と、process/rules の作業の規律を集める。両者は書式が同じなので同じ記録にする。
+ * norms の各グループの規範と、process/rules の作業の規律を集める。両者は書式が同じなので同じ記録にする。
  * 識別子はファイルのパスで、slug（basename）は両者をまたいで一意にする。
  */
 export function collectNorms(root, read) {
