@@ -121,7 +121,7 @@ function validStandard() {
     "process/review.md": processDoc(),
     "process/rules/delegate-limit.md": workRule({ 詳細化する: "[e](../../norms/g/e.md)" }),
     "process/rules/run-checks.md": required("検査を飛ばさない", { 前提: "`利用者: 不特定` に変更を渡す。", 守るもの: "正しさ。検査を飛ばした変更が壊れたまま渡る。" }),
-    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nnorms/c/old.md\tnorms/c/d.md\t統合\t同じ保証を言っていた\nnorms/c/gone.md\t\t削除\t規範の外の知識\nnorms/c/split.md\tnorms/c/b.md、norms/c/d.md#x\t分割\t強さが違う二つを持っていた\n",
+    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nnorms/c/old.md\tnorms/c/d.md\t統合\t同じ保証を言っていた\nnorms/c/gone.md\t\t削除\t規範の外の知識\nnorms/c/split.md\tnorms/c/b.md、norms/c/d.md#保証-d-を言い切る\t分割\t強さが違う二つを持っていた\n",
     "skills/demo/SKILL.md": skill("demo", "あ".repeat(100)),
     "skills/demo/scripts/run.mjs": "export const ok = 1;\n",
     "skills/demo/scripts/run.sh": "#!/usr/bin/env bash\necho ok\n",
@@ -585,6 +585,95 @@ test("移動表の無い新しいパスは、後の移動表がそれを移し�
   accepted(tables("concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場", "concerns/c/mid.md\t\t削除\t規範の外の知識"), "後の表で削除で終われば解決する");
   expectRejected(tables("concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場", "concerns/c/mid.md\tnorms/c/none.md\t移動\t置き場"), /docs\/moves-20261202\.tsv:2: 新しいパス concerns\/c\/mid\.md がない/);
   expectRejected(tables("concerns/c/mid.md\tnorms/c/d.md\t移動\t置き場", "concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場"), /docs\/moves-20261215\.tsv:2: 新しいパス concerns\/c\/mid\.md がない/);
+});
+
+test("移動表の節（#…）は先のファイルの見出しと照合し、同じファイルの中で節を移した行も辿る", () => {
+  const tables = (earlier, later = null) => ({
+    "docs/moves-20261202.tsv": `旧パス\t新パス\t状態\t理由\n${earlier}\n`,
+    ...(later === null ? {} : { "docs/moves-20261215.tsv": `旧パス\t新パス\t状態\t理由\n${later}\n` }),
+  });
+  expectRejected(tables("concerns/c/old.md\ttools/build/x.md#無い節\t移動\t置き場"), /docs\/moves-20261202\.tsv:2: 新しいパス tools\/build\/x\.md#無い節 がない/, "--only", "moves");
+  expectAccepted(tables("concerns/c/old.md\ttools/build/x.md#撤回の契機\t移動\t置き場"), "--only", "moves");
+  expectAccepted(tables("concerns/c/old.md\ttools/build/x.md#旧い節\t移動\t置き場", "tools/build/x.md#旧い節\ttools/build/x.md#撤回の契機\t移動\t節の名を変えた"), "--only", "moves");
+  expectRejected(tables("concerns/c/old.md\ttools/build/x.md#旧い節\t移動\t置き場", "tools/build/x.md#別の節\ttools/build/x.md#撤回の契機\t移動\t節の名を変えた"), /docs\/moves-20261202\.tsv:2: 新しいパス tools\/build\/x\.md#旧い節 がない/, "--only", "moves");
+  expectRejected(tables("tools/build/x.md#撤回の契機\tnorms/c/d.md\t移動\t規範にした"), /docs\/moves-20261202\.tsv:2: 旧いパス tools\/build\/x\.md#撤回の契機 がまだある/, "--only", "moves");
+});
+
+test("moves.mjs は現存する中継先の同じ表の分割と、ファイルから外へ移した節まで辿り、葉を種類で分ける", () => {
+  const moves = {
+    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/older.md\tconcerns/c/old.md\t統合\t同じ保証\n",
+    "docs/moves-20261215.tsv":
+      "旧パス\t新パス\t状態\t理由\nconcerns/c/old.md\tnorms/c/d.md\t移動\t群に置いた\nnorms/c/d.md\tnorms/c/d.md、norms/g/a.md\t分割\t判断ごとに分けた\ntools/build/x.md#旧い規律\tprocess/rules/run-checks.md\t移動\t作業の規律にした\nconcerns/c/gone.md\t\t削除\t規範の外\n",
+  };
+  withStandard(moves, {}, (root) => {
+    const trace = (...paths) => run("moves.mjs", ["--standard-root", root, ...paths]);
+    const chain = trace("concerns/c/older.md");
+    assert.equal(chain.status, 0, chain.output);
+    assert.match(chain.output, /docs\/moves-20261202\.tsv:2 統合: concerns\/c\/older\.md → concerns\/c\/old\.md\n.*docs\/moves-20261215\.tsv:2 移動: .*\n.*docs\/moves-20261215\.tsv:3 分割: norms\/c\/d\.md → norms\/c\/d\.md、norms\/g\/a\.md/);
+    assert.match(chain.output, /LEAF 規範 ある norms\/c\/d\.md（分割の元に残る部分）\n {2}LEAF 規範 ある norms\/g\/a\.md\n {2}SPLIT 行き先が 2 つある/);
+    // 現存するパスからも同じ表の分割の行を辿る。
+    assert.match(trace("norms/c/d.md").output, /SPLIT 行き先が 2 つある/);
+    const section = trace("tools/build/x.md");
+    assert.equal(section.status, 0, section.output);
+    assert.match(section.output, /LEAF 作業の規律 ある process\/rules\/run-checks\.md\n {2}LEAF 手段 ある tools\/build\/x\.md（分割の元に残る部分）/);
+    assert.match(section.output, /OUTSIDE 規範でない行き先が 2 つある（作業の規律、手段）/);
+    assert.match(trace("concerns/c/gone.md").output, /LEAF それ以外 削除 concerns\/c\/gone\.md/);
+    const missing = trace("concerns/c/none.md");
+    assert.equal(missing.status, 1, missing.output);
+    assert.match(missing.output, /MISSING/);
+    assert.equal(trace().status, 2);
+  });
+});
+
+test("moves.mjs は元のパスを新パスに並べない分割でも、元に残った部分を後の表の移動まで辿る", () => {
+  // 2026-12-02 の concerns/messaging/outbox-delivery.md の連鎖と同じ形: 統合先を分割し、保証は元に残して後の表で移した。
+  const moves = {
+    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/outbox.md\tconcerns/r/effects.md\t統合\t同じ保証\nconcerns/r/effects.md\tconcerns/r/outbox.md\t分割\t既定の仕組みを分けた\n",
+    "docs/moves-20261215.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/r/outbox.md\tnorms/g/a.md\t移動\t群に置いた\nconcerns/r/effects.md\tnorms/c/d.md\t移動\t群に置いた\n",
+  };
+  withStandard(moves, {}, (root) => {
+    const traced = run("moves.mjs", ["--standard-root", root, "concerns/c/outbox.md"]);
+    assert.equal(traced.status, 0, traced.output);
+    assert.match(traced.output, /docs\/moves-20261215\.tsv:3 移動: concerns\/r\/effects\.md → norms\/c\/d\.md/);
+    assert.match(traced.output, /LEAF 規範 ある norms\/g\/a\.md\n {2}LEAF 規範 ある norms\/c\/d\.md（分割の元に残る部分）\n {2}SPLIT 行き先が 2 つある/);
+  });
+  // 元が今も無く、後の表でも移らないなら、元に残った部分は無い。
+  withStandard({ "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/r/effects.md\tnorms/g/a.md\t分割\t全てを分けた\n" }, {}, (root) => {
+    const traced = run("moves.mjs", ["--standard-root", root, "concerns/r/effects.md"]);
+    assert.equal(traced.status, 0, traced.output);
+    assert.doesNotMatch(traced.output, /分割の元に残る部分|SPLIT/);
+  });
+});
+
+test("moves.mjs は二つの枝が同じ行に合流しても、両方の枝を行き先まで辿る", () => {
+  // 分割で元に残った部分を後の表で分けた先へ統合し、分けた先をさらに移した形。二つ目の枝も 2026-12-15:3 の移動を通る。
+  const moves = {
+    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/a.md\tconcerns/c/b.md\t分割\t前提の違う判断を分けた\n",
+    "docs/moves-20261215.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/a.md\tconcerns/c/b.md\t統合\t同じ保証\nconcerns/c/b.md\tnorms/c/d.md\t移動\t群に置いた\n",
+  };
+  withStandard(moves, {}, (root) => {
+    const traced = run("moves.mjs", ["--standard-root", root, "concerns/c/a.md"]);
+    assert.equal(traced.status, 0, traced.output);
+    assert.match(traced.output, /LEAF 規範 ある norms\/c\/d\.md/);
+    assert.doesNotMatch(traced.output, /MISSING|SPLIT|LEAF .* concerns\/c\/b\.md/);
+    assert.equal(traced.output.match(/docs\/moves-20261215\.tsv:3 /g)?.length, 1, traced.output);
+  });
+});
+
+test("moves.mjs --from は起点の版にすでにあった行を辿らない", () => {
+  withStandard({}, {}, (root) => {
+    // 利用者の Git の設定（hook、署名）に左右されないようにする。
+    const config = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"];
+    const git = (...args) => spawnSync("git", ["-C", root, ...config, ...args], { encoding: "utf8" });
+    git("init", "-q");
+    git("add", "-A");
+    assert.equal(git("commit", "-q", "--no-verify", "-m", "base").status, 0);
+    fs.appendFileSync(path.join(root, "docs/moves-20261202.tsv"), "norms/c/d.md\tnorms/c/d.md、norms/g/a.md\t分割\t判断ごとに分けた\n");
+    const args = ["--standard-root", root, "--from", "HEAD"];
+    assert.match(run("moves.mjs", [...args, "norms/c/old.md"]).output, /TRACE norms\/c\/old\.md\n {2}LEAF 規範 無い norms\/c\/old\.md\n {2}MISSING/);
+    assert.match(run("moves.mjs", [...args, "norms/c/d.md"]).output, /docs\/moves-20261202\.tsv:5 分割/);
+    assert.equal(run("moves.mjs", ["--standard-root", root, "--from", "no-such-rev", "norms/c/d.md"]).status, 2);
+  });
 });
 
 test("Skill の name とディレクトリ名の不一致と、100 字を超える description を拒否する", () => {

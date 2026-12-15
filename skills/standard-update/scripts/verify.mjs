@@ -465,31 +465,19 @@ function checkProcesses(root, read, revisionRules, report) {
   }
 }
 
-function checkMoves(root, report) {
-  const dir = path.join(root, "docs");
-  if (!isDirectory(dir)) return;
-  const tables = fs
-    .readdirSync(dir)
-    .filter((entry) => /^moves-.*\.tsv$/.test(entry))
-    .sort()
-    .map((name) => {
-      const file = `docs/${name}`;
-      const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
-      const rows = lines.slice(1).flatMap((line, index) => {
-        if (line === "") return [];
-        const [oldPath, newPaths = "", state = "", reason = ""] = line.split("\t");
-        const targets = newPaths.split(/[、;]\s*/).map((entry) => entry.trim()).filter(Boolean);
-        return [{ at: index + 2, oldPath, targets, state, reason }];
-      });
-      return { file, header: lines[0], rows };
-    });
+function checkMoves(root, read, report) {
+  const tables = readMoveTables(root);
+  // パスは `file` か `file#anchor`。anchor は先のファイルの見出しの anchor と照合する。
   // 無い新しいパスは、ファイル名順で後の表がそれを旧パスとして移していれば、その行の行き先で解決する。
+  // 節（#anchor）は同じ節を旧パスにした行で、ファイルが無ければファイルを旧パスにした行でも解決する。
   // 辿るたびに表の位置が後ろへ進むので、連鎖は循環せず必ず終わる。
+  const exists = (target) => movePathExists(root, read, target);
   const resolves = (target, tableIndex) => {
+    if (exists(target)) return true;
     const file = target.replace(/#.*$/, "");
-    if (fs.existsSync(path.join(root, file))) return true;
+    const candidates = file !== target && fs.existsSync(path.join(root, file)) ? [target] : [target, file];
     for (let later = tableIndex + 1; later < tables.length; later++) {
-      const row = tables[later].rows.find((candidate) => candidate.oldPath === file);
+      const row = tables[later].rows.find((candidate) => candidates.includes(candidate.oldPath));
       if (!row) continue;
       if (row.state === "削除") return true;
       return row.targets.length > 0 && row.targets.every((next) => resolves(next, later));
@@ -499,8 +487,8 @@ function checkMoves(root, report) {
   tables.forEach(({ file, header, rows }, tableIndex) => {
     if (header !== MOVES_HEADER) report.fail("moves", file, 1, `見出しの行は「${MOVES_HEADER.replaceAll("\t", " ⇥ ")}」にする`);
     for (const { at, oldPath, targets, state, reason } of rows) {
-      // 分割では旧い識別子が一部を持ち続けてよい。それ以外の状態では旧い識別子は残らない。
-      if (state !== "分割" && fs.existsSync(path.join(root, oldPath))) report.fail("moves", file, at, `旧いパス ${oldPath} がまだある（一部を残して分けたなら状態を分割にする）`);
+      // 分割では旧い識別子が一部を持ち続けてよい。それ以外の状態では旧い識別子（ファイルか節）は残らない。
+      if (state !== "分割" && exists(oldPath)) report.fail("moves", file, at, `旧いパス ${oldPath} がまだある（一部を残して分けたなら状態を分割にする）`);
       if (!MOVE_STATES.has(state)) report.fail("moves", file, at, `状態「${state}」は ${[...MOVE_STATES].join("・")} のどれかにする`);
       if (reason.trim() === "") report.fail("moves", file, at, "理由がない");
       if (state === "削除") continue;
@@ -577,7 +565,7 @@ export function verifyStandard(root, { only = CHECKS } = {}) {
   if (run.has("reach")) checkReach(root, read, report);
   if (run.has("adoptions")) checkAdoptions(root, read, report);
   if (run.has("processes")) checkProcesses(root, read, revisionRules, report);
-  if (run.has("moves")) checkMoves(root, report);
+  if (run.has("moves")) checkMoves(root, read, report);
   if (run.has("skills")) checkSkills(root, report);
   report.run = CHECKS.filter((check) => run.has(check));
   return report;
@@ -594,7 +582,7 @@ const CHECK_TITLES = {
   reach: "norms の各群へ、process の手順の段からリンクがある",
   adoptions: "採用ファイルの見出しと、現行の設定の確認日と版",
   processes: "process の見出しと順序の段、作業の規律の置き場（process/rules）、改訂の規律の欄",
-  moves: "移動表の旧いパスが無く、新しいパスが（後の移動表を辿って）あり、状態と理由がある",
+  moves: "移動表の旧いパス（節なら見出し）が無く、新しいパス（節なら見出し）が（後の移動表を辿って）あり、状態と理由がある",
   skills: "Skill の frontmatter（name とディレクトリ名、description の長さ）",
 };
 

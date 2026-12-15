@@ -26,6 +26,7 @@ subagent の上限、独立したレビュー、再レビューの止め方、�
 | `verify.sh` | `bash "<skill>/scripts/verify.sh" --standard-root "<root>"`。`--only` で検査を絞る（下の表の名前をカンマで並べる）。本体は `verify.mjs` |
 | `index.mjs` | `node "<skill>/scripts/index.mjs" --standard-root "<root>" --write`。群の README の `## 規範` の節の、code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間（規範の一覧と手段）と `norms/premises.md` を、規範と手段から書き直す。`--write` なしなら書かずに、生成と違うファイルを `STALE` で示して exit 1 |
 | `skill-package-check.sh` | `bash "<skill>/scripts/skill-package-check.sh" --standard-root "<root>"`。skill の frontmatter と、`skills/` の script の構文 |
+| `moves.mjs` | `node "<skill>/scripts/moves.mjs" --standard-root "<root>" [--from <rev>] <旧いパス>...`。移動表を、現存する中継先の分割の行と節を外へ移した行まで辿り、分割で元のパスに残った部分も辿り、行き先を規範、作業の規律、手段、それ以外に分ける。`--from` はその版にすでにあった行を辿らない。行き先が無ければ exit 1。standard-conformance が基線台帳の項目を辿るのに使う |
 | `verify-test.sh` | 引数なし（root の `npm test`）。検査器の回帰テスト |
 
 | 検査 | 見るもの |
@@ -40,7 +41,7 @@ subagent の上限、独立したレビュー、再レビューの止め方、�
 | `reach` | norms のどの群にも、process の手順の `## 順序` の段（`### <段の名>`）から群の README へのリンクがあること |
 | `adoptions` | 採用ファイルの四つの見出しと、現行の設定の日付と版 |
 | `processes` | process の見出し、`## 順序` を段ごとの `### <段の名>` で書くこと、作業の規律を process/rules の外に置かないこと、改訂の規律の欄 |
-| `moves` | `docs/moves-*.tsv` の四列と、旧いパスが無く新しいパスがあること |
+| `moves` | `docs/moves-*.tsv` の四列と、旧いパス（`#…` の節なら見出し）が無く新しいパス（節なら見出し）があること |
 | `skills` | skill の frontmatter（name、100 字以内の description） |
 
 ## 改訂
@@ -78,7 +79,7 @@ subagent の上限、独立したレビュー、再レビューの止め方、�
 | 改訂の規律 | CONTRIBUTING.md の「改訂の規律」 | 規範と同じ欄。強さは既定 |
 
 - 前提は root README の前提の語彙で「性質: 値」と書き、値と性質の組み合わせ方（「/」「、」「か」）も README に従う。語彙で言えない条件だけを文で足す。
-- 規範を移す、統合する、分ける、消すときは、`docs/moves-20261202.tsv`（新しい日付の表を作るなら `docs/moves-<日付>.tsv`）に、旧パス、新パス、状態、理由の四列で一行を足す。旧い識別子を指すリンクを `rg` で探し、すべて直してから旧いファイルを消す。
+- 規範を移す、統合する、分ける、消すときは、改訂の日付の表 `docs/moves-<日付>.tsv`（無ければ作る）に、旧パス、新パス、状態、理由の四列で一行を足す。節だけを移すなら、パスを `<file>#<見出しの anchor>` で書く。分けて元のパスにも一部を残すなら、新パスに元のパスも並べる（2026-12-02 の表には並べていない行があり、`moves` は元のパスが今あるか後の行で移るなら、元に残った部分として辿る）。移動元が以前の表の行の行き先なら、その表より後の日付の表に書く（`moves` は以前の表の行き先を後の表へだけ辿る）。旧い識別子を指すリンクを `rg` で探し、すべて直してから旧いファイルを消す。
 - 例は `### 例` に短い断片で置き、その言語の `languages/<言語>/conventions.md` を満たす。
 - 改訂で対象プロジェクトの既存の実装が違反になっても、そのリポジトリは編集しない。報告に、変えた規律と判定を書く。
 
