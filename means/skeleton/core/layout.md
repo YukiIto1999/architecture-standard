@@ -71,9 +71,9 @@ core/
 | composition | 各コンテキストの構築と、コンテキストのあいだの配送の配線 | 各コンテキストの組み立てのための公開 API、libs の公開 API |
 
 層とコンテキストを言語のパッケージ（アセンブリ、クレート）に分けるのは、言語の可視性の規則が層をまたぐ型の受け渡しを許すときだけにする。
-公開の port の型が内部の domain の型を受け渡せないなど、パッケージを分けると上の表の依存の辺を保てない言語では、core を一つのパッケージにしてフォルダと名前空間で分け、表の辺を [skeleton](../README.md) のアーキテクチャテストで検査する。
+公開の port の型が内部の domain の型を受け渡せないなど、パッケージを分けると上の表の依存の辺を保てない言語では、core を一つのパッケージにしてフォルダと名前空間で分け、表の辺をアーキテクチャテストで検査する。
 コンテキストの単体のテストは、そのコンテキストの中に置く。
-core は composition を含め、公開契約の定義と生成物を参照しない。公開契約と業務モデルの分け方は [contracts/layout](../contracts/layout.md) が、マッピングは [contracts/adapters](../contracts/adapters.md) が定める。
+core は composition を含め、公開契約の定義と生成物を参照しない。
 
 - 実現する: [stable-abstract-dependencies](../../../principles/modularity/stable-abstract-dependencies.md)
 - 判定:
@@ -81,10 +81,10 @@ core は composition を含め、公開契約の定義と生成物を参照し�
   - コンテキストのあいだに循環した参照がある。
   - 層かコンテキストをパッケージに分けたために、公開の型を広げるか、表に無い辺を足している。
 
-## 同じコンテキストの集約を同時に変える業務操作はその use-case に置き、複数のコンテキストの判断を要する操作は分割を見直す
+## 同じコンテキストの集約を同時に変える業務操作はその use-case に置き、複数のコンテキストの判断を揃える調整を port、ワークフロー、composition に置かない
 
 同じコンテキストの中の別々の集約を同時に変える業務操作は、そのコンテキストの application の use-case が各集約の判断を組み、一つのコミットに含める（[application](./application.md)）。use-case が決めるのはコミットの範囲と手順で、どの集約にも属さない業務の規則は [domain](./domain.md#一つの集約に属さない業務の規則はdomain-の純粋な関数に置きuse-case-はその結果で手順を進める) の関数が持つ。
-一つの業務操作の成功に複数のコンテキストの判断が揃う必要が出たら、port、統合イベント、ワークフロー、composition で調整せず、コンテキストの分割を見直す。
+port、統合イベント、ワークフロー、composition を、一つの業務操作のために複数のコンテキストの判断を揃える調整に使わない。
 
 - 実現する: [aggregate-integrity](../../../concerns/consistency/aggregate-integrity.md)、[context-relationships](../../../principles/architecture/context-relationships.md)
 - 判定:
@@ -94,8 +94,8 @@ core は composition を含め、公開契約の定義と生成物を参照し�
 ## コンテキストは呼び出し側への公開 API と組み立てのための公開 API だけを公開し、port と adapter の結合を構築 API の内側で行う
 
 呼び出し側への公開 API は、application が業務上の責務から手で定義し、公開契約や生成したインターフェースのコピーにしない。domain の型、port、adapter、レコードを含めない。ドメインイベントはコンテキストの内に閉じ、外へ出す事実は application が統合イベントへ変換して結果に含める。
-組み立てのための公開 API は、コンテキストの構築 API だけである。受け取るのは型付きの設定と、libs の公開 API の型やドライバーのリソースのような技術的な依存に限る。構築 API はコンテキストの最も外側の層（infrastructure があれば infrastructure）に置き、port と adapter の結合をその内側で行う。port のシグネチャが domain の型を受け渡しても、port、adapter、domain は公開 API に出ない。
-コンテキストの境界は、言語の可視性の機構（アセンブリ、クレート、モジュールなど）で閉じ、機械で検査できるようにする。可視性の単位の選び方は [means](../../README.md) の publication が実現する。
+組み立てのための公開 API は、コンテキストの構築 API だけである。受け取るのは型付きの設定と、libs の公開 API の型やドライバーの接続プールのような技術的な依存に限る。構築 API はコンテキストの最も外側の層（infrastructure があれば infrastructure）に置き、port と adapter の結合をその内側で行う。port のシグネチャが domain の型を受け渡しても、port、adapter、domain は公開 API に出ない。
+コンテキストの境界は、言語の可視性の機構（アセンブリ、クレート、モジュールなど）で閉じ、機械で検査できるようにする。
 
 - 実現する: [information-hiding](../../../principles/modularity/information-hiding.md)、[composition-root](../../../principles/modularity/composition-root.md)
 - 判定:

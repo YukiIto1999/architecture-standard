@@ -10,9 +10,6 @@ PostgreSQL を既定とする。
 前提は `同時更新: あり`、`正本の所在: システム内`。
 `同時更新: なし` のシステム（個人用の CLI や desktop が一つのプロセスで開く状態）には非適用で、ローカルのファイルか組み込みのデータストア（SQLite など）で足りる。
 
-正本の製品を一つにすることと、別の製品を足す条件は [one-datastore-per-role](../concerns/persistence/one-datastore-per-role.md) で定める。
-ドライバーの API（トランザクションの型、エラーの分類）は 言語の採用ファイル（[sqlx](./rust/sqlx.md)、[Npgsql](./csharp/npgsql.md)）が持つ。
-
 現行の設定（2026-12-15 確認、PostgreSQL 19、SQLx 0.9.1、grate 2.3.0）: 夏時間の遷移で存在しない現地時刻には遷移前のオフセットを、二回ある時刻には遷移後のオフセットを当てる（文書の付録 B.2）。`uuidv7()` は 18 で加わり、`uuid_extract_timestamp()` は UUIDv7 から時刻を取り出す。`CREATE INDEX CONCURRENTLY` はトランザクションの中で実行できず、パーティションの親には使えず、失敗すると INVALID のインデックスを残す（推奨の復旧は、削除して作り直すか `REINDEX INDEX CONCURRENTLY` を実行すること）。一つの Query メッセージに並べた複数の文は暗黙のトランザクションで実行される。SQLx は先頭が `-- no-transaction` のマイグレーションをトランザクションの外で実行し、grate の `--transaction` の既定は `false` である。ロジカルデコーディングのスロットをストリーミングレプリケーション接続の `CREATE_REPLICATION_SLOT` で作ると、以後のすべての変更がストリームに入る時点のスナップショットを書き出し、`SET TRANSACTION SNAPSHOT` でその時点の状態を読める（文書の 47.2.5）。スロットの位置はチェックポイントでだけ永続化されるので、クラッシュの後は前の位置へ戻って最近の変更を再送することがある。スロットはコンシューマーがいなくても、必要な WAL とカタログ行の削除を止める（文書の 47.2.2）。パーティションテーブルの一意制約と主キーは、パーティションキーに式を含まず、パーティションキーの列をすべて含むときだけ作れる。各パーティションのインデックスはパーティション内の一意性しか守らないからである（文書の 5.13.2.3）。
 
 ## 判断基準
@@ -67,16 +64,16 @@ PostgreSQL を既定とする。
 
 起きた瞬間の列は `timestamptz` にし、`timestamp`（タイムゾーンを持たない型）に瞬間を入れない。
 `timestamptz` は入力のオフセットとタイムゾーン名を保存せず UTC に正規化して持つので、入力のオフセットやタイムゾーン名が必要なら別の列に持つ。
-将来の現地の予定は、現地の日時を `timestamp` の列に、タイムゾーン名を `text` の列に持ち、瞬間はクエリのときに導く。瞬間をインデックスに使うなら、導いた瞬間と規則のバージョンを導出データの列に持ち、規則の更新で作り直す。
+将来の現地の予定は、現地の日時を `timestamp` の列に、タイムゾーン名を `text` の列に持ち、瞬間は使うときに導く。瞬間をインデックスに使うなら、導いた瞬間と規則のバージョンを導出データの列に持ち、規則の更新で作り直す。
 `timestamp AT TIME ZONE` は、夏時間の始まりで存在しない現地時刻を遷移前のオフセットで、夏時間の終わりで二回ある時刻を遷移後のオフセットで黙って解決し、候補が無いことも二つあることも知らせない。この解決方法は予定の種類を考慮しない。
-そこで瞬間を導く処理は一つの関数（SQL の関数か、アプリケーションの時刻レイヤーの一箇所）に置き、遷移前と遷移後のオフセットでそれぞれ瞬間を作り、タイムゾーン名で現地の日時へ戻して元と一致する候補を数える。候補が一つならそれを使い、無いか二つなら、予定の種類ごとに決めた解決方法（遷移の後へ進める、二回目を採る、予定を拒んで利用者に選ばせる）を適用する。`AT TIME ZONE` の結果をそのまま使うのは、決めた解決方法がそれと一致する予定の種類に限る。
+そこで瞬間を導く処理はアプリケーションの時刻レイヤーの一箇所に置き、データベースへ利用者定義の関数として登録しない（[ストアドプロシージャを登録しない](./relational-database.md#ストアドプロシージャとトリガーを登録せず制約既定値生成列ビューの宣言だけを置く)）。その処理は、遷移前と遷移後のオフセットでそれぞれ瞬間を作り、タイムゾーン名で現地の日時へ戻して元と一致する候補を数える。候補が一つならそれを使い、無いか二つなら、予定の種類ごとに決めた解決方法（遷移の後へ進める、二回目を採る、予定を拒んで利用者に選ばせる）を適用する。`AT TIME ZONE` の結果をそのまま使うのは、決めた解決方法がそれと一致する予定の種類に限る。
 
 - 実現する: [past-instants](../concerns/time/past-instants.md)、[future-local-times](../concerns/time/future-local-times.md)
 - 判定:
   - 起きた瞬間の列が `timestamp` である。
   - 将来の現地の予定が、`timestamptz` の列だけで保存されている。
   - 将来の現地の予定から、候補の数を調べずに `AT TIME ZONE` だけで瞬間を導いている。
-  - 瞬間を導く式が、クエリやビューごとに書き写されている。
+  - 瞬間を導く処理が、アプリケーションの時刻レイヤーの一箇所でなく、クエリやビューごとに書き写されている。
 
 ### 時刻の規則のコピーは OS の tz データベースに揃えるか、PostgreSQL の更新を規則の更新として追う
 
@@ -106,7 +103,7 @@ PostgreSQL は、`--with-system-tzdata` でビルドされていなければ、�
 ロックを待った後の検証は、READ COMMITTED のトランザクションの別の文で読む（REPEATABLE READ 以上は最初の文のスナップショットを使い続けるため、待つ間のコミットを読めない）。
 ロックはコミットかロールバックで解放されるので、ストアは解放の処理を持たない。
 
-- 実現する: [single-write-path](../concerns/consistency/single-write-path.md)
+- 実現する: [concurrent-write-conflicts](../concerns/consistency/concurrent-write-conflicts.md)
 - 判定:
   - ロックのために `SELECT ... FOR UPDATE` を使うか、事実のテーブルへの `UPDATE` 権限を業務のロールに与えている。
   - 識別子が下位ビットの範囲を超えてもキーを作っている。
@@ -117,7 +114,7 @@ PostgreSQL は、`--with-system-tzdata` でビルドされていなければ、�
 バージョンで衝突を検出する行は、`UPDATE ... SET version = version + 1 WHERE id = $1 AND version = $2` のように期待するバージョンを比べて同じ文でバージョンを進め、影響行数 0 を競合にする。
 追記する事実のテーブルは `(集約の識別子, version)` の名前付き一意制約で、一回だけ起きる事実は名前付き主キーで重複を拒み、SQLSTATE `23505` で違反した制約の名前が一致するときだけ競合にする。
 
-- 実現する: [single-write-path](../concerns/consistency/single-write-path.md)
+- 実現する: [concurrent-write-conflicts](../concerns/consistency/concurrent-write-conflicts.md)
 - 判定:
   - `23505` を制約の名前を見ずに競合へマッピングしている。
   - 条件付きの `UPDATE` の影響行数 0 を成功として扱っている。
@@ -127,7 +124,7 @@ PostgreSQL は、`--with-system-tzdata` でビルドされていなければ、�
 既定の分離レベルは READ COMMITTED で、アプリケーションが読んだ値から計算して書く更新の喪失と、別々の行を読んだ書き込みのずれを防がない。上のロックか条件付きの `UPDATE` で防がない書き込みは、`SERIALIZABLE` で実行する。
 `40001`（`serialization_failure`）と `40P01`（`deadlock_detected`）で中止したトランザクションは、競合として返さず、読み取りを含むトランザクションの全体を、前の試行で読んだ値を使わずに最初から再実行する。再実行の回数は use-case のスコープで数え、上限を超えたら未コミットの失敗として返す。
 
-- 実現する: [single-write-path](../concerns/consistency/single-write-path.md)
+- 実現する: [concurrent-write-conflicts](../concerns/consistency/concurrent-write-conflicts.md)
 - 判定:
   - `40001` か `40P01` を競合か欠陥として呼び出し側へ返している。
   - 再実行が、失敗した文だけか、前の試行の読み取りの結果を使って行われている。
@@ -162,18 +159,16 @@ CREATE TABLE applied_requests (
 - 判定:
   - 一意制約に入る範囲の列が NULL を許す。
 
-### 代理キーは識別列で採番し、外部に公開するキーか外部で採番するキーは `uuidv7()` を既定値にし、作成時刻を隠す対象には別に乱数の公開識別子を置く
+### 代理キーは識別列で採番し、UUIDv7 のキーは `uuidv7()` を、乱数の公開識別子は `gen_random_uuid()` を既定値にする
 
-代理キーの既定は `bigint GENERATED ALWAYS AS IDENTITY` の列にする。
-システムの外に見せるキーと、保存先の外で採番するキーは `uuid` の列にし、データストアで採番するなら既定値を `uuidv7()` にする（PostgreSQL 18 から）。
-`gen_random_uuid()` は乱数だけの UUID（バージョン 4）を返すので、主キーの既定値にしない。
-`uuid_extract_timestamp()` で UUIDv7 から作成時刻を取り出せるので、外部に公開した UUIDv7 は誰にでも作成時刻を伝える。作成時刻を公開してはならない対象は、主キーを識別列にして外部に公開せず、公開する識別子は `gen_random_uuid()` を既定値にした別の `uuid` 列に一意制約付きで置く。外部キーは主キーを参照し、公開識別子はエンドポイントで主キーに変換する。
+外に見せない代理キーは `bigint GENERATED ALWAYS AS IDENTITY` の列にする。
+UUIDv7 で採番するキーは `uuid` の列にし、データストアで採番するなら既定値を `uuidv7()` にする（PostgreSQL 18 から）。
+`gen_random_uuid()` は UUIDv4 を返すので、主キーの既定値にせず、主キーと別に置く乱数の公開識別子の列の既定値にだけ使う。
 
-- 実現する: [resource-identity](../principles/data/resource-identity.md)
+- 実現する: [identity-keys](../concerns/persistence/identity-keys.md)
 - 判定:
   - 主キーの既定値が `gen_random_uuid()` である。
-  - 作成の時刻を隠す対象を除き、システムの外に見せる主キーが識別列の連番である。
-  - 作成の時刻を見せてはならない対象の、外に見せる識別子が UUIDv7 か連番である。
+  - 外に見せない代理キーが、識別列でなく `serial` か手書きのシーケンスで採番されている。
 
 ### 稼働中のテーブルを変更する文には `lock_timeout` を付け、制約は NOT VALID で追加してから VALIDATE し、インデックスは CONCURRENTLY で作成して、失敗後は INVALID のインデックスを削除してから作り直す
 
@@ -190,13 +185,13 @@ CREATE TABLE applied_requests (
   - 稼働中のテーブルのインデックスを、`CONCURRENTLY` なしに作成している（パーティションの親に `ON ONLY` で作成するインデックスを除く）。
   - `CREATE INDEX CONCURRENTLY` が、トランザクションを張る移行か、ほかの文と同じ移行に置かれている。
   - パーティションの親へ、`ON ONLY` と子ごとのインデックスを使わずにインデックスを作成している。
-  - `indisvalid` が `false` のインデックスが残ったまま、移行を完了としている。
+  - 移行の後に、`indisvalid` が `false` のインデックスが残っている。
 
 ### テナントの行を持つテーブルは、一意制約と外部キーにテナントの列を含める
 
 一意制約は `UNIQUE (tenant_id, ...)`、外部キーは `FOREIGN KEY (tenant_id, parent_id) REFERENCES parent (tenant_id, id)` の形にし、参照先にも `(tenant_id, id)` の一意制約を置く。
 
-- 実現する: [tenant-scoped-rows](../concerns/tenancy/tenant-scoped-rows.md)
+- 実現する: [tenant-isolation](../concerns/tenancy/tenant-isolation.md)、[tenant-scoped-rows](../concerns/tenancy/tenant-scoped-rows.md)
 - 判定:
   - テナントの行を持つテーブルの一意制約か外部キーに、テナントの列が無い。
 

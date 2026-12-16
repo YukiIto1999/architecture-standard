@@ -1,6 +1,6 @@
 # mobile の構造
 
-mobile は、[viewer](../../surfaces/viewer/layout.md) をモバイルのシェルで動かす runtime である。形と語は [runtimes](../README.md) による。
+mobile は、[viewer](../../surfaces/viewer/layout.md) をモバイルのシェルで動かす runtime である。
 
 ## viewer を共有し、ローカルの core は同じプロセスに組み込む
 
@@ -19,11 +19,11 @@ adapters は viewer の ui port をモバイルの API で実装する。composi
 - 実現する: [crash-tolerance](../../../../concerns/lifecycle/crash-tolerance.md)
 - 判定: 中断か強制終了の後の再起動で、受け付けた操作か状態が失われる。
 
-## 配布するなら、シェル、ネイティブライブラリ、その依存ライブラリを一つの成果物にし、開発環境の無い端末で確かめる
+## 配布するなら、シェル、ネイティブライブラリ、その依存ライブラリを一つの成果物にし、開発環境の無い端末での検査を持つ
 
-OS のストアを配布経路に選ぶなら、その提出と更新の条件を満たす。手元で使う場合でも、OS の署名と実行権限の条件は免除されない。対象の OS と CPU ごとに、開発環境の無い端末で、起動、業務操作、取り消し、中断からの復帰、強制終了後の再起動を確かめる。配布する場合の署名と更新は [deploy](../../deploy/layout.md) の配布の節による。
+OS のストアを配布経路に選ぶなら、その提出と更新の条件を満たす。手元で使う場合でも、OS の署名と実行権限の条件は免除されない。対象の OS と CPU ごとに、開発環境の無い端末で、起動、業務操作、取り消し、中断からの復帰、強制終了後の再起動を確かめる検査を持つ。
 
-- 実現する: [test-scope-by-failure-causes](../../../../principles/test-code/test-scope-by-failure-causes.md)、[least-privilege](../../../../concerns/authorization/least-privilege.md)
+- 実現する: [test-scope-by-failure-causes](../../../../concerns/test-code/test-scope-by-failure-causes.md)、[least-privilege](../../../../concerns/authorization/least-privilege.md)
 - 判定:
-  - 配布する成果物の起動と回復を、開発環境のある端末でだけ確かめている。
+  - 対象の OS と CPU のどれかに、開発環境の無い端末で配布する成果物の起動と回復を確かめる検査が無い。
   - 手元で使うために、OS の署名か実行権限の条件を外している。

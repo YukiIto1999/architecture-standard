@@ -1,8 +1,5 @@
 # translation
 
-Rust で外部の表現と内側の型を相互に変換する手段を置く。
-生成物の置き場とマッピングの所有は [means/skeleton/contracts/generated](../skeleton/contracts/generated.md) と [means/skeleton/contracts/adapters](../skeleton/contracts/adapters.md) にある。
-
 ## 公開契約の型、codec、接続は contract-generator が生成したクレートを使い、手書きで補わない
 
 公開契約（HTTP、protocol、キューのペイロード）の型、codec、提供側の接続、呼び出し側のクライアントは、[typespec](../typespec.md) から contract-generator で生成したクレートを使う。型と codec のクレートは、通信のクレート（reqwest、Tokio）に依存させない。
@@ -50,9 +47,9 @@ fn create_user_mapper(input: generated::CreateUserCommand) -> Result<users::Crea
 
 ## 契約に無い項目は `deny_unknown_fields` で拒まず、受けて記録する
 
-生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉してエントリポイントで記録する。契約に未知の項目を拒むと書いたエントリポイントの型だけは、`deny_unknown_fields` を付けてよい。イベントと永続化したキューのジョブのペイロードの型は、契約に書いてもこの例外に入れない。新旧の送り手が混ざる間に、古いコンシューマーが、項目を足しただけのイベントやジョブを拒むからである（[event-contract-versioning](../../concerns/compatibility/event-contract-versioning.md)）。旧バージョンの構造はエントリポイントの互換の型に閉じ、内側へは現在の型だけを渡す。
+生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉してエントリポイントで記録する。契約に未知の項目を拒むと書いたエントリポイントの型だけは、`deny_unknown_fields` を付けてよい。イベントと永続化したキューのジョブのペイロードの型は、契約に書いてもこの例外に入れない。旧バージョンの構造はエントリポイントの互換の型に閉じ、内側へは現在の型だけを渡す。
 
-- 実現する: [unknown-fields-ignored-and-recorded](../../concerns/compatibility/unknown-fields-ignored-and-recorded.md)、[event-contract-versioning](../../concerns/compatibility/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../concerns/compatibility/keep-contracts-for-real-consumers.md)
+- 実現する: [unknown-fields-ignored-and-recorded](../../concerns/contracts/unknown-fields-ignored-and-recorded.md)、[event-contract-versioning](../../concerns/contracts/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../concerns/contracts/keep-contracts-for-real-consumers.md)
 - 判定:
   - 契約に未知の項目を拒むと書いていないエントリポイントの型か、イベントか永続化したキューのジョブのペイロードの型に、`#[serde(deny_unknown_fields)]` が付いている。
   - 旧バージョンの互換の型が、エントリポイントより内側の関数の引数に現れている。

@@ -6,7 +6,7 @@
 
 ## 採用
 
-Testcontainers for .NET を既定にする。前提は、ドライバーや SQL の振る舞いを本物の依存で確かめる結合テストがあることである。接続先のホストとポートは割り当てられた値を使い、固定で書かない。起動は `IAsyncInitializer`、破棄は `IAsyncDisposable` に結び付ける。
+Testcontainers for .NET を既定にする。前提は、ドライバーや SQL の振る舞いを本物の依存で確かめる結合テストがあることである。割り当てられたホストとポートは `Hostname` と `GetMappedPublicPort` で取得する。起動は `IAsyncInitializer`、破棄は `IAsyncDisposable` に結び付ける。
 
 ## 判断基準
 

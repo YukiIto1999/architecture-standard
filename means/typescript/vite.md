@@ -6,7 +6,7 @@ viewer を載せる host のエントリとバンドラー。
 
 ## 採用
 
-Vite と `@solidjs/vite-plugin`。`vite` は [vite-plus](./vite-plus.md) の core へ解決し、ビルドは `vp build`、開発サーバーは `vp dev` で実行する。デスクトップとモバイルの host が同じ viewer を載せる場合も、同じエントリとビルドの成果物を使う。マウントの手段は [publication](./publication.md) にある。
+Vite と `@solidjs/vite-plugin`。`vite` は [vite-plus](./vite-plus.md) の core へ解決し、ビルドは `vp build`、開発サーバーは `vp dev` で実行する。デスクトップとモバイルの host が同じ viewer を載せる場合も、同じエントリとビルドの成果物を使う。
 
 ## 判断基準
 

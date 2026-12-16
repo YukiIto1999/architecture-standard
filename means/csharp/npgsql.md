@@ -6,7 +6,7 @@ PostgreSQL へ接続し、トランザクションの操作と、制約の違反
 
 ## 採用
 
-Npgsql を既定にする。前提は、C# の実装単位が [PostgreSQL](../postgresql.md) に書き込むことである。トランザクションを use-case のスコープに閉じること、コミットの失敗の扱い、制約の違反の識別は [connection](./connection.md) が扱う。PostgreSQL の設計（集約のキー、時刻の列、冪等の記録、durable inbox）は tools/platforms/postgresql と [consistency](../../concerns/consistency/README.md)、[persistence](../../concerns/persistence/README.md)、[messaging](../../concerns/messaging/README.md) が定め、Npgsql の上では SQL の文として書くだけである。
+Npgsql を既定にする。前提は、C# の実装単位が [PostgreSQL](../postgresql.md) に書き込むことである。
 
 ## 判断基準
 

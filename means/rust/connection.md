@@ -1,13 +1,10 @@
 # connection
 
-Rust で副作用、依存、失敗、データベースのトランザクション、FFI を扱う手段を置く。
-副作用をどこで実行し、何を型に出すかは [principles/effects](../../principles/effects/README.md) が決める。Rust では effect system のライブラリを重ねない。言語が備える `Future`（遅延する非同期の計算）、`Result`（想定内の失敗）、依存を受け取る型引数のトレイト境界を組み合わせて Effect 型として使い、型に現れない副作用を検査で補って [effect-system](../../principles/effects/effect-system.md) を満たす。並行処理とキャンセルの手段は [coordination](./coordination.md) にある。
-
 ## 副作用は Future、Result、型引数のトレイト境界で表し、自前の Effect 型を重ねない
 
 非同期の副作用は `async fn` が返す `Future` で表す。`Future` はポーリングされるまで本体を実行しないので、組み立てて渡しても副作用は起きず、ランタイムがエントリポイントでポーリングして初めて起きる。想定内の失敗は `Result` で、計算が要求する依存は、依存を受け取る型引数のトレイト境界で型に出す。自前の Effect 型や、Tokio 以外に実行を駆動するランタイムを重ねない。
 `async fn` でない関数が `Future` を返すときは、戻り型を `impl Future` か `Pin<Box<dyn Future>>` にし、本体を `async` ブロックの式（`Box::pin` で包んだものを含む）だけにする。`async` ブロックより前の文は呼んだ時点で実行され、遅延が崩れる。`Future` を手で実装した型は設定に列挙したものに限り、その構築では副作用を起こさない。
-これらの型は、同期関数の中の時刻、乱数、入出力、パニックによる欠陥、`Future` のドロップによるキャンセルを表さない。欠陥とキャンセルは次の節と [coordination](./coordination.md) で、同期の副作用は `disallowed_methods` の節の検査で補う。
+これらの型は、同期関数の中の時刻、乱数、入出力、パニックによる欠陥、`Future` のドロップによるキャンセルを表さない。欠陥はパニックで、キャンセルは外側の `Result` の `Canceled` で返し、同期の副作用は Clippy の `disallowed_methods` で拒む。
 
 - 実現する: [effect-system](../../principles/effects/effect-system.md)
 - 判定:
@@ -60,19 +57,19 @@ async fn subscribe(token: &CancellationToken, deadline: Deadline, input: Subscri
 ## 型で表せない前提は `assert!` と `unreachable!` で確かめ、`debug_assert!` はコストを計測したものに限る
 
 型で表せない前提は、その前提に依存する箇所で `assert!` で確かめ、到達しないはずの分岐は `unreachable!` で止める。メッセージには破られた条件と実際の値を書式で入れる。シークレットを含みうる値は、封じた型（[sealed-secret-type](../../concerns/secrets/sealed-secret-type.md)）のまま書式に入れ、中身を取り出して入れない。`Option` や `Result` の値に依存する前提は、前の節のとおり `unwrap`・`expect` を使わず、`let ... else` か `match` で値を取り出し、外れた分岐を `unreachable!` にする。
-`assert!` は最適化したビルドでも動き、`debug_assert!` は `-C debug-assertions` を渡さない最適化したビルドでは動かない。`debug_assert!` は、計測でコストが問題になった確認にだけ使う。パニックしうる公開関数の `# Panics` は [conventions](./conventions.md) にある。
+`assert!` は最適化したビルドでも動き、`debug_assert!` は `-C debug-assertions` を渡さない最適化したビルドでは動かない。`debug_assert!` は、計測でコストが問題になった確認にだけ使う。
 
 - 実現する: [runtime-invariant-checks](../../principles/failures/runtime-invariant-checks.md)
 - 判定:
   - 製品コードの前提の確認が `debug_assert!` だけで、計測の根拠が無い。
-  - 到達しないはずの分岐が、既定の値を返すか何もせずに処理を続けている。
+  - 到達しないはずの `match` の枝か `let ... else` の `else` が、`unreachable!` でなく既定の値を返すか何もしない。
   - `assert!` か `unreachable!` のメッセージに、実際の値が無い。
   - メッセージに、封じた型から取り出したシークレットの値を入れている。
 
 ## core の domain と application が呼ぶ、副作用を直接起こす API を Clippy の `disallowed_methods` で位置ごとに拒む
 
 型に現れない副作用（同期関数の中の時刻、乱数、ID の生成、入出力、外部通信）は、`clippy.toml` の `disallowed-methods` に関数ごとに列挙して検出する。
-ワークスペースの lint では `disallowed_methods = "allow"` にし、検証のコマンドだけで `--force-warn clippy::disallowed_methods` を付けてすべての呼び出しを診断させる。診断されたファイルと関数の組を、位置の規則（core の domain と application では拒否、副作用を扱うシェルでは許可）と照合する。`--force-warn` は属性と lint レベルより優先されるので、シェルで `#[allow]` を書かずに済み、core での抑制も適用されない。
+ワークスペースの lint では `disallowed_methods = "allow"` にし、検証のコマンドだけで `--force-warn clippy::disallowed_methods` を付けてすべての呼び出しを診断させる。診断されたファイルと関数の組を、位置の規則（core の domain と application では拒否、副作用を扱うシェルでは許可）と照合する。この診断は照合の入力で、許可する位置の診断も警告として出るので、このコマンドは `CARGO_BUILD_WARNINGS=warn` で実行し、[警告で失敗させる検証](./inspection.md#ワークスペースの-lint-をすべてのメンバーに継承させ警告が出たら検証のコマンドを失敗にする) と分ける。`--force-warn` は属性と lint レベルより優先されるので、シェルで `#[allow]` を書かずに済み、core での抑制も適用されない。
 検査の対象は、本番用にビルドするフィーチャーの組ごとの `cargo clippy --workspace --lib --bins --no-deps` がコンパイルするアイテムで、テストのコードは含まない。列挙に無い関数による迂回は検出できないので、レビューで補う。
 
 - 実現する: [transitive-effect-classification](../../principles/effects/transitive-effect-classification.md)、[effects-at-boundaries](../../principles/effects/effects-at-boundaries.md)
@@ -90,7 +87,7 @@ disallowed-methods = [
 ```
 
 ```text
-cargo clippy --workspace --lib --bins --no-deps <production と同じ feature の選択> --message-format json -- --force-warn clippy::disallowed_methods
+CARGO_BUILD_WARNINGS=warn cargo clippy --workspace --lib --bins --no-deps <production と同じ feature の選択> --message-format json -- --force-warn clippy::disallowed_methods
 ```
 
 ## use-case は依存を、型引数のトレイト境界か、port を持つ構造体のコンストラクターで受け取る
@@ -143,18 +140,18 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 - 実現する: [application-owned-transactions](../../concerns/consistency/application-owned-transactions.md)、[state-event-atomicity](../../concerns/consistency/state-event-atomicity.md)、[transactional-outbox](../../concerns/messaging/transactional-outbox.md)
 - 判定:
   - application、domain、composition の型かシグネチャに SQLx の型が出ている。
-  - ストアがトランザクションの開始、コミット、ロールバックのどれかを呼んでいる。
+  - ストアの実装が `begin`、`commit`、`rollback` のどれかを呼んでいる。
   - 業務の書き込みと、それに伴う記録かアウトボックスの要求を、別の `Transaction` か `&PgPool` で書いている。
   - use-case の本体が `Connection::transaction` などのクロージャの API に渡されている。
 
 ## SQLx のコミットの失敗と制約違反を、エラーの種類だけでコミットの結果や競合に変換しない
 
 - `commit` の `Err` は、`sqlx::Error::Database` であることだけでは未コミットと言えない。未コミットと確かめられる場合だけ未コミットへ、それ以外は結果不明へ変換する。
-- 競合は、条件付きの更新の `rows_affected()` が 0 であるか、`DatabaseError::is_unique_violation()` が真で、かつ `DatabaseError::constraint()` が競合の検出のために名付けた制約であることで識別する。制約名を見ずに一意違反を判定すると、冪等キーや業務上の一意な値の違反も競合として扱ってしまう。
+- 競合は、条件付きの更新の `rows_affected()` が 0 であるか、`DatabaseError::is_unique_violation()` が真で、かつ `DatabaseError::constraint()` が競合の検出のために名付けた制約であることで識別する。
 - コミットもロールバックもされずにドロップされた `Transaction` は SQLx がロールバックするが、ドロップでは完了を `await` できない。キャンセルで中止するときは、`abort` をキャンセルの外で `await` する。
 
-- 実現する: [commit-outcome](../../concerns/consistency/commit-outcome.md)、[single-write-path](../../concerns/consistency/single-write-path.md)、[non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
-- 前提: SQLx でコミットと条件付きの更新を行う経路。DB 製品の機構（勧告的ロック、時刻の関数）は [postgresql](../postgresql.md) にある。
+- 実現する: [commit-outcome](../../concerns/consistency/commit-outcome.md)、[concurrent-write-conflicts](../../concerns/consistency/concurrent-write-conflicts.md)、[non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
+- 前提: SQLx でコミットと条件付きの更新を行う経路。
 - 判定:
   - `commit().await` の `Err` を、`sqlx::Error` の種類だけで未コミットの失敗に変換している。
   - 条件付きの `UPDATE` の結果の `rows_affected()` を見ずに成功を返している。
@@ -165,17 +162,17 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 
 ハンドラーは、意図の識別子（イベントの識別子と消費の契約の範囲、業務の同一性）をキーにした処理済みの記録を、業務の結果と同じ SQLx の `Transaction` に挿入する。プッシュで指定しないタスクの識別子はプッシュごとに振られ、上流が同じ意図を再びプッシュすると別の値になるので、キーにしない。
 業務事実から導く予約とプッシュには、意図の識別子を `idempotency_key` に付ける。
-実行をまたぐ再実行の回数は再試行のレイヤーとジョブのテーブルが数え、port のレイヤーでの再試行の回数はその内訳として数える。
+実行をまたぐ再実行の回数は apalis の再試行のレイヤーとジョブのテーブルで数え、port の中の再試行の回数をその上限に数え入れる。
 
 - 実現する: [durable-inbox](../../concerns/idempotency/durable-inbox.md)、[idempotent-operations](../../concerns/idempotency/idempotent-operations.md)、[retry-budget](../../concerns/resilience/retry-budget.md)
 - 判定:
   - 処理済みの記録のキーが、プッシュごとに振られる apalis のタスクの識別子になっている。
   - 同じ業務事実から導く予約を、`idempotency_key` を付けずにプッシュしている。
   - 処理済みの記録を、業務の結果と別の `Transaction` か、結果の後に書いている。
-  - 再試行のレイヤーと port のレイヤーの再試行を、全体の上限の外でそれぞれ独立に数えている。
+  - apalis の再試行のレイヤーの回数と port の中の再試行の回数を、それぞれ独立の上限で数えている。
 ## 重複の判定は、一意制約への INSERT ... ON CONFLICT DO NOTHING の `rows_affected` で行う
 
-適用済みの記録は、`INSERT ... ON CONFLICT DO NOTHING` を業務の書き込みと同じ `Transaction` で実行し、`rows_affected()` が 0 なら重複として初回の結果を返す。
+適用済みの記録の `INSERT ... ON CONFLICT DO NOTHING`（[postgresql](../postgresql.md)）は、業務の書き込みと同じ SQLx の `Transaction` で `execute` し、`rows_affected()` が 0 なら重複として初回の結果を返す。
 
 - 実現する: [idempotent-operations](../../concerns/idempotency/idempotent-operations.md)
 - 判定:
@@ -189,13 +186,22 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 - 実現する: [tenant-isolation](../../concerns/tenancy/tenant-isolation.md)
 - 判定:
   - テナントを持つテーブルへの `query!` に、テナントの条件が無い。
-  - リポジトリの関数がテナントを引数に取らず、内側で別の値から決めている。
+  - リポジトリの関数のシグネチャにテナントの型が無い。
+
+## SQL の値を SQLx のバインドのパラメーターで渡す
+
+値は `query!`・`query_as!` の引数か `bind` で渡し、SQL の文字列に連結しない。
+
+- 実現する: [structured-interpreter-input](../../concerns/untrusted-input/structured-interpreter-input.md)
+- 前提: SQLx で値を含む SQL を実行する箇所。
+- 判定: `sqlx::query` などに渡す SQL の文字列に、`format!` か文字列の連結で値が入っている。
+
 ## 同じ DB に適用するマイグレーションの集合ごとに、適用履歴のテーブルを分ける
 
 アプリの集合と、[apalis](./apalis.md) などの依存が公開する集合を同じ DB に適用するときは、集合ごとに適用履歴のテーブルを分ける。SQLx のマイグレーターは、自分のソースに無い適用済みのバージョン（`VersionMissing`）と、同じバージョンでチェックサムの違う SQL を拒否する。そのため、集合を一つのテーブルに混ぜると片方の適用が止まる。
-同じ集合に CLI とライブラリ（`migrate!`）の両方を使うときは、ソース、履歴のテーブル、設定を揃える。適用はデプロイのタスクから行い、ソースと設定もデプロイの成果物として届ける。
+同じ集合に CLI とライブラリ（`migrate!`）の両方を使うときは、ソース、履歴のテーブル、設定を揃える。CLI で適用するときは、マイグレーションのソースと `sqlx.toml` をデプロイの成果物に含める。
 
-- 実現する: [migration-applier](../../concerns/migration/migration-applier.md)
+- 実現する: [migration-applier](../../concerns/migration/migration-applier.md)、[process/data-and-contracts](../../process/data-and-contracts.md#スキーマの移行は適用者が適用し適用履歴を移すときはバージョンとチェックサムを先に引き継ぐ)
 - 判定:
   - 依存が公開する集合とアプリの集合が、同じ `_sqlx_migrations` のテーブルに記録されている。
   - 衝突を消すために、`ignore_missing` を有効にしているか、依存のマイグレーションを改番して自分の集合へ混ぜているか、適用済みのバージョンかチェックサムを書き換えている。
@@ -204,7 +210,7 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 ## `unsafe` と FFI は専用モジュールの安全なラッパーに閉じ込め、各 `unsafe` ブロックに `// SAFETY:` で前提を書く
 
 `unsafe` と C ABI の呼び出しは、FFI を接続する専用のモジュールに閉じ込め、公開 API には安全な型と `Result` だけを出す。FFI が返す `null`、エラーコード、番兵の値はそのモジュールで `Result` に変換する。
-各 `unsafe` ブロックには、成り立つ前提（境界、ライフタイム、アラインメント、エイリアス、スレッド）を `// SAFETY:` で書く。ワークスペースの lint は `unsafe_code = "deny"` にし、`#[allow(unsafe_code)]` は FFI モジュールの中の最小のアイテムにだけ付ける。Clippy の `undocumented_unsafe_blocks` と `multiple_unsafe_ops_per_block`、rustc の `unsafe_op_in_unsafe_fn` で、注記の欠落と広すぎる `unsafe` ブロックを検出して止める。
+各 `unsafe` ブロックには、成り立つ前提（境界、ライフタイム、アラインメント、エイリアス、スレッド）を `// SAFETY:` で書く。ワークスペースの lint は `unsafe_code = "deny"` にし、`#[allow(unsafe_code)]` は FFI モジュールの中の最小のアイテムにだけ付ける。Clippy の `undocumented_unsafe_blocks` と `multiple_unsafe_ops_per_block`、rustc の `unsafe_op_in_unsafe_fn` で、注記の欠落と広すぎる `unsafe` ブロックを検出して止める。`unsafe` を含むモジュールのテストは Miri でも実行し、未定義動作を検出する。
 Rust から C ABI へ公開する関数とコールバックは、本体を `std::panic::catch_unwind` で包み、パニックをエラーコードに変えて返す。`extern "C"` を越えるパニックはプロセスをアボートさせ、同じプロセスの host ごと止める。`extern "C-unwind"` は、呼び出し側が Rust のパニックの巻き戻し（unwind）を受けられる場合にだけ使う。
 
 - 実現する: [memory-safety-boundary](../../principles/modularity/memory-safety-boundary.md)

@@ -1,7 +1,5 @@
 # coordination
 
-TypeScript でキャンセル、期限、並行、後始末を実現する手段を置く。
-
 ## キャンセルは `AbortSignal` で行い、下流の全ての I/O と待機へ渡す
 
 Promise は作成した時点で実行が始まり、Promise 自体は止められない。止める手段は `AbortSignal` を渡すことだけである。`Effect` の内側は、受け取ったシグナルと `deadlineAt` を、`fetch` を含む外部 I/O、待機、下流の `Effect` へ渡す。外部 I/O と待機のシンボルを構造検査の設定に列挙し、それらの呼び出しと下流の `Effect` の呼び出しについて、`Effect` の内側と期限のラッパーの実装の内側に限って、渡し忘れを機械で見つける。
@@ -9,12 +7,12 @@ Promise は作成した時点で実行が始まり、Promise 自体は止めら�
 - 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)
 - 判定:
   - `Effect` の内側が、受け取ったシグナルと `deadlineAt` を、外部 I/O、待機、下流の `Effect` へ渡していない。
-  - 中止済みのシグナルを受けた後に、新しい I/O や書き込みを始める経路か、再試行のループを続ける経路がある。
+  - `signal.aborted` を確かめずに、新しい I/O や書き込みを始めるか再試行のループを続ける経路がある。
   - 列挙したシンボルか下流の `Effect` の呼び出しが、`Effect` の内側と期限のラッパーの実装の外にある。
 
 ## 中断できない書き込みと送信は、中止と競わせず、結果を待って観測する
 
-中止しても、実行の始まった Promise と、その先の通信やコミットは止まらない。結果を捨ててキャンセルを返すと、その副作用が起きたかどうかを誰も観測しない。コミットや外部への送信を始める呼び出しには要求のシグナルを渡さず（始める前の確認には使う）、その Promise を最後まで待って結果を観測する。送信の途中でシグナルを渡してしまい中止で終えた要求は、キャンセルでなく結果不明として返す。シグナルを受け取らないライブラリの非同期処理も、中止の後にその Promise を待つ。
+中止しても、実行の始まった Promise と、その先の通信やコミットは止まらない。コミットや外部への送信を始める呼び出しには要求のシグナルを渡さず（始める前の確認には使う）、その Promise を最後まで待って結果を観測する。シグナルを受け取らないライブラリの非同期処理も、中止の後にその Promise を待つ。
 
 - 実現する: [non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
 - 判定:
@@ -66,7 +64,7 @@ const loadStatus = (url: URL): Effect<HasHttp, RequestError, number> =>
 - 実現する: [structured-concurrency](../../concerns/concurrency/structured-concurrency.md)、[bounded-concurrency-backpressure](../../concerns/resilience/bounded-concurrency-backpressure.md)
 - 判定:
   - 子の `Err` を観測せず、兄弟を実行し続けている。
-  - 中止の後に、全ての子を待ち合わせずにグループを終えている。
+  - 中止の後に、`Promise.allSettled` で全ての子を待ち合わせずにグループを終えている。
   - 子の拒否を、子へ渡したシグナルの状態で中断と欠陥に分けずに扱っている。
 
 ## 重い同期の計算は Web Worker へ移す

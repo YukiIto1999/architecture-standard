@@ -2,16 +2,17 @@
 
 設定は起動時に一度だけ読んで全体を検証し、不正なら項目と理由を示す。
 処理は型付きの設定だけを受け取り、既定値もその型の一箇所で宣言する。設定の誤りを、最初に使う箇所まで隠さず起動の時点で見つける。
-どのソースから読むかは [single-config-source](./single-config-source.md) が扱う。検証に失敗したら処理を受ける前に止まることと、起動の完了の示し方は [fast-validated-startup](../lifecycle/fast-validated-startup.md) が扱う。
 
+- 問い: 設定をいつ検証し、どの形で内側へ渡すか。
+- 前提: 常に
+- 範囲の注: 設定を外から受け取るプロセスに当たる。
 - 強さ: 既定
-- 前提: 設定を外から受け取るプロセス。
 - トレードオフ: 起動時に使わない機能の設定にも、検証を通る値が要る。
-- 詳細化する: [parse-at-boundary](../../principles/types/parse-at-boundary.md)
 - 判定:
   - 設定の項目の不正が、起動の時点でなく最初に使う箇所で見つかる。
   - 同じ設定の文字列を、複数の箇所で解釈し直している。
   - 既定値が、使う箇所ごとのインラインの値に散っている。
+- 根拠: [parse-at-boundary](../../principles/types/parse-at-boundary.md)、[single-config-source](./single-config-source.md)
 
 ### 例
 

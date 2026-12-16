@@ -11,7 +11,7 @@ runtime は、ホストされる surface（viewer、extension）を動かす具�
 
 ## 構成
 
-| host | ホストする surface | core の使い方の既定 | 文書 |
+| host | ホストする surface | core の使い方 | 文書 |
 |---|---|---|---|
 | [web](#web-は-core-を-remote-で使いブラウザの中で動かす要件があるときだけプロセス内の形を使う) | viewer | remote | この README の節 |
 | [desktop](./desktop/layout.md) | viewer | remote、プロセス内、埋め込みの surface の同梱 | layout |
@@ -31,7 +31,6 @@ runtime は、ホストされる surface（viewer、extension）を動かす具�
 adapters は一つの port を一つのファイルで実装し、composition を参照しない。surface の内部へ踏み込まず、surface の中に host の分岐を置かない。
 composition は組み立てを所有する単位であり、単一の常駐プロセスや共有のインスタンスを求めない。複数の実行コンテキストを持つ host は、コンテキストごとのエントリポイント、登録と起動、リソースの寿命を composition に置く。
 runtime どうしは参照しない。同じ surface をホストする runtime は、それぞれがその surface に依存する。使う libs の機構へは直接依存する。
-host の外との依存は [skeleton](../README.md) の表に従う。具体的な機構は [means](../../README.md) の採用ファイルにある。
 
 - 実現する: [purpose-driven-ports](../../../principles/modularity/purpose-driven-ports.md)、[composition-root](../../../principles/modularity/composition-root.md)、[consistent-patterns](../../../principles/code/consistent-patterns.md)
 - 判定:
@@ -56,20 +55,20 @@ remote だけで足りる host（ローカルの関心を持たない拡張な�
 
 ## 同梱した埋め込みの surface は composition が起動から終了後の後始末までを受け持ち、readiness が整う前と停止の後は要求を渡さない
 
-composition は、同梱したプロセスの起動、readiness の確認、停止、異常終了の後の後始末を受け持つ。起動の成功を readiness の完了とみなさず、起動の失敗と通信の切断を成功として扱わない。同梱したプロセスを host の終了の後に残さない。
-配布する host は、対象の OS ごとに、開発環境の無い端末で同梱した成果物の起動、readiness、停止を確かめる。
+composition は、同梱したプロセスの起動、readiness の確認、停止、異常終了の後の後始末を受け持つ。起動の成功を readiness の完了とみなさない。同梱したプロセスを host の終了の後に残さない。
+配布する host は、対象の OS ごとに、開発環境の無い端末で同梱した成果物の起動、readiness、停止を確かめる検査を持つ。
 
-- 実現する: [structured-concurrency](../../../concerns/concurrency/structured-concurrency.md)、[graceful-shutdown](../../../concerns/lifecycle/graceful-shutdown.md)、[test-scope-by-failure-causes](../../../principles/test-code/test-scope-by-failure-causes.md)
+- 実現する: [structured-concurrency](../../../concerns/concurrency/structured-concurrency.md)、[graceful-shutdown](../../../concerns/lifecycle/graceful-shutdown.md)、[test-scope-by-failure-causes](../../../concerns/test-code/test-scope-by-failure-causes.md)
 - 前提: 埋め込みの surface を別のプロセスとして同梱する host。
 - 判定:
   - host が終了した後に、同梱したプロセスが残る。
   - 起動を待っただけで、readiness の確認をせずに要求を渡している。
-  - 同梱した成果物の起動を、開発環境のある端末でだけ確かめている。
+  - 対象の OS のどれかに、開発環境の無い端末で同梱した成果物の起動、readiness、停止を確かめる検査が無い。
 
 ## web は core を remote で使い、ブラウザの中で動かす要件があるときだけプロセス内の形を使う
 
 web は、[viewer](../surfaces/viewer/layout.md) をブラウザで動かす runtime である。
-adapters は viewer の ui port をブラウザの API で実装し、remote の core を生成した通信クライアントで呼ぶ。composition は adapters を viewer へ注入し、viewer を DOM にマウントして起動する。エントリポイントとバンドラーの機構は [means](../../README.md) の採用ファイルにある。
+adapters は viewer の ui port をブラウザの API で実装し、remote の core を生成した通信クライアントで呼ぶ。composition は adapters を viewer へ注入し、viewer を DOM にマウントして起動する。
 オフラインの要件などで core をブラウザの中で動かすなら、プロセス内の形を使う。
 
 - 実現する: [proportional-mechanisms](../../../principles/scope/proportional-mechanisms.md)、[purpose-driven-ports](../../../principles/modularity/purpose-driven-ports.md)
@@ -78,7 +77,7 @@ adapters は viewer の ui port をブラウザの API で実装し、remote の
 ## ide は core をプロセス内に組み立てず、ローカルの関心は同梱した埋め込みの surface に任せる
 
 ide は、[extension](../surfaces/extension/layout.md) を IDE で動かす runtime である。
-adapters は extension の host port を IDE の API で実装し、remote の通信には生成したクライアントを使う。composition は adapters を extension へ注入し、extension を IDE へ登録して起動する。ローカルの関心（ファイルの解析、ローカルのツールの実行など）があるときだけ、それを受け持つ[埋め込みの surface](../surfaces/embedded/layout.md) を同梱して起動し、remote だけで足りるなら同梱しない。extension が UI を持つなら、ide は viewer もホストし、WebView のブリッジで viewer の ui port を実装して注入する。登録の機構は [means](../../README.md) の採用ファイルにある。
+adapters は extension の host port を IDE の API で実装し、remote の通信には生成したクライアントを使う。composition は adapters を extension へ注入し、extension を IDE へ登録して起動する。ローカルの関心（ファイルの解析、ローカルのツールの実行など）があるときだけ、それを受け持つ[埋め込みの surface](../surfaces/embedded/layout.md) を同梱して起動し、remote だけで足りるなら同梱しない。extension が UI を持つなら、ide は viewer もホストし、WebView のブリッジで viewer の ui port を実装して注入する。
 
 - 実現する: [purpose-driven-ports](../../../principles/modularity/purpose-driven-ports.md)、[effects-at-boundaries](../../../principles/effects/effects-at-boundaries.md)
 - 判定:

@@ -69,6 +69,7 @@ process/rules/session-handoff.md		削除	作業者の作法で、作業者の環
 process/README.md#作業の規律	process/README.md#契約	移動	作業に共通の規律を一つずつのファイルに分けるのをやめ、process/README.md の契約にまとめた
 process/README.md#作業の一覧	process/README.md#変更の性質	移動	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した
 process/README.md#どの作業から始めるか	process/README.md#変更の性質	統合	作業の種類ごとの手順をやめ、どの作業にも成り立たせる契約と、変更の性質ごとの実践に組み直した。始める作業を選ぶ代わりに、当たる性質のファイルをすべて読む
+process/release.md#戻すか前進の修正かを決める	process/release.md#ロールバックかロールフォワードかを決める	移動	見出しの造語を一般の技術用語に直した
 process/release.md#受入の判定を照合する	process/release.md#送る候補の受入の判定を再利用し成果物でしか壊れない義務だけを成果物で確かめる	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
 process/release.md#成果物をバージョンとして固定する	process/release.md#成果物をバージョンとして固定し署名と出所を同じビルドで作って受け取る側で検証する	統合	固定と署名は同じビルドで作るので、一つの実践にまとめた
 process/release.md#署名と出所を作って検証する	process/release.md#成果物をバージョンとして固定し署名と出所を同じビルドで作って受け取る側で検証する	統合	固定と署名は同じビルドで作るので、一つの実践にまとめた
@@ -77,6 +78,7 @@ process/release.md#スキーマの移行を適用する	process/data-and-contrac
 process/release.md#デプロイ先へ反映する	process/release.md#振り分けの前にreadiness-とデプロイ先でしか壊れない義務をデプロイ先で示す	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
 process/release.md#段階的に公開する	process/release.md#新しい振る舞いは段階ごとに広げ段階ごとに決めた条件で進めるか戻すかを決める	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
 process/release.md#ロールバックかロールフォワードかを決める	process/release.md#新しい振る舞いは段階ごとに広げ段階ごとに決めた条件で進めるか戻すかを決める	統合	戻すか進めるかの判断は段階ごとの公開の判断と同じ基準なので、一つの実践にまとめた
+process/performance.md#リグレッションの検出に組み込む	process/performance.md#劣化の検出に組み込む	移動	見出しの外来語を「劣化」に直した
 process/performance.md#調査のきっかけを分けて確かめる	process/performance.md#きっかけごとに調べ続ける基準を分ける	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
 process/performance.md#測る条件を決める	process/performance.md#本番の形を再現する条件で修正の前の値を測る	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
 process/performance.md#原因を測って絞る	process/performance.md#原因は測って絞り推測で箇所を決めない	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした

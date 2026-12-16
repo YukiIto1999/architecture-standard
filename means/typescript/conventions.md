@@ -1,7 +1,5 @@
 # conventions
 
-TypeScript の命名、ファイル名、整形、ドキュメントコメントに関する規約を置く。
-
 ## 型は PascalCase、値と関数は camelCase、ファイル名はケバブケースにし、整形は Oxfmt の既定に任せる
 
 ファイル名は Oxlint の `unicorn/filename-case` でケバブケースに揃え、ファイルの種別は `.test.ts` の `.test` のように、拡張子の前のサフィックスで表す。型と値の命名には Oxlint の規則が無いので、構造検査で照合する。生成物と、外部の規約で名前が決まるファイル（`index.html`、`vite.config.ts` など）は対象にしない。

@@ -6,7 +6,7 @@ extension の surface を動かす、host としての IDE。
 
 ## 採用
 
-VSCode。adapter が extension の host port を VSCode の API で実装し、UI は WebView に viewer を載せて ui port を注入する。IDE の extension を配布するプロジェクトに適用される。WebView とシークレットの手段は [publication](./publication.md) にある。
+VSCode。adapter が extension の host port を VSCode の API で実装し、UI は WebView に viewer を載せて ui port を注入する。IDE の extension を配布するプロジェクトに適用される。
 
 ## 判断基準
 

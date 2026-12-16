@@ -8,7 +8,6 @@ HTTP の API を公開するサーバーの骨格。
 
 axum を既定にする。前提は、Rust で HTTP サーバーを実装すること。
 ルーターは公開契約の binding ごとに生成した登録を合成する。依存は `State` でハンドラーへ渡し、横断的な処理は [tower](./tower.md) のレイヤーとして積む。
-認証レイヤーの位置と保護を適用するエンドポイントは [publication](./publication.md)、契約の HTTP 表現は [translation](./translation.md) で扱う。
 
 ## 判断基準
 

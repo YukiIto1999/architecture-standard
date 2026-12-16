@@ -1,30 +1,27 @@
 # effects
 
-effects は、副作用をどこに置き、どう表すかを決める規範のグループである。
-業務の判断は副作用のないコアに集め、入出力を外側のシェルに置く。処理がコアに属するかは、推移的な呼び出し先が実際に起こす副作用で決める。ここでのコアとシェルは Functional Core, Imperative Shell のコアとシェルであり、structure の単位の core とは別である。
-値は不変に扱い、処理を変換の合成で組む。
-effect system は必須の機構ではなく、前提が成り立つときの既定のやり方である。
+effects が守るのは、業務の判断が入出力と時刻から独立し、同じ入力に同じ結果を返すことである。これが壊れると、判断の誤りが実行ごとに揺れて再現できず、判断を確かめるテストに実物の入出力が要る。
+最適化するのは、副作用の起きる場所をシェルとエントリポイントだけで読み取れ、コアを入出力なしで確かめられることである。
 
-処理の結末（想定内の失敗、欠陥、キャンセル）の表し方は [failures](../failures/README.md) が、キャンセル、期限、待ち合わせ（join）、リソースの意味は [concurrency](../../concerns/concurrency/README.md) が定める。
-
-- 対象: 副作用の置き場と表し方
+- 対象: 副作用の置き場と表し方（処理の結末の表し方は failures）
 
 ## 語
 
 | 語 | 意味 |
 |---|---|
+| コアとシェル | Functional Core, Imperative Shell のコアとシェル。コアは副作用のない業務の判断、シェルは入出力を行いコアを呼ぶ外側。skeleton の単位の core とは別である |
 | エントリポイント | ホストやランタイムが副作用を実行する呼び出しの起点（プロセスの `main`、リクエストのハンドラー、UI のイベントハンドラー、リスナーなど）。配線を一箇所に集めるコンポジションルート（[composition-root](../modularity/composition-root.md)）とは別の語で、一つのプロセスにエントリポイントは複数ありうる |
 
-## 規範
+## 問い
 
 <!-- generated:begin -->
 
-| 規範 | 強さ | 前提 |
-|---|---|---|
-| [effect system を採るなら、副作用は遅延した記述にしてエントリポイントでだけ実行する](./effect-system.md) | 既定 | 副作用を伴う処理の再試行、合成、リソースの安全、依存の差し替えをコードの広い範囲で扱う処理。 |
-| [業務の判断を副作用のないコアに集め、入出力を外側のシェルに置く](./effects-at-boundaries.md) | 既定 | 業務の判断を持つ処理。 |
-| [値は不変に扱い、処理を入力から出力を返す変換の合成で組む](./immutable-transformations.md) | 既定 | 業務の意味を持つ値、プロセスや契約の境界を越える値、共有される値。 |
-| [処理がコアに属するかは、推移的な呼び出し先が実際に起こす副作用で決める](./transitive-effect-classification.md) | 既定 | コアとシェルを分けるコード。 |
+| 問い | 答え | 強さ | 前提 |
+|---|---|---|---|
+| effect system を採るとき、副作用の記述をどこで実行するか。 | [effect system を採るなら、副作用は遅延した記述にしてエントリポイントでだけ実行する](./effect-system.md) | 既定 | `寿命: 期限つき / 継続する` |
+| 業務の判断と入出力を、どこに置くか。 | [業務の判断を副作用のないコアに集め、入出力を外側のシェルに置く](./effects-at-boundaries.md) | 既定 | 常に |
+| 値の変化と処理の組み立てを、どう表すか。 | [値は不変に扱い、処理を入力から出力を返す変換の合成で組む](./immutable-transformations.md) | 既定 | 常に |
+| 処理がコアに属するかを、何で決めるか。 | [処理がコアに属するかは、推移的な呼び出し先が実際に起こす副作用で決める](./transitive-effect-classification.md) | 既定 | 常に |
 
 ### 手段
 
@@ -50,9 +47,8 @@ effect system は必須の機構ではなく、前提が成り立つときの既
   - [エントリポイントは業務判断を持たず、core の公開エントリポイントか remote の操作へ渡す](../../means/skeleton/surfaces/README.md#エントリポイントは業務判断を持たずcore-の公開エントリポイントか-remote-の操作へ渡す)（means/skeleton/surfaces/README.md）
   - [host は要求を振り分けるだけで、業務判断とマッピングを重複して持たない](../../means/skeleton/surfaces/embedded/layout.md#host-は要求を振り分けるだけで業務判断とマッピングを重複して持たない)（means/skeleton/surfaces/embedded/layout.md）
   - [viewer のテレメトリは ui port の背後で収集し、SDK を host の adapter に閉じる](../../means/typescript/viewer.md#viewer-のテレメトリは-ui-port-の背後で収集しsdk-を-host-の-adapter-に閉じる)（means/typescript/viewer.md）
-  - [effect system を採るなら、副作用は遅延した記述にしてエントリポイントでだけ実行する](./effect-system.md)（principles/effects/effect-system.md）
 - [immutable-transformations](./immutable-transformations.md)
-  - [domain の状態遷移は `self` を受けて新しい値と起きた事実を返す](../../means/rust/formation.md#domain-の状態遷移は-self-を受けて新しい値と起きた事実を返す)（means/rust/formation.md）
+  - [domain の状態遷移は `self` を受けて遷移後の値を返し、`&mut self` で書き換えない](../../means/rust/formation.md#domain-の状態遷移は-self-を受けて遷移後の値を返しmut-self-で書き換えない)（means/rust/formation.md）
   - [集約と値は不変条件を確かめるファクトリでだけ作り、遷移は新しい状態とイベントの組を返す](../../means/skeleton/core/domain.md#集約と値は不変条件を確かめるファクトリでだけ作り遷移は新しい状態とイベントの組を返す)（means/skeleton/core/domain.md）
   - [値の型は `readonly` で宣言し、外から受けた可変のオブジェクトはコピーしてから保持する](../../means/typescript/formation.md#値の型は-readonly-で宣言し外から受けた可変のオブジェクトはコピーしてから保持する)（means/typescript/formation.md）
 - [transitive-effect-classification](./transitive-effect-classification.md)

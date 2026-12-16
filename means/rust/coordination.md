@@ -1,8 +1,5 @@
 # coordination
 
-Rust で非同期、並行、キャンセル、期限、リソースの解放を扱う手段を置く。
-寿命、待ち合わせ（join）、キャンセル、期限、終了、リソースの解放の意味は [concerns/concurrency](../../concerns/concurrency/README.md) が決める。ここには Tokio と tokio-util での書き方と、規範が破られている兆候だけを書く。
-
 ## 非同期のランタイムは Tokio 一つにする
 
 ワークスペースの非同期のランタイムを [Tokio](./tokio.md) に固定する。ランタイムが混在すると、別のランタイムの上でポーリングされた `Future` がパニックするか、進まなくなる。
@@ -27,12 +24,12 @@ Rust で非同期、並行、キャンセル、期限、リソースの解放を
 
 エントリポイントより内側の非同期の API は、`CancellationToken`（[tokio-util](./tokio-util.md)）と期限を個別の引数で受け取り、下流へ渡す。同期の純粋な domain の関数は受け取らない。
 期限とトークンは、認証主体や業務入力と一緒に一つのコンテキスト型へまとめない。まとめると、domain に実行のメタデータが入り込む。
-呼び出しごとの上限（[dependency-call-control](../../concerns/resilience/dependency-call-control.md)）は、受け取ったトークンと同時に待ち、受け取った期限より延ばさない。
+呼び出しごとの上限（[dependency-call-control](../../concerns/resilience/dependency-call-control.md)）の `timeout` は、受け取ったトークンの `cancelled()` と `select!` で同時に待ち、受け取った期限より遅い時刻で作らない。
 
 - 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)
 - 判定:
   - エントリポイントより内側の非同期の API がトークンか期限を受け取らず、下流へ渡していない。
-  - 下流のホップが、受け取った期限より遅いタイムアウトを作っている。
+  - 下流の `tokio::time::timeout` か `timeout_at` が、受け取った期限より遅い時刻で作られている。
   - `token.is_cancelled()` の後、または `cancelled()` の分岐の中で、再試行や新しい I/O を始めている。
 
 ## コミット、送信、後始末の `Future` は、キャンセルのための `select!` やタイムアウトでドロップせず、完了まで待つ
@@ -81,8 +78,7 @@ reqwest や OS のタイムアウトが返す `Err` は通信の失敗であり�
 
 ## `spawn_blocking` はパーミットを取る共通ラッパーからだけ呼ぶ
 
-`spawn_blocking` は、`Semaphore` のパーミットを取ってから起動する一つの共通ラッパーからだけ呼ぶ。パーミット待ちはキャンセルを先頭に置いた `biased` の `select!` で競わせ、パーミットを取った後にもトークンを確かめてから起動する。長い処理は、キャンセルを確かめる短いチャンクに分けるか、別のプロセスに分ける。
-非同期のタスクの中で同期の入出力を直接呼ばない。
+`spawn_blocking` は、`Semaphore` のパーミットを取ってから起動する一つの共通ラッパーからだけ呼ぶ。パーミット待ちはキャンセルを先頭に置いた `biased` の `select!` で競わせ、パーミットを取った後にもトークンを確かめてから起動する。
 
 - 実現する: [isolate-blocking-work](../../concerns/concurrency/isolate-blocking-work.md)、[bounded-concurrency-backpressure](../../concerns/resilience/bounded-concurrency-backpressure.md)
 - 前提: 同期の入出力か CPU を占める処理を、非同期のコードから呼ぶ。
@@ -123,7 +119,7 @@ reqwest や OS のタイムアウトが返す `Err` は通信の失敗であり�
 ## 同期的に解放できるリソースは Drop に結び付け、`await` が必要な後始末は所有者の終了処理で `await` する
 
 同期的に解放できるリソースは `Drop` に結び付ける。`Drop` は `await` できず、子のタスクの終了も待たない。そのため非同期のクローズ、フラッシュ、プロトコルの終了は、リソースの寿命を管理する所有者の明示的な終了処理で `await` する。子のパニックで `Future` が破棄されても後始末を実行できるよう、リソースと終了処理の責任は子より長く生きる所有者に残す。
-プロセスの強制終了と `panic = "abort"` ではデストラクターが実行されないので、回復は [crash-tolerance](../../concerns/lifecycle/crash-tolerance.md) に従う。
+プロセスの強制終了と `panic = "abort"` ではデストラクターが実行されないので、停止をまたぐ回復を `Drop` に頼らない。
 
 - 実現する: [resource-release](../../concerns/concurrency/resource-release.md)
 - 判定:

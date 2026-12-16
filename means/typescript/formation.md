@@ -1,10 +1,8 @@
 # formation
 
-TypeScript で値、型、不変条件を表す手段を置く。
-
 ## 場合分けは判別共用体で表し、網羅を lint と `never` で確かめる
 
-リテラル型の判別子を持つユニオン型で形を列挙する。`switch` の網羅は Oxlint の型情報を使う規則 `typescript/switch-exhaustiveness-check` をエラーにして検査し、`switch` で書かない分岐は末尾で残りを `never` へ代入する。この規則は既定では無効なので、明示して有効にする（[tsrs](./tsrs.md) の現行の設定）。
+リテラル型の判別子を持つユニオン型で形を列挙する。`switch` の網羅は Oxlint の型情報を使う規則 `typescript/switch-exhaustiveness-check` をエラーにして検査し、`switch` で書かない分岐は末尾で残りを `never` へ代入する。この規則は既定では無効なので、明示して有効にする。
 
 - 実現する: [illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
 - 判定:
@@ -69,4 +67,4 @@ function toEmail(value: string): Result<Email, { kind: "invalidEmail" }> {
 - 実現する: [parse-at-boundary](../../principles/types/parse-at-boundary.md)
 - 判定:
   - 製品のコードの `as` か角括弧の型アサーションが、許可リストの外にあるか、種類の一致しない許可リストにある。
-  - 型を構築するコンバーターやファクトリが、検証の前に型を構築している。
+  - 許可リストのコンバーターやファクトリが、`safeParse` か codec の検証を通る前の値に `as` で型を与えている。

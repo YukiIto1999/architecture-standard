@@ -1,7 +1,5 @@
 # inspection
 
-C# のコンパイラ、アナライザー、構造検査の設定を置く。どの制約を検査に固定するかは [machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md) が決め、各規範の検査は、その規範を実現する手段の「判定」に書く。ここには検査の仕組みそのものの設定だけを置く。
-
 ## Nullable を有効にし、コンパイラとアナライザーの警告を検証のコマンドでエラーにする
 
 設定は `TreatWarningsAsErrors` で、抑制は対象のメンバーの `SuppressMessage` に理由（`Justification`）を付けて行う。
@@ -13,20 +11,27 @@ C# のコンパイラ、アナライザー、構造検査の設定を置く。�
   - プロジェクトやファイルの単位の `NoWarn` や `#pragma warning disable` で診断を消している。
   - [sonaranalyzer-csharp](./sonaranalyzer-csharp.md) のしきい値を、決定の記録なしに既定から緩めている。
 
+## 未使用の型とメンバーを、コンパイラの警告と SonarAnalyzer の未使用の規則で止める
+
+コンパイラの未使用の警告と、SonarAnalyzer の未使用の規則（S1144、S1172、S1481、S4487）は既定で警告なので、[警告をエラーにする検証のコマンド](#nullable-を有効にしコンパイラとアナライザーの警告を検証のコマンドでエラーにする) で止まる。S1144 は `InternalsVisibleTo` を持つアセンブリの `internal` のメンバーを数えないので、テストのアセンブリへ `InternalsVisibleTo` を向けたアセンブリでは、未使用の `internal` のメンバーは検出されない。
+
+- 実現する: [no-speculation](../../principles/scope/no-speculation.md)
+- 判定: 未使用の警告か規則の重大度を、決定の記録なしに `none` か `suggestion` に下げている。
+
 ## 共有のアナライザーは Directory.Build.props から一度だけ取り込み、出荷する構成ごとにソリューションをビルドして確かめる
 
-[EffectSystem](./effectsystem.md)、[TypeModeling](./typemodeling.md)、生成した契約が配る解析用の `.props` を、リポジトリの全プロジェクトを対象とする `Directory.Build.props` から一度だけインポートし、ソリューションの隣の `Directory.Solution.targets` からソリューションの検査の `.targets` をインポートする。検証のコマンドでは、出荷する構成ごとにソリューションをビルドする。`.props` と `.targets` が何を検出するかは各ライブラリの README が扱う。
+[EffectSystem](./effectsystem.md)、[TypeModeling](./typemodeling.md)、生成した契約が配る解析用の `.props` を、リポジトリの全プロジェクトを対象とする `Directory.Build.props` から一度だけインポートし、ソリューションの隣の `Directory.Solution.targets` からソリューションの検査の `.targets` をインポートする。検証のコマンドでは、出荷する構成ごとにソリューションをビルドする。
 
 - 実現する: [machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: 共有のアナライザーを配るライブラリを使う場合。
 - 判定:
   - プロジェクトごとにアナライザーの参照を書いている。
   - 他の `.props` が既に取り込む `.props`（EffectSystem の `.props` が取り込む TypeModeling の `.props` など）を重ねてインポートしている。
-  - 単独の `.csproj` のビルドや、出荷しない構成のビルドを受入の証拠にしている。
+  - 検証のコマンドが、ソリューションでなく単独の `.csproj` をビルドしているか、出荷する構成のどれかをビルドしていない。
 
 ## 自作のアナライザーとジェネレーターは netstandard2.0 の別プロジェクトにし、Analyzer として参照する
 
-自作のアナライザー、サプレッサー、ソースジェネレーターは core と別の netstandard2.0 のプロジェクトにし、`OutputItemType="Analyzer"` と `ReferenceOutputAssembly="false"` で参照する。配布するときは `analyzers/dotnet/cs` に置き、`IncludeBuildOutput=false` で実行時の出力に含めない。置き場は [means/skeleton/libs](../skeleton/libs/layout.md) による。
+自作のアナライザー、サプレッサー、ソースジェネレーターは core と別の netstandard2.0 のプロジェクトにし、`OutputItemType="Analyzer"` と `ReferenceOutputAssembly="false"` で参照する。配布するときは `analyzers/dotnet/cs` に置き、`IncludeBuildOutput=false` で実行時の出力に含めない。
 
 - 実現する: [machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: プロジェクトが自分でアナライザーかジェネレーターを書く場合。
@@ -36,11 +41,11 @@ C# のコンパイラ、アナライザー、構造検査の設定を置く。�
 
 ## 環境変数の直接の読み取りと、常駐するプロセスの自由文の出力を、BannedApiAnalyzers で設定の解決箇所と console の commands の外で禁止する
 
-`BannedSymbols.txt` に `Environment.GetEnvironmentVariable` と `Console` の書き込み API、非同期の経路での同期の待機（[coordination](./coordination.md)）を登録する。設定を解決する一箇所（コンポジションルートの設定プロバイダー）と、人が読む出力を書く console の surface の commands のプロジェクトにだけ、別の `BannedSymbols.txt` を置いて許可する。ランタイムやホストが慣習の環境変数（`DOTNET_`、`ASPNETCORE_` で始まるものなど）を読むことは、自作のコードによる直接の読み取りではないので対象にならない。
+`BannedSymbols.txt` に `Environment.GetEnvironmentVariable` と `Console` の書き込み API、非同期の経路での同期の待機を登録する。設定を解決する一箇所（コンポジションルートの設定プロバイダー）と、人が読む出力を書く console の surface の commands のプロジェクトにだけ、別の `BannedSymbols.txt` を置いて許可する。ランタイムやホストが慣習の環境変数（`DOTNET_`、`ASPNETCORE_` で始まるものなど）を読むことは、自作のコードによる直接の読み取りではないので対象にならない。
 
 - 実現する: [single-config-source](../../concerns/configuration/single-config-source.md)、[structured-events](../../concerns/observability/structured-events.md)
 - 判定:
-  - 設定を解決する一箇所の外で、環境変数を直接読んでいる。
+  - 設定プロバイダーの外で `Environment.GetEnvironmentVariable` を呼んでいる。
   - 常駐するプロセス（server、worker）の業務のコードが `Console` へ自由文を書いている。
   - 禁止の一覧が空である、または許可の範囲が設定プロバイダーと console の commands より広い。
 
@@ -59,7 +64,7 @@ C# のコンパイラ、アナライザー、構造検査の設定を置く。�
 
 - 実現する: [stable-abstract-dependencies](../../principles/modularity/stable-abstract-dependencies.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: 複数の層か単位を持つ実装単位。
-- 判定: 依存の向きの規則が、コメントや取り決めだけで守られている。
+- 判定: 層の参照の規則が ArchUnitNET のテストに無いか、そのテストを検証のコマンドで実行していない。
 
 ### 例
 
@@ -68,3 +73,12 @@ Types().That().ResideInNamespace("App.Domain")
     .Should().NotDependOnAny(Types().That().ResideInNamespace("App.Infrastructure"))
     .Check(Architecture);
 ```
+
+## 依存の解決結果は packages.lock.json でコミットし、CI の復元をロックモードで行う
+
+`Directory.Build.props` で `RestorePackagesWithLockFile` を `true` にし、プロジェクトごとの `packages.lock.json` をリポジトリに含める。CI の復元は `dotnet restore --locked-mode`（か `RestoreLockedMode` を `true`）で行い、ロックファイルと解決結果が食い違えば失敗させる。
+
+- 実現する: [pinned-dependencies](../../principles/dependencies/pinned-dependencies.md)
+- 判定:
+  - `RestorePackagesWithLockFile` が有効でないか、`packages.lock.json` がリポジトリに無いプロジェクトがある。
+  - CI の復元が、ロックモードでなく行われている。

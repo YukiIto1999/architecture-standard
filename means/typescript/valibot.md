@@ -6,7 +6,7 @@
 
 ## 採用
 
-Valibot。公開契約の値は生成した codec が扱い、Valibot のスキーマを同じ契約の第二の検証にしない。手段は [formation](./formation.md) と [translation](./translation.md) にある。
+Valibot。公開契約の値は生成した codec が扱い、Valibot のスキーマを同じ契約の第二の検証にしない。
 
 ## 判断基準
 

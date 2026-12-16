@@ -4,7 +4,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const ALLOW_LEGACY = true;
 export const PRINCIPLES_DIR = "principles";
 export const CONCERNS_DIR = "concerns";
 export const NORM_AREAS = [PRINCIPLES_DIR, CONCERNS_DIR];
@@ -12,8 +11,8 @@ export const PROCESS_DIR = "process";
 export const MEANS_DIR = "means";
 export const TECHNOLOGY_README = `${MEANS_DIR}/README.md`;
 export const TECHNOLOGY_TABLE_ERROR = "見出し `## 技術` の節に `| 技術 | 置き場 | 語 |` の表がない";
-export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "詳細化する", "対立する", "判定", "適用", "問い", "主題", "範囲の注", "根拠", "媒体", "対象"];
-// 強さの値。問いの規範と作業の規律では、前提ごとの行の強さが両方あれば要約を混在とする。
+export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "対立する", "判定", "問い", "範囲の注", "根拠", "対象"];
+// 強さの値。規範と作業の規律では、前提ごとの行の強さが両方あれば要約を混在とする。
 export const STRENGTHS = ["必須", "既定"];
 export const MIXED_STRENGTH = "混在";
 const VOCABULARY_HEADING = "前提の語彙";
@@ -359,21 +358,6 @@ export function firstFieldText(fields, name) {
   return field ? fieldText(field) : "";
 }
 
-/** 逆引用符の外の最初の `。` まで（含む）。無ければ全体。 */
-export function firstSentence(text) {
-  const spans = codeSpans(text);
-  let span = 0;
-  for (let index = 0; index < text.length; index++) {
-    while (span < spans.length && spans[span].end <= index) span++;
-    if (span < spans.length && spans[span].start <= index) {
-      index = spans[span].end - 1;
-      continue;
-    }
-    if (text[index] === "。") return text.slice(0, index + 1);
-  }
-  return text;
-}
-
 export function isDirectory(file) {
   try {
     return fs.statSync(file).isDirectory();
@@ -412,6 +396,22 @@ export function memberFiles(root, dir) {
     .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md")
     .map((entry) => path.posix.join(dir, entry.name))
     .sort();
+}
+
+/**
+ * 性質のファイルの適用の行: 最初の H1 の後の、最初の空でない行（{ text, line }）。
+ * 見出しが先に来るか、H1 が無ければ null。process/README.md の `## 変更の性質` の表はこの行から生成する。
+ */
+export function applicationLine(doc) {
+  const title = doc.headings.find((heading) => heading.level === 1);
+  if (!title) return null;
+  for (let index = title.line; index < doc.body.length; index++) {
+    const text = doc.body[index].trim();
+    if (text === "") continue;
+    if (doc.headings.some((heading) => heading.line === index + 1)) return null;
+    return { text, line: index + 1 };
+  }
+  return null;
 }
 
 /** 見出しの直下（次の見出しより前）の行。 */
@@ -534,8 +534,7 @@ export function collectNormDirectories(root, read) {
 }
 
 /**
- * 一規範一ファイル。H2 の節に `- 問い:` があれば kind は "question"、無ければ "legacy"。
- * strength は問いの規範では強さの要約、旧い型では欄の値。欄が無ければ null。
+ * 一規範一ファイル。欄は最初の H2 の節から読む。strength は強さの要約で、欄が無ければ null。
  */
 export function collectNorms(root, read, directories = collectNormDirectories(root, read)) {
   const norms = new Map();
@@ -546,10 +545,9 @@ export function collectNorms(root, read, directories = collectNormDirectories(ro
         const h2s = doc.headings.filter((heading) => heading.level === 2);
         const heading = h2s[0] ?? null;
         const fields = heading ? sectionFields(doc, heading) : new Map();
-        const kind = fields.has("問い") ? "question" : "legacy";
         const field = fields.get("強さ")?.[0];
-        const strength = !field ? null : kind === "question" ? strengthSummary(readStrength(field)) : field.value;
-        const norm = { file, group, kind, doc, h2s, heading, fields, strength };
+        const strength = field ? strengthSummary(readStrength(field)) : null;
+        const norm = { file, group, doc, h2s, heading, fields, strength };
         group.norms.push(norm);
         norms.set(file, norm);
       }

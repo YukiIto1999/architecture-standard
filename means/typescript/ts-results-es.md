@@ -6,7 +6,7 @@
 
 ## 採用
 
-ts-results-es。手段は [connection](./connection.md) にある。Effect 型（`Effect`、`deferEffect`、期限のラッパー）はこのライブラリに無く、プロジェクトが持つ、`Effect` を定義するモジュールが `AsyncResult` を使って実装する。バージョンは、ジェネレーター（contract-generator）の TypeScript 出力が求めるバージョンに、範囲でなく完全に一致する指定で揃える。
+ts-results-es。Effect 型（`Effect`、`deferEffect`、期限のラッパー）はこのライブラリに無く、プロジェクトが持つ、`Effect` を定義するモジュールが `AsyncResult` を使って実装する。バージョンは、ジェネレーター（contract-generator）の TypeScript 出力が求めるバージョンに、範囲でなく完全に一致する指定で揃える。
 
 現行の設定（2026-12-02 確認、ts-results-es 7.1.0）: contract-generator の README が求めるバージョンも 7.1.0 である。`Result.wrapAsync(op)` は `op` を内側で呼び、同期の `throw` と返した Promise の拒否を同じ `Err` に集める。エラーの型引数の既定は `unknown` である。
 

@@ -1,12 +1,11 @@
 # generated 層
 
 generated は、canonical と binding から生成した型、検証付きの構築、codec、操作の両端（提供側の受理とディスパッチ、呼び出し側の通信処理）と、参照用のスキーマの置き場である。
-インターフェース定義言語（IDL）とジェネレーターの採用は [means/typespec](../../typespec.md) で決める。ジェネレーターが満たす能力の仕様と検証は、ジェネレーターのリポジトリの文書と検証のコマンドで扱い、この標準では書き直さない。
 
 ## 契約の両端のコードが分かれるときは契約から生成する
 
-[single-contract-source](../../../concerns/contracts/single-contract-source.md) の前提が成り立つシステムで、両端の言語が違うときに generated と `toolchain/` を置き、canonical から型と操作の両端を生成する。
-前提が成り立たないシステムは置かず、IDL とジェネレーターを持ち込まない。そのときの契約の正本は [layout](./layout.md#contracts-と各層はその層の契機があるときだけ置く) が決める。
+契約の両端のコードが別の言語に分かれるシステムでは、generated と `toolchain/` を置き、canonical から型と操作の両端を生成する。
+両端が一つの言語の中にあるシステムは generated と `toolchain/` を置かず、IDL とジェネレーターを持ち込まない。
 
 - 実現する: [single-contract-source](../../../concerns/contracts/single-contract-source.md)、[proportional-mechanisms](../../../principles/scope/proportional-mechanisms.md)
 - 判定:
@@ -18,7 +17,7 @@ generated は、canonical と binding から生成した型、検証付きの構
 generated はジェネレーターだけが書く。生成物と再生成の結果の差（ドリフト）を、リポジトリの検証のコマンドで検査し、差があれば失敗させる。
 生成物に不足があれば、意味の欠落は canonical で、wire へのマッピングの欠落は binding で、生成の能力の欠落はジェネレーターで直す。
 ジェネレーターの拒否には、契約そのものの不整合（空の値域、不正な既定値、重複する判別子、binding の欠落など）と、整合した契約の意味をジェネレーターが実現できない能力の不足がある。前者は契約を直す。後者は、契約をジェネレーターの能力の中へ書き直すか、ジェネレーターのリポジトリで能力を足す。
-どちらもできない部分だけを手書きにし、既定の手段からの逸脱として、選んだもの、理由、見直しの契機（ジェネレーターの対応）を決定の記録に残す。
+どちらもできない部分だけを手書きにし、生成からの逸脱として、選んだもの、理由、見直しの契機（ジェネレーターの対応）を決定の記録に残す。
 
 ジェネレーターのプロファイル、内部モデル、各言語のエミッターは共有のジェネレーターの側に置き、利用するリポジトリには置かない。
 `toolchain/` には、ジェネレーターのオプション、出力先、名前空間、生成対象の言語と binding の組のような、プロジェクト固有の生成入力だけを置く。
@@ -64,9 +63,8 @@ host が所有する技術的な操作（設定、要求の中継とキャンセ
 
 生成したクライアントは、契約が宣言した結果（成功と想定内の失敗）、契約に無い応答とデコードの失敗（欠陥）、通信の失敗、時間上限の超過、キャンセルを区別して返す。
 呼び出し側はこの区別を失敗の分類へそのままマッピングする。一つの例外や一つのエラー型にまとめず、生の応答をデコードし直して結果を選び直さない。
-時間上限の超過とキャンセルの区別は [single-termination](../../../concerns/concurrency/single-termination.md) で定める。
 
-- 実現する: [failure-defect-cancellation](../../../principles/failures/failure-defect-cancellation.md)
+- 実現する: [failure-defect-cancellation](../../../principles/failures/failure-defect-cancellation.md)、[single-termination](../../../concerns/concurrency/single-termination.md)
 - 前提: generated のクライアントを使うシステム。
 - 判定:
   - 呼び出し側が、生成したクライアントの結果を一つの例外かエラー型にまとめている。

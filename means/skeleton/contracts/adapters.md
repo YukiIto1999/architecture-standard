@@ -57,11 +57,11 @@ adapter は use-case 全体をトランザクションで包まず、業務本�
   - surface か host が、保護を通らない adapter のエントリポイントや application を直接呼べる。
   - adapter がトランザクションを開くか、業務本体に認可の呼び出しを渡している。
 
-## adapter は一つのコンテキストの公開 use-case かワークフローへつなぎ、外部のイベントとキーもここでマッピングする
+## adapter は一つのコンテキストの公開 use-case かワークフローへつなぎ、外部のイベントとキーも adapter でマッピングする
 
-use-case の順序、分岐、再開、補償は [core/application](../core/application.md) が担い、adapter はトランザクションやワークフローの調整を担わない。複数のコンテキストの判断と状態変更を、adapter で一つの業務操作に束ねない。
-外部から受ける公開イベント、冪等キー、実行する主体の範囲を外部の契約から取り出し、application が公開する入力の型へマッピングするのもこの層の役割である。
-コンテキスト間で渡す統合イベントについても、公開イベントから受信側の application 入力への変換はこの層が担う。その adapter を受信側へつなぐ配線は起動側のコンポジションルートが行う（[core/composition](../core/composition.md)）。外部の型を domain へ流さない。
+adapter は、トランザクションとワークフローの調整（use-case の順序、分岐、再開、補償）を持たず、core の application の use-case を呼ぶだけにする。複数のコンテキストの判断と状態変更を、adapter で一つの業務操作に束ねない。
+adapter は、外部から受ける公開イベント、冪等キー、実行する主体の範囲を外部の契約から取り出し、application が公開する入力の型へマッピングする。
+コンテキスト間で渡す統合イベントも、adapter が公開イベントから受信側の application 入力へ変換し、起動側のコンポジションルートがその adapter を受信側へつなぐ。外部の型を domain へ流さない。
 
 - 実現する: [context-relationships](../../../principles/architecture/context-relationships.md)
 - 判定:

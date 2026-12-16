@@ -1,10 +1,8 @@
 # formation
 
-値、型、不変条件を C# の機構で表す。どの値に型を持たせるかは [types](../../principles/types/README.md) の規範が決める。ここには、C# で書くときの形と、その形で規範が破れていることを示す兆候だけを書く。生成した契約値の構築はジェネレーターが所有し、[translation](./translation.md) が扱う。
-
 ## 型を持たせると決めた値は、非公開のコンストラクターと、Result を返す Create で作る
 
-型を持たせる値（[meaning-in-types](../../principles/types/meaning-in-types.md) の前提に当たる値）は `sealed record`（参照型）にする。コンストラクターを非公開にし、検証して `Result` を返す静的な `Create` だけで作る。一つの値を包む型は [TypeModeling](./typemodeling.md) の `[ValueObject<T>]` で生成してよい。値を変更するときも、検証する操作を通して新しい値を返す。
+型を持たせる値（[meaning-in-types](../../principles/types/meaning-in-types.md) の前提に当たる値）は `sealed record`（参照型）にする。コンストラクターを非公開にし、検証して `Result` を返す静的な `Create` だけで作る。一つの値を包む型は [TypeModeling](./typemodeling.md) の `[ValueObject<T>]` で生成してよい。
 
 - 実現する: [meaning-in-types](../../principles/types/meaning-in-types.md)、[illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
 - 前提: ジェネレーターが構築を所有する契約値には適用されない。
@@ -53,7 +51,7 @@ public sealed record Address
 
 ## 場合分けを閉じた階層で表し、`switch` を破棄なしで網羅する
 
-場合分けは、基底に `[Closed]` を付けた `abstract` レコードと、同じアセンブリに置く `sealed` レコードのバリアントで表す。既定の形は、基底のコンストラクターを非公開にし、バリアントを基底の中にネストする形である。分岐は `switch` 式で全バリアントを書き、`_` と `default` のアームを置かない。値がないことは null 許容参照型の `?` で表す。外部の型の場合分けは、受け取る adapter で閉じた型へ変換してから扱う。
+場合分けは、基底に `[Closed]` を付けた `abstract` レコードと、同じアセンブリに置く `sealed` レコードのバリアントで表す。バリアントは、基底のコンストラクターを非公開にして基底の中にネストする形を先に選び、ネストしないときも基底と同じアセンブリに置く。分岐は `switch` 式で全バリアントを書き、`_` と `default` のアームを置かない。値がないことは null 許容参照型の `?` で表す。外部の型の場合分けは、受け取る adapter で閉じた型へ変換してから扱う。
 
 - 実現する: [illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
 - 前提: 自分たちが所有する場合分けの型。

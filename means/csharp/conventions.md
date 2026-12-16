@@ -1,7 +1,5 @@
 # conventions
 
-C# のコードに一様に適用する命名、ファイル、整形、ドキュメントコメントの規約を置く。命名とコメントの規範は [naming](../../principles/naming/README.md) と [code](../../principles/code/README.md) が持ち、ここには C# での綴りと検査だけを書く。
-
 ## 識別子は .NET の命名規約、ファイル名は主たる型の名前、整形は CSharpier の既定に揃える
 
 型とメンバーは PascalCase、引数と局所変数は camelCase にし、SonarAnalyzer.CSharp の命名規則をエラーにする。ファイル名は、そのファイルの主たる型の名前にする。整形は [CSharpier](./csharpier.md) の既定に任せる。
@@ -17,17 +15,18 @@ C# のコードに一様に適用する命名、ファイル、整形、ドキ�
 
 テストのヘルパーは本番のコードと同じ .NET の命名規約にする。
 
-- 実現する: [test-names-as-specs](../../principles/naming/test-names-as-specs.md)
+- 実現する: [test-names-as-specs](../../concerns/test-code/test-names-as-specs.md)
 - 判定:
   - テスト属性を付けたテストメソッドの名前が、仕様の文でなく対象のメソッド名だけになっている。
   - テストのプロジェクトで Sonar のメソッド命名規則をテストメソッド以外にも抑制している、またはテストメソッド以外のメソッドがスネークケースになっている。
 
-## 汎用的な名前は拒否リストのアナライザーかレビューで止める
+## 汎用的な名前は拒否リストのアナライザーで止める
 
-アナライザーを持たないプロジェクトは、レビューで見る。
+拒否リストのアナライザーの診断はエラーにし、抑制しない。
 
 - 実現する: [restrict-generic-names](../../principles/naming/restrict-generic-names.md)
-- 判定: restrict-generic-names が挙げる汎用的な名前が、型、メンバー、局所変数の名前に残っている。
+- 前提: 拒否リストのアナライザーを持つプロジェクト。
+- 判定: その診断を抑制しているか、警告のまま残している。
 
 ## 表現の型の接尾辞を C# の綴りで付ける
 
@@ -35,17 +34,16 @@ C# のコードに一様に適用する命名、ファイル、整形、ドキ�
 
 - 実現する: [representation-suffixes](../../principles/naming/representation-suffixes.md)
 - 判定:
-  - 接尾辞が役割と合わない、または接尾辞だけを変えた同義の型やエイリアスがある。
+  - 表現の型の接尾辞が、`Record`、`Payload`、`Request`、`Response`、`Params`、`Result` と違う綴り（`Dto`、`Entity`、`Model` など）であるか、変換の静的クラスの名前が `Mapper` で終わらない。
   - 生成した DTO に、接尾辞を付けた型を重ねて定義している。
 
-## ドキュメントコメントの要否はレビューで決め、存在を一律に強制せず、書いたコメントの形をアナライザーで検査する
+## ドキュメントコメントは存在を一律に強制せず、書いたコメントの形をアナライザーで検査する
 
 CS1591 は `public` のすべての型とメンバーにコメントを求め、名前と型で契約が尽きる宣言にも定型文を書かせるので、エラーにしない。書いたコメントの構文、タグと宣言の対応、最初の一行の形は [roslyn-documentation-comment-analyzer](./roslyn-documentation-comment-analyzer.md) で検査する。`<param>`、`<typeparam>`、`<returns>`、`<value>` は型と名前が表さない前提か役割がある場合に書き、想定内の失敗は戻り値の `Result` の型に現し、`<exception>` は宣言の契約になる欠陥だけに書く。マークアップは節のタグ、`<c>` と `<code>`、`<see>`、`<list>` に限る。
 
 - 実現する: [declaration-contracts](../../principles/code/declaration-contracts.md)、[sentence-endings](../../principles/documentation/sentence-endings.md)
 - 判定:
   - CS1591 をエラーにするか、すべての宣言にコメントの存在をアナライザーで強制している。
-  - 公開 API の宣言に、名前と型から読めない事前条件、副作用、失敗があるのに、コメントが無い。
   - 書いたコメントが、[roslyn-documentation-comment-analyzer](./roslyn-documentation-comment-analyzer.md) の検査に違反している。
   - 想定内の失敗を `<exception>` に書いている。
 

@@ -6,7 +6,7 @@ extension とその UI を動かす browser-extension の host。
 
 ## 採用
 
-Chromium の Manifest V3 と拡張 API。browser-extension を配るプロジェクトに適用される。対象の Chrome のバージョンはマニフェストの `minimum_chrome_version` に置く。実行コンテキストごとの組み立て、権限とメッセージ、資格情報、認証の取得経路の手段は [publication](./publication.md) にある。手段の根拠となる文書は、Chrome の [Stay secure](https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure)、[Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/messaging)、[Service worker events](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/events)、[Storage](https://developer.chrome.com/docs/extensions/reference/api/storage)、[Identity](https://developer.chrome.com/docs/extensions/reference/api/identity) である。
+Chromium の Manifest V3 と拡張 API。browser-extension を配るプロジェクトに適用される。対象の Chrome のバージョンはマニフェストの `minimum_chrome_version` に置く。手段の根拠となる文書は、Chrome の [Stay secure](https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure)、[Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/messaging)、[Service worker events](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/events)、[Storage](https://developer.chrome.com/docs/extensions/reference/api/storage)、[Identity](https://developer.chrome.com/docs/extensions/reference/api/identity) である。
 
 ## 判断基準
 

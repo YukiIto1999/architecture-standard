@@ -6,7 +6,7 @@ worker の永続化したキューと、業務データが決める時刻での�
 
 ## 採用
 
-Wolverine を、PostgreSQL をバックエンドにしたキューと予約に限って既定にする。前提は、C# の worker があり、永続化の正本が [PostgreSQL](../postgresql.md) にあることである。ブローカー、durable workflow、外部のメッセージバスとしては使わない。永続化した受信、予約、検証の位置は [publication](./publication.md) が扱う。
+Wolverine を、PostgreSQL をバックエンドにしたキューと予約に限って既定にする。前提は、C# の worker があり、永続化の正本が PostgreSQL であることである。ブローカー、durable workflow、外部のメッセージバスとしては使わない。
 
 ## 判断基準
 

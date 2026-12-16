@@ -1,12 +1,9 @@
 # formation
 
-Rust で値と型と不変条件を表す手段を置く。
-どの値を型にするかは [meaning-in-types](../../principles/types/meaning-in-types.md) と [illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md) が決める。公開契約から生成した値の形は [translation](./translation.md) にある。
-
 ## 値型は非公開のフィールドと Result を返す構築で作り、ラッパーは前提に当たる値にだけ作る
 
 [meaning-in-types](../../principles/types/meaning-in-types.md) の前提に当たる値は、フィールドを非公開にした構造体と、不変条件を検証して `Result` を返す構築（`try_new` か `TryFrom`）で表す。検証を通らない構築経路がクレートの外に一つも無いときだけ、その値を保持していること自体が検証済みである証拠になる。
-一つの値を包むタプル構造体は、前提に当たる値（境界を越えて受け渡す識別子、単位つきの量など）にだけ作る。一つのモデルが非公開に持つフィールドの制約は、そのモデルの構築で守り、フィールドごとにラッパーを作らない。
+一つの値を包むタプル構造体は、前提に当たる値（境界を越えて受け渡す識別子、単位つきの量など）にだけ作る。
 複数の要素にまたがる不変条件（開始が終了を超えない期間など）は、要素を直接持つ構造体の構築で守る。
 `derive` は内部の型が満たすトレイトに限り、等価の意味が構造の等価と違う型（正規化した値で比べる型など）は `PartialEq` を手で実装する。
 
@@ -60,15 +57,13 @@ struct User { active: bool, deleted: bool }
 enum UserStatus { Active, Suspended { until: Date }, Deleted }
 ```
 
-## domain の状態遷移は `self` を受けて新しい値と起きた事実を返す
+## domain の状態遷移は `self` を受けて遷移後の値を返し、`&mut self` で書き換えない
 
-domain の遷移は `self`（か `&self`）を受け、遷移後の値とイベントを戻り値で返す。`self` で受ければ遷移前の値は呼び出し側に残らず、クローンも要らない。`&mut T` による更新は、infrastructure が所有する状態と、共有も外部からの観測もされない構築途中の値に限る。
+domain の遷移は `self`（か `&self`）を受け、遷移後の値を戻り値で返す。`self` で受ければ遷移前の値は呼び出し側に残らず、クローンも要らない。`&mut T` による更新は、infrastructure が所有する状態と、共有も外部からの観測もされない構築途中の値に限る。
 
 - 実現する: [immutable-transformations](../../principles/effects/immutable-transformations.md)
 - 前提: domain の集約、値、イベント。
-- 判定:
-  - domain の型の公開メソッドが、`&mut self` で状態を書き換えている。
-  - 遷移が、起きた事実を戻り値に出さずに状態だけを変えている。
+- 判定: domain の型の公開メソッドが、`&mut self` で状態を書き換えている。
 
 ### 例
 
@@ -78,9 +73,8 @@ fn approve(order: &mut Order) { order.status = Status::Approved; }
 
 ```rust
 impl Order {
-    pub fn approve(self) -> Result<(Order, OrderApproved), ApprovalError> {
-        let event = OrderApproved { order_id: self.id };
-        Ok((Order { status: Status::Approved, ..self }, event))
+    pub fn approve(self) -> Result<Order, ApprovalError> {
+        Ok(Order { status: Status::Approved, ..self })
     }
 }
 ```

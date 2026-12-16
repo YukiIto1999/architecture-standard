@@ -6,15 +6,15 @@
 
 ## 採用
 
-@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。ミューテーション分析を使うかは [proportional-verification](../../principles/verification/proportional-verification.md) が決める。レポートの読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) にある。採用する @mizchi/mutator と `vite-plus` のバージョンの組は、既知の欠陥を埋め込んだ確認でそのミュータントが検出されることを確かめてから固定する。
+@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。@mizchi/mutator と `vite-plus` のバージョンは、既知の欠陥を埋め込んだミュータントが検出される組に固定する。
 
 現行の設定（2026-12-02 確認、@mizchi/mutator 0.5.5）:
 
-- `typecheck` の既定は `auto` で、型チェッカーが見つからなければ検査を飛ばす。`true` にする。型検査はミュータントを作ったファイルの診断だけを比べる。
+- `typecheck` の既定は `auto` で、型チェッカーが見つからなければ検査を飛ばす。型検査はミュータントを作ったファイルの診断だけを比べる。
 - 弱いミューテーション（weak mutation）は、到達するテストが値を変えないミュータントを、実行せずに `Survived` と判定する。
 - テストが子プロセスで実行するソースのミュータントは観測されず、`possibly reached in a child process` として別に報告される。
 - `--since` は差分に触れるミュータントだけを選ぶので、テストの編集によって検出されなくなったミュータントに気付かない。`--include-test-changes` を付けると、変更したテストがカバーするミュータントも選ぶ。
-- `thresholds.break`、`--fail-on-survived`、クリティカルリージョンは終了ステータス 2 で品質ゲートを作るので、設定しない（[coverage-and-mutation-as-leads](../../principles/verification/coverage-and-mutation-as-leads.md)）。
+- `thresholds.break`、`--fail-on-survived`、クリティカルリージョンは、終了ステータス 2 で品質ゲートを作る。
 
 ## 判断基準
 
@@ -23,3 +23,29 @@
 ## 撤回の契機
 
 上流の保守の停止。`vite-plus` が同梱する Vitest のメジャーバージョンに対応するバージョンが無いこと。レポートの形式とスナップショットの互換性の変化。
+
+## 手段
+
+### 生き残ったミュータントを品質ゲートにせず、`thresholds.break`、`--fail-on-survived`、クリティカルリージョンを設定しない
+
+ミューテーション分析の結果は、テストの弱点を探す手がかりとして読み、検証のコマンドの合否に使わない。
+
+- 実現する: [coverage-and-mutation-as-leads](../../principles/verification/coverage-and-mutation-as-leads.md)
+- 判定: `thresholds.break`、`--fail-on-survived`、クリティカルリージョンのどれかが設定されている。
+
+### ミュータントの型検査は `typecheck` を `true` にして必ず行う
+
+`typecheck` を `true` にし、型チェッカーが見つからない環境で型検査を飛ばしたまま分析を終えさせない。
+型として成立しないミュータントが `Survived` に混ざると、テストの不足でないものが未検出に数えられる。
+
+- 実現する: [process/checks](../../process/checks.md#分析の結果は原因を確かめてから閉じ分析で生成したテストは製品の欠陥と分かったものだけを要求に結び付けて残す)
+- 判定: 設定で `typecheck` が `true` でない。
+
+### ミューテーションテストのレポートは、原因を確かめてから未検出として扱う
+
+レポートの `Survived` と `NoCoverage` には、テストの不足のほか、分析が成り立たなかったミュータント、型として成立しないミュータント、等価ミュータントが混ざりうる。カバーするテストが実行されたことと、ミュータントが型として成立することを確かめたものだけを未検出として扱う。レポート、要約、ログ、終了ステータスは生のまま残し、ツールの承認機能でステータスを書き換えない。
+
+- 実現する: [process/checks](../../process/checks.md#分析の結果は原因を確かめてから閉じ分析で生成したテストは製品の欠陥と分かったものだけを要求に結び付けて残す)
+- 判定:
+  - `Survived` と `NoCoverage` の件数を、カバーするテストの実行を確かめずに未検出として数えている。
+  - ツールの承認機能でステータスを書き換えている。

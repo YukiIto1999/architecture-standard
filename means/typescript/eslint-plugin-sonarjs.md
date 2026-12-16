@@ -6,7 +6,7 @@
 
 ## 採用
 
-eslint-plugin-sonarjs の `sonarjs/cognitive-complexity` 規則を、Oxlint の JS プラグインとして `vite.config.ts` の `lint.jsPlugins` に読み込み、エラーにする。しきい値は規則のオプションに置く。手段は [inspection](./inspection.md) にある。JS プラグインが compiler API を読むときの解決は [typescript-compiler-api](./typescript-compiler-api.md) にある。
+eslint-plugin-sonarjs の `sonarjs/cognitive-complexity` 規則を、Oxlint の JS プラグインとして `vite.config.ts` の `lint.jsPlugins` に読み込み、エラーにする。しきい値は規則のオプションに置く。
 
 ## 判断基準
 

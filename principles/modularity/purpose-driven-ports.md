@@ -4,13 +4,15 @@
 port を分けるのは目的が違うときに限り、技術の組み合わせごとには分けない。
 呼び出し側に、port の実装の種別による分岐を書かない。
 
+- 問い: 外界との接点の port を、何で分けて名付けるか。
+- 前提: 常に
+- 範囲の注: 同じ目的に複数の実装（本番とテストダブル、プロバイダーや製品の切り替え）がありうる接点か、戻せない製品の選択を先送りする接点に適用される。実装が一つでテストダブルも要らず、先送りする決定も無い接点は対象外で、直接呼ぶ。
 - 強さ: 既定
-- 前提: 同じ目的に複数の実装（本番とテストダブル、プロバイダーや製品の切り替え）がありうる接点か、戻せない製品の選択を [defer-decisions](../change/defer-decisions.md) に従って先送りする接点。実装が一つでテストダブルも要らず、先送りする決定も無い接点は対象外で、直接呼ぶ。
 - トレードオフ: port と adapter の型が増える。
-- 実現する: [stable-abstract-dependencies](./stable-abstract-dependencies.md)
 - 判定:
-  - port の名前や操作に、技術の語（SMTP、SQL、HTTP の状態コード）が現れる。
+  - port の名前や操作に、技術の語（通信のプロトコル、問い合わせの言語、転送の状態の符号）が現れる。
   - 呼び出し側に、`if (provider === "vendorA")` のような実装ごとの分岐がある。
+- 根拠: [stable-abstract-dependencies](./stable-abstract-dependencies.md)、[no-speculation](../scope/no-speculation.md)
 
 ### 例
 

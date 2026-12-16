@@ -1,27 +1,12 @@
 # typescript
 
-TypeScript で実装する単位が使う言語のバージョン、実現の軸、採用したライブラリとツールを置く。
-
 ## 言語の採用
 
 - 採用: TypeScript の上流が現在開発している最新の系列を既定にする。型検査はコンパイラの実行用パッケージで行い、構文木と型を読む構造検査は、安定した compiler API を提供する別のパッケージで行う。
 - 前提: [実装言語の選択](../languages.md) で TypeScript を選んだ単位。
 - 判断基準: 型検査と JSX を手段として使え、構造検査に必要な compiler API を言語のバージョンとは別に固定できること。
 - 撤回の契機: 上流の最新の系列へ追随できなくなること。TypeScript 本体が安定した compiler API を再び同梱したときは、構造検査のパッケージの分離を見直す。
-- 現行の設定（2026-12-02 確認、typescript 7.0.2）: 型検査は TypeScript 7、構造検査は `@typescript/typescript6` の compiler API。両者の解決は [typescript-compiler-api](./typescript-compiler-api.md) にある。
-
-## 実現の軸
-
-| ファイル | 扱うこと |
-|---|---|
-| [formation](./formation.md) | 値、型、不変条件 |
-| [translation](./translation.md) | 信頼境界でのパースと、生成した契約の利用 |
-| [connection](./connection.md) | 副作用、依存、想定内の失敗 |
-| [coordination](./coordination.md) | キャンセル、期限、並行、後始末 |
-| [viewer](./viewer.md) | viewer の状態、remote の値の読み取り、見た目、テレメトリ |
-| [publication](./publication.md) | 公開 API と host（Chromium、VSCode、Vite のエントリポイント） |
-| [inspection](./inspection.md) | 型検査、lint、構造検査、テストランナー |
-| [conventions](./conventions.md) | 命名、整形、ドキュメントコメント |
+- 現行の設定（2026-12-02 確認、typescript 7.0.2）: 型検査は TypeScript 7、構造検査は `@typescript/typescript6` の compiler API。
 
 ## 採用
 
@@ -52,5 +37,3 @@ TypeScript で実装する単位が使う言語のバージョン、実現の軸
 | [vitest](./vitest.md) | 単体テスト、プロパティベーステスト、結合テストのテストランナーとカバレッジ | TypeScript のコード |
 | [vscode-jsonrpc](./vscode-jsonrpc.md) | extension と core のプロセスの JSON-RPC 接続 | extension が別プロセスの core に接続する |
 | [vscode](./vscode.md) | IDE の host | IDE の extension を配る |
-
-公開契約の型、構築、codec、通信処理には、[means/typespec](../typespec.md) が採用するジェネレーターの TypeScript 出力を使い、言語別のスキーマジェネレーターを重ねて採用しない。境界の契約は [translation](./translation.md) にある。

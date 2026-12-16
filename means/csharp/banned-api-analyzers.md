@@ -2,7 +2,7 @@
 
 ## 用途
 
-禁止した API の呼び出しをビルドで検出する。何を禁止するかは [inspection](./inspection.md) と [coordination](./coordination.md) が扱う。
+禁止した API の呼び出しをビルドで検出する。
 
 ## 採用
 

@@ -1,7 +1,5 @@
 # publication
 
-TypeScript のパッケージの公開 API と、host（Chromium、VSCode、viewer のエントリポイント）に関する手段を置く。host の配置は [means/skeleton/surfaces/extension](../skeleton/surfaces/extension/layout.md)、[means/skeleton/runtimes/browser-extension](../skeleton/runtimes/browser-extension/layout.md)、[means/skeleton/surfaces/viewer](../skeleton/surfaces/viewer/layout.md) で定める。
-
 ## パッケージの公開 API は `exports` で閉じる
 
 `exports` は秘匿の仕組みではない。
@@ -12,7 +10,7 @@ TypeScript のパッケージの公開 API と、host（Chromium、VSCode、view
 
 ## ホストされる surface は host の API をインポートも参照もせず、port で受ける
 
-host 固有の API は adapter が port へマッピングし、各エントリポイントの composition が注入する。インポートは構造検査で、グローバルは Oxlint の `no-restricted-globals` で拒否する。
+インポートは構造検査で、グローバルは Oxlint の `no-restricted-globals` で拒否する。
 
 - 実現する: [stable-abstract-dependencies](../../principles/modularity/stable-abstract-dependencies.md)
 - 前提: [ホストされる surface](../skeleton/surfaces/README.md) を持つ場合。
@@ -55,18 +53,18 @@ background のエントリポイントはリスナーをその同期の実行中
 - 判定:
   - 資格情報を `chrome.storage.local`、`chrome.storage.sync`、一般の設定、`localStorage`、IndexedDB に平文で置いているか、欠落したときに平文の永続保存へフォールバックしている。
   - `chrome.storage.session` を `setAccessLevel` で `TRUSTED_AND_UNTRUSTED_CONTEXTS` にしている。シークレットでない設定と資格情報を同じレコードに置いている。
-  - 短い期限か、抽出できない WebCrypto の鍵だけを、安全な永続保管の根拠にしている。
+  - 資格情報を `chrome.storage.session` の外に永続保管していて、その保護が短い期限か、抽出できない WebCrypto の鍵だけである。
 
-## Chromium の拡張の認証は、配布物にシークレットを含めず、認可コードと PKCE とリダイレクトの照合で受ける
+## Chromium の拡張の認証は、Google には `getAuthToken`、ほかの発行者には `launchWebAuthFlow` と拡張 ID ごとのリダイレクトで受ける
 
-`chrome.identity` API はフローの開始とリダイレクトの取得を提供するが、発行者の登録、API のオーディエンスとスコープ、失効の契約は提供しない。Google 向けのトークンには `getAuthToken`、Google 以外の発行者には `launchWebAuthFlow` を使う。後者では、配布チャネルごとの拡張 ID、`getRedirectURL` のコールバック、認証基盤への登録を対応させる。
+`chrome.identity` API はフローの開始とリダイレクトの取得を提供するが、発行者の登録、API のオーディエンスとスコープ、失効の契約は提供しない。Google 向けのトークンには `getAuthToken`、Google 以外の発行者には `launchWebAuthFlow` を使う。後者では、拡張を [OAuth](../oauth.md) のパブリッククライアントとして登録して認可コードの要求を組み立て、配布チャネルごとの拡張 ID、`getRedirectURL` のコールバック、認証基盤に登録したリダイレクト URI を対応させる。
 
-- 実現する: [oidc-client](../../concerns/authentication/oidc-client.md)、[evaluate-at-entry](../../concerns/authorization/evaluate-at-entry.md)
+- 実現する: [idp-login-response](../../concerns/authentication/idp-login-response.md)、[evaluate-at-entry](../../concerns/authorization/evaluate-at-entry.md)
 - 前提: Chromium の extension が利用者を認証する場合。
 - 判定:
-  - クライアントシークレットを配布物に入れているか、認可コードと PKCE（S256）、トランザクションに結び付けた `state`、リダイレクト URI の完全一致のどれかを欠いている。
+  - Google 以外の発行者のトークンを `getAuthToken` で得ているか、`launchWebAuthFlow` の戻り先が `getRedirectURL` の値でないか、配布チャネルのどれかの拡張 ID のリダイレクト URI が認証基盤に登録されていない。
   - ID トークンを API のアクセストークンとして流用しているか、`getAuthToken` のトークンを任意の発行者や自前の API のトークンと同一視している。
-  - トークンのスコープを限定したことを根拠に安全としているが、同じ拡張が利用者の Cookie や別の資格情報でより広い操作を行える。
+  - 脅威の分析か設計の文書が、トークンのスコープの限定を安全の根拠にしているが、同じ拡張が利用者の Cookie や別の資格情報でより広い操作を行える。
 
 ## VSCode の Webview のメッセージは、生成した codec で検証する
 
@@ -76,12 +74,22 @@ background のエントリポイントはリスナーをその同期の実行中
 - 前提: VSCode の extension の Webview。
 - 判定: 受信した `postMessage` を、codec を通さず型アサーションで信じている。
 
-## VSCode のシークレットは `SecretStorage` に置き、実際のバックエンドを確かめる
+## VSCode のシークレットは `SecretStorage` に置き、OS の鍵の保護を持たないバックエンドでは永続保管しない
 
-`Memento`（`globalState`、`workspaceState`）は平文で保存されるので、シークレットを含まない値だけを state port 経由で置き、シークレットは `SecretStorage` に置く。`SecretStorage` が選ぶバックエンドは環境によって異なる（[キーチェーンの説明](https://code.visualstudio.com/docs/configure/settings-sync#troubleshooting-keychain-issues)）。そのため、利用する環境でバックエンドと鍵の保護を確かめ、確かめられない環境では資格情報を永続保管しない。資格情報の取得と認証付きの通信は host の adapter に閉じる。
+`Memento`（`globalState`、`workspaceState`）は平文で保存されるので、シークレットを含まない値だけを state port 経由で置き、シークレットは `SecretStorage` に置く。`SecretStorage` が選ぶバックエンドは環境によって異なり、OS の鍵の管理サービスを使えない環境では鍵の保護を持たないバックエンドが選ばれる（[キーチェーンの説明](https://code.visualstudio.com/docs/configure/settings-sync#troubleshooting-keychain-issues)）。そのようなバックエンドが選ばれた環境では、資格情報を永続保管しない。
 
 - 実現する: [secret-storage](../../concerns/secrets/secret-storage.md)
 - 前提: 資格情報を保持する VSCode の extension。
 - 判定:
   - `Memento` にシークレットがある。surface へ資格情報を返す port がある。
-  - バックエンドと鍵の保護を確かめていない環境で、資格情報を永続保管している。
+  - OS の鍵の保護を持たないバックエンドが選ばれた環境で、資格情報を永続保管している。
+
+## Web BFF のフロントエンドは認証のトークンを受け取らず、セッション Cookie と CSRF のヘッダーで呼ぶ
+
+CSRF トークンはメモリだけに置き、状態を変える要求で [HTTP](../http.md) の専用ヘッダーに付ける。
+
+- 実現する: [browser-session](../../concerns/authentication/browser-session.md)
+- 前提: Web BFF を使う通常の Web フロントエンド。
+- 判定:
+  - フロントエンドがアクセストークンかリフレッシュトークンを応答で受け取るか、JavaScript から読める場所（Web Storage、IndexedDB、状態のストア）に置いている。
+  - CSRF トークンを Web Storage、IndexedDB、状態のストアの永続化の対象に置いている。

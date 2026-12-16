@@ -7,7 +7,6 @@
 ## 採用
 
 tokio-util を既定にする。前提は、キャンセルを伝える非同期処理を Tokio の上で実装すること。
-トークンと期限の使い方は [coordination](./coordination.md) が、終了の種類の判定は [single-termination](../../concerns/concurrency/single-termination.md) が扱う。
 
 ## 判断基準
 

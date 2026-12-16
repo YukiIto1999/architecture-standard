@@ -8,7 +8,7 @@
 
 署名と検証に Cosign の鍵ペア署名（キーレスを使わない）を、来歴に SLSA v1.2 の Build Provenance を使うのを既定とする。
 来歴を生成するビルド基盤（SLSA のビルド基盤）は、プロジェクトが選ぶ。
-前提は、[deploy の配布形態の表](./skeleton/deploy/layout.md) で署名に Cosign の鍵ペア署名を使う形態（バイナリやイメージを配布する）である。
+前提は、バイナリかコンテナイメージを配布すること。
 
 現行の設定（2026-12-02 確認、cosign v3.1.6）: 透明性ログへ送らずに鍵ペアで署名するには、透明性ログのサービスを含まない signing config（`cosign signing-config create` で作る）を `--signing-config` で渡す。`--tlog-upload=false` と `--use-signing-config` は非推奨である。`--no-signing-config` は `main` ブランチに入ったが（#5163）、v3.1.6 には無い。
 
@@ -28,9 +28,24 @@
 
 ### 署名の鍵はビルド基盤のシークレットに置き、受け取る側は鍵とビルダーを照合して検証する
 
-作る時点と検証する時点は deploy と [process/release](../process/release.md) が定める。受け取る側（デプロイの機構、アップデーター）は、`cosign verify` か `cosign verify-blob` と `cosign verify-attestation` に公開鍵を渡し、来歴の `builder.id` とソースを期待する値と照合する。
+受け取る側（デプロイの機構、アップデーター）は、`cosign verify` か `cosign verify-blob` と `cosign verify-attestation` に公開鍵を渡し、来歴の `builder.id` とソースを期待する値と照合する。
 
 - 実現する: [supply-chain-assurance](../concerns/distribution/supply-chain-assurance.md)、[distributed-artifact-provenance](../concerns/distribution/distributed-artifact-provenance.md)
 - 判定:
   - 秘密鍵が、ビルド基盤のシークレットの外（リポジトリや開発者のマシンのファイル）にある。
   - 検証が署名だけを確かめ、来歴の `builder.id` とソースを照合していない。
+
+### 来歴の水準は SLSA v1.2 の Build の水準で宣言し、要件の全てを満たした水準だけを名乗る
+
+水準は次の要件の全てで決まり、署名があることは水準を決めない。
+- L1: 成果物をダイジェストで特定し、作り方を述べる来歴がある。
+- L2: L1 に加え、個人の端末でなくホスト型のビルド基盤で全ての手順を実行し、来歴をビルドの手順（テナント）でなく基盤のコントロールプレーンが作り、利用者が署名で来歴の真正さを確かめられる。
+- L3: L2 に加え、来歴の全ての項目を基盤が作るか検証してビルドの手順から変更できないようにし、署名の鍵をビルドの手順の環境から触れなくし、ビルドごとに使い捨ての環境を用意して、並行するビルドや後のビルドとキャッシュを通して互いに影響できないようにする。
+
+受け取る側が水準を受け入れの条件にする配布（自動更新で届く成果物、利用者が権限を与えて動かすもの）は L3 を目指す。宣言には `SLSA v1.2 Build L3` のように規格のバージョンを含める。
+
+- 実現する: [distributed-artifact-provenance](../concerns/distribution/distributed-artifact-provenance.md)
+- 判定:
+  - 開発者の端末かビルドの手順の中で来歴を作って署名しているのに、L2 以上と宣言している。
+  - 署名の鍵をビルドの手順が読めるのに、L3 と宣言している。
+  - 宣言に SLSA のバージョンが無い。

@@ -2,7 +2,7 @@
 
 ## 用途
 
-CLI の surface の骨格。入出力の規範は [means/skeleton/surfaces/console](../skeleton/surfaces/console/) が持つ。
+CLI の surface の骨格。
 
 ## 採用
 

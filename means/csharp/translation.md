@@ -1,7 +1,5 @@
 # translation
 
-外界の表現とドメイン型の変換を C# の機構で実現する。公開契約の型と codec は [typespec](../typespec.md) の生成経路（contract-generator）が作り、その内部の仕様はジェネレーターのリポジトリが持つ。契約の置き場と生成物の扱いは [means/skeleton/contracts](../skeleton/contracts/layout.md) が定める。ここには利用する側の形と、System.Text.Json で検証が抜ける箇所だけを書く。
-
 ## 信頼境界の入力は生成した codec でデコードし、Mapper で公開する入力の型の Create へマッピングしてから内側へ渡す
 
 HTTP の入力、worker が永続化したキューから受けるペイロード、IPC の入力は、契約から生成した型と codec でデコードする。生成した DTO は [contracts/adapters](../skeleton/contracts/adapters.md) の Mapper がコンテキストが公開する入力の型の構築（`Create`）へマッピングし、検証の失敗を `Result` で返す。
@@ -38,12 +36,11 @@ internal static class CreateUserMapper
 
 ## 生成した契約の型と通信処理を手書きの型で補わず、そのまま使う
 
-生成した提供側のインターフェースは contracts の手書きの adapter が実装して application の公開インターフェースへ接続し、core は composition を含めて生成物を参照しない。生成したクライアントが返す結果の区別は、呼び出し側で解釈し直さずに失敗の分類へマッピングする。System.Text.Json のシリアライザーと接続する箇所は、ソース生成と生成したコンバーターを使う。
+生成したクライアントが返す結果の区別は、呼び出し側で解釈し直さずに失敗の分類へマッピングする。System.Text.Json のシリアライザーと接続する箇所は、ソース生成と生成したコンバーターを使う。
 
-- 実現する: [single-contract-source](../../concerns/contracts/single-contract-source.md)、[contract-model-separation](../../concerns/contracts/contract-model-separation.md)、[failure-defect-cancellation](../../principles/failures/failure-defect-cancellation.md)、[purpose-driven-ports](../../principles/modularity/purpose-driven-ports.md)
+- 実現する: [single-contract-source](../../concerns/contracts/single-contract-source.md)、[failure-defect-cancellation](../../principles/failures/failure-defect-cancellation.md)、[purpose-driven-ports](../../principles/modularity/purpose-driven-ports.md)
 - 前提: [typespec](../typespec.md) の経路で公開契約を生成する実装単位。
 - 判定:
   - 生成 DTO と同じ項目を持つ手書きの DTO がある。
-  - core のプロジェクトが生成したプロジェクトを参照している、または application の型が生成したインターフェースを実装している。
   - 呼び出し側の adapter が、生成したクライアントの応答のステータスコードやボディを自分で解釈し直している、または通信の例外を一括で捕まえてキャンセルや欠陥まで失敗に変えている。
   - 型と codec だけを使うプロジェクトが、生成した通信のプロジェクト（`HttpClient` と実行の機構）にまで依存している。

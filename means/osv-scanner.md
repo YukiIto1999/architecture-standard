@@ -26,11 +26,13 @@ OSV-Scanner を既定とする。
 
 ### 検出で止め、許容は ID ごとに理由と期限を付けて記録する
 
-止める検出と許容してよい検出の区別は実現する規範に従い、許容は `[[IgnoredVulns]]` に理由と期限を付けて書き、期限が来たら判定し直す。
+検査は、検出があれば非零の終了値で終わる既定のまま、変更とリリースを止める CI のジョブで実行する。
+許容する検出は `osv-scanner.toml` の `[[IgnoredVulns]]` に `id`、`reason`、`effectiveUntil` を書く。`effectiveUntil` を過ぎた許容は効かなくなり、検査がその検出で再び止まる。
 
 - 実現する: [known-vulnerabilities](../principles/dependencies/known-vulnerabilities.md)
 - 判定:
-  - 理由か期限の無い許容がある。
+  - `[[IgnoredVulns]]` の項目に `reason` か `effectiveUntil` が無い。
+  - CI のジョブが、検出があっても成功で終わる設定（終了値を無視する指定など）で検査を実行している。
   - リリースの判定に、言語別のセキュリティアドバイザリの検査の結果を使っている。
 
 ### 検査は依存を変えたとき、リリースの前、定期の三つの時点で実行する

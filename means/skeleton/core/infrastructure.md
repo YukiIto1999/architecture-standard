@@ -1,6 +1,6 @@
 # infrastructure 層
 
-infrastructure 層は、コンテキストの I/O の層であり、application の port を実装する adapter と、コンテキストの構築 API の置き場である。語の意味と依存の向きは [layout](./layout.md) による。
+infrastructure 層は、コンテキストの I/O の層であり、application の port を実装する adapter と、コンテキストの構築 API の置き場である。
 
 ## adapter は port を実装し、DB ドライバー、HTTP クライアント、ファイルシステム、時刻、乱数、外部 SDK はこの層でだけ使う
 
@@ -22,7 +22,7 @@ adapter は同じコンテキストの application と domain、libs の公開 A
 
 ストアは型付きの SQL を発行する薄い adapter として書き、個別にコミットしない。
 
-- 実現する: [application-owned-transactions](../../../concerns/consistency/application-owned-transactions.md)、[logical-physical-separation](../../../principles/data/logical-physical-separation.md)
+- 実現する: [application-owned-transactions](../../../concerns/consistency/application-owned-transactions.md)、[logical-physical-separation](../../../principles/types/logical-physical-separation.md)
 - 判定:
   - ストアの関数が、自分でトランザクションを開始してコミットしている。
   - レコードの型が、永続化の外で使われている。
@@ -30,7 +30,7 @@ adapter は同じコンテキストの application と domain、libs の公開 A
 ## スキーマのマイグレーションは所有者の置き場に集合ごとに置き、採用したライブラリのマイグレーションは別の集合にする
 
 コンテキストが所有するスキーマのマイグレーションは、そのコンテキストの `infrastructure/migrations/` に置く。同じデータベースを共有しても、全コンテキストのマイグレーションをルートの `migrations/` へまとめない。
-採用したライブラリが持つマイグレーションは、そのライブラリの原本を一つの集合として使い、アプリケーションの集合へコピーして番号を付け直さない。適用履歴のテーブルは集合ごとに分け、採用したツールの既定が一つのテーブルなら、ツールの設定で分ける（言語ごとの設定は [means](../../README.md) の採用ファイル）。
+採用したライブラリが持つマイグレーションは、そのライブラリの原本を一つの集合として使い、アプリケーションの集合へコピーして番号を付け直さない。適用履歴のテーブルは集合ごとに分け、採用したツールの既定が一つのテーブルなら、ツールの設定で分ける。
 
 - 実現する: [migration-applier](../../../concerns/migration/migration-applier.md)
 - 判定:
@@ -41,14 +41,14 @@ adapter は同じコンテキストの application と domain、libs の公開 A
 
 導出データと読み取りモデルの再構築、個人データの消去、鍵のローテーションは、application の use-case かワークフローのエントリポイントに置き、infrastructure には port の実装だけを置く。
 
-- 実現する: [deterministic-rebuild](../../../concerns/persistence/deterministic-rebuild.md)、[retention-and-erasure](../../../concerns/privacy/retention-and-erasure.md)
+- 実現する: [deterministic-rebuild](../../../principles/data/deterministic-rebuild.md)、[retention-and-erasure](../../../concerns/privacy/retention-and-erasure.md)
 - 判定: 管理操作の手順が、業務のエントリポイントを通らずにスクリプトか adapter の中に書かれている。
 
 ## 同じ能力を提供する外部の連携先は、同じ port の別の adapter として置く
 
 製品の要件が名指す連携先と、利用者が複数の提供元から選ぶ機能の提供元は、同じ能力なら一つの port の背後に adapter として並べる。利用者が提供元を選ぶなら、選択を業務の入力か状態として扱う。連携先ごとの wire の型、認証の方式、上限と障害の差は adapter の中に閉じる。
 利用者がサインインに選ぶ ID プロバイダーは業務の連携先ではなく、認証の境界で扱う（[concerns/authentication](../../../concerns/authentication/README.md)）。
-連携先との通信には、[means](../../README.md) が採用した機構を使う。
+連携先との通信には、プロジェクトが採用した通信の機構を使う。
 
 - 実現する: [purpose-driven-ports](../../../principles/modularity/purpose-driven-ports.md)、[reuse-before-new](../../../principles/scope/reuse-before-new.md)
 - 判定:

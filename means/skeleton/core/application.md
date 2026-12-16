@@ -1,6 +1,6 @@
 # application 層
 
-application 層は、一つのコンテキストが所有する業務操作を呼び出し側への公開 API として提供し、その手順、進行、コミットの範囲を組み立てる単位の置き場である。語の意味と依存の向きは [layout](./layout.md) に基づく。
+application 層は、一つのコンテキストが所有する業務操作を呼び出し側への公開 API として提供し、その手順、進行、コミットの範囲を組み立てる単位の置き場である。
 この部でワークフローは、同じコンテキストの複数の業務操作にまたがる順序、分岐、再開、補償を受け持つ application の単位（[orchestration-choreography](../../../concerns/workflow/orchestration-choreography.md) の調整役）を指す。
 
 ## port は application の ports/ に能力の名で置き、use-case は port を直接受け取る
@@ -35,7 +35,7 @@ use-case は単一の動作を表す動詞と名詞の組で名付け、同じ�
 ## 公開する入力の型を構築するときは受け取った項目を domain の検証付きコンストラクターに通し、保護を適用する位置を公開エントリポイントに設ける
 
 呼び出し側への公開 API のコマンド、result、outcome は、application が業務操作の責務に基づいて手で定義し、contracts から生成しない。
-公開エントリポイントには、操作に対する保護と、対象を取り出した後の保護を適用する位置を設け、認可の宣言は [contracts/adapters](../contracts/adapters.md) がその位置へ接続する。ワークフローは、保護された子の use-case のエントリポイントを受け取る。
+公開エントリポイントには、操作に対する保護と、対象を取り出した後の保護を適用する位置を設け、認可の宣言は contracts/adapters がその位置へ接続する。ワークフローは、保護された子の use-case のエントリポイントを受け取る。
 実行の期限、キャンセル、相関のコンテキストは、業務入力と domain の型へ混ぜない。
 
 - 実現する: [parse-at-boundary](../../../principles/types/parse-at-boundary.md)、[contract-model-separation](../../../concerns/contracts/contract-model-separation.md)、[declarative-access-guards](../../../concerns/authorization/declarative-access-guards.md)、[unified-request-context](../../../concerns/observability/unified-request-context.md)

@@ -1,10 +1,8 @@
 # inspection
 
-TypeScript の検査の手段を置く。個々の規範の破れを見つける検査は、その手段の判定に書く。
-
 ## Vite+ は組み込みのコマンドだけを Nx のターゲットから呼び、コンポーネントの設定を `vite.config.ts` に集める
 
-タスクの定義、依存の順序、キャッシュは [nx](../nx.md) が管理する。[vite-plus](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` ブロックはタスクの編成に使わない。使うとタスクの正本が二つになる。
+タスクの定義、依存の順序、キャッシュは [Nx](../nx.md) のターゲットに書き、[Vite+](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` ブロックはタスクの編成に使わない。使うとタスクの正本が二つになる。
 コンポーネントの設定は `vite.config.ts` の `lint`、`fmt`、`test` のブロックに置き、コンポーネントごとの設定ファイルを置かない。プロジェクトの `devDependencies` に入れた `vp` を呼び、グローバルの `vp` CLI と `vp env` を前提にしない。
 
 - 実現する: [consistent-patterns](../../principles/code/consistent-patterns.md)
@@ -51,7 +49,7 @@ TypeScript の検査の手段を置く。個々の規範の破れを見つける
 
 Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-plugin-sonarjs](./eslint-plugin-sonarjs.md) の `sonarjs/cognitive-complexity` を使う。既存の違反の抑制は、その関数の直前に置く理由つきの `oxlint-disable-next-line` に限る。`reportUnusedDisableDirectives` をエラーにして、違反を直した後に残った抑制で検証のコマンドを止める。既定から緩めたしきい値は逸脱として扱い、理由と見直しの契機を残す。
 
-- 実現する: [split-by-cohesion](../../principles/code/split-by-cohesion.md)
+- 実現する: [split-by-cohesion](../../principles/modularity/split-by-cohesion.md)
 - 前提: 手で書く TypeScript のコード。生成物は対象にしない。
 - 判定:
   - Oxlint の `complexity`（循環的複雑度を測る別の尺度）を有効にしている。
@@ -96,23 +94,14 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 - 実現する: [coverage-and-mutation-as-leads](../../principles/verification/coverage-and-mutation-as-leads.md)
 - 判定:
-  - カバレッジの下限で検証のコマンドかリリースを止めている。
-  - 行だけを数えていて、実行した行の中にある未実行の分岐が見えない。
-
-## ミューテーションテストのレポートは、原因を確かめてから未検出として扱う
-
-[mutator](./mutator.md) のレポートの `Survived` と `NoCoverage` には、テストの不足のほか、分析が成り立たなかったミュータント、型として成立しないミュータント、等価ミュータントが混ざりうる。カバーするテストが実行されたことと、ミュータントが型として成立することを確かめたものだけを未検出として扱う。レポート、要約、ログ、終了ステータスは生のまま残す。
-
-- 実現する: [coverage-and-mutation-as-leads](../../principles/verification/coverage-and-mutation-as-leads.md)
-- 判定:
-  - ミュータントの型検査を無効にした実行の結果を使っているか、`Survived` と `NoCoverage` の件数をそのまま未検出として数えている。
-  - ツールの承認機能でステータスを書き換えているか、品質ゲート（スコアや生存数のしきい値）で終了ステータスを失敗にしている。
+  - Vitest の `coverage.thresholds` で検証のコマンドかリリースを止めている。
+  - カバレッジのレポートが行だけを出し、分岐（`branches`）を出していない。
 
 ## 継続して行うブラウザの検査は Playwright Test に直接書き、結果は web-first assertion で待つ
 
 [playwright](./playwright.md) の Playwright Test に操作とアサーションを直接書き、Gherkin から変換するレイヤーを置かない。ロケーターはロール、ラベル、テキストで一意に決める。
 
-- 実現する: [deterministic-tests](../../principles/test-code/deterministic-tests.md)
+- 実現する: [deterministic-tests](../../concerns/test-code/deterministic-tests.md)
 - 前提: 継続して守る UI の経路がある viewer。
 - 判定: 固定の待機（`waitForTimeout` など）で結果を待っているか、CSS の構造に依存したロケーターで要素を選んでいる。
 
@@ -122,27 +111,36 @@ Playwright でブラウザに入力し、状態やフィードバックが表示
 
 - 実現する: [immediate-feedback](../../concerns/interaction/immediate-feedback.md)
 - 判定:
-  - ハンドラーの起動やサーバーの完了の時刻を、表示の時刻として扱っている。
+  - 表示の時刻を、Playwright で表示を待った後の時刻でなく、ハンドラーの起動かサーバーの完了の時刻から取っている。
   - 表示時刻の計測を、e2e のスモークテストに加えている。
 
 ## ビジュアルテストのベースライン画像は実行環境のフィンガープリントと組でバージョン管理し、フィンガープリントが違えば比較しない
 
 ベースライン画像（または同じ環境を使う画像の集合）は、実行イメージのダイジェスト、OS、アーキテクチャ、ハードウェアレンダリングの分類、Playwright とブラウザのバージョン、ヘッドレスモード、フォントマニフェストのダイジェスト、ビューポートのメタデータと組でバージョン管理する。メタデータと現在の環境を同じ正規のシリアライズ形式からフィンガープリントにし、`toHaveScreenshot` の前に照合する。フィンガープリントが無いと、ベースラインとの差が環境の差かリグレッションかを判別できない。
+受入のコマンドは `--update-snapshots` を付けずに実行し、無いベースラインだけを作る `missing` の値も付けない。ベースライン画像とメタデータは、変えたテストオラクルとして比較元との差分に挙がる。
 
-- 実現する: [environment-bound-baselines](../../principles/test-code/environment-bound-baselines.md)
+- 実現する: [environment-bound-baselines](../../concerns/test-code/environment-bound-baselines.md)、[変えたテストオラクルは、比較元の宣言から挙げて出所を添える](../../process/checks.md#変えたテストオラクルは比較元の宣言から挙げて出所を添える)、[受入は更新のフラグを付けずに実行し、ベースラインには比較元でも出る違反だけを足す](../../process/checks.md#受入は更新のフラグを付けずに実行しベースラインには比較元でも出る違反だけを足す)
 - 前提: ビジュアルの差分を継続して検査する場合。
 - 判定:
   - メタデータの無いベースライン画像があるか、メタデータが上の項目のどれかを欠く。
   - フィンガープリントが一致しないままスクリーンショットを比較している。
-  - 画像かメタデータの片方だけを更新しているか、その更新をレビューせずに取り込んでいる。
-  - ベースラインを新しく作っただけの実行（`--update-snapshots=missing` など）を、ビジュアルテストの合格に数えている。
+  - 画像かメタデータの片方だけを更新している。
+  - 受入のコマンドが、`--update-snapshots`（`missing` を含む）を付けて Playwright のテストを実行している。
 
 ## アクセシビリティは、axe の自動検査と Playwright の実測を描画の状態ごとに行う
 
-実ブラウザの描画で、操作後の各状態に [axe-core-playwright](./axe-core-playwright.md) を適用する。axe が判定し切れないもの（キーボードでの到達性、ポインターターゲットの大きさ、例外を含むコントラスト）は、Playwright での操作と表示後の値の実測で確かめる。コンポーネントとページの描画は結合テスト、ルートと実際の応答を通す性質は e2e に置く（[test-scope-by-failure-causes](../../principles/test-code/test-scope-by-failure-causes.md)）。
+実ブラウザの描画で、操作後の各状態に [axe-core-playwright](./axe-core-playwright.md) を適用する。axe が判定し切れないもの（キーボードでの到達性、ポインターターゲットの大きさ、例外を含むコントラスト）は、Playwright での操作と表示後の値の実測で確かめる。コンポーネントとページの描画は結合テスト、ルートと実際の応答を通す性質は e2e に置く（[test-scope-by-failure-causes](../../concerns/test-code/test-scope-by-failure-causes.md)）。
 
-- 実現する: [wcag-conformance](../../concerns/accessibility/wcag-conformance.md)、[keyboard-operation](../../concerns/accessibility/keyboard-operation.md)
+- 実現する: [screen-accessibility](../../concerns/accessibility/screen-accessibility.md)、[keyboard-operation](../../concerns/accessibility/keyboard-operation.md)
 - 判定:
   - 操作後の状態に axe を適用していないか、違反しても検証のコマンドが失敗しない。レイアウトとスタイルを計算しない描画の代替で、フォーカス、コントラスト、ポインターターゲットを検査している。
   - ポインターターゲットの大きさやコントラストを、表示後の値でなく設計上の値で判定しているか、対象と理由の無い例外で検査から外している。
-  - 自動検査に通っただけでアクセシビリティを満たしたとしている。
+
+## 依存の解決結果はパッケージマネージャーのロックファイルでコミットし、CI の導入でロックファイルを書き換えさせない
+
+パッケージマネージャーのロックファイル（`package-lock.json`、`pnpm-lock.yaml`、`bun.lock`）をリポジトリのルートに一つだけ置き、リポジトリに含める。CI の導入は、ロックファイルと `package.json` が食い違えば失敗し、ロックファイルを書き換えない形（`npm ci`、`pnpm install --frozen-lockfile`、`bun install --frozen-lockfile`）で行う。
+
+- 実現する: [pinned-dependencies](../../principles/dependencies/pinned-dependencies.md)
+- 判定:
+  - ロックファイルがリポジトリに無いか、種類の違うロックファイルが並んでいる。
+  - CI の導入が、ロックファイルを更新しうる形（`npm install`、`--no-frozen-lockfile`）で行われている。

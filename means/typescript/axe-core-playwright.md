@@ -6,7 +6,7 @@
 
 ## 採用
 
-@axe-core/playwright を、採用済みの [playwright](./playwright.md) のページに適用する。Playwright で UI を検査するプロジェクトに適用される。使い方の手段は [inspection](./inspection.md) にある。
+@axe-core/playwright を、採用済みの [playwright](./playwright.md) のページに適用する。Playwright で UI を検査するプロジェクトに適用される。
 
 ## 判断基準
 

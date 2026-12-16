@@ -6,7 +6,7 @@ Oxlint の型情報を要する規則の違反を、検証のコマンドで止�
 
 ## 採用
 
-[vite-plus](./vite-plus.md) が同梱する tsrs を、`vp check` の型情報を使う lint のバックエンドとして使う。`vite.config.ts` の `lint.options` で `typeAware` を有効にし、警告をエラーにする。`typeCheck` を有効にしてよいが、型検査の正本は TypeScript の `tsc` にする（[inspection](./inspection.md)）。規則の割り当ては各手段の判定にある（例: [formation](./formation.md) の `switch` の網羅）。
+[vite-plus](./vite-plus.md) が同梱する tsrs を、`vp check` の型情報を使う lint のバックエンドとして使う。`vite.config.ts` の `lint.options` で `typeAware` を有効にし、警告をエラーにする。`typeCheck` を有効にしてよいが、型検査の正本は TypeScript の `tsc` にする。
 
 現行の設定（2026-12-02 確認、vite-plus 1.8.0、tsrs 7.1.0-beta.tsrs4）:
 

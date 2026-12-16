@@ -1,6 +1,6 @@
 # browser-extension の構造
 
-browser-extension は、[extension](../../surfaces/extension/layout.md) をブラウザの拡張として動かす runtime である。UI を持つなら、同じ host が [viewer](../../surfaces/viewer/layout.md) もホストする。形と語は [runtimes](../README.md) による。
+browser-extension は、[extension](../../surfaces/extension/layout.md) をブラウザの拡張として動かす runtime である。UI を持つなら、同じ host が [viewer](../../surfaces/viewer/layout.md) もホストする。
 
 ## core は remote で使い、実行コンテキストごとのエントリポイントを composition に置く
 
@@ -13,7 +13,7 @@ browser-extension は、[extension](../../surfaces/extension/layout.md) をブ�
 ```
 
 core をプロセス内に組み立てず、埋め込みの surface も同梱しない。remote との通信には [contracts/generated](../../contracts/generated.md) のクライアントを使う。接続設定とトランスポートのインスタンスは host が組み立ててクライアントに渡す。
-port は、host の API の名前や実行コンテキストの種類ではなく、surface が必要とする目的と限定した操作で表す。コンテキストの種類、エントリポイントの形式、登録の仕組みは [means](../../../README.md) の採用ファイルにある。各コンテキストの停止と再生成は host のライフサイクルに従うため、surface は一つの常駐プロセスやコンテキスト間の共有メモリを前提にしない。
+port は、host の API の名前や実行コンテキストの種類ではなく、surface が必要とする目的と限定した操作で表す。各コンテキストの停止と再生成は host のライフサイクルに従うため、surface は一つの常駐プロセスやコンテキスト間の共有メモリを前提にしない。
 
 - 実現する: [purpose-driven-ports](../../../../principles/modularity/purpose-driven-ports.md)、[structured-concurrency](../../../../concerns/concurrency/structured-concurrency.md)
 - 判定:

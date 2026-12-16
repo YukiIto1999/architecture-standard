@@ -2,10 +2,12 @@
 
 保存済みの事実で不変にするのは、値、活動と記録の時刻、キーが指す同一性、参照の対応であり、構造、項目名、型、バージョンではない。保存形式を互換のない形へ変えるときは、意味と値を移行の前後で照合できる形で変え、丸め、切り捨て、欠落、記録のない値の補完をしない。古い形に記録がない値は不明として表す。事実の内容の訂正と取り消しは移行で行わず、[append-only-facts](../retention/append-only-facts.md) の追記で表す。
 
-方式は二つある。保存済みの行を書き換える移行は、次の場合に選び、移行専用の経路で行う。契約が元の保存形式そのものの保持を求めず、照合の基準（[migration-reconciliation](./migration-reconciliation.md)）を移行の前に定めて全件で照合でき、新しい形のすべての値が古いレコードから定まる場合である。それ以外は古いバージョンの行を残し、バージョンをレコード自身に持たせ（[self-describing-versions](./self-describing-versions.md)）、読み出しの一箇所で現在の構造へ変換する。古いバージョンを読む保存先、分離保管、回復の入力が残る間は、その変換を撤去しない。
+方式は二つある。保存済みの行を書き換える移行は、次の場合に選び、移行専用の経路で行う。契約が元の保存形式そのものの保持を求めず、照合の基準（[verify-before-no-return](./verify-before-no-return.md)）を移行の前に定めて全件で照合でき、新しい形のすべての値が古いレコードから定まる場合である。それ以外は古いバージョンの行を残し、バージョンをレコード自身に持たせ（[self-describing-versions](./self-describing-versions.md)）、読み出しの一箇所で現在の構造へ変換する。古いバージョンを読む保存先、分離保管、回復の入力が残る間は、その変換を撤去しない。
 
+- 問い: 残す事実の保存形式を変える移行で、何を保ち、どの方式で移すか。
+- 前提: `永続データ: 作り直せない`、`保存義務: あり`
+- 範囲の注: 残す事実の行の保存形式を変える場合に当たる。
 - 強さ: 必須
-- 前提: `永続データ: 作り直せない`、`保存義務: あり`。残す事実の行の保存形式を変える場合。
 - 守るもの: 正しさ、契約。丸め、欠落、補完、時刻の置き換えは、起きた事実を別の事実に変え、元に戻せない。
 - トレードオフ: 照合の基準を作る手間と、古いバージョンの変換を保守するコストがかかる。
 - 判定:
@@ -13,13 +15,15 @@
   - 古い形に記録がない値が、不明でなく既定値で埋められている。
   - 照合なしに保存済みの事実の行が書き換えられている。
   - バージョンの分岐が、読み出しの変換より内側のコードにある。
+- 根拠: [verify-before-no-return](./verify-before-no-return.md)、[retained-facts-unchanged](../retention/retained-facts-unchanged.md)
 
 ### 例
 
-金額を小数の列から最小単位の整数へ移すとき、列の型だけを変えると小数部が失われる。新しい列を足して換算し、すべての行で一致を照合してから古い列を落とす。
+金額を小数の項目から最小単位の整数へ移すとき、項目の型だけを変えると小数部が失われる。新しい項目を足して換算し、すべての記録で一致を照合してから古い項目を落とす。
 
-```sql
-ALTER TABLE payments ADD COLUMN amount_minor_unit BIGINT;
-UPDATE payments SET amount_minor_unit = amount * 100;
-SELECT COUNT(*) FROM payments WHERE amount_minor_unit IS NULL OR CAST(amount_minor_unit AS NUMERIC) / 100 <> amount;
+```text
+add field amountMinorUnit to payments
+set amountMinorUnit = amount * 100 for every payment
+verify count(payments where amountMinorUnit is missing or amountMinorUnit / 100 <> amount) = 0
+drop field amount
 ```

@@ -1,7 +1,5 @@
 # coordination
 
-非同期、並行、キャンセル、期限、リソースの解放を C# の機構で実現する。キャンセル、期限、待ち合わせ（join）、終了の意味は [concurrency](../../concerns/concurrency/README.md) の規範が定め、ここには Task、CancellationToken、[EffectSystem](./effectsystem.md) の `Deadline` での実現の形と、そこで規範が破れる兆候だけを書く。
-
 ## domain は同期の関数に保ち、host が公開する非同期 API は Task を返す
 
 `ValueTask` は一度だけ `await` される内部の経路（EffectSystem の内部と、その API が要求するデリゲート）に限る。
@@ -19,7 +17,7 @@
 - 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)
 - 判定:
   - トークンを受ける API にトークンを渡していない（CA2016 が検出する）。`CancellationToken cancellationToken = default` の省略可能な引数がある。
-  - キャンセルを確かめずに、新しい I/O か書き込みを始める経路がある。
+  - `ThrowIfCancellationRequested` もトークンを渡す呼び出しも経ずに、新しい I/O か書き込みを始める経路がある。
   - `OperationCanceledException` を捕まえて再試行している（再試行のレイヤーの設定でキャンセルを除いていない場合を含む）。
 
 ## 期限はエントリポイントで一度だけ Deadline として作り、内側でタイムアウトを作らない
@@ -31,11 +29,11 @@
 - 判定:
   - 内側で `Deadline.Remaining` や `At` から `CancelAfter`、`WaitAsync`、`Task.Delay`、タイマーの遅延を作っている、または受け取った `Deadline` を作り直している（EFFSYS014 と EFFSYS015 が検出する）。
   - 連結したトークンがキャンセルされたことだけから、原因を期限の超過と判定している。
-  - 処理が値を返した後に観測したキャンセルや期限の超過で、その結果を書き換えている。.NET の協調的キャンセルでは、シグナルの後も処理が正常に完了して値を返すことがある。
+  - 処理が値を返した後に `IsCancellationRequested` を見て、その結果をキャンセルか期限の超過に書き換えている（.NET の協調的キャンセルでは、シグナルの後も処理が正常に完了して値を返すことがある）。
 
 ## 呼び出しごとの上限は adapter が設け、呼び出し側のキャンセル、自分の上限、それ以外の順に原因を決める
 
-依存先の呼び出しの上限は、adapter が `Deadline` から導かない自分の `CancellationTokenSource` で設け、受け取ったトークンと連結するか、`HttpClient.Timeout` を使う。`OperationCanceledException` を受けたら、受け取ったトークンがキャンセルされていればキャンセルのまま通す。そうでなく自分の上限が発火していれば上限超過の失敗に、どちらでもなければ通信の不成立の失敗にする（どちらにも帰属しない中断の扱いは [single-termination](../../concerns/concurrency/single-termination.md) による）。`HttpClient.Timeout` の発火は、`TaskCanceledException` の `InnerException` が `TimeoutException` であることで見分ける。
+依存先の呼び出しの上限は、adapter が `Deadline` から導かない自分の `CancellationTokenSource` で設け、受け取ったトークンと連結するか、`HttpClient.Timeout` を使う。`OperationCanceledException` を受けたら、受け取ったトークンがキャンセルされていればキャンセルのまま通す。そうでなく自分の上限が発火していれば上限超過の失敗に、どちらでもなければ通信の不成立の失敗にする。`HttpClient.Timeout` の発火は、`TaskCanceledException` の `InnerException` が `TimeoutException` であることで見分ける。
 
 - 実現する: [dependency-call-control](../../concerns/resilience/dependency-call-control.md)、[deadline-propagation](../../concerns/concurrency/deadline-propagation.md)
 - 前提: 外部の依存先を呼ぶ adapter が、要求の期限より短い上限を設ける場合。
@@ -86,20 +84,20 @@ catch (OperationCanceledException exception) when (!cancellationToken.IsCancella
 
 ## コミット、送信、補償、後始末は CancellationToken.None で完了させ、シグナルを観測しない処理は終わるまで所有する
 
-`CommitAsync`、外部への送信、補償、後始末は、要求のトークンでなく `CancellationToken.None` で呼んで完了させ、結果を観測してから終了を決める。`AcquireRelease` の解放と `DisposeAsync` もトークンを受けない。シグナルを観測しない同期の処理（`Task.Run` に出したブロッキングの I/O など）は、トークンを渡しても止まったとはみなさない。所有者が完了を待つか、停止を管理できるプロセスへ隔離する。
+`CommitAsync`、外部への送信、補償、後始末は、要求のトークンでなく `CancellationToken.None` で呼んで完了させ、結果を観測してから終了を決める。`AcquireRelease` の解放と `DisposeAsync` もトークンを受けない。
 
 - 実現する: [non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
 - 判定:
   - `CommitAsync` や送信、補償、後始末に要求の `CancellationToken` を渡し、途中で中断させうる。
   - `Task.Run` に渡したトークンや `WaitAsync` のタイムアウトで、開始済みの同期の処理が止まったとみなしている。
-  - 待ちを打ち切った送信やコミットを、キャンセルか失敗として返している。
+  - `WaitAsync` か連結したトークンで待ちを打ち切った送信やコミットを、`OperationCanceledException` か結果の確定した失敗として返している。
 
 ## 共有する可変状態は、プロデューサーとコンシューマーの関係では容量に上限のある Channel の一つのコンシューマーに閉じ込める
 
-プロデューサーとコンシューマーの関係がある場合の既定は、容量に上限のある `System.Threading.Channels` で両者を結び、可変の状態をチャネルを読む一つのコンシューマーに閉じ込めることである。単一の値の更新は `Interlocked`、読み取りの多い設定は不変のスナップショットの差し替え、短いクリティカルセクションは `lock` で足りる。
+プロデューサーとコンシューマーの関係がある場合は、容量に上限のある `System.Threading.Channels` で両者を結び、可変の状態をチャネルを読む一つのコンシューマーに閉じ込める。単一の値の更新は `Interlocked`、読み取りの多い設定は不変のスナップショットの差し替え、短いクリティカルセクションは `lock` で足りる。
 
 - 実現する: [no-shared-mutable-state](../../concerns/concurrency/no-shared-mutable-state.md)
-- 判定: 複数の実行が同期なしで同じ可変のフィールドやコレクションに書き込んでいる。
+- 判定: 複数の `Task` かスレッドが、`Channel`、`Interlocked`、`lock` のどれも通さずに同じ可変のフィールドかコレクションへ書き込んでいる。
 
 ## SynchronizationContext を持つ host から呼ばれるライブラリの `await` には `ConfigureAwait(false)` を付ける
 
@@ -118,4 +116,4 @@ UI のコンテキストを要するコードには付けない。
 - 判定:
   - リソースを `using` なしで持ち回り、例外の経路で解放が漏れる。
   - 開始した子の `Task` を待ち合わせる前に、`using` の範囲を抜けている。
-  - 処理と解放の両方が失敗したときに、どちらかの失敗を捨てている。
+  - `finally` か `DisposeAsync` がスローした例外が、処理の例外を置き換えている。

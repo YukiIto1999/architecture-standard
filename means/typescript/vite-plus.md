@@ -6,14 +6,14 @@ TypeScript のビルド、開発サーバー、lint、フォーマット、テ�
 
 ## 採用
 
-`vite-plus` をプロジェクトの `devDependencies` に置き、`vp` の組み込みコマンド（`vp build`、`vp dev`、`vp check`、`vp test`）を検証のコマンドと Nx のターゲットから呼ぶ。構成要素ごとの手段は [vite](./vite.md)、[oxlint](./oxlint.md)、[tsrs](./tsrs.md)、[oxfmt](./oxfmt.md)、[vitest](./vitest.md) に、タスクの編成と設定の置き場の手段は [inspection](./inspection.md) にある。
+`vite-plus` をプロジェクトの `devDependencies` に置き、`vp` の組み込みコマンド（`vp build`、`vp dev`、`vp check`、`vp test`）を検証のコマンドと Nx のターゲットから呼ぶ。
 
 現行の設定（2026-12-02 確認、vite-plus 1.8.0）:
 
 - `vite` を `npm:@voidzero-dev/vite-plus-core@8.3.8001`、`vitest` を 5.1.1、Oxlint を 1.94.0、Oxfmt を 0.79.0 に固定して依存し、型情報を使う lint には tsrs を使う。
 - プラグインが別の `vite` や `vitest` の実体を解決しないよう、パッケージマネージャーのオーバーライドで同梱のバージョンに揃える。別の実体が解決されると `instanceof` の判定が正しく動かなくなり、Vitest のモックとランナーの状態が二重になる。
 - `engines` は Node.js `^22.18.0 || ^24.11.0 || >=26.0.0` である。
-- バージョンを上げるときは `vp toolchain` で同梱のバージョンを確かめ、オーバーライドのバージョンとカバレッジのプロバイダーのバージョンを揃える。
+- オーバーライドのバージョンとカバレッジのプロバイダーのバージョンは、`vp toolchain` が示す同梱のバージョンに揃える。
 
 ## 判断基準
 

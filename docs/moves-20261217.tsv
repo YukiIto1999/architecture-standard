@@ -26,7 +26,7 @@ languages/csharp/roslyn-documentation-comment-analyzer.md	means/csharp/roslyn-do
 languages/csharp/sonaranalyzer-csharp.md	means/csharp/sonaranalyzer-csharp.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/csharp/stackexchange-redis.md	means/csharp/stackexchange-redis.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/csharp/streamjsonrpc.md	means/csharp/streamjsonrpc.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
-languages/csharp/testcontainers.md	means/csharp/testcontainers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/testcontainers.md	means/csharp/testcontainers.md、means/testcontainers.md	分割	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置き、割り当てられたホストとポートで接続する言語に共通の判断は means/testcontainers.md に一つにした
 languages/csharp/translation.md	means/csharp/translation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/csharp/tunit.md	means/csharp/tunit.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/csharp/typemodeling.md	means/csharp/typemodeling.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
@@ -57,10 +57,10 @@ languages/rust/reqwest.md	means/rust/reqwest.md	移動	置き場を役割で分�
 languages/rust/rustfmt.md	means/rust/rustfmt.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/rust/serde.md	means/rust/serde.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/rust/sqlx-cli.md	means/rust/sqlx-cli.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
-languages/rust/sqlx.md	means/rust/sqlx.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/sqlx.md	means/rust/sqlx.md、means/rust/connection.md	分割	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置き、値をバインドのパラメーターで渡す判断は手段として means/rust/connection.md に置いた
 languages/rust/syn.md	means/rust/syn.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/rust/tauri.md	means/rust/tauri.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
-languages/rust/testcontainers.md	means/rust/testcontainers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/testcontainers.md	means/rust/testcontainers.md、means/testcontainers.md	分割	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置き、割り当てられたホストとポートで接続する言語に共通の判断は means/testcontainers.md に一つにした
 languages/rust/thiserror.md	means/rust/thiserror.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/rust/tokio-util.md	means/rust/tokio-util.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/rust/tokio.md	means/rust/tokio.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
@@ -90,7 +90,7 @@ languages/typescript/playwright.md	means/typescript/playwright.md	移動	置き�
 languages/typescript/publication.md	means/typescript/publication.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/typescript/solidjs.md	means/typescript/solidjs.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/typescript/tailwind.md	means/typescript/tailwind.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
-languages/typescript/testcontainers.md	means/typescript/testcontainers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/testcontainers.md	means/typescript/testcontainers.md、means/testcontainers.md	分割	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置き、割り当てられたホストとポートで接続する言語に共通の判断は means/testcontainers.md に一つにした
 languages/typescript/translation.md	means/typescript/translation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/typescript/ts-results-es.md	means/typescript/ts-results-es.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
 languages/typescript/tsdoc.md	means/typescript/tsdoc.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
@@ -106,10 +106,10 @@ languages/typescript/vscode.md	means/typescript/vscode.md	移動	置き場を役
 norms/accessibility/README.md	concerns/accessibility/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/accessibility/accessible-documents.md	concerns/accessibility/accessible-documents.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
 norms/accessibility/accommodation-requests.md	concerns/accessibility/accommodation-requests.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
-norms/accessibility/cjk-text-contrast.md	concerns/accessibility/cjk-text-contrast.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/cjk-text-contrast.md	means/wcag.md	統合	WCAG の大きな文字の値を CJK に当てはめる手段で、技術に依らない規範ではないので、WCAG の採用の手段の節にした
 norms/accessibility/keyboard-operation.md	concerns/accessibility/keyboard-operation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
 norms/accessibility/mandated-conformance.md	concerns/accessibility/mandated-conformance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
-norms/accessibility/wcag-conformance.md	concerns/accessibility/wcag-conformance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/wcag-conformance.md	concerns/accessibility/screen-accessibility.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置き、WCAG 2.2 AA の採用を means/wcag.md へ分けて技術に依らない名にした
 norms/ai/README.md	concerns/ai/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/ai/adoption-against-baseline.md	concerns/ai/adoption-against-baseline.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
 norms/ai/agent-memory.md	concerns/ai/agent-memory.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
@@ -156,7 +156,7 @@ norms/authentication/guessing-limits.md	concerns/authentication/guessing-limits.
 norms/authentication/idp-logout-bounds-session.md	concerns/authentication/idp-logout-bounds-session.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
 norms/authentication/multi-factor.md	concerns/authentication/multi-factor.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
 norms/authentication/no-shared-initial-credentials.md	concerns/authentication/no-shared-initial-credentials.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
-norms/authentication/oidc-client.md	concerns/authentication/oidc-client.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/oidc-client.md	concerns/authentication/idp-login-response.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた。プロトコルの名を外し、ID プロバイダーのログインの応答の受け方の問いとして名前を改めた
 norms/authentication/password-rules.md	concerns/authentication/password-rules.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
 norms/authentication/reconfirm-high-impact-operations.md	concerns/authentication/reconfirm-high-impact-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
 norms/authentication/session-lifetime.md	concerns/authentication/session-lifetime.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
@@ -180,15 +180,15 @@ norms/caching/deterministic-memo.md	concerns/caching/deterministic-memo.md	移�
 norms/caching/replica-read-guarantees.md	concerns/caching/replica-read-guarantees.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 caching として concerns に置いた
 norms/change/README.md	principles/change/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
 norms/change/consistent-propagation.md	principles/change/consistent-propagation.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
-norms/change/defer-decisions.md	principles/change/defer-decisions.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
-norms/change/frequent-trunk-integration.md	principles/change/frequent-trunk-integration.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/defer-decisions.md	process/README.md#決定は戻せるものは速く下し戻せないものはそれを固定する実装に着手する直前まで根拠を集めて下す、principles/scope/no-speculation.md	分割	決定をいつ下すかは決定と着手の順序で判定するので作業の規律に移し、決定を先送りする抽象を認める条件は scope の no-speculation に一つにした
+norms/change/frequent-trunk-integration.md	process/README.md#変更は短命のブランチからメインブランチへ頻繁に統合しメインブランチをリリースできる状態に保つ、process/README.md#並行に動く作業者は作業ツリーブランチ検証が書き換える状態と待ち受けるポートを作業者ごとに分ける、process/README.md#戻せる手順は止まらずに進め戻せないか外部に及ぶ手順は許可と戻し方を用意してから行う	分割	統合の時期と順序は作業の記録で判定するので作業の規律に移し、並行の作業の隔離を別の節に分け、共有した履歴の書き換えは戻せない手順の規律に一つにした
 norms/change/improve-touched-scope.md	principles/change/improve-touched-scope.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
 norms/change/incremental-reversible-change.md	principles/change/incremental-reversible-change.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
 norms/change/legacy-replacement.md	principles/change/legacy-replacement.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
 norms/change/progressive-exposure.md	principles/change/progressive-exposure.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
-norms/change/runtime-config-rollout.md	principles/change/runtime-config-rollout.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
-norms/change/throwaway-experiments.md	principles/change/throwaway-experiments.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
-norms/change/verify-before-no-return.md	principles/change/verify-before-no-return.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/runtime-config-rollout.md	concerns/configuration/runtime-config-rollout.md	移動	置き場を役割で分け、実行中に配る設定は環境や時期で変わる値の渡し方なので、関心 configuration として concerns に置いた
+norms/change/throwaway-experiments.md	process/throwaway-experiments.md	移動	実験の始め方、結果の扱い、承認は作業の記録で判定するので、変更の性質「使い捨ての試作」の作業の規律に移した
+norms/change/verify-before-no-return.md	concerns/migration/verify-before-no-return.md	移動	問いの対象が保存したデータの移行で、永続データを持つシステムにしか無いので、関心 migration に置いた
 norms/code/README.md	principles/code/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
 norms/code/code-as-documentation.md	principles/code/code-as-documentation.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
 norms/code/composition-over-inheritance.md	principles/code/composition-over-inheritance.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
@@ -197,15 +197,15 @@ norms/code/declaration-contracts.md	principles/code/declaration-contracts.md	移
 norms/code/generate-only-repetition.md	principles/code/generate-only-repetition.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
 norms/code/no-history-in-source.md	principles/code/no-history-in-source.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
 norms/code/rejected-alternatives.md	principles/code/rejected-alternatives.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
-norms/code/split-by-cohesion.md	principles/code/split-by-cohesion.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
-norms/compatibility/README.md	concerns/compatibility/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
-norms/compatibility/announced-retirement.md	concerns/compatibility/announced-retirement.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
-norms/compatibility/check-contract-changes.md	concerns/compatibility/check-contract-changes.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
-norms/compatibility/compatibility-isolation.md	concerns/compatibility/compatibility-isolation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
-norms/compatibility/compatibility-only-for-real-consumers.md	concerns/compatibility/compatibility-only-for-real-consumers.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
-norms/compatibility/event-contract-versioning.md	concerns/compatibility/event-contract-versioning.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
-norms/compatibility/keep-contracts-for-real-consumers.md	concerns/compatibility/keep-contracts-for-real-consumers.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
-norms/compatibility/unknown-fields-ignored-and-recorded.md	concerns/compatibility/unknown-fields-ignored-and-recorded.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/code/split-by-cohesion.md	principles/modularity/split-by-cohesion.md	移動	置き場を役割で分け、関数、型、ファイルの分け方はコードの単位の分け方なので、どのシステムにもある主題 modularity として principles に置いた
+norms/compatibility/README.md	concerns/contracts/README.md	統合	契約の表し方と、形を変えるときに保つものは、同じ対象（他者と交わす形）の問いなので、関心 contracts の README に一つにした
+norms/compatibility/announced-retirement.md	concerns/contracts/announced-retirement.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
+norms/compatibility/check-contract-changes.md	concerns/contracts/check-contract-changes.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
+norms/compatibility/compatibility-isolation.md	concerns/contracts/compatibility-isolation.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
+norms/compatibility/compatibility-only-for-real-consumers.md	concerns/contracts/compatibility-only-for-real-consumers.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
+norms/compatibility/event-contract-versioning.md	concerns/contracts/event-contract-versioning.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
+norms/compatibility/keep-contracts-for-real-consumers.md	concerns/contracts/keep-contracts-for-real-consumers.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
+norms/compatibility/unknown-fields-ignored-and-recorded.md	concerns/contracts/unknown-fields-ignored-and-recorded.md	移動	置き場を役割で分け、他者と交わす形の関心 contracts として concerns に置いた
 norms/concurrency/README.md	concerns/concurrency/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/concurrency/child-process-reaping.md	concerns/concurrency/child-process-reaping.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
 norms/concurrency/cooperative-cancellation.md	concerns/concurrency/cooperative-cancellation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
@@ -234,13 +234,13 @@ norms/consistency/fenced-exclusive-writes.md	concerns/consistency/fenced-exclusi
 norms/consistency/multi-site-write-conflicts.md	concerns/consistency/multi-site-write-conflicts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
 norms/consistency/observation-validity.md	concerns/consistency/observation-validity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
 norms/consistency/replicated-failover.md	concerns/consistency/replicated-failover.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
-norms/consistency/single-write-path.md	concerns/consistency/single-write-path.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/single-write-path.md	concerns/consistency/single-write-path.md、concerns/consistency/concurrent-write-conflicts.md	分割	すべての経路が同じ検証を通ることはどのシステムにも当たり、ロック、バージョン、分離レベルによる競合制御は `同時更新: あり` のときだけ当たるので、前提ごとに分けて関心 consistency に置いた
 norms/consistency/state-event-atomicity.md	concerns/consistency/state-event-atomicity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
 norms/consistency/versioned-state-copy.md	concerns/consistency/versioned-state-copy.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
 norms/consistency/write-decisions-on-current-facts.md	concerns/consistency/write-decisions-on-current-facts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
 norms/contracts/README.md	concerns/contracts/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/contracts/contract-model-separation.md	concerns/contracts/contract-model-separation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 contracts として concerns に置いた
-norms/contracts/logical-physical-separation.md	principles/data/logical-physical-separation.md	移動	問いの対象が情報の論理と物理の分け方で、保存に依らないので主題 data に置いた
+norms/contracts/logical-physical-separation.md	principles/types/logical-physical-separation.md	移動	問いの対象が値の型を業務の意味と格納や転送の表現に分けるかで、保存に依らないので主題 types に置いた
 norms/contracts/single-contract-source.md	concerns/contracts/single-contract-source.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 contracts として concerns に置いた
 norms/contracts/unambiguous-values.md	principles/types/unambiguous-values.md	移動	問いの対象が値の意味の表し方で、どのシステムにもあるので主題 types に置いた
 norms/cryptography/README.md	concerns/cryptography/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
@@ -255,7 +255,7 @@ norms/documentation/minimal-high-signal.md	principles/documentation/minimal-high
 norms/documentation/published-docs-in-english.md	principles/documentation/published-docs-in-english.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
 norms/documentation/sentence-endings.md	principles/documentation/sentence-endings.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
 norms/documentation/separate-document-types.md	principles/documentation/separate-document-types.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
-norms/documentation/user-procedure-docs.md	concerns/interaction/user-procedure-docs.md	移動	UI の操作手順の文書は UI の関心なので interaction に置いた
+norms/documentation/user-procedure-docs.md	principles/documentation/user-procedure-docs.md、concerns/presentation/user-vocabulary-affordance.md	分割	手順と注意の書き方は画面の有無によらないので主題 documentation に、手順書の操作名を画面と同じ語にすることは画面のあるシステムにだけ当たるので関心 presentation の user-vocabulary-affordance に移した
 norms/effects/README.md	principles/effects/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
 norms/effects/effect-system.md	principles/effects/effect-system.md	移動	置き場を役割で分け、どのシステムにもある主題 effects として principles に置いた
 norms/effects/effects-at-boundaries.md	principles/effects/effects-at-boundaries.md	移動	置き場を役割で分け、どのシステムにもある主題 effects として principles に置いた
@@ -265,7 +265,7 @@ norms/facts/append-only-facts.md	concerns/retention/append-only-facts.md	移動	
 norms/facts/closed-period-corrections.md	concerns/retention/closed-period-corrections.md	移動	グループ facts を分け、残す事実の保持と訂正と消去は作り直せないデータの関心なので retention に置いた
 norms/facts/data-optimization-order.md	concerns/persistence/data-optimization-order.md	移動	グループ facts を分け、保存するデータの形と作り直しは永続化の関心なので persistence に置いた
 norms/facts/derive-state-from-facts.md	principles/data/derive-state-from-facts.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
-norms/facts/deterministic-rebuild.md	concerns/persistence/deterministic-rebuild.md	移動	グループ facts を分け、保存するデータの形と作り直しは永続化の関心なので persistence に置いた
+norms/facts/deterministic-rebuild.md	principles/data/deterministic-rebuild.md	移動	問いの対象が正本と導出データの関係で、どのシステムにも当てはまるので主題 data に置いた
 norms/facts/fact-state-time-relations.md	principles/data/fact-state-time-relations.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
 norms/facts/one-source-per-fact.md	principles/data/one-source-per-fact.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
 norms/facts/period-state-views.md	principles/data/period-state-views.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
@@ -304,7 +304,7 @@ norms/ledgers/accounting-handoff.md	concerns/ledgers/accounting-handoff.md	移�
 norms/ledgers/allocation-preserves-total.md	concerns/ledgers/allocation-preserves-total.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
 norms/ledgers/balanced-entries.md	concerns/ledgers/balanced-entries.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
 norms/ledgers/foreign-currency-amounts.md	concerns/ledgers/foreign-currency-amounts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
-norms/ledgers/inventory-from-movements.md	concerns/ledgers/inventory-from-movements.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/inventory-from-movements.md	concerns/ledgers/inventory-from-movements.md、concerns/ledgers/inventory-valuation.md	分割	在庫の数量と引当は `在庫: 扱う` のシステムに当たり、原価の評価と払出単価の方式は `金額: 扱う` も満たすときだけ当たるので、前提ごとに分けて関心 ledgers に置いた
 norms/ledgers/lot-traceability.md	concerns/ledgers/lot-traceability.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
 norms/ledgers/reconciliation.md	concerns/ledgers/reconciliation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
 norms/ledgers/returns-against-original.md	concerns/ledgers/returns-against-original.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
@@ -324,7 +324,7 @@ norms/localization/personal-name-address-forms.md	concerns/localization/personal
 norms/localization/string-language-direction.md	concerns/localization/string-language-direction.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
 norms/localization/translatable-messages.md	concerns/localization/translatable-messages.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
 norms/messaging/README.md	concerns/messaging/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
-norms/messaging/async-only-events.md	concerns/messaging/async-only-events.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/async-only-events.md	principles/architecture/async-only-events.md	移動	連携を同期にするかイベントにするかの選択と相手のデータストアを連携に使わないことはどのシステムにもある判断なので、principles の architecture に置いた
 norms/messaging/dead-letter-exit.md	concerns/messaging/dead-letter-exit.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
 norms/messaging/domain-integration-events.md	concerns/messaging/domain-integration-events.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
 norms/messaging/durable-receipt.md	concerns/messaging/durable-receipt.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
@@ -337,7 +337,7 @@ norms/migration/README.md	concerns/migration/README.md	移動	置き場を役割
 norms/migration/datastore-cutover.md	concerns/migration/datastore-cutover.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
 norms/migration/fact-preserving-migrations.md	concerns/migration/fact-preserving-migrations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
 norms/migration/migration-applier.md	concerns/migration/migration-applier.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
-norms/migration/migration-reconciliation.md	concerns/migration/migration-reconciliation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/migration/migration-reconciliation.md	concerns/migration/verify-before-no-return.md	統合	照合の基準と戻る先の用意は、同じ問い（移行で戻れなくなるステップへ何を確かめてから進むか）に答えるので、関心 migration の一本にまとめた
 norms/migration/schema-change-cutover.md	concerns/migration/schema-change-cutover.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
 norms/migration/self-describing-versions.md	concerns/migration/self-describing-versions.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
 norms/modularity/README.md	principles/modularity/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
@@ -356,7 +356,7 @@ norms/naming/rename-cost-by-scope.md	principles/naming/rename-cost-by-scope.md	�
 norms/naming/representation-suffixes.md	principles/naming/representation-suffixes.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
 norms/naming/restrict-generic-names.md	principles/naming/restrict-generic-names.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
 norms/naming/role-and-concreteness.md	principles/naming/role-and-concreteness.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
-norms/naming/test-names-as-specs.md	principles/naming/test-names-as-specs.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/test-names-as-specs.md	concerns/test-code/test-names-as-specs.md	移動	置き場を役割で分け、テストの名前は自動テストのコードにだけある対象なので、関心 test-code として concerns に置いた
 norms/naming/unified-vocabulary.md	principles/naming/unified-vocabulary.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
 norms/notifications/README.md	concerns/notifications/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/notifications/delivery-feedback.md	concerns/notifications/delivery-feedback.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
@@ -378,11 +378,11 @@ norms/persistence/definitions-by-migration.md	concerns/persistence/definitions-b
 norms/persistence/measured-physical-optimization.md	concerns/persistence/measured-physical-optimization.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
 norms/persistence/no-datastore-procedures.md	concerns/persistence/no-datastore-procedures.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
 norms/persistence/normalization.md	principles/data/normalization.md	移動	問いの対象が情報を事実ごとに分ける型で、保存に依らないので主題 data に置いた
-norms/persistence/null-meaning.md	concerns/persistence/null-meaning.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/null-meaning.md	principles/data/normalization.md、means/relational-database.md	分割	値が無いことを記録の有無で表し、無い理由を業務が区別するなら理由を値として記録することは、属性をどの記録に持つかの問いなので主題 data の normalization に、外部結合と NULL を含む比較の三値論理は技術に依るので means/relational-database.md に移した
 norms/persistence/one-datastore-per-role.md	concerns/persistence/one-datastore-per-role.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
 norms/persistence/partition-key-choice.md	concerns/persistence/partition-key-choice.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
 norms/persistence/relational-constraints.md	concerns/persistence/relational-constraints.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
-norms/persistence/resource-identity.md	principles/data/resource-identity.md	移動	問いの対象が同一性（キー）の持ち方で、保存に依らないので主題 data に置いた
+norms/persistence/resource-identity.md	principles/data/entity-identity.md、concerns/persistence/identity-keys.md、concerns/authorization/evaluate-at-entry.md	分割	エンティティの単位と同一性とキーを変えないことは保存に依らないので主題 data に、主キーの採番と公開識別子は保存の形なので関心 persistence に、持っているだけで操作を許す値は認可の条件なので関心 authorization に移した。concurrency の「リソース」（解放が要るもの）と語が衝突するので、利用者の型の語「エンティティ」に改めた
 norms/persistence/shared-file-locking.md	concerns/persistence/shared-file-locking.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
 norms/persistence/string-equality.md	concerns/persistence/string-equality.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
 norms/pipelines/README.md	concerns/pipelines/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
@@ -463,18 +463,18 @@ norms/supply-chain/supply-chain-assurance.md	concerns/distribution/supply-chain-
 norms/supply-chain/untrusted-ci-input.md	principles/dependencies/untrusted-ci-input.md	移動	グループ supply-chain を分け、取り込む依存とビルドの入力はどのシステムにもあるので主題 dependencies に置いた
 norms/tenancy/README.md	concerns/tenancy/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/tenancy/tenancy-model.md	concerns/tenancy/tenancy-model.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
-norms/tenancy/tenant-isolation.md	concerns/tenancy/tenant-isolation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
+norms/tenancy/tenant-isolation.md	concerns/tenancy/tenant-isolation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた。一意制約にテナントを含めることを、全ての読み書きにテナントを含めることの一つとしてここに集めた
 norms/tenancy/tenant-lifecycle.md	concerns/tenancy/tenant-lifecycle.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
-norms/tenancy/tenant-scoped-rows.md	concerns/tenancy/tenant-scoped-rows.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
-norms/test-code/README.md	principles/test-code/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
-norms/test-code/characterize-before-change.md	principles/test-code/characterize-before-change.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/deterministic-tests.md	principles/test-code/deterministic-tests.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/environment-bound-baselines.md	principles/test-code/environment-bound-baselines.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/public-behavior-tests.md	principles/test-code/public-behavior-tests.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/self-explaining-tests.md	principles/test-code/self-explaining-tests.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/test-doubles-at-external-edges.md	principles/test-code/test-doubles-at-external-edges.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/test-scope-by-failure-causes.md	principles/test-code/test-scope-by-failure-causes.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
-norms/test-code/tests-before-implementation.md	principles/test-code/tests-before-implementation.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/tenancy/tenant-scoped-rows.md	concerns/tenancy/tenant-scoped-rows.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた。一意制約を tenant-isolation へ移し、参照の制約だけを問う規範にした
+norms/test-code/README.md	concerns/test-code/README.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心の README として concerns に置いた
+norms/test-code/characterize-before-change.md	concerns/test-code/characterization-tests.md、process/README.md#セーフティネットの無い既存のコードは変える場所の近くの継ぎ目でテストに入れ現行の振る舞いを固定してから変える	分割	固定してから変える順序は作業の記録で判定するので作業の規律に移し、現行の振る舞いを固定するテストの性質だけを関心 test-code に残した
+norms/test-code/deterministic-tests.md	concerns/test-code/deterministic-tests.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心 test-code として concerns に置いた
+norms/test-code/environment-bound-baselines.md	concerns/test-code/environment-bound-baselines.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心 test-code として concerns に置いた
+norms/test-code/public-behavior-tests.md	concerns/test-code/public-behavior-tests.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心 test-code として concerns に置いた
+norms/test-code/self-explaining-tests.md	concerns/test-code/self-explaining-tests.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心 test-code として concerns に置いた
+norms/test-code/test-doubles-at-external-edges.md	concerns/test-code/test-doubles-at-external-edges.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心 test-code として concerns に置いた
+norms/test-code/test-scope-by-failure-causes.md	concerns/test-code/test-scope-by-failure-causes.md	移動	置き場を役割で分け、自動テストを持つシステムにだけある関心 test-code として concerns に置いた
+norms/test-code/tests-before-implementation.md	process/README.md#振る舞いを足すか変えるときは確かめる場合の一覧を先に作り一件ずつ使う側から落ちるテストを書いて通し実装の形の判断は通った後の整理に分ける	移動	テストと実装を書く順序は変更の順序で判定するので、どの作業にも当たる作業の規律に移した
 norms/threats/README.md	concerns/threats/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/threats/defense-in-depth.md	concerns/threats/defense-in-depth.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 threats として concerns に置いた
 norms/threats/minimal-attack-surface.md	concerns/threats/minimal-attack-surface.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 threats として concerns に置いた
@@ -493,7 +493,7 @@ norms/types/decisions-as-types.md	principles/types/decisions-as-types.md	移動	
 norms/types/illegal-states-unrepresentable.md	principles/types/illegal-states-unrepresentable.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
 norms/types/knowledge-in-types.md	principles/types/knowledge-in-types.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
 norms/types/meaning-in-types.md	principles/types/meaning-in-types.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
-norms/types/named-collection-operations.md	principles/types/named-collection-operations.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/types/named-collection-operations.md	principles/types/meaning-in-types.md	統合	規則を持つ集合は規則を持つ値の一つで、meaning-in-types と同じ問い（規則をどの型に置くか）に答えるので一本にまとめた
 norms/types/parse-at-boundary.md	principles/types/parse-at-boundary.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
 norms/untrusted-input/README.md	concerns/untrusted-input/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
 norms/untrusted-input/automated-access-defense.md	concerns/untrusted-input/automated-access-defense.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
@@ -511,7 +511,7 @@ norms/verification-strategy/choose-technique-by-property.md	principles/verificat
 norms/verification-strategy/coverage-and-mutation-as-leads.md	principles/verification/coverage-and-mutation-as-leads.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
 norms/verification-strategy/enumerate-required-elements.md	principles/verification/enumerate-required-elements.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
 norms/verification-strategy/executable-specification.md	principles/verification/executable-specification.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
-norms/verification-strategy/exploratory-testing.md	principles/verification/exploratory-testing.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/exploratory-testing.md	process/README.md#自動の検証も受入条件も確かめない性質は目的を定めた探索で探し探索の結果を合否に使わない、principles/verification/regression-examples.md、process/README.md#見つけた欠陥は直す前にその欠陥で落ちる検査を足し直していないバージョンで落ちることを確かめる	分割	探索の行い方と報告は作業の記録で判定するので作業の規律に移し、経路を問わず見つけた欠陥と反例を固定する検査の性質を regression-examples に分け、修正の前に落ちることを確かめる順序を欠陥の作業の規律に移した
 norms/verification-strategy/formal-model-scope.md	principles/verification/formal-model-scope.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
 norms/verification-strategy/generate-input-domains.md	principles/verification/generate-input-domains.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
 norms/verification-strategy/independent-oracle.md	principles/verification/independent-oracle.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
@@ -538,27 +538,27 @@ structure/contracts/canonical.md	means/skeleton/contracts/canonical.md	移動	�
 structure/contracts/generated.md	means/skeleton/contracts/generated.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/contracts/http.md	means/skeleton/contracts/http.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/contracts/layout.md	means/skeleton/contracts/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
-structure/contracts/protocol.md	means/skeleton/contracts/protocol.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/contracts/protocol.md	means/skeleton/contracts/protocol.md、means/byte-stream.md	分割	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置き、バイトストリームのフレーミングと部分的な読み書きは技術の手段なので means/byte-stream.md に置いた
 structure/core/application.md	means/skeleton/core/application.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/core/composition.md	means/skeleton/core/composition.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/core/domain.md	means/skeleton/core/domain.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/core/infrastructure.md	means/skeleton/core/infrastructure.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/core/layout.md	means/skeleton/core/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
-structure/deploy/layout.md	means/skeleton/deploy/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
-structure/libs/layout.md	means/skeleton/libs/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/deploy/layout.md	means/skeleton/deploy/layout.md、means/native-executable.md、means/container-image.md	分割	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置き、実行ファイルのリンクとコンテナイメージの作り方は技術の手段なので means/native-executable.md と means/container-image.md に置いた
+structure/libs/layout.md	means/skeleton/libs/layout.md、means/vendoring.md	分割	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置き、Git のコミットで固定する取り込みは技術の手段なので means/vendoring.md に置いた
 structure/runtimes/README.md	means/skeleton/runtimes/README.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/runtimes/browser-extension/layout.md	means/skeleton/runtimes/browser-extension/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/runtimes/desktop/layout.md	means/skeleton/runtimes/desktop/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/runtimes/mobile/layout.md	means/skeleton/runtimes/mobile/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/skeleton.md	means/skeleton/README.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/surfaces/README.md	means/skeleton/surfaces/README.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
-structure/surfaces/console/layout.md	means/skeleton/surfaces/console/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/console/layout.md	means/skeleton/surfaces/console/layout.md、means/cli.md	分割	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置き、標準入出力、終了ステータス、TTY の扱いは技術の手段なので means/cli.md に置いた
 structure/surfaces/embedded/layout.md	means/skeleton/surfaces/embedded/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/surfaces/extension/layout.md	means/skeleton/surfaces/extension/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/surfaces/server/layout.md	means/skeleton/surfaces/server/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/surfaces/viewer/layout.md	means/skeleton/surfaces/viewer/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
 structure/surfaces/worker/layout.md	means/skeleton/surfaces/worker/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
-structure/tests/layout.md	means/skeleton/tests/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/tests/layout.md	means/skeleton/tests/layout.md、means/git.md	分割	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置き、比較元の属性で差分を選ぶ Git の操作は技術の手段なので means/git.md に置いた
 tools/build/cosign.md	means/cosign.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
 tools/build/devenv.md	means/devenv.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
 tools/build/git.md	means/git.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
@@ -580,3 +580,130 @@ norms/supply-chain/README.md	principles/dependencies/README.md、concerns/distri
 structure/README.md	means/README.md、means/skeleton/README.md	分割	置き場を役割で分け、手段の置き場の説明を means/README.md に、地図と部に固有の語を means/skeleton/README.md に移した
 tools/README.md	means/README.md	統合	置き場を役割で分け、製品の採用の一覧と読み方を means/README.md に一つにした
 languages/README.md	means/README.md	統合	置き場を役割で分け、言語の手段の読み方を means/README.md に一つにした
+process/README.md#契約	process/README.md#どの作業にも当たる規律	移動	「契約」を実在する利用者との契約だけを指す語にし、どの作業にも当たる作業の規律の節の名前を変えた
+CONTRIBUTING.md#改訂の規律	CONTRIBUTING.md#作業の規律	移動	標準を変える作業の規律を、process と同じ作業の規律の型と節の名前にした
+CONTRIBUTING.md#issue-は解決した-git-のコミットか直さない根拠を添えて閉じる	CONTRIBUTING.md#issue-は解決したコミットか直さない根拠を添えて閉じる	移動	作業の規律の本文から技術の名前を外した
+process/behavior-preserving.md#標準へ揃える変更は外側のルートの単位から内側の-core-へ進め揃えない箇所は理由を残す	process/behavior-preserving.md#標準へ揃える変更は規範に反する差と手段だけの差を分け手段だけの差は便益がコストを上回るときだけ揃え外側のルートの単位から内側の業務の判断へ進める	移動	作業の規律の本文から配置の規約の語を外し、標準へ揃える変更の判断を一つの節にまとめた
+process/README.md#作業中は触れた性質の速い検査だけを実行し受入は送る候補に一回だけ行う	process/README.md#作業中は触れた性質の速い検査だけを実行する、process/README.md#受入は送る候補に一度行い失敗は分類して直せる所へ送る	分割	作業中の速い検査（既定）と、送る候補への受入と失敗の分類（必須）は強さが違うので分けた
+CONTRIBUTING.md#git-履歴の役割	CONTRIBUTING.md#履歴と追跡するもの	統合	このリポジトリが標準と Git の手段に加える規約だけを、このリポジトリの規約の節にまとめた
+CONTRIBUTING.md#追跡するもの	CONTRIBUTING.md#履歴と追跡するもの	統合	このリポジトリが標準と Git の手段に加える規約だけを、このリポジトリの規約の節にまとめた
+CONTRIBUTING.md#git-のコミットメッセージ	CONTRIBUTING.md#コミットメッセージ	移動	このリポジトリが標準と Git の手段に加える規約だけを、このリポジトリの規約の節にまとめた
+CONTRIBUTING.md#type	CONTRIBUTING.md#コミットメッセージ	統合	type の表をコミットメッセージの節に含めた
+CONTRIBUTING.md#件名の書き方	CONTRIBUTING.md#コミットメッセージ	統合	件名に対象と結果を書くことは標準の本文に任せ、このリポジトリに固有の書き方だけをコミットメッセージの節に含めた
+CONTRIBUTING.md#git-のコミットを作る前の検証	CONTRIBUTING.md#コミットの前の検証	移動	このリポジトリが標準と Git の手段に加える規約だけを、このリポジトリの規約の節にまとめた
+means/csharp/publication.md#消費の重複は業務の結果と同じトランザクションに書く処理済みの記録で見分ける	means/csharp/connection.md#消費の重複は業務の結果と同じトランザクションに書く処理済みの記録で見分ける	移動	データアクセスとトランザクションの範囲の手段を connection の軸へ移した
+means/csharp/publication.md#業務の更新に伴う送信はuse-case-が開いたトランザクションに-wolverine-のアウトボックスを参加させて積む	means/csharp/connection.md#業務の更新に伴う送信はuse-case-が開いたトランザクションに-wolverine-のアウトボックスを参加させて積む	移動	データアクセスとトランザクションの範囲の手段を connection の軸へ移した
+means/typescript/connection.md#web-bff-のフロントエンドは認証のトークンを受け取らずセッション-cookie-と-csrf-のヘッダーで呼ぶ	means/typescript/publication.md#web-bff-のフロントエンドは認証のトークンを受け取らずセッション-cookie-と-csrf-のヘッダーで呼ぶ	移動	BFF のセッションの手段を publication の軸へ移した
+means/typescript/translation.md#生成した契約の型は-adapter-で業務の型へマッピングし業務の保証は業務側の構築で検証する		削除	契約と業務モデルの分離の規範と skeleton の adapter の規約の言い直しで、TypeScript に依る手段を持たなかった
+means/skeleton/contracts/http.md	means/http.md、means/json.md、means/skeleton/contracts/layout.md	分割	HTTP の使い方は HTTP を使うどのシステムにも当たるので HTTP の手段へ移し、JSON の受理は JSON の手段へ、層の置き方は contracts の構造へ移した
+means/skeleton/contracts/http.md#操作のすべての結果をステータスコードメディアタイプ判別子で一意に識別できる応答へマッピングする	means/http.md#操作のすべての結果をステータスコードメディアタイプ判別子で一意に識別できる応答へマッピングする	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#操作はリソースのパスと標準のメソッドで表しメソッドの安全と冪等の意味を副作用と一致させる	means/http.md#操作はリソースのパスと標準のメソッドで表しメソッドの安全と冪等の意味を副作用と一致させる	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#操作の入力は本文を既定にしget-の結果を変える読み取りの条件はクエリに置く	means/http.md#操作の入力は本文を既定にしget-の結果を変える読み取りの条件はクエリに置く	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#構造化データは-jsonファイル本体はそのファイル形式のメディアタイプで表す	means/http.md#構造化データは-jsonファイル本体はそのファイル形式のメディアタイプで表す	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#エラーは-problemjson-で返し内部の詳細を含めない	means/http.md#エラーは-problemjson-で返し内部の詳細を含めない	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#ヘッダーは標準のものを先に使い独自のヘッダーは接頭辞なしの構造化した値にする	means/http.md#ヘッダーは標準のものを先に使い独自のヘッダーは接頭辞なしの構造化した値にする	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#同時の更新の衝突はetag-と条件付きの要求で見分ける	means/http.md#同時の更新の衝突はetag-と条件付きの要求で見分ける	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#破壊的なバージョンはパスの先頭のメジャーバージョンで分け止める経路は廃止のヘッダーで知らせる	means/http.md#破壊的なバージョンはパスの先頭のメジャーバージョンで分け止める経路は廃止のヘッダーで知らせる	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#通信はリクエストとレスポンスの往復を既定としサーバーからの配信が必要なときは-sse-か-websocket-を使う	means/http.md#通信はリクエストとレスポンスの往復を既定としサーバーからの配信が必要なときは-sse-か-websocket-を使う	移動	HTTP の使い方の手段なので、配置の規約の skeleton から HTTP の手段へ移した
+means/skeleton/contracts/http.md#認証の失敗は-401許されない操作は-403読めない対象は-404-で返す	means/http.md#認証の失敗は-401-で返し読めない対象は-404-で返し見えるが操作を許されない対象だけを-403-で返す	統合	HTTP の手段にあった 404 と 403 の使い分けと同じ opaque-denial の実現なので、一つの節にまとめた
+means/http.md#読めない対象は-404-で返し見えるが操作を許されない対象だけを-403-で返す	means/http.md#認証の失敗は-401-で返し読めない対象は-404-で返し見えるが操作を許されない対象だけを-403-で返す	統合	skeleton の http 層にあった 401、403、404 の使い分けと同じ opaque-denial の実現なので、一つの節にまとめた
+means/skeleton/contracts/http.md#応答のキャッシュの扱いは-http-のキャッシュ指示で示し共有キャッシュを状態の置き場にしない	means/http.md#応答のキャッシュの扱いは-http-のキャッシュ指示で示し利用者ごとの応答を共有キャッシュに保存させない	移動	HTTP の使い方の手段なので HTTP の手段へ移し、キャッシュを正本にしないことは規範の言い直しなので消した
+means/skeleton/contracts/http.md#json-の受理は重複した項目名と不正な文字エンコーディングを拒否する	means/json.md#json-の受理は重複した項目名先頭の-bom孤立したサロゲートのエスケープを拒否する	移動	JSON の使い方の手段なので JSON の手段へ移し、不正な UTF-8 の拒否は Unicode の手段の節に任せた
+means/skeleton/contracts/canonical.md#値の範囲精度バリアントをidl-のスカラー制約判別付き直和型で書く	means/typespec.md#値の範囲と精度はスカラーと制約のデコレーターで書き直和型は判別子付きの-union-で書く	移動	TypeSpec の書き方の手段なので、配置の規約の canonical 層から TypeSpec の手段へ移した
+means/skeleton/contracts/canonical.md#項目を省略できるか必須か省略可能かと値に-null-を許すかnullable-と-nonnullableを別の軸で指定する	means/typespec.md#項目の省略は--でnull-は--null-で別々に書く	移動	TypeSpec の書き方の手段なので、配置の規約の canonical 層から TypeSpec の手段へ移した
+means/skeleton/contracts/canonical.md#任意の入力の既定値は-canonical-に書き提供側で生成した受け付け処理で一度だけ適用する	means/typespec.md#任意の入力の既定値は-typespec-の項目の既定値で書き生成した提供側の受け付け処理で適用する	移動	TypeSpec の書き方の手段なので、配置の規約の canonical 層から TypeSpec の手段へ移した
+means/skeleton/contracts/canonical.md#取り違えを拒否したい役割は別の型として宣言し同じ型の別名はエイリアスにする	means/typespec.md#取り違えを拒みたい役割は-scalar-で別の型にし同じ意味の別名は-alias-にする	移動	TypeSpec の書き方の手段なので、配置の規約の canonical 層から TypeSpec の手段へ移した
+means/skeleton/contracts/canonical.md#バージョンは期限つきで扱いurl-のパスに刻む恒久的な互換層を作らない	means/http.md#破壊的なバージョンはパスの先頭のメジャーバージョンで分け止める経路は廃止のヘッダーで知らせる	統合	URL のパスのバージョンを撤去の条件なしに残さないことは HTTP の手段のバージョンの節と同じ主張なので一つにし、互換の層を期限なしに置かないことは規範の言い直しなので消した
+means/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す	means/git.md#変更の単位ごとに一つのコミットを作りメインブランチのどのコミットも単独で検証を通す	移動	目的と取り消しの理由を一つにすることは作業の規律の言い直しなので見出しから除き、Git のコミットの作り方を見出しにした
+means/postgresql.md#代理キーは識別列で採番し外部に公開するキーか外部で採番するキーは-uuidv7-を既定値にし作成時刻を隠す対象には別に乱数の公開識別子を置く	means/postgresql.md#代理キーは識別列で採番しuuidv7-のキーは-uuidv7-を乱数の公開識別子は-gen_random_uuid-を既定値にする	移動	UUID の版の選び方は UUID の手段と重なるので UUID の手段へ寄せ、PostgreSQL の既定値の書き方だけを残した
+means/skeleton/README.md#既存の構成が下の置き方と違えば規範に反する差と手段だけの差を分け手段だけの差は揃える便益とコストを比べてから揃えるか残すかを決める	process/behavior-preserving.md#標準へ揃える変更は規範に反する差と手段だけの差を分け手段だけの差は便益がコストを上回るときだけ揃え外側のルートの単位から内側の業務の判断へ進める	統合	標準へ揃える変更の判断は配置の規約に限らないので、作業の規律の標準へ揃える変更の節にまとめた
+means/skeleton/README.md#認可は公開エントリポイントで強制する	means/skeleton/README.md#認可の基盤は利用者の間に権限の差があるときだけ置く	移動	認可の評価の位置を言い直した文を消し、認可の基盤を置く契機だけを残した
+means/skeleton/README.md#server-が配信するページの利用者を認証するならserver-にトークンを保持する-bff-を置く	means/skeleton/surfaces/server/layout.md	統合	BFF を置く前提を server の構造の冒頭に含めた
+means/skeleton/README.md#応答の後も続く処理を別のプロセスに分けるかはworker-の構造の前提で決める	means/skeleton/surfaces/worker/layout.md#バックグラウンド処理はリクエスト処理と計算資源か停止を分けたいときだけ-worker-のプロセスに分ける	統合	worker のプロセスに分ける契機を worker の構造の節に含めた
+means/skeleton/README.md#上の節に当たらない成果物は変更理由を共有する最も近い単位の内側に置く	means/skeleton/README.md#どの単位の前提にも当たらない成果物は変更理由を共有する最も近い単位の内側に置く	移動	節の並びに依らない見出しにした
+means/skeleton/surfaces/worker/layout.md#バックグラウンド処理はリクエスト処理とリソースや停止を分けたいときだけ-worker-のプロセスに分ける	means/skeleton/surfaces/worker/layout.md#バックグラウンド処理はリクエスト処理と計算資源か停止を分けたいときだけ-worker-のプロセスに分ける	移動	リソースを計算資源に改めた
+means/skeleton/deploy/layout.md#サービスの起動監督再起動リソースの制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	means/skeleton/deploy/layout.md#サービスの起動監督再起動計算資源の制限定時の起動は実行基盤の宣言に置きアプリケーションに再実装しない	移動	リソースを計算資源に改めた
+means/skeleton/surfaces/server/layout.md#レート制限のカウンターは-bffthrottle-の-adapter-から一時データのストアに置き超えた要求は-429-で拒む	means/skeleton/surfaces/server/layout.md#レート制限のキーと重みは-throttle-の-adapter-に置きカウンターはプロセスの外の一時データのストアに置く	移動	429 で拒む主張は HTTP のファイルにあるので見出しから外し、置き方だけを見出しにした。BFF を提供しない server にも置けるよう throttle を server の直下へ移した
+means/skeleton/tests/layout.md#サイズはテストが実際に使うリソースで決め同じテストを複数のサイズに置かない	means/skeleton/tests/layout.md#サイズはテストが実際に使う実行環境の範囲で決め同じテストを複数のサイズに置かない	移動	リソースを実行環境の範囲に改めた
+means/skeleton/core/layout.md#同じコンテキストの集約を同時に変える業務操作はその-use-case-に置き複数のコンテキストの判断を要する操作は分割を見直す	means/skeleton/core/layout.md#同じコンテキストの集約を同時に変える業務操作はその-use-case-に置き複数のコンテキストの判断を揃える調整を-portワークフローcomposition-に置かない	移動	分割を見直す主張は context-relationships の言い直しなので外し、置き方だけを見出しにした
+means/skeleton/surfaces/console/layout.md#対話の可否は-tty-と明示の指定で決め非対話では待たずに拒否する	means/cli.md#tty-の判定は標準入出力ごとに行い非対話の判定には入力の-tty-と明示の指定を使う	移動	非対話で待たずに拒否する主張は non-interactive-callers の言い直しなので外し、TTY の判定の方法を見出しにした
+means/skeleton/surfaces/console/layout.md#シークレットは引数で受けずファイルか標準入力かシークレットの保管場所から受け出力に出さない	means/cli.md#シークレットはファイル標準入力シークレットの保管場所の参照から受け値を受けるオプションを作らない	移動	出力に出さない主張は sealed-secret-type の言い直しなので外した
+means/skeleton/surfaces/console/layout.md#消す上書きする外へ送るコマンドは対象を示して確認し非対話では対象を特定した明示の承認を要求する	means/cli.md#非対話の承認は対象を特定したフラグで受けプレビューは実行と同じ入力の解決と計画を使う	移動	確認で対象を示す主張は error-prevention-recovery の言い直しなので外し、CLI での受け方を見出しにした
+means/nx.md#検証とリリースの手順の正本をルートのタスク定義に一つにする	means/skeleton/README.md#検証とリリースのタスクはルートのタスク定義だけに置きciフック開発シェルから同じタスク名の一つのコマンドで呼ぶ	統合	タスク定義の置き場は Nx に限らないので、配置の規約の検証のタスクの節にまとめた
+means/skeleton/README.md#検証は同じタスク名でリポジトリの一つのコマンドから実行する	means/skeleton/README.md#検証とリリースのタスクはルートのタスク定義だけに置きciフック開発シェルから同じタスク名の一つのコマンドで呼ぶ	統合	タスク定義の置き場は Nx に限らないので、配置の規約の検証のタスクの節にまとめた
+means/rust/README.md#採用するライブラリがない用途	means/rust/inspection.md#未使用のコードと依存をrustc-の-dead_code-と-cargo-の-unused_dependencies-で止める	統合	言語の README は採用の表だけを持つので、言語の機構で満たす用途の満たし方を軸のファイルの手段に置いた
+means/skeleton/contracts/canonical.md#カーソルは続きの位置だけを表し続きの要求も同じ認可を通す	concerns/authorization/evaluate-at-entry.md、means/skeleton/contracts/canonical.md#ページは不透明なカーソルページの大きさの既定値と上限安定した並びで表す	分割	カーソルを許可の根拠にせず続きの要求も認可を通すことは契約の配置に依らない認可の判断なので認可の規範へ移し、カーソルの型に主体と権限の項目を持たせない配置だけを canonical のページの節に残した
+means/languages.md#モデルの学習と推論で言語を分けるならモデルと前処理と後処理を一つのバージョン付きパッケージにして受け渡す	concerns/ai/training-serving-parity.md、concerns/ai/versioned-model-changes.md、means/languages.md#モデルの学習に-python-が要っても交換形式のランタイムで推論が足りるなら推論は製品の言語で行う	分割	学習側と製品側の受け渡しと出力の比較は言語の選択でなく AI モデルを持つシステムの規範なので concerns/ai に置き、成果物のバージョンはモデルの組に含め、languages.md には推論の言語の選択だけを残した
+means/rust/formation.md#domain-の状態遷移は-self-を受けて新しい値と起きた事実を返す	means/rust/formation.md#domain-の状態遷移は-self-を受けて遷移後の値を返しmut-self-で書き換えない	移動	実現する immutable-transformations は破壊的な更新を扱い、イベントを返す義務を持たないので、節を self と &mut self の使い分けに絞った
+means/typescript/publication.md#chromium-の拡張の認証は配布物にシークレットを含めず認可コードと-pkce-とリダイレクトの照合で受ける	means/typescript/publication.md#chromium-の拡張の認証はgoogle-には-getauthtokenほかの発行者には-launchwebauthflow-と拡張-id-ごとのリダイレクトで受ける	移動	クライアントシークレット、PKCE、state、リダイレクト URI の完全一致は means/oauth.md が一度だけ判定するので、節を chrome.identity で初めて決まる発行者ごとの API とリダイレクトの対応に絞った
+means/markdown.md#一つの文を一行に置き段落の中の文は軟らかい改行でつなぎ硬い改行を使わない	means/markdown.md#段落の中の行は軟らかい改行でつなぎ硬い改行を使わない	移動	一文一行は principles/documentation/sentence-endings.md が一度だけ判定するので、節を Markdown で初めて決まる軟らかい改行と硬い改行に絞った
+means/typescript/viewer.md#remote-の値は-async-の-creatememo-で読みストアへコピーしない	means/typescript/viewer.md#remote-の値は非同期の値を返す-creatememo-で読みストアへコピーしない	移動	同じファイルの次の節の判定が async の計算関数を禁じるので、見出しを非同期の値を返す createMemo に揃えた
+process/checks.md#テストオラクルを宣言し変えたテストオラクルは比較元の宣言から挙げる	principles/verification/declared-test-oracles.md、process/checks.md#変えたテストオラクルは比較元の宣言から挙げて出所を添える	分割	テストオラクルの宣言は作業の記録が無くても成果物で判定できるので規範にし、変えたテストオラクルを報告に挙げる作業を process に残した
+process/checks.md#ベースラインと既知の違反の一覧は縮める更新を既定にする	principles/verification/known-violation-baseline.md、process/checks.md#受入は更新のフラグを付けずに実行しベースラインには比較元でも出る違反だけを足す	分割	既定の更新の操作が項目を足すかは成果物で判定できるので規範にし、受入で更新のフラグを使わず確かめてから足す作業を process に残した
+process/checks.md#標準の本文を読む機械検査は標準の現在のコミットを読みそのコミットを結果に含める	principles/verification/resolved-check-inputs.md、principles/verification/known-violation-baseline.md、process/checks.md#標準との照合を範囲の規範に未解決を残さずに終えたら照合した標準のコミットをベースラインに記録する	分割	検査の入力の解決とベースラインでの照合は成果物で判定できるので、固定しない外部の入力とベースライン一般の規範にし、照合を終えたコミットを記録する作業を process に残した
+process/release.md#成果物をバージョンとして固定し署名と出所を同じビルドで作って受け取る側で検証する	concerns/distribution/distributed-artifact-provenance.md、principles/dependencies/known-vulnerabilities.md	分割	署名、来歴、脆弱性の検査がどのビルドの成果物に対するものかは成果物で判定できるので、それぞれの規範の判定にし、作業の判定が残らない節を消した
+process/new-system.md#開発環境と依存サービスを宣言とロックファイルから再現できるようにする	principles/dependencies/pinned-dependencies.md、process/new-system.md#使うツールは所有者が採用した手段のうち前提が成り立つものから選ぶ	分割	開発環境の再現は成果物で判定できるので依存の固定の規範にし、採用の判断を経ずにツールを使う作業の判定を process に残した
+means/git.md#メインブランチへの統合の方式を一つに決め新しく決めるならリベースを既定にする	means/git.md#メインブランチへの統合の方式を一つに決め新しく決めるときはマージコミットとスカッシュの条件に当たらなければリベースを選ぶ	移動	手段は強さを持たないので、規律の強さの既定と読める「既定にする」を、ほかの方式の条件に当たらないときに選ぶという選び方に言い換えた
+means/http.md#操作の入力は本文を既定にしget-の結果を変える読み取りの条件はクエリに置く	means/http.md#操作の入力は本文に置きget-の結果を変える読み取りの条件はクエリに置く	移動	手段は強さを持たないので、規律の強さの既定と読める「既定にし」を「置き」に言い換えた
+means/http.md#通信はリクエストとレスポンスの往復を既定としサーバーからの配信が必要なときは-sse-か-websocket-を使う	means/http.md#通信はリクエストとレスポンスの往復で行いサーバーからの配信が必要なときだけ-sse-か-websocket-を使う	移動	手段は強さを持たないので、規律の強さの既定と読める「既定とし」を、判定のとおり配信の要件があるときだけ常時接続を使う形に言い換えた
+means/languages.md#言語の違う単位は既定で別のプロセスと-protocol-でつなぎ同じプロセスのネイティブの-abi-は別のプロセスを置けない-host-か計測の根拠があるときに限る	means/languages.md#言語の違う単位は別のプロセスと-protocol-でつなぎ同じプロセスのネイティブの-abi-は別のプロセスを置けない-host-か計測の根拠があるときに限る	移動	手段は強さを持たないので、規律の強さの既定と読める「既定で」を除いた。同じプロセスに置ける場合は見出しの後半が限っている
+means/skeleton/README.md#依存はエントリポイントと-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表の辺を既定にする	means/skeleton/README.md#依存はエントリポイントと-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表と許可リストの辺に限る	移動	手段は強さを持たないので、規律の強さの既定と読める「既定にする」を、本文のとおり表の辺とアーキテクチャテストの許可リストに加えた辺に限る形に言い換えた
+means/wcag.md#cjk-の文字のコントラストは大きな文字の値ではなく通常の文字の値を既定で満たす	means/wcag.md#cjk-の文字のコントラストは大きな文字に当たる大きさを決めるまで大きな文字の値ではなく通常の文字の値で満たす	移動	手段は強さを持たないので、規律の強さの既定と読める「既定で」を、本文の例外の条件（大きな文字に当たる大きさを決めるまで）に言い換えた
+means/csharp/conventions.md#汎用的な名前は拒否リストのアナライザーかレビューで止める	means/csharp/conventions.md#汎用的な名前は拒否リストのアナライザーで止める	移動	レビューで見るという作業の指図は判定を持たず成果物で決まらないので除き、手段をアナライザーの診断に絞った
+means/csharp/conventions.md#ドキュメントコメントの要否はレビューで決め存在を一律に強制せず書いたコメントの形をアナライザーで検査する	means/csharp/conventions.md#ドキュメントコメントは存在を一律に強制せず書いたコメントの形をアナライザーで検査する	移動	要否をレビューで決めるという作業の指図は判定を持たず成果物で決まらないので、見出しから除いた
+means/csharp/publication.md#予約と内部のジョブを積むローカルキューは永続化し旧バージョンの有無はストアの中身で確かめる	means/csharp/publication.md#予約と内部のジョブを積むローカルキューは永続化し旧バージョンのメッセージがストアに残る間は旧バージョンを読む	移動	確かめ方という作業の言い方を、ストアに旧バージョンのメッセージが残る間は旧バージョンを読むという成果物の状態に言い換えた
+means/csharp/publication.md#host-が求めない-native-aot-とトリミングは起動時間とサイズの計測依存の互換性の確認を済ませてから出荷する設定での解析と合わせて採用する	means/csharp/publication.md#host-が求めない-native-aot-とトリミングは起動時間とサイズの計測が必要を示したときに限って採用し出荷する設定の発行で解析の警告をエラーにする	移動	確認を済ませてからという作業の順序を、計測が示す条件と出荷する設定で警告をエラーにする成果物の状態に言い換えた
+means/skeleton/runtimes/mobile/layout.md#配布するならシェルネイティブライブラリその依存ライブラリを一つの成果物にし開発環境の無い端末で確かめる	means/skeleton/runtimes/mobile/layout.md#配布するならシェルネイティブライブラリその依存ライブラリを一つの成果物にし開発環境の無い端末での検査を持つ	移動	確かめるという作業の言い方を、開発環境の無い端末での検査を持つという成果物の状態に言い換えた
+means/typescript/publication.md#vscode-のシークレットは-secretstorage-に置き実際のバックエンドを確かめる	means/typescript/publication.md#vscode-のシークレットは-secretstorage-に置きos-の鍵の保護を持たないバックエンドでは永続保管しない	移動	確かめるという作業の言い方を、鍵の保護を持たないバックエンドの環境で永続保管しないという振る舞いに言い換えた
+means/web-vitals.md#web-の画面は-lcpinpcls-を端末の区分ごとの実ユーザー計測の-75-パーセンタイルで判断し前後の比較には-tbt-を使う	means/web-vitals.md#web-の画面は-lcpinpcls-の目標を端末の区分ごとの実ユーザー計測の-75-パーセンタイルに置き前後の比較には-tbt-を使う	移動	判断するという作業の言い方を、目標を置く計測の区分という成果物の状態に言い換えた
+CONTRIBUTING.md#主張は-readme-の置き場の手続きで一つの置き場に決めほかの置き場からは根拠の欄かリンクで指すだけにする	README.md#置き場	統合	成果物だけで判定できる標準の本文の形なので作業の規律から外し、README の置き場の手続きにまとめた
+CONTRIBUTING.md#従うプロジェクトの多くを違反にする改訂は改訂する側が変えた判定影響移し方を示しプロジェクトにバージョンの照合を課さない	CONTRIBUTING.md#従うプロジェクトを違反にしうる改訂は変えた判定影響するシステム移し方を同じ変更で示す	移動	プロジェクトがバージョンを照合しないことは README のプロジェクトからの参照が述べるので、見出しを改訂する側が示すものに絞った
+CONTRIBUTING.md#標準の本文の検査は読み手の判断を誤らせる壊れ方を防ぐものに限る	CONTRIBUTING.md#改訂の質は形式の検査の合格でなく保守用の評価ケースへの答えで示す、CONTRIBUTING.md#コミットの前の検証	分割	作業の記録で判定する改訂の質の示し方を作業の規律に残し、検査に足すものの範囲をこのリポジトリの規約へ移した
+CONTRIBUTING.md#所有者が自作したツールとライブラリは採用と利用者が守る契約だけを標準に置く	README.md#置き場	統合	置き場の決めごとなので、README の置き場の手続きにまとめた
+CONTRIBUTING.md#判断の根拠となる事実は一次資料で確かめてから出典と確かめた日を添えて書く	CONTRIBUTING.md#判断の根拠となる事実は一次資料で確かめてから書く、README.md#置き場、CONTRIBUTING.md#規範、CONTRIBUTING.md#手段	分割	確かめる作業を作業の規律に残し、事実の置き場を README の置き場へ、出典とバージョンの添え方を規範と手段の型へ移した
+concerns/privacy/third-party-processing.md#個人情報を外部へ渡す先ごとに委託か提供か所在の国保持と二次利用の条件を確かめてから送る	concerns/privacy/third-party-processing.md#個人情報を外部へ渡す先ごとに委託か提供か所在の国保持と二次利用の条件を記録し根拠のある先へだけ送る	移動	見出しの「確かめてから送る」は送る前の作業で判定するので、渡す先ごとの条件の記録と根拠の有無という成果物の状態に言い換えた
+concerns/interaction/usability-evaluation.md	process/ui.md#使い勝手は利用者の代表に実際の作業をさせて観察し少人数の観察を開発の周期ごとに繰り返す	移動	利用者の代表に操作させたか、観察の後に直して確かめたか、点検の人数と表は、評価の作業の記録で判定するので、UI に届く変更の作業の規律に移し、訳した言語と地域の利用者での観察を同じ節に含めた
+concerns/localization/translatable-messages.md#変数を含む文言は連結でなく一文のメッセージの書式で書き翻訳者に文脈を渡し擬似翻訳で未抽出とはみ出しを先に見つける	concerns/localization/translatable-messages.md#変数を含む文言は連結でなく一文のメッセージの書式で書き翻訳者に文脈を渡し擬似翻訳で未抽出とはみ出しが見つからない状態に保つ	移動	見出しの「先に見つける」は作業の順序で判定するので、擬似翻訳で未抽出とはみ出しが見つからない成果物の状態に言い換え、訳した後の利用者での観察は UI に届く変更の作業の規律に移した
+concerns/accessibility/accessible-documents.md#利用者に配る文書はシステムに画面があるかどうかにかかわらず構造と代替テキストと読み順を付けて支援技術で読めることを確かめる	concerns/accessibility/accessible-documents.md#利用者に配る文書はシステムに画面があるかどうかにかかわらず構造と代替テキストと読み順を付けて支援技術で読めるようにする	移動	見出しの「読めることを確かめる」は確かめる作業を指すので、支援技術で読める文書の状態に言い換え、自動検査の合格を適合として報告しないことは検証の合格の報告の作業の規律に移した
+concerns/accessibility/screen-accessibility.md#他者が使う画面は採用した画面の基準の水準を満たし自動検査に手作業と支援技術での確認を加えて確かめる	concerns/accessibility/screen-accessibility.md#他者が使う画面は自動検査で見つからない達成基準を含めて採用した画面の基準の水準を満たす	移動	見出しの「確認を加えて確かめる」は確かめる作業を指すので、自動検査で見つからない達成基準も満たす画面の状態に言い換え、手作業と支援技術で確かめてから受け入れることは UI に届く変更の作業の規律に移した
+concerns/accessibility/mandated-conformance.md#法令や契約によるアクセシビリティの要求は市場対象立場適用日から適用される要求とバージョンを先に判定して記録しその要求を満たしてから提供する	concerns/accessibility/mandated-conformance.md#法令や契約によるアクセシビリティの要求は市場対象立場適用日から適用される要求とバージョンを判定して記録し提供する-ui-はその要求を満たす	移動	見出しの「先に判定」「満たしてから提供する」は作業の順序を指すので、判定の記録と提供している UI が要求を満たす状態に言い換えた
+concerns/ai/adoption-against-baseline.md#ai-モデルで作る機能は受入の基準を数で先に決めモデルを使わないベースライン実装と比べて採否と方式を決める	concerns/ai/adoption-against-baseline.md#ai-モデルで作る機能は数で決めた受入の基準でモデルを使わないベースライン実装と比べて採否と方式を決める	移動	見出しの「数で先に決め」は作業の順序を指すので、採用したモデルが数で決めた受入の基準とベースライン実装との比較の結果を持つ状態に言い換えた
+concerns/localization/font-glyph-supply.md#表示する文字の字形が対象の端末で出るかを実機で確かめ出ないときのフォントの供給を言語の宣言とは別に決める	concerns/localization/font-glyph-supply.md#表示する文字の字形は対象の端末で出ることを実機の表示で示し出ないときのフォントの供給を言語の宣言とは別に決める	移動	見出しの「実機で確かめ」は作業を指すので、字形が出ることを実機の表示の検査の結果で示す成果物の状態に言い換えた
+concerns/persistence/partition-key-choice.md#データの分割は計測で一つの置き場の限界を示してから入れ分割キーは主なクエリと一つのコミットが一つのパーティションに閉じる値から選ぶ	concerns/persistence/partition-key-choice.md#データの分割は計測が一つの置き場の限界を示した箇所に限って入れ分割キーは主なクエリと一つのコミットが一つのパーティションに閉じる値から選ぶ	移動	見出しの「示してから入れ」は作業の順序を指すので、計測が限界を示した箇所に限って分割する成果物の状態に言い換えた
+concerns/resilience/failover-automation.md#障害時のフェイルオーバーを自動にするかは判断を待てる時間と隔離の確実さで決め元のシステムへは再同期と照合を確かめてから戻す	concerns/resilience/failover-automation.md#障害時のフェイルオーバーを自動にするかは判断を待てる時間と隔離の確実さで決め元のシステムへは再同期と照合の結果を条件に戻す	移動	見出しの「確かめてから戻す」は作業の順序を指すので、再同期と照合の結果を戻す条件にする成果物の状態に言い換えた
+concerns/service-levels/performance-regression-detection.md#性能の劣化は変更の無い実行でのばらつきの幅を測ってから閾値を置きばらつきの小さい量だけを受入の判定に使う	concerns/service-levels/performance-regression-detection.md#性能の劣化の閾値は変更の無い実行でのばらつきの幅より大きく置きばらつきの小さい量だけを受入の判定に使う	移動	見出しの「測ってから閾値を置き」は作業の順序を指すので、閾値をばらつきの幅より大きく置く成果物の状態に言い換えた
+concerns/threats/threat-model.md#守る資産想定する攻撃者信頼境界を脅威モデルに書き境界を変える変更で更新する	concerns/threats/threat-model.md#守る資産想定する攻撃者信頼境界を脅威モデルに書き今のシステムの境界と一致させる	移動	見出しの「変更で更新する」は作業の契機を指すので、脅威モデルを今のシステムの境界と一致させる成果物の状態に言い換えた
+concerns/caching/bounded-staleness.md#取得キャッシュは依存する正本許す古さ無効化の対象を決めてから置き古さをその範囲に収める	concerns/caching/bounded-staleness.md#取得キャッシュは依存する正本許す古さ無効化の対象を定めた結果だけに置き古さをその範囲に収める	移動	見出しの「決めてから置き」は作業の順序を指すので、依存、許す古さ、無効化の対象を定めた結果だけにキャッシュを置く成果物の状態に言い換えた
+concerns/privacy/anonymity-before-release.md#個人に由来するデータを匿名として外へ出す前に受け手が使える補助の情報と出した物の組み合わせで本人を識別できないことを判定する	concerns/privacy/anonymity-before-release.md#個人に由来するデータを匿名として外へ出すのは受け手が使える補助の情報と出した物の組み合わせで本人を識別できないと判定した物に限る	移動	見出しの「外へ出す前に判定する」は作業の順序を指すので、識別できないと判定した物に限って匿名として出す成果物の状態に言い換えた
+CONTRIBUTING.md#標準を満たせない事象は原因を持つ一つの所有者を特定してそこへ報告する	process/README.md#原因が自分の変えられない範囲にあれば原因のある所有者を一つ特定して報告し回避策と分ける	統合	標準を改訂する作業でなく標準を適用する作業の規律なので process へ移し、依存と環境の不具合の報告と一つにした
+CONTRIBUTING.md#標準を満たせない事象は原因のある所有者を一つ特定してそこへ報告する	process/README.md#原因が自分の変えられない範囲にあれば原因のある所有者を一つ特定して報告し回避策と分ける	統合	標準を改訂する作業でなく標準を適用する作業の規律なので process へ移し、依存と環境の不具合の報告と一つにした
+process/unknown-cause.md#原因が依存環境他の所有者のシステムにあればその所有者へ報告し回避策と分ける	process/README.md#原因が自分の変えられない範囲にあれば原因のある所有者を一つ特定して報告し回避策と分ける	統合	原因が変えられない範囲にあるときの報告は欠陥を調べる作業に限らないので、標準を満たせない事象の報告と一つにしてどの作業にも当たる規律にした
+means/typescript/inspection.md#ミューテーションテストのレポートは原因を確かめてから未検出として扱う	means/typescript/mutator.md#ミューテーションテストのレポートは原因を確かめてから未検出として扱う、means/typescript/mutator.md#生き残ったミュータントを品質ゲートにせずthresholdsbreak--fail-on-survivedクリティカルリージョンを設定しない、means/typescript/mutator.md#ミュータントの型検査は-typecheck-を-true-にして必ず行う	分割	同じツールの手段が二つのファイルに分かれ、品質ゲートと型検査の判定が mutator の節と重なっていたので、重なる判定はその節に任せ、残りを mutator の採用ファイルへ移した
+process/dependencies.md#固定を緩めずにロックファイルを更新し他の変更と混ぜない	process/README.md#変更の単位は目的と取り消しの理由を一つにする、principles/dependencies/pinned-dependencies.md、principles/dependencies/known-vulnerabilities.md	分割	固定を緩めない更新は pinned-dependencies の必須が、更新した依存の脆弱性の照合は known-vulnerabilities の必須が、振る舞いの変更と混ぜないことは変更の単位の規律が既に持っていたので、重ねて持たずにそれぞれへ寄せた
+process/behavior-preserving.md#実践	process/behavior-preserving.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/checks.md#実践	process/checks.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/data-and-contracts.md#実践	process/data-and-contracts.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/dependencies.md#実践	process/dependencies.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/incident.md#実践	process/incident.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/new-system.md#実践	process/new-system.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/performance.md#実践	process/performance.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/release.md#実践	process/release.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/ui.md#実践	process/ui.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/unknown-cause.md#実践	process/unknown-cause.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/unknown-meaning.md#実践	process/unknown-meaning.md#作業の規律	移動	変更の性質ごとの実践を、規範と同じく前提、強さ、判定の欄を持つ作業の規律の型と節の名前にした
+process/behavior-preserving.md#止める条件	process/behavior-preserving.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/checks.md#止める条件	process/checks.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/data-and-contracts.md#止める条件	process/data-and-contracts.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/dependencies.md#止める条件	process/dependencies.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/incident.md#止める条件	process/incident.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/new-system.md#止める条件	process/new-system.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/performance.md#止める条件	process/performance.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/release.md#止める条件	process/release.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/ui.md#止める条件	process/ui.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/unknown-cause.md#止める条件	process/unknown-cause.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/unknown-meaning.md#止める条件	process/unknown-meaning.md#作業の規律	統合	止める条件を、それぞれの作業の規律の判定にした
+process/data-and-contracts.md#データは切り替えの方式ごとの順序で移す	process/data-and-contracts.md#データは切り替えの方式ごとの順序で移し戻れないステップへは照合を通してから進み照合の結果を残す	移動	戻れないステップの前に照合する作業の順序と照合の記録を、移行の照合の規範から移し、データを移す順序の作業の規律に含めた
+process/incident.md#運用の訓練は手順を知る人を除いて行い復元と再構築は実際に別の環境で行う	process/incident.md#運用の訓練は手順を知る人を除いて行い再構築は実際に別の場所で行う、process/incident.md#作り直せない正本の復元は別の環境で最も時間のかかる経路を含めて実際に行い変更の後と決めた間隔で繰り返す	分割	復元の演習を、復元できるバックアップの規範から移した作業の順序とまとめて一つの作業の規律にし、再構築の訓練と分けた
+process/new-system.md#作る前に既製のものと既にあるもので目的を満たせるかを目的の具体例で試す	process/README.md#作る前に既製のものと既にあるもので目的を満たせるかを目的の具体例で試す	移動	新しいシステムに限らず新しく作る前に当たるので、候補を目的の具体例で試す作業の順序を再利用の規範から移してまとめ、どの作業にも当たる規律にした
+process/ui.md#受入条件が確かめない性質は目的を定めた探索で探す	process/README.md#自動の検証も受入条件も確かめない性質は目的を定めた探索で探し探索の結果を合否に使わない	統合	UI に限らず当たるので、探索的テストの規範から移した探索の扱いとまとめ、どの作業にも当たる規律にした
+process/unknown-cause.md#直す前にその欠陥で落ちる再現を作る	process/README.md#見つけた欠陥は直す前にその欠陥で落ちる検査を足し直していないバージョンで落ちることを確かめる	統合	原因が分からない変更に限らず、見つけた欠陥を直すときに当たるので、どの作業にも当たる規律にまとめた

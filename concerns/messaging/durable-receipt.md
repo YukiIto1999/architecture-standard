@@ -3,12 +3,14 @@
 上流が再配送しないか、上流の保持が処理より先に切れるなら、受領を返した後の停止でジョブが失われる。
 受信したペイロードをコンシューマーのデータストア（インボックス）にコミットしてから上流へ受領（ack）を返し、処理は保存した項目から行う。署名付きの受信（Webhook）は、インボックスへコミットする前に署名を検証する（[authenticated-webhooks](../authentication/authenticated-webhooks.md)）。
 項目を完了にするのは、処理の結果と処理済みの記録（[durable-inbox](../idempotency/durable-inbox.md)）のコミットの後に限る。
-インボックスが満杯のときの拒否は [admission-control](../resilience/admission-control.md) に従う。
+インボックスが満杯のときは、受領を返さずに明示的に拒む（[admission-control](../resilience/admission-control.md)）。
 
+- 問い: 上流の再配送に頼れない受信で、受領をいつ返すか。
+- 前提: 常に
+- 範囲の注: 受領を返したジョブを失えない消費で、上流の再配送に頼れないもの（再配送しない Webhook、保持期間の短いブローカー、ACK の期限より長い処理、プロセスの中のキュー）に当たる。上流が処理の完了まで ACK を待って再配送する消費は当たらない。
 - 強さ: 既定
-- 前提: 受領を返したジョブを失えない消費で、上流の再配送に頼れないこと（再配送しない Webhook、保持期間の短いブローカー、ACK の期限より長い処理、プロセスの中のキュー）。非適用: 上流が処理の完了まで ACK を待って再配送する消費。
 - トレードオフ: インボックスが上流の保持の責任（保管、刈り取り、満杯の扱い）を引き継ぐ。
-- 実現する: [dead-letter-exit](./dead-letter-exit.md)
 - 判定:
   - ペイロードをインボックスにコミットする前に上流へ ACK を返す。
   - 処理の結果をコミットする前に、インボックスの項目を完了にする。
+- 根拠: [dead-letter-exit](./dead-letter-exit.md)、[durable-inbox](../idempotency/durable-inbox.md)

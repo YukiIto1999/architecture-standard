@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 主題・関心の `## 問い`（移行中は `## 規範` も）、層の README の `## 主題`・`## 関心`、means/README.md の `## 手段` を生成する。
+// 主題・関心の `## 問い`、層の README の `## 主題`・`## 関心`、means/README.md の `## 手段`、process/README.md の `## 変更の性質` を生成する。
 // code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間だけを書き換える。
 // verify.mjs の indexes は同じ関数で照合する。
 // usage: index.mjs [--standard-root ROOT] [--write]
@@ -7,22 +7,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  ALLOW_LEGACY,
   CONCERNS_DIR,
   MEANS_DIR,
   NORM_AREAS,
+  PROCESS_DIR,
   TECHNOLOGY_README,
   TECHNOLOGY_TABLE_ERROR,
+  applicationLine,
   collectMeans,
   collectNormDirectories,
   collectNorms,
   decodeAnchor,
-  fieldText,
   firstFieldText,
-  firstSentence,
   headingAnchors,
   isDirectory,
   makeReader,
+  memberFiles,
   parseMarkdown,
   readTechnologies,
   resolveFrom,
@@ -32,18 +32,12 @@ export const BEGIN = "<!-- generated:begin -->";
 export const END = "<!-- generated:end -->";
 export const REWRITE = "node skills/standard-update/scripts/index.mjs --write";
 
-// 強さ（問いの規範では要約）の並び。グループの規範は混在を持たない。
+// 強さの要約の並び。
 const STRENGTH_ORDER = ["必須", "混在", "既定"];
 const byCodePoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const slugOf = (file) => path.posix.basename(file, ".md");
 const escapeCell = (text) => text.replaceAll("|", "\\|");
 const titleOf = (norm) => norm.heading?.text ?? slugOf(norm.file);
-
-/** 前提の欄の最初の文。欄が無ければ空。 */
-export function premiseSentence(norm) {
-  const field = norm.fields.get("前提")?.[0];
-  return field ? firstSentence(fieldText(field)) : "";
-}
 
 /** 必須を先、次に混在、既定、それ以外を後に置き、同じ強さの中は slug の code point 順に並べる。 */
 function byStrengthAndSlug(a, b) {
@@ -55,16 +49,11 @@ function byStrengthAndSlug(a, b) {
 }
 
 /**
- * 規範ごとに、それを `- 実現する:` で指す手段の一覧を作る。
- * 手段の節と、移行中は `- 実現する:` を持つ旧い型の規範を、パス順、同じファイルでは見出し順に並べる。
+ * 規範ごとに、それを `- 実現する:` で指す手段の節の一覧を作る。パス順、同じファイルでは見出し順に並べる。
  */
-function realizersByNorm(norms, means, anchorOf, allowLegacy) {
-  const sources = [...means];
-  if (allowLegacy) for (const norm of norms.values()) {
-    if (norm.kind === "legacy" && norm.fields.has("実現する")) sources.push(norm);
-  }
+function realizersByNorm(norms, means, anchorOf) {
   const result = new Map();
-  for (const source of sources) {
+  for (const source of means) {
     for (const field of source.fields.get("実現する") ?? []) {
       for (const link of field.links) {
         const target = resolveFrom(source.file, link.target);
@@ -94,14 +83,17 @@ function hrefFrom(dir, file) {
   return relative.startsWith("../") ? relative : `./${relative}`;
 }
 
-/** `## 規範`（旧い型を含む）か `## 問い` の表と手段。終端の空行で marker が表の行として描かれるのを防ぐ。 */
-function normBlock(group, legacy, realizers) {
+/** `## 問い` の表と手段。終端の空行で marker が表の行として描かれるのを防ぐ。 */
+function normBlock(group, realizers) {
   const members = [...group.norms].sort(byStrengthAndSlug);
-  const lines = legacy ? ["| 規範 | 強さ | 前提 |", "|---|---|---|"] : ["| 問い | 答え | 強さ | 前提 |", "|---|---|---|---|"];
+  const lines = ["| 問い | 答え | 強さ | 前提 |", "|---|---|---|---|"];
   for (const norm of members) {
-    const cells = [];
-    if (!legacy) cells.push(escapeCell(firstFieldText(norm.fields, "問い")));
-    cells.push(`[${escapeCell(titleOf(norm))}](./${slugOf(norm.file)}.md)`, escapeCell(norm.strength ?? ""), escapeCell(legacy ? premiseSentence(norm) : firstFieldText(norm.fields, "前提")));
+    const cells = [
+      escapeCell(firstFieldText(norm.fields, "問い")),
+      `[${escapeCell(titleOf(norm))}](./${slugOf(norm.file)}.md)`,
+      escapeCell(norm.strength ?? ""),
+      escapeCell(firstFieldText(norm.fields, "前提")),
+    ];
     lines.push(`| ${cells.join(" | ")} |`);
   }
   return ["", ...lines, ...realizerLines(group.dir, members, realizers), ""];
@@ -115,9 +107,7 @@ function realizerLines(dir, members, realizers) {
   for (const norm of withMeans) {
     lines.push(`- [${slugOf(norm.file)}](./${slugOf(norm.file)}.md)`);
     for (const source of realizers.result.get(norm.file)) {
-      const href = hrefFrom(dir, source.file);
-      const target = source.kind === "legacy" ? href : `${href}#${realizers.anchorOf(source.file, source.heading)}`;
-      lines.push(`  - [${source.heading.text}](${target})（${source.file}）`);
+      lines.push(`  - [${source.heading.text}](${hrefFrom(dir, source.file)}#${realizers.anchorOf(source.file, source.heading)})（${source.file}）`);
     }
   }
   return lines;
@@ -179,6 +169,21 @@ function meansBlock(root, norms, means, technologies, read, anchorOf) {
 }
 
 /**
+ * process/README.md の `## 変更の性質`。性質のファイルを slug 順に並べ、H1 の題、H1 の直後の適用の行、ファイルへのリンクを載せる。
+ * 適用の行の無いファイルは verify.mjs の processes が拒む。表には空のセルで載せる。
+ */
+function processBlock(root, read) {
+  const lines = ["| 性質 | 当たる作業 | ファイル |", "|---|---|---|"];
+  for (const file of memberFiles(root, PROCESS_DIR)) {
+    const doc = read(file);
+    const title = doc.headings.find((heading) => heading.level === 1)?.text ?? slugOf(file);
+    const scope = applicationLine(doc)?.text ?? "";
+    lines.push(`| ${escapeCell(title)} | ${escapeCell(scope)} | [${slugOf(file)}](./${path.posix.basename(file)}) |`);
+  }
+  return ["", ...lines, ""];
+}
+
+/**
  * marker の行の位置を探す。marker は `## <section>` の節の、code fence の外の行だけを数える（fence の中の例は生成に使わない）。
  * 誤りがあれば error を返す。
  */
@@ -209,16 +214,15 @@ function locateMarkers(text, section) {
 const readText = (root, file) => (fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), "utf8") : null);
 
 /**
- * 主題・関心、両層、means の README の生成を計画する。返り値の要素は { file, line, current, next, error }。
+ * 主題・関心、両層、means と process の README の生成を計画する。返り値の要素は { file, line, current, next, error }。
  * error があれば next は null で、そのファイルは生成できない。
  */
 export function planIndexes(root, read = makeReader(root), model = {}) {
   const directories = model.directories ?? collectNormDirectories(root, read);
   const norms = model.norms ?? collectNorms(root, read, directories);
   const means = model.means ?? collectMeans(root, read);
-  const allowLegacy = model.allowLegacy ?? ALLOW_LEGACY;
   const anchorOf = anchorLookup(read);
-  const realizers = realizersByNorm(norms, means, anchorOf, allowLegacy);
+  const realizers = realizersByNorm(norms, means, anchorOf);
   const plan = [];
   // block は生成する行を返すか、生成の元が無ければ { error } を返す。
   const generate = (file, section, block) => {
@@ -242,16 +246,14 @@ export function planIndexes(root, read = makeReader(root), model = {}) {
     plan.push({ file, line: markers.begin + 1, current, next, error: null });
   };
   for (const [area, groups] of directories) {
-    for (const group of groups) {
-      const hasLegacy = group.norms.some((norm) => norm.kind === "legacy");
-      generate(group.file, allowLegacy && hasLegacy ? "規範" : "問い", () => normBlock(group, allowLegacy && hasLegacy, realizers));
-    }
+    for (const group of groups) generate(group.file, "問い", () => normBlock(group, realizers));
     generate(`${area}/README.md`, area === CONCERNS_DIR ? "関心" : "主題", () => layerBlock(area, groups));
   }
   generate(TECHNOLOGY_README, "手段", () => {
     const technologies = model.technologies ?? readTechnologies(root, read);
     return technologies ? meansBlock(root, norms, means, technologies, read, anchorOf) : { error: TECHNOLOGY_TABLE_ERROR };
   });
+  generate(`${PROCESS_DIR}/README.md`, "変更の性質", () => processBlock(root, read));
   return plan;
 }
 

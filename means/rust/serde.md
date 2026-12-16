@@ -8,7 +8,6 @@
 
 Serde を既定にする。前提は、Rust で wire 形式（JSON など）と値を相互に変換すること。
 公開契約のデコードとエンコードは生成した codec が担い、Serde の `derive` は生成 DTO と内部の保存用の表現に使う。
-ドメイン型に `Deserialize` を `derive` しないこと、必須と `null` の扱い、未知の項目の扱いは [translation](./translation.md) が扱う。
 
 ## 判断基準
 

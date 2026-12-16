@@ -8,7 +8,7 @@ HTTP の API を公開するサーバーの骨格、HTTP の経路の横断的�
 
 ASP.NET Core の Minimal API、組み込みのミドルウェア、標準の Cookie 認証、標準の OpenID Connect ハンドラーを既定にし、同じ用途に別の機構を重ねない。前提は、C# の実装単位が HTTP の surface を持つことである。
 
-サーバーのエンドポイントの登録は、公開契約の HTTP binding ごとに生成したものを `Program.cs` で合成する。認証と認可の順序、認証主体の決め方、BFF でのトークンの保持、エラーのマッピングは [publication](./publication.md) が扱う。
+サーバーのエンドポイントの登録は、公開契約の HTTP binding ごとに生成したものを `Program.cs` で合成する。
 
 ## 判断基準
 

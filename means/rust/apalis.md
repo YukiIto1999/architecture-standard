@@ -10,7 +10,7 @@ apalis と apalis-postgres を既定にする。前提は、PostgreSQL を使い
 外部のブローカー、durable workflow の基盤、メッセージバスとしては使わない。
 固定の時刻と間隔での起動は、apalis-cron などの cron のスケジューラで組まない。実行基盤の定時起動を [worker](../skeleton/surfaces/worker/layout.md) の schedule のエントリポイントが受ける。
 ハンドラーの依存は `Data` のエクストラクターで受け取り、ハンドラーの中で生成しない。
-worker の並行度、パニック、停止は [coordination](./coordination.md)、ペイロードのデコードは [translation](./translation.md)、キューのマイグレーションの適用は [sqlx-cli](./sqlx-cli.md) で扱う。
+apalis-postgres が公開するキューのマイグレーションは、worker の起動時でなくデプロイのタスクで、[sqlx-cli](./sqlx-cli.md) で適用する。
 
 現行の設定（2026-12-02 確認、apalis 1.3.0、apalis-postgres 1.2.0）:
 
@@ -20,7 +20,7 @@ worker の並行度、パニック、停止は [coordination](./coordination.md)
 - `Monitor::shutdown_timeout` を設定すると、その時間が過ぎた時点で実行中のハンドラーを残したまま `run` が返る。
 - apalis-postgres は試行回数をジョブのテーブルの `attempts` と `max_attempts`（既定 25）で管理し、停止で取り残されたジョブを再投入するときも `attempts` を増やす。実行をまたぐ再実行の回数は、停止をまたいでこのテーブルが数える。
 - ジョブのテーブルには `(job_type, idempotency_key)` の一意インデックスがあり、同じ `idempotency_key` での二度目のプッシュを一意制約違反で拒否する。タスクの識別子は、プッシュで指定しなければ ULID で割り当てられる。
-- キューのマイグレーションは `PostgresStorage::migrations()` の `Migrator` を使い、worker の起動時ではなくデプロイのタスクで適用する。
+- apalis-postgres は、キューのマイグレーションを `PostgresStorage::migrations()` の `Migrator` として公開する。
 
 ## 判断基準
 

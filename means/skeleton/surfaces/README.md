@@ -21,7 +21,7 @@ surface は、対話様式ごとのエントリポイントである。
 
 自己ホストと埋め込みの surface では `composition`、viewer では `app` がコンポジションルートである。
 core の構築（[core/composition](../core/composition.md) の `build_core`）はコンポジションルートから呼ばれるコンポーネントであり、コンポジションルートを二つにしない。
-コンポジションルート以外の単位は、コンポジションルートを参照しない。surface の外との依存は [skeleton](../README.md) で定める。
+コンポジションルート以外の単位は、コンポジションルートを参照しない。
 
 - 実現する: [composition-root](../../../principles/modularity/composition-root.md)
 - 判定: コンポジションルートの外の単位が、具体的な adapter を生成するか、コンポジションルートを参照している。

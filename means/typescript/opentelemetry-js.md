@@ -6,7 +6,7 @@
 
 ## 採用
 
-OpenTelemetry JS の `WebTracerProvider` とスパンイベント、OTLP/HTTP のトレースエクスポーターを、host の adapter で構成する。採用済みのコレクターを持つプロジェクトに適用される。手段は [viewer](./viewer.md) にある。
+OpenTelemetry JS の `WebTracerProvider` とスパンイベント、OTLP/HTTP のトレースエクスポーターを、host の adapter で構成する。採用済みのコレクターを持つプロジェクトに適用される。
 
 ## 判断基準
 

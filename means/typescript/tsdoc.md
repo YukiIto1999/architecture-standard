@@ -6,7 +6,7 @@
 
 ## 採用
 
-@microsoft/tsdoc を、[typescript-compiler-api](./typescript-compiler-api.md) の構造検査から使う。検査の内容は [conventions](./conventions.md) にある。
+@microsoft/tsdoc を、[typescript-compiler-api](./typescript-compiler-api.md) の構造検査から使う。
 
 ## 判断基準
 

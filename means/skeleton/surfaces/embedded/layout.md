@@ -17,21 +17,21 @@
 | endpoints | 生成したデコード・ディスパッチ・エンコードと adapters のエントリポイントの接続 | generated の提供側接続、composition から受け取ったエントリポイント |
 | composition | 組み立て、認証の境界、liveness と readiness、停止 | すべての単位、core の構築 |
 
-endpoints は composition を参照せず、操作の識別や codec を手書きで重ねない。公開するプロトコルの binding は [contracts/protocol](../../contracts/protocol.md) が持つ。
+endpoints は composition を参照せず、contracts の protocol の binding を使い、操作の識別や codec を手書きで重ねない。
 
 - 実現する: [consistent-patterns](../../../../principles/code/consistent-patterns.md)、[composition-root](../../../../principles/modularity/composition-root.md)
 - 判定: endpoints に、生成したディスパッチと同じ操作の手書きの識別か codec がある。
 
 ## host が信頼するコード以外から届く要求は、同じプロセスでも composition の認証の境界と生成したディスパッチの検証を通す
 
-WebView の内容や他のプロセスのように、host が信頼するコード以外から要求が届く場合は、同じプロセスにあることを理由に認証と契約の検査を省かない。
-composition の認証の境界が要求の資格情報を検証し、接続のどの証拠に基づいて主体を特定するかを composition に書く。要求側が指定した主体は信頼しない。
+WebView の内容や他のプロセスのように、host が信頼するコード以外から要求が届く場合は、同じプロセスにあっても認証と契約の検査を通す。
+composition の認証の境界が要求の資格情報を検証し、接続のどの証拠に基づいて主体を特定するかを composition に書く。
 送り手が host 自身のコードだけの場合も、生成したディスパッチの契約の検査は通す。
 
 - 実現する: [credential-to-subject](../../../../concerns/authentication/credential-to-subject.md)、[parse-at-boundary](../../../../principles/types/parse-at-boundary.md)
 - 判定:
   - WebView から届く要求が、検証なしに core の操作へ届く。
-  - 送り手が host の信頼するコードだけかどうかを確かめずに、認証の境界を省いている。
+  - host が信頼するコード以外から要求が届く構成で、認証の境界を省いている。
 
 ## host は readiness を確かめてから要求を振り分け、停止時には実行中の要求の完了を待つ
 

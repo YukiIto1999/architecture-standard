@@ -1,13 +1,13 @@
 # domain 層
 
-domain 層は、一つのコンテキストの業務の判断と内部表現の置き場である。語の意味と依存の向きは [layout](./layout.md) による。
+domain 層は、一つのコンテキストの業務の判断と内部表現の置き場である。
 
 ## 集約は業務の不変条件を持つコンテキストに置き、同じ不変条件の検証が use-case に重複したら集約へ移す
 
 業務の実装の方式は、システムで一つに揃えずコンテキストごとに決める。業務の不変条件を持たないコンテキスト（受け取った値を検証して保存し、読み出して返すだけのもの）には domain を置かず（[layout](./layout.md)）、use-case が検証済みの入力をストアの port へ渡す。業務の不変条件を持つコンテキストは、不変条件を集約に置き、use-case は集約の遷移を呼ぶ。
 domain を置かないコンテキストで、同じ不変条件を複数の use-case が検証し始めたら、規則の所有者が一つに定まらなくなっている兆候なので、集約を置いてそこへ移す。
-設計の手間は [reuse-before-new](../../../principles/scope/reuse-before-new.md) の分類で中核に集める。中核と分類したコンテキストに業務の不変条件が無いか、補完と分類したコンテキストに不変条件が集まるなら、方式でなく分類かコンテキストの境界を見直す。
-レコードと domain を一つの型にする形（Active Record）は、domain がレコードを参照しない節に反するので採らない。業務事実を事実の追記で持つか現在値で持つかは、方式でなく [data](../../../principles/data/README.md) の規範で事実ごとに決める。
+[reuse-before-new](../../../principles/scope/reuse-before-new.md) の分類で中核としたコンテキストに業務の不変条件が無いか、補完と分類したコンテキストに不変条件が集まるなら、方式でなく分類かコンテキストの境界を見直す。
+レコードと domain を一つの型にする形（Active Record）は、domain がレコードを参照しない節に反するので採らない。
 
 - 実現する: [proportional-mechanisms](../../../principles/scope/proportional-mechanisms.md)、[reuse-before-new](../../../principles/scope/reuse-before-new.md)
 - 判定:
@@ -49,14 +49,14 @@ use-case は、集約を読み、規則の関数を呼び、結果に従って�
 
 domain は I/O、現在時刻、乱数、ログ、外部 SDK、非同期の実行を参照しない。データストアのビューが定義した判定の結果は、導出された値として受け取る。
 
-- 実現する: [effects-at-boundaries](../../../principles/effects/effects-at-boundaries.md)、[logical-physical-separation](../../../principles/data/logical-physical-separation.md)、[period-state-views](../../../principles/data/period-state-views.md)
+- 実現する: [effects-at-boundaries](../../../principles/effects/effects-at-boundaries.md)、[logical-physical-separation](../../../principles/types/logical-physical-separation.md)、[period-state-views](../../../principles/data/period-state-views.md)
 - 判定:
   - domain のモジュールが、時刻、乱数、ログ、I/O の API か、レコード、wire、公開契約の型をインポートしている。
   - データストアのビューと同じ期間の判定を、domain の関数が書き写している。
 
 ## ドメインイベントは遷移の結果の値にとどめ、保持と配送は application と infrastructure に置く
 
-ドメインイベントを返すことは、業務事実の保持、アウトボックスへの記録、外部への公開、イベント列からの復元のどれも意味しない。保持するかは契約から決め（[retained-facts-unchanged](../../../concerns/retention/retained-facts-unchanged.md)）、統合イベントへの変換は application が担う。
+domain の遷移はドメインイベントを結果の値として返すだけで、保持、記録、配送のための port を受け取らない。
 
 - 実現する: [domain-integration-events](../../../concerns/messaging/domain-integration-events.md)、[proportional-mechanisms](../../../principles/scope/proportional-mechanisms.md)
 - 判定:

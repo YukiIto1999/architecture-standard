@@ -7,7 +7,6 @@
 ## 採用
 
 Clippy を既定にする。前提は無く、すべての Rust のコードに適用する。
-設定の要点は [inspection](./inspection.md) にある。
 
 ## 判断基準
 

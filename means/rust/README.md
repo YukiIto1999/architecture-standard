@@ -1,24 +1,10 @@
 # rust
 
-Rust のバージョンと、エコシステムから採用したライブラリとツールを置く。
-
 ## 言語の採用
 
 - 言語: Rust の最新の `stable` のツールチェーンと Rust 2024 エディション（2026-12-02 確認）。
 - 前提: [実装言語の選択](../languages.md) で Rust を選んだ単位。
 - 撤回の契機: 新しいエディションの安定化。採用したライブラリとツールが最新の `stable` のツールチェーンで動かなくなること。
-
-## 実現の軸
-
-| ファイル | 扱うこと |
-|---|---|
-| [formation](./formation.md) | 値、型、不変条件 |
-| [connection](./connection.md) | 副作用、依存、失敗、トランザクションのスコープ、FFI |
-| [coordination](./coordination.md) | ランタイム、構造化並行、キャンセルと期限、ブロッキング、共有状態、リソースの解放 |
-| [translation](./translation.md) | 生成した契約の採用、境界のパース、境界の表現 |
-| [publication](./publication.md) | 可視性、サーバー、BFF のセッション、ログアウトトークン、デスクトップとモバイルの host |
-| [inspection](./inspection.md) | 構造検査、lint とテストのツールの設定 |
-| [conventions](./conventions.md) | 整形、命名、ドキュメントコメント |
 
 ## 採用
 
@@ -53,12 +39,3 @@ Rust のバージョンと、エコシステムから採用したライブラリ
 | [tower](./tower.md) | HTTP の横断的な処理のレイヤー | axum のサーバーがある |
 | [tower-lsp-server](./tower-lsp-server.md) | LSP と extension 向けの JSON-RPC | エディターの extension が Rust の core のプロセスに接続する |
 | [tower-sessions](./tower-sessions.md) | BFF のセッション | Rust の BFF がセッションを管理する |
-
-## 採用するライブラリがない用途
-
-| 用途 | 満たし方 |
-|---|---|
-| 副作用と想定内の失敗の表現 | 言語の `Future`、`Result`、トレイト境界と lint（[connection](./connection.md)） |
-| 公開契約の型と通信の生成 | contract-generator の Rust の出力（[translation](./translation.md)） |
-| API の禁止 | Clippy の `disallowed-methods`（[inspection](./inspection.md)） |
-| 未使用のコードと依存の検出 | rustc の `dead_code` と `unused_crate_dependencies`（[inspection](./inspection.md)） |

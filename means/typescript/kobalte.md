@@ -6,7 +6,7 @@
 
 ## 採用
 
-@kobalte/core。入力コンポーネントの手段は [viewer](./viewer.md) にあり、見た目は [tailwind](./tailwind.md) のデザイントークンで与える。
+@kobalte/core。見た目は [tailwind](./tailwind.md) のデザイントークンで与える。
 
 現行の設定（2026-12-02 確認、@kobalte/core 2.0.0）: ピアは `solid-js` と `@solidjs/web` の `^2.0.0` で、`Select`、`Combobox`、`NumberField`、`DateField`、`DatePicker`、`FileField` などを持つ。
 

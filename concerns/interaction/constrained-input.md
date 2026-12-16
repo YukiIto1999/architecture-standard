@@ -5,14 +5,16 @@
 ファイルや一括の取り込みのように入力の形で制約を表せない場合は、受け付ける形式を送信の前に示す。
 不正な値を入力できない形にすれば、後から出すエラーより確実に誤りを防げる。
 
+- 問い: 候補が決まっている値と、前の選択で候補が変わる値を、画面でどう受けるか。
+- 前提: 常に
+- 範囲の注: 対話の入力に限る。コマンドの引数や標準入力の値には当たらない。
 - 強さ: 既定
-- 前提: `UI: ターミナル / GUI` の対話の入力。CLI の引数や標準入力の値は非適用（[parse-at-boundary](../../principles/types/parse-at-boundary.md) が扱う）。
 - トレードオフ: 候補の多い値には、検索できる選択のコンポーネントが要る。候補の連動を、画面と業務の検証の両方で実装する。
-- 詳細化する: [illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
 - 判定:
   - システムが保持している実体を、名前の自由入力で入れ直させている。
   - 固定の区分、数、日付を、検証の無い文字列で受けている。
   - 前の選択と成り立たない組み合わせを選べるか、前の選択を変えた後も古い値が残る。
+- 根拠: [illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
 
 ### 例
 

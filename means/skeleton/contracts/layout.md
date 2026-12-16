@@ -1,14 +1,11 @@
 # contracts の構造
 
 contracts は、システムの外部の利用者と交わす公開契約の置き場である。
-contracts を置くのは、`外部の利用者: いる` の相手が別のプロセス、別の言語、別のリポジトリにいて、公開契約をコードで扱うシステムである。
-各層の中身は [canonical](./canonical.md)・[http](./http.md)・[protocol](./protocol.md)・[generated](./generated.md)・[adapters](./adapters.md) で定める。
 
 ## contracts と各層は、その層の契機があるときだけ置く
 
-外部の利用者とコードで交わす契約があるときに contracts を置き、層は次の表の契機があるものだけを置く。
+`外部の利用者: いる` の相手が別のプロセス、別の言語、別のリポジトリにいて、公開契約をコードで扱うときに contracts を置き、層は次の表の契機があるものだけを置く。
 契約が一つの surface の出力の形だけ（外部のスクリプトが読む CLI の出力など）なら、contracts を置かず、その surface の言語の型を契約の正本にする。その型も公開契約である。
-generated とツールチェーンを置く契機は [generated](./generated.md) の「契約の両端のコードが分かれるときは契約から生成する」で定める。
 
 ```
 contracts/
@@ -31,12 +28,12 @@ contracts/
 | generated | 契約の両端のコードが分かれる（[generated](./generated.md)） | canonical と binding からの再生成 |
 | adapters | 公開契約を core の業務操作へつなぐ | 外で交わす意味と業務の保証の対応の変化 |
 
-ここでの adapters は公開契約をマッピングする層であり、core の port を実装する adapter とは別の概念である。
+contracts の adapters は公開契約をマッピングする層であり、core の port を実装する adapter とは別の概念である。
 
-ネットワークをまたぐ公開契約の binding は http を既定にする。見知らぬ利用者やブラウザが、既存のクライアント、仲介、キャッシュでそのまま使えるからである。
-別の RPC の媒体を選ぶのは、所有者が両端を管理する内部の呼び出しで、型付きの双方向の流れが要るときだけである。その binding は `contracts/rpc/` に置き、http と同じく canonical の意味を書き直さずに媒体への対応だけを定める。依存の表では http・protocol と同じ binding の行に従い、[skeleton](../README.md#依存はエントリポイントと-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表の辺を既定にする) のルートの単位をまたぐ辺も http・protocol と同じにする。
+ネットワークをまたぐ公開契約の binding は http にする。見知らぬ利用者やブラウザが、既存のクライアント、仲介、キャッシュでそのまま使えるからである。
+別の RPC の媒体を選ぶのは、所有者が両端を管理する内部の呼び出しで、型付きの双方向の流れが要るときだけである。その binding は `contracts/rpc/` に置き、http と同じく canonical の意味を書き直さずに媒体への対応だけを定める。依存の表では http・protocol と同じ binding の行に従い、[skeleton](../README.md#依存はエントリポイントと-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表と許可リストの辺に限る) のルートの単位をまたぐ辺も http・protocol と同じにする。
 HTTP の上に別の問い合わせ言語を載せる公開 API（GraphQL など）は、canonical の操作を http の binding で表せる間は置かない。置くなら http の binding の一つとして canonical の操作からマッピングし、受け付けるクエリの大きさと深さを契約の上限までに制限する（[bounded-operations](../../../concerns/apis/bounded-operations.md)）。
-発行と購読で交わすイベントの契約では、同期の呼び出しで足りるかを [async-only-events](../../../concerns/messaging/async-only-events.md) で、公開するイベントの型を [domain-integration-events](../../../concerns/messaging/domain-integration-events.md) で決め、イベントの意味を canonical に置く。
+発行と購読で交わすイベントの契約も、イベントの意味を canonical に置く。
 
 - 実現する: [proportional-mechanisms](../../../principles/scope/proportional-mechanisms.md)、[consistent-patterns](../../../principles/code/consistent-patterns.md)、[simplicity-by-default](../../../principles/scope/simplicity-by-default.md)
 - 判定:
@@ -56,8 +53,6 @@ HTTP の上に別の問い合わせ言語を載せる公開 API（GraphQL など
 | generated | canonical と binding（ジェネレーターが解釈したもの） |
 | adapters | generated の型と提供側のインターフェース、core の公開 application のインターフェース、libs の公開 API |
 
-contracts とルートの他の単位の間の依存は [skeleton](../README.md) で定める。
-
 - 実現する: [stable-abstract-dependencies](../../../principles/modularity/stable-abstract-dependencies.md)
 - 判定: 表に無い参照がある（canonical が生成物を参照する、binding が別の binding を参照するなど）。
 
@@ -65,10 +60,13 @@ contracts とルートの他の単位の間の依存は [skeleton](../README.md)
 
 契約の意味（操作、結果、型、制約）は canonical に一度だけ書く。
 http と protocol は媒体への対応だけを定め、canonical の意味を書き直さない。
-generated は canonical と binding から作り直す導出物であり、扱いは [generated](./generated.md) で定める。
+サーバーから配信するメッセージ（SSE、WebSocket）の形も canonical に書き、配信の経路とエンコーディングを binding に書く。
+generated は canonical と binding から作り直す導出物である。
 
 - 実現する: [single-contract-source](../../../concerns/contracts/single-contract-source.md)
-- 判定: 同じ公開契約のフィールド、バリアント、制約が、canonical の外（binding、手書きの言語の型、利用者の DTO）でも保守されている。
+- 判定:
+  - 同じ公開契約のフィールド、バリアント、制約が、canonical の外（binding、手書きの言語の型、利用者の DTO）でも保守されている。
+  - 配信するメッセージの形が canonical に無く、送り手のコードにだけある。
 
 ## core と contracts は公開 application のエントリポイントでだけつなぎ、マッピングは adapters に置く
 

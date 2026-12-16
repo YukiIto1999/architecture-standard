@@ -1,11 +1,8 @@
 # publication
 
-Rust で公開 API、surface、host を組む手段を置く。
-surface と host の構成は [means/skeleton/surfaces](../skeleton/surfaces/) と [means/skeleton/runtimes](../skeleton/runtimes/) にある。
-
 ## クレートは呼び出し側への公開 API と構築 API だけを `pub` にし、ほかを `pub(crate)` 以下に保つ
 
-コンテキストのクレートが `pub` にするのは、呼び出し側への公開 API と組み立てのための構築 API だけにする。port、adapter、domain は構築 API の内側で結ぶので、`pub(crate)` のままでよい（[means/skeleton/core/composition](../skeleton/core/composition.md)）。クレート間の依存の向きは [inspection](./inspection.md) のクレート依存で強制する。
+コンテキストのクレートが `pub` にするのは、呼び出し側への公開 API と組み立てのための構築 API だけにする。port、adapter、domain は構築 API の内側で結ぶので、`pub(crate)` のままでよい（[means/skeleton/core/composition](../skeleton/core/composition.md)）。
 
 - 実現する: [information-hiding](../../principles/modularity/information-hiding.md)
 - 判定:
@@ -16,16 +13,15 @@ surface と host の構成は [means/skeleton/surfaces](../skeleton/surfaces/) �
 
 ワークスペースの外の利用者へ配るクレートは、`cargo publish` の前に [cargo-semver-checks](./cargo-semver-checks.md) を検証のコマンドで実行し、`Cargo.toml` のバージョンの上げ方が公開 API の差に見合うかを確かめる。比較の相手は公開したバージョン（レジストリのバージョンか、公開したタグのリビジョン）にし、手元の直前のコミットとは比べない。直前のコミットと比べると、公開していない途中の変更どうしを比べることになり、前回公開したバージョンから累積した差を見落とす。
 `cfg(target_os)` などでターゲットごとに公開 API が変わるクレートは対象のターゲットごとに、フィーチャーで公開 API が変わるクレートは公開するフィーチャーの組ごとに検査する。
-検査はフィールドや引数の型の変更、ジェネリクスとライフタイムの変更を検出しないので、通ったことを互換性の証明にしない。公開 API の型を変えた変更は、レビューでバージョンの上げ方を決める。lint のレベルを下げるときはワークスペースの設定の一か所で行い、理由を残す。
-初めて公開するクレートには比較する公開したバージョンが無いので、比較は非適用にし、未公開のコミットを代わりの比較元にしない。初回は公開 API をレビューで確かめて公開し、公開したそのバージョンを次のバージョンの比較元にする。
+検査はフィールドや引数の型の変更、ジェネリクスとライフタイムの変更を検出しない。公開 API のこれらを変えた変更を、照合が見ない種類の差を含む変更として扱う。lint のレベルを下げるときはワークスペースの設定の一か所で行い、理由を残す。
+初めて公開するクレートには比較する公開したバージョンが無いので、比較は非適用にし、未公開のコミットを代わりの比較元にしない。公開したそのバージョンを次のバージョンの比較元にする。
 
-- 実現する: [check-contract-changes](../../concerns/compatibility/check-contract-changes.md)
+- 実現する: [check-contract-changes](../../concerns/contracts/check-contract-changes.md)、[機械の照合が見ない種類の契約の差は、人が互換かを判断してバージョンの上げ方を決め、判断を変更に残す](../../process/data-and-contracts.md#機械の照合が見ない種類の契約の差は人が互換かを判断してバージョンの上げ方を決め判断を変更に残す)
 - 前提: ワークスペースの外の利用者へ SemVer の互換性を保証するクレートの、二回目以降の公開。初めての公開、同じワークスペースの中だけで使うクレート、バイナリだけを配るクレートは非適用。
 - 判定:
   - 配るクレートの `cargo publish` の経路に cargo-semver-checks が無いか、比較元の前のバージョンとして、公開したバージョンでなく直前のコミットを渡している。
   - ターゲットかフィーチャーで公開 API が変わるクレートを、一つの組だけで検査している。
   - lint のレベルを、理由を残さずに下げているか、パッケージごとに散らして下げている。
-  - 公開 API の型を変えた変更のバージョンを、cargo-semver-checks が通ったことだけで決めている。
 
 ## axum は認証のミドルウェアで主体を特定し、ハンドラーは認証主体と生成 DTO を保護を適用するエントリポイントへ渡す
 
@@ -60,12 +56,9 @@ let app = Router::new()
 2. `Expiry` は一つの方式しか設定できないので、アイドル期限を `Expiry::OnInactivity` で設定し、絶対期限は認証時刻をセッションに保存してミドルウェアで判定する。
 3. 認証の成功時と権限の変更時に `Session::cycle_id` を呼び、ログアウトでは `Session::flush` でストアから消す。
 
-トークンをセッションに保持するか破棄するかは [oidc-client](../../concerns/authentication/oidc-client.md)、BFF の配置は [means/skeleton/surfaces/server](../skeleton/surfaces/server/layout.md) にある。
-
 - 実現する: [browser-session](../../concerns/authentication/browser-session.md)、[session-lifetime](../../concerns/authentication/session-lifetime.md)
 - 判定:
   - `SessionManagerLayer` のビルダーに、`with_secure(true)`、`with_http_only(true)`、`with_same_site`、`__Host-` で始まる `with_name` のどれかが無いか、`with_domain` がある。
-  - 外部のサイトからの遷移を要しないのに、`SameSite::Lax` か `None` にしている。
   - 絶対期限を判定するミドルウェアが無い。
   - 認証の成功後に `cycle_id` を呼ばないか、ログアウトで `flush` を呼ばずに Cookie だけを消している。
 
@@ -106,14 +99,13 @@ core を host に組み込む経路では、特定した認証主体と検証済
 ## 配布の経路に更新の仕組みが無い Tauri の desktop は、Updater プラグインの署名を検証する自動更新で修正を届ける
 
 アプリストアや OS のパッケージ管理が更新を届けない desktop は、Tauri の Updater プラグインで更新を配る。署名鍵は Tauri CLI で作り、公開鍵を設定に置き、秘密鍵は [concerns/secrets](../../concerns/secrets/README.md) に従ってビルド環境へ渡す。更新のエンドポイントは HTTPS にする。
-サイドカーを同梱する場合はシェルと一緒に更新し、サイドカーに独立した更新の仕組みを置かない。リリース成果物の署名と来歴（provenance、[cosign](../cosign.md)）は、アップデーターの署名の代わりにならない。
+リリース成果物の署名と来歴（provenance、[cosign](../cosign.md)）は、アップデーターの署名の代わりにならない。
 
 - 実現する: [fix-delivery-for-distributed](../../concerns/distribution/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../concerns/distribution/supply-chain-assurance.md)
 - 前提: `配布: する`、`寿命: 継続する`。配布の経路に更新の仕組みが無い Tauri の desktop。
 - 判定:
   - 配った desktop に、Updater プラグインも受け取る側へ知らせる経路も無い。
   - 更新のエンドポイントが HTTPS でないか、非 HTTPS を許す設定がある。
-  - サイドカーがシェルとは別に自身を更新する。
   - 配布の経路が更新を届けるのに、Updater プラグインを重ねて使っている。
 
 ## 上流の再配送に頼れない受信は、apalis-postgres へプッシュしてコミットしてから受領を返す

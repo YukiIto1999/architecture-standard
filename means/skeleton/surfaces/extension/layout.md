@@ -2,7 +2,7 @@
 
 extension は、host（ブラウザ、IDE、Obsidian のようなアプリケーション）を拡張する extension とプラグインの surface である。
 host にホストされる側であり、host の機能を remote の API か埋め込みのプロトコルの操作へマッピングする。
-host は [runtimes](../../runtimes/) の [ide](../../runtimes/README.md#ide-は-core-をプロセス内に組み立てずローカルの関心は同梱した埋め込みの-surface-に任せる) や [browser-extension](../../runtimes/browser-extension/layout.md) が担う。UI を持つ機能は [viewer](../viewer/layout.md) を再利用する。
+host の側は runtimes の `ide` か `browser-extension` の単位である。UI を持つ機能は viewer のコンポーネントを再利用する。
 
 ## extension の単位は features、shared、composition に分ける
 
@@ -57,7 +57,7 @@ extension 自身は [contracts/generated](../../contracts/generated.md) の型�
 
 host が開発者に認める読み込み（展開したフォルダの読み込み、パッケージの手動の導入、プラグインのフォルダへの配置）で導入し、マーケットプレイスへの登録、審査、配布の署名を用意しない。
 ローカルの読み込みのために、マニフェストの権限、host が求める検証、接続先の認証を、公開するときより緩めない。
-配布へ移るときは、同じ実装に経路ごとの入力を足す（[deploy](../../deploy/layout.md) の「手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる」）。配布する extension の署名と更新は deploy の手段が持つ。
+配布へ移るときは、同じ実装に経路ごとの入力を足す（[deploy](../../deploy/layout.md) の「手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる」）。
 
 - 実現する: [proportional-mechanisms](../../../../principles/scope/proportional-mechanisms.md)、[least-privilege](../../../../concerns/authorization/least-privilege.md)
 - 前提: `利用者: 所有者だけ`、`配布: しない`。

@@ -1,8 +1,6 @@
 # viewer
 
-viewer（[means/skeleton/surfaces/viewer](../skeleton/surfaces/viewer/layout.md)）の状態、入力のコンポーネント、見た目、テレメトリを、[solidjs](./solidjs.md)、[kobalte](./kobalte.md)、[tailwind](./tailwind.md)、[opentelemetry-js](./opentelemetry-js.md) で実現する手段を置く。
-
-## remote の値は `async` の `createMemo` で読み、ストアへコピーしない
+## remote の値は非同期の値を返す `createMemo` で読み、ストアへコピーしない
 
 状態の置き場の分類（[means/skeleton/surfaces/viewer](../skeleton/surfaces/viewer/layout.md)）ごとに、remote は非同期計算の `createMemo` と `Loading`、URL はルーターの `params` と検索パラメーター、横断的な状態は `createStore` と Context、一時的な状態は `createSignal` で持つ。派生の値は `createMemo`、書き込める派生は関数形式の `createSignal` で表し、remote の再計算と無効化は `refresh` で行う。
 
@@ -13,13 +11,13 @@ viewer（[means/skeleton/surfaces/viewer](../skeleton/surfaces/viewer/layout.md)
 
 ## remote の値を読む `createMemo` の計算関数は同期の関数にし、実行ごとの `AbortController` に結び付ける
 
-remote の値を読む `createMemo` の計算関数は[エントリポイント](./connection.md)で、`Effect` を `withDeadlineEffect` で実行した `AsyncResult` を返す。計算関数は、リアクティブな入力の読み取り、`AbortController` の生成、その `abort()` を呼ぶ `onCleanup` の登録を `withDeadlineEffect` の呼び出しより前に行い、その実行のコントローラーのシグナルだけを親のシグナルにする。オーナーを破棄したときもその実行の `onCleanup` が実行されるので、外のシグナルは要らない。
+remote の値を読む `createMemo` の計算関数は `Effect` を実行するエントリポイントの一つで、`Effect` を `withDeadlineEffect` で実行した `AsyncResult` を返す。計算関数は、リアクティブな入力の読み取り、`AbortController` の生成、その `abort()` を呼ぶ `onCleanup` の登録を `withDeadlineEffect` の呼び出しより前に行い、その実行のコントローラーのシグナルだけを親のシグナルにする。オーナーを破棄したときもその実行の `onCleanup` が実行されるので、外のシグナルは要らない。
 
 - 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)、[resource-release](../../concerns/concurrency/resource-release.md)
 - 判定:
   - 計算関数が `async` か `await` を持つ関数であるか、リアクティブな入力を `withDeadlineEffect` の呼び出しの後や `AsyncResult` のメソッドに渡す関数の中で読んでいる（アクセサーを型で識別する構造検査で見る）。
   - `withDeadlineEffect` の親のシグナルに、外のシグナルか、外のシグナルと合成したシグナルを渡している（置き換えた実行の通信が止まらない）。
-  - props のゲッターやストアのプロパティの読み取りは構造検査で識別できないのに、入力の変更による再実行と、置き換えと破棄による通信の中止を、実ブラウザの実行テストで確かめていない。
+  - props のゲッターかストアのプロパティを読む計算関数に、入力の変更による再実行と、置き換えと破棄による通信の中止を確かめる実ブラウザの実行テストが無い。props のゲッターとストアのプロパティの読み取りは構造検査で識別できない。
 
 ### 例
 
@@ -89,4 +87,4 @@ OpenTelemetry の SDK の登録とエクスポーターの構成は host の ada
 - 実現する: [effects-at-boundaries](../../principles/effects/effects-at-boundaries.md)、[non-invasive-observation](../../concerns/observability/non-invasive-observation.md)
 - 判定:
   - コンポーネントが SDK かエクスポーターをインポートしている。
-  - 収集の失敗が、UI の操作の失敗になる。
+  - テレメトリの port の adapter が SDK かエクスポーターの例外を捕まえず、コンポーネントの操作へ伝えている。

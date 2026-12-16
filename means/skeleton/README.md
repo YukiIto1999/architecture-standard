@@ -1,13 +1,8 @@
 # skeleton
 
-skeleton は、対象プロジェクトのルートの構成という手段を置く。
-どの仕組みを置くかは [proportional-mechanisms](../../principles/scope/proportional-mechanisms.md) が判断し、ここでは前提が成り立ったときの置き方を書く。
-下の節の前提に当たらない成果物は、最後の節の一般の置き方に従う。
-
-
 ## 地図
 
-ルートは [skeleton](./README.md) の最小の形から始め、前提が成り立った単位だけを足す。次の図はソースの参照の向きを示す。点線は成果物の利用である。
+次の図は、ルートの単位の間のソースの参照の向きを示す。点線は成果物の利用である。
 
 ```mermaid
 flowchart TB
@@ -41,26 +36,13 @@ flowchart TB
 ## 部に固有の語
 
 composition、adapters、infrastructure は、複数の部に同じ名のフォルダとして現れ、部ごとに指すものが違う。
-意味は、その部の文書の冒頭で定める。ある部の手段を、フォルダの名前が同じというだけで別の部へ当てはめない。
+ある部の置き方を、フォルダの名前が同じというだけで別の部へ当てはめない。
 
-| 語 | 定める文書 |
+| 語 | 現れる部 |
 |---|---|
 | composition | [core/layout](./core/layout.md)、[surfaces](./surfaces/README.md)、[runtimes](./runtimes/README.md) |
 | adapters | [core/layout](./core/layout.md)、[contracts/adapters](./contracts/adapters.md)、[runtimes](./runtimes/README.md) |
 | infrastructure | [core/layout](./core/layout.md)、[libs](./libs/layout.md)、[deploy](./deploy/layout.md) |
-
-## 既存の構成が下の置き方と違えば、規範に反する差と手段だけの差を分け、手段だけの差は揃える便益とコストを比べてから揃えるか残すかを決める
-
-既存のプロジェクトに適用するときは、差ごとに、下の節の判定が実現する規範（必須か、前提が成り立つ既定）に反するのか、規範は満たしていて置き場やディレクトリ名などの手段だけが違うのかを先に分ける。
-必須の規範に反する差は逸脱にできないので、直す計画に入れる。前提が成り立つ既定の規範に反する差は、直すか、その規範からの逸脱として記録する。
-手段だけの差は、揃えると守れる性質（読み手が置き場を探せる、アーキテクチャテストか生成のエントリポイントを共有できる）と、置き場を移す変更、テストの作り直し、利用者への影響、運用のコストを比べ、便益がコストを上回るときだけ揃える。揃えないなら、外した既定、代わりの形、理由、見直しの契機を逸脱の一覧に書き、変更の多い単位から少しずつ揃える計画にするか、そのまま残す。
-
-- 実現する: [decision-records](../../principles/documentation/decision-records.md)、[proportional-mechanisms](../../principles/scope/proportional-mechanisms.md)
-- 前提: 既存のプロジェクトに標準を適用する。
-- 判定:
-  - 規範に反するか手段だけの差かを分けずに、既存の構成を一括で置き方へ移している。
-  - 手段だけの差を揃える変更で、守れる性質とコストを比べていない。
-  - 揃えないと決めた手段の差が、逸脱の一覧に無い。
 
 ## 業務の判断を値と純粋な関数に置き、I/O を adapter とエントリポイントに置く
 
@@ -78,23 +60,23 @@ composition、adapters、infrastructure は、複数の部に同じ名のフォ�
 ```
 
 一つの言語の一つのパッケージで足りる間は、core とエントリポイントを同じパッケージ内のモジュールとして分ける。
-ファイルの配置は言語の規約（[means](../README.md)）に、core の内部は [core/layout](./core/layout.md) の最小の形に従う。
 テストは言語の規約の置き場に置く。
-下の節の単位は、それぞれの前提が成り立つまで置かない。
+ほかのルートの単位は、それぞれの前提が成り立つまで置かない。
 `利用者: 所有者だけ`、`アクセス元: 同じマシン`、`同時更新: なし`、`配布: しない` のシステムでは、サーバー、データストアのサーバー、BFF、認可の基盤、worker、デプロイの前提がどれも成り立たない。
 
-- 実現する: [proportional-mechanisms](../../principles/scope/proportional-mechanisms.md)、[simplicity-by-default](../../principles/scope/simplicity-by-default.md)、[deployment-units](../../principles/architecture/deployment-units.md)
-- 判定: 下の節のどの前提にも当たらない単位がルートにある。
+- 実現する: [proportional-mechanisms](../../principles/scope/proportional-mechanisms.md)、[simplicity-by-default](../../principles/scope/simplicity-by-default.md)、[deployment-units](../../principles/architecture/deployment-units.md)、[new-system](../../process/new-system.md#システムの性質を書きその性質で前提が成り立つ単位と機構だけを置く)
+- 判定: 前提の成り立たない単位がルートにある。
 
 ## 正本がシステムの外の既存の置き場にあれば、core の adapter がそこを直接読み書きする
 
-利用者のファイル群、利用者が別のアプリケーションで編集する文書、外部のサービスを読み書きする adapter を core の infrastructure に置き、port の背後でその置き場を正本として扱う。
+利用者のファイル群、利用者が別のアプリケーションで編集する文書、外部のサービスを読み書きする adapter を core の infrastructure に置き、port の背後に隠す。
 高速に読むための導出データを持つなら、置き場から作り直す処理を同じ adapter の側に置く。
 
 - 実現する: [source-stays-in-place](../../principles/data/source-stays-in-place.md)
+- 前提: `正本の所在: システム外`。
 - 判定:
-  - 置き場の内容を取り込むデータストアが core の中にあり、書き込みがそこだけに向かう。
-  - 導出データを置き場から作り直す処理が無い。
+  - 置き場を読み書きする処理が、core の infrastructure の adapter でなく、エントリポイントか業務の判断の中にある。
+  - 導出データを置き場から作り直す処理が、置き場の adapter と別の単位にある。
 
 ## 一つの主体だけが書くシステムの中の状態は、ローカルのファイルか組み込みのデータストアに置く
 
@@ -110,7 +92,7 @@ composition、adapters、infrastructure は、複数の部に同じ名のフォ�
 
 ## 複数の主体が同時に書く状態は、core の infrastructure のストアを通じて共有のデータストアに置く
 
-- 実現する: [no-shared-mutable-state](../../concerns/concurrency/no-shared-mutable-state.md)、[single-write-path](../../concerns/consistency/single-write-path.md)
+- 実現する: [no-shared-mutable-state](../../concerns/concurrency/no-shared-mutable-state.md)、[concurrent-write-conflicts](../../concerns/consistency/concurrent-write-conflicts.md)
 - 前提: `同時更新: あり`。
 - 判定: 同期の仕組みの無いファイルに、複数のプロセスが同時に書き込む。
 
@@ -128,10 +110,8 @@ composition、adapters、infrastructure は、複数の部に同じ名のフォ�
 
 ## 外部の利用者と交わす契約は contracts に置き、両端のコードが分かれるなら生成物も contracts に置く
 
-`contracts/canonical` と、通信に応じた `http`、`protocol`、`rpc` のいずれか、core へつなぐ `adapters` を置く。
+`contracts/canonical` と、通信に応じた `http`、`protocol`、`rpc` のいずれか、core へつなぐ `adapters` を置き、契約の両端のコードが分かれるなら `contracts/generated` と `contracts/toolchain` を足す（[contracts/layout](./contracts/layout.md)）。
 同じ言語の同じプロセスから core を直接呼ぶだけの host は外部の利用者に当たらない。contracts を置かずに core の公開 application のエントリポイントを呼ぶ（[surfaces](./surfaces/README.md#エントリポイントは業務判断を持たずcore-の公開エントリポイントか-remote-の操作へ渡す)）。
-contracts を置かずに surface の型を契約の正本にする場合の扱いは、[contracts/layout](./contracts/layout.md#contracts-と各層はその層の契機があるときだけ置く) が決める。
-契約の両端のコードが分かれるなら `contracts/generated` と `contracts/toolchain` を足す。
 
 - 実現する: [contract-model-separation](../../concerns/contracts/contract-model-separation.md)、[single-contract-source](../../concerns/contracts/single-contract-source.md)
 - 前提: `外部の利用者: いる`。
@@ -156,28 +136,10 @@ core の呼び出し元がどこにあるかによって、エントリポイン
   - 同じ言語の同じプロセスから core を呼ぶだけの host のために、contracts の層か埋め込みの surface を置いている。
   - 別の言語の host が、ABI を埋め込みの surface として置かずに core の内部の型へ直接結び付いている。
 
-## 認可は公開エントリポイントで強制する
-
-- 実現する: [declarative-access-guards](../../concerns/authorization/declarative-access-guards.md)、[evaluate-at-entry](../../concerns/authorization/evaluate-at-entry.md)、[proportional-mechanisms](../../principles/scope/proportional-mechanisms.md)
-- 前提: `権限の差: あり`。
-- 判定:
-  - `権限の差: なし` のシステムに、認可の基盤がある。
-  - 公開エントリポイントに認可の宣言が無く、その後ろの業務の関数の中で利用者の権限を確かめている。
-
-## server が配信するページの利用者を認証するなら、server にトークンを保持する BFF を置く
-
-- 実現する: [browser-session](../../concerns/authentication/browser-session.md)
-- 前提: server が配信するページ（Web の viewer）の利用者を、server が認証する。
-- 判定: server が配信するページの viewer が、アクセストークンを自分で保持して API を呼んでいる。
-
-## 応答の後も続く処理を別のプロセスに分けるかは、worker の構造の前提で決める
-
-応答の後も続く処理と時刻で始まる処理は、リクエストを処理するプロセスの中で始める。リソースか停止をリクエストの処理と分ける理由ができたときに surfaces/worker へ分ける。分ける前提と判定は [worker](./surfaces/worker/layout.md#バックグラウンド処理はリクエスト処理とリソースや停止を分けたいときだけ-worker-のプロセスに分ける) に書く。
-どちらに置いても、処理の所有、失敗の受け取り、停止時の待ち合わせ（join）は [structured-concurrency](../../concerns/concurrency/structured-concurrency.md) に従う。
+## 認可の基盤は、利用者の間に権限の差があるときだけ置く
 
 - 実現する: [proportional-mechanisms](../../principles/scope/proportional-mechanisms.md)
-- 前提: リクエストへの応答の後も続く処理か、時刻で始まる処理がある。
-- 判定: worker の節の前提（リソースか停止を分ける理由）が無いのに、バックグラウンド処理のためだけに別のプロセスかキューの基盤がある。
+- 判定: `権限の差: なし` のシステムに、認可の基盤（ポリシーの評価、ガード、役割の表）がある。
 
 ## host の中で動く surface と host を、surfaces と runtimes に分けて置く
 
@@ -195,8 +157,8 @@ surfaces には抽象的な対話の様式（viewer、extension）を、runtimes
 ```
 
 学習の工程は、製品の単位とは別の理由（モデルの系統、学習の手順、素材）で変わり、言語と依存も製品と違うことが多い。そのためルートの `training/` に置く。
-製品のソース、ビルド、テスト、実行時は training を参照せず、training も製品のソースを参照しない。両者の境界は training が書き出すバージョンの付いたパッケージだけである。パッケージの形と両側での確認は [means/languages](../languages.md#モデルの学習と推論で言語を分けるならモデルと前処理と後処理を一つのバージョン付きパッケージにして受け渡す) が定める。
-training は学習に使う言語の依存の固定と開発環境を自分で管理し、製品のパッケージのワークスペースに入れなくてよい。それでも検証は下の「検証は同じタスク名で、リポジトリの一つのコマンドから実行する」に従い、検証のコマンドのタスクグラフに training の検査を入れる。
+製品のソース、ビルド、テスト、実行時は training を参照せず、training も製品のソースを参照しない。両者の境界は、training が書き出すバージョンの付いたパッケージ（モデル、前処理、後処理を一つにしたもの。[training-serving-parity](../../concerns/ai/training-serving-parity.md)）だけである。
+training は学習に使う言語の依存の固定と開発環境を自分で管理し、製品のパッケージのワークスペースに入れなくてよい。それでも training の検査は、リポジトリの検証のコマンドのタスクグラフに入れる。
 training が製品のソースを参照しないことと、training の検査が何を読むかは別である。検査を選ぶ条件はディレクトリで決めず、そのタスクが読む入力をタスクの入力に宣言して決める。入力には `training/` のファイルに加え、検査を登録して引数を決めるルートのタスク定義、学習の言語のロックファイルとツールチェーンの固定を含める（[means/nx](../nx.md#受入のコマンドは-nx-affected-にしタスクが読む入力を-inputs-に宣言して選択とキャッシュキーの両方に使う)）。製品だけの変更では選ばれず、ルートの定義の変更では選ばれる。
 学習した重みと合成したデータはパッケージとして製品へ渡す。製品のテストが training の作ったファイルを使うなら、コピーして由来を添えて追跡し、テストから training を呼ばない。
 
@@ -215,13 +177,18 @@ training が製品のソースを参照しないことと、training の検査�
 - 前提: 業務を知らない技術契約を自作すると決めた。
 - 判定: 業務を知らない技術のコンポーネントが core の中にあり、エントリポイントがそれを core 経由で使っている。
 
-## 検証は同じタスク名で、リポジトリの一つのコマンドから実行する
+## 検証とリリースのタスクはルートのタスク定義だけに置き、CI、フック、開発シェルから同じタスク名の一つのコマンドで呼ぶ
 
-単一の言語で単一のパッケージなら、言語ネイティブのタスク実行を使う。
-言語かパッケージが二つ以上ならルートをワークスペースにし、オーケストレーター（採用は [means/nx](../nx.md)）はタスクグラフの順序、`affected` による選択、キャッシュだけを担う。
+単一の言語で単一のパッケージなら、ルートのタスク定義は言語ネイティブのタスク実行にする。
+言語かパッケージが二つ以上ならルートをワークスペースにし、各パッケージのタスクは言語ネイティブのタスク実行のまま、タスクグラフの順序、`affected` による選択、キャッシュをオーケストレーター（[means/nx](../nx.md)）でまとめる。
+タスクの選択、依存、実行順はルートのタスク定義だけに置く。タスクの実処理には各言語のツールやスクリプトを使ってよいが、それらにタスクの依存や順序を別に定義しない。
+外部の検証サービスがファイルの置き場を強制する場合は、その置き場にルートのタスクを呼ぶ最小の起動だけを置く。
 
 - 実現する: [machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)、[consistent-patterns](../../principles/code/consistent-patterns.md)
-- 判定: 検証を実行するのに、パッケージごとに別のコマンドを順に打つ必要がある。
+- 判定:
+  - 検証を実行するのに、パッケージごとに別のコマンドを順に打つ必要がある。
+  - CI かフックが、ルートのタスクを経ずに実処理を直接呼んでいる。
+  - スクリプトか外部サービスの定義の中に、タスクの依存か順序の別の定義がある。
 
 ## デプロイと配布の定義は deploy に置く
 
@@ -235,14 +202,23 @@ training が製品のソースを参照しないことと、training の検査�
 - 前提: 製品がライブラリで、`外部の利用者: いる`。
 - 判定: ライブラリに、利用者が使わないエントリポイントか deploy がある。
 
-## 上の節に当たらない成果物は、変更理由を共有する最も近い単位の内側に置く
+## どの単位の前提にも当たらない成果物は、変更理由を共有する最も近い単位の内側に置く
 
 生成のスクリプト、性能の計測、子プロセスのエントリポイントなどは、変更理由を共有するルートの単位、パッケージ、コンテキストの中に置き、その単位の依存の規則に従う。
 
 - 実現する: [split-by-change-reason](../../principles/modularity/split-by-change-reason.md)、[consistent-patterns](../../principles/code/consistent-patterns.md)
 - 判定: ルートの直下に、どの単位とも変更理由を共有しない置き場がある。
 
-## 依存はエントリポイントと adapter から業務の判断へ一方向に張り、ルートの単位をまたぐ依存は表の辺を既定にする
+## 継続する読み手の文書はルートの docs に、作業の記録はチェックアウトの中のバージョン管理しない work に置く
+
+継続する読み手のための文書は、ルートの `docs/` にバージョン管理して置く。作業の記録は、チェックアウトの中の `work/` に置き、`.gitignore` でバージョン管理から外す。判断ごとの文書と決定の履歴は `docs/` に置かない。
+
+- 実現する: [separate-document-types](../../principles/documentation/separate-document-types.md)、[decision-records](../../principles/documentation/decision-records.md)
+- 判定:
+  - 作業の記録が `docs/` にあるか、`work/` がバージョン管理されている。
+  - 判断ごとの文書か決定の履歴が、`docs/` に溜まっている。
+
+## 依存はエントリポイントと adapter から業務の判断へ一方向に張り、ルートの単位をまたぐ依存は表と許可リストの辺に限る
 
 一つのパッケージの中でも、エントリポイントと adapter のモジュールから業務の判断のモジュールへ一方向に依存させ、循環させない。
 エントリポイントの追加は surfaces の直下に閉じ、既存の core と他のエントリポイントを変えない。
@@ -300,7 +276,6 @@ training が製品のソースを参照しないことと、training の検査�
 
 アーキテクチャテストは、ソースの依存を実行時、ビルド、テストの段階ごとに、成果物の消費と区別して検査し、ビルドかテストの依存が本番の成果物へ混入したら失敗する。
 検査の対象の単位（コンテキスト、機構、surface、runtime）は実際のフォルダから導き、単位を足しても検査から漏れないようにする。
-言語ごとの検査は [means](../README.md) の各言語の `inspection.md` に従う。該当する `inspection.md` がなければ、同じ依存の表を検査する手段をプロジェクトが選ぶ。
 
 - 実現する: [machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: ルートが二つ以上のパッケージに分かれている。

@@ -1,6 +1,6 @@
 # libs の構造
 
-libs は、core と並べてルートに置く、業務を知らない技術契約の置き場である。core、surface、runtime がそれぞれ直接使う。ルートの単位をまたぐ依存は [skeleton](../README.md) の表に基づく。
+libs は、core と並べてルートに置く、業務を知らない技術契約のディレクトリである。core、surface、runtime がそれぞれ直接使う。
 
 この部では、domain、application、infrastructure、testing を、機構の内部の層として次の意味で使う。core の同名の層と違い、domain も公開する。
 
@@ -22,7 +22,6 @@ libs/
    └─ testing/
 ```
 
-機構を自作するかは [reuse-before-new](../../../principles/scope/reuse-before-new.md) のステップで決める。ここには自作すると決めた後の置き方を書く。
 純粋な型や演算だけで成り立つ機構に、port や infrastructure を作らない。一つのコンテキストの port を実装するだけの接続、業務の型を技術契約へマッピングする adapter、観測の配線は、利用する側の単位に置く。
 名前は提供する能力を表し、`effect`、`clock`、`common`、`util` のような一般名を付けない。
 
@@ -53,7 +52,7 @@ libs/
 ## コンパイル時の検査と生成のツールは libs の機構に置き、使う側のビルド設定の共通のエントリポイントで一度だけ取り込む
 
 ツールはビルドの時だけ参照し、実行時の依存と出荷物に現れない。公開契約で共有するジェネレーターも libs の機構として取り込み、生成のタスクから実行する（[contracts](../contracts/layout.md)）。
-取り込みは、使う側のすべてのコンパイル単位を覆う共通のエントリポイントで行う。ツールの欠落、検査の停止、診断を弱める設定は、そのコンパイル単位のビルドの失敗にする。取り込みと診断の具体は [means](../../README.md) の採用ファイルにある。
+取り込みは、使う側のすべてのコンパイル単位を覆う共通のエントリポイントで行う。ツールの欠落、検査の停止、診断を弱める設定は、そのコンパイル単位のビルドの失敗にする。
 
 - 実現する: [machine-enforced-constraints](../../../principles/verification/machine-enforced-constraints.md)
 - 判定:
@@ -67,9 +66,9 @@ libs/
 - 実現する: [information-hiding](../../../principles/modularity/information-hiding.md)、[no-speculation](../../../principles/scope/no-speculation.md)
 - 判定: 手元用と配布用で、別の実装が保守されている。
 
-## 独立したリポジトリの機構は、出所、固定した Git のコミット、libs/\<mechanism\> のパスで取り込む
+## 独立したリポジトリの機構は、出所を記録して libs/\<mechanism\> のパスへ取り込む
 
-クリーンなクローンが追加の取得なしに、記録した Git コミットのコードを同じパスで使える状態にする。リポジトリ名は、一つの言語で使う機構では機構名に言語の接尾辞を付け、複数の言語へ出力する機構では機構名にする。取得の機構は [means/vendoring](../../vendoring.md) が、クローンからの再現は [process/new-system](../../../process/new-system.md#開発環境と依存サービスを宣言とロックファイルから再現できるようにする) が定める。対象プロジェクトの中で管理する機構には、外部の出所を求めない。
+独立したリポジトリの機構は `libs/<mechanism>` のパスへ取り込み、取り込みの固定と出所の記録は [vendoring](../../vendoring.md) の手段で行う。リポジトリ名は、一つの言語で使う機構では機構名に言語の接尾辞を付け、複数の言語へ出力する機構では機構名にする。対象プロジェクトの中で管理する機構には、外部の出所を求めない。
 
 - 実現する: [pinned-dependencies](../../../principles/dependencies/pinned-dependencies.md)、[consistent-patterns](../../../principles/code/consistent-patterns.md)
-- 判定: 取り込んだ機構のコードが、固定した Git のコミットでなく可変の参照（ブランチ）で取得されている。
+- 判定: 独立したリポジトリの機構が、`libs/<mechanism>` 以外のパスに取り込まれている。
