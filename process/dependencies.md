@@ -7,16 +7,16 @@
 
 ### 急ぎは契機で決める
 
-脆弱性の修正は、[known-vulnerabilities](../norms/vulnerabilities/known-vulnerabilities.md) が深刻さと悪用の事実ごとに決めた期限で取り込む。それ以外の新しいバージョンは、公開から待つ期間（[dependency-admission](../norms/supply-chain/dependency-admission.md)）を過ぎてから取り込む。修正の期限が待つ期間より短いバージョンだけを待たずに取り込み、そのときも、公開した主体が前のバージョンと同じで、変更がその修正に限ることを確かめる。
+脆弱性の修正は、[known-vulnerabilities](../principles/dependencies/known-vulnerabilities.md) が深刻さと悪用の事実ごとに決めた期限で取り込む。それ以外の新しいバージョンは、公開から待つ期間（[dependency-admission](../principles/dependencies/dependency-admission.md)）を過ぎてから取り込む。修正の期限が待つ期間より短いバージョンだけを待たずに取り込み、そのときも、公開した主体が前のバージョンと同じで、変更がその修正に限ることを確かめる。
 固定したバージョンが取り下げられたら、取り込みを止めて理由を確かめる。レジストリを経由しない依存では、公開の時刻を配布元の記録で、取り下げを配布元の告知で確かめる。
 
 ### 出所と変更を確かめる
 
-新しいバージョンを公開した主体、変更点、依存関係ツリーの増え方、インストールスクリプトの有無を確かめる。新しく足す依存と、保守者が変わった依存にも同じ確認をする。依存を足す前に、既存の依存や標準ライブラリで足りないかを確かめる（[dependency-adoption](../norms/scope/dependency-adoption.md)）。破壊的な変更は、依存の契約の変化として扱う（[compatibility](../norms/compatibility/README.md)）。
+新しいバージョンを公開した主体、変更点、依存関係ツリーの増え方、インストールスクリプトの有無を確かめる。新しく足す依存と、保守者が変わった依存にも同じ確認をする。依存を足す前に、既存の依存や標準ライブラリで足りないかを確かめる（[dependency-adoption](../principles/dependencies/dependency-adoption.md)）。破壊的な変更は、依存の契約の変化として扱う（[compatibility](../concerns/compatibility/README.md)）。
 
 ### 固定を緩めずにロックファイルを更新し、他の変更と混ぜない
 
-ロックファイルとダイジェスト（レジストリを経由しない依存では内容のハッシュ）を、固定を緩めずに更新し（[pinned-dependencies](../norms/supply-chain/pinned-dependencies.md)）、更新した依存の一覧で既知の脆弱性を照合する。
+ロックファイルとダイジェスト（レジストリを経由しない依存では内容のハッシュ）を、固定を緩めずに更新し（[pinned-dependencies](../principles/dependencies/pinned-dependencies.md)）、更新した依存の一覧で既知の脆弱性を照合する。
 依存の更新は、振る舞いの変更と混ぜずに一つの変更にする。混ぜると、壊れたときに原因が依存か自分の変更かを切り分けられない。依存の契約の変化に合わせた呼び出し側の修正は、同じ変更に含めてよい。
 
 ## 止める条件

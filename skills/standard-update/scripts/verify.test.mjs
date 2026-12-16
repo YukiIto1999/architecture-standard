@@ -1,4 +1,4 @@
-// verify.sh、index.mjs、moves.mjs、skill-package-check.sh の回帰テスト。実行: node --test（または verify-test.sh）。
+// verify.sh、index.mjs、moves.mjs、skill-package-check.sh の回帰テスト。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,123 +7,111 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { writeIndexes } from "./index.mjs";
+import { pathKind } from "./moves.mjs";
+import { verifyStandard } from "./verify.mjs";
 
 const SCRIPTS = path.dirname(fileURLToPath(import.meta.url));
+const P = "principles/g/";
+const Q = "principles/records/";
+const C = "concerns/c/";
+const A = `${P}a.md`;
+const E = `${P}e.md`;
+const F = `${P}f.md`;
+const B = `${C}b.md`;
+const D = `${C}d.md`;
+const FIRST = `${Q}q.md`;
+const SECOND = `${Q}r.md`;
+const RUST = "means/rust/README.md";
+const FORM = "means/rust/formation.md";
+const GIT = "means/git.md";
+const RDB = "means/rdb.md";
+const MEANS = "means/README.md";
+const CONTRIBUTING = "CONTRIBUTING.md";
+const PROCESS = "process/README.md";
+const MOVES = "docs/moves-20261202.tsv";
+const NEXT_MOVES = "docs/moves-20261215.tsv";
+const MARKERS = "<!-- generated:begin -->\n<!-- generated:end -->\n";
 
-/** 欄の並び。値が null の欄は書かない。 */
-const fieldLines = (values) =>
-  Object.entries(values)
-    .filter(([, value]) => value !== null)
-    .map(([label, value]) => `- ${label}: ${value}`)
-    .join("\n");
+const fields = (values) => Object.entries(values).filter(([, value]) => value !== null).map(([label, value]) => `- ${label}: ${value}`).join("\n");
+const claim = (title, values, body = "何をするかを書く。") => `## ${title}\n\n${body}\n\n${fields(values)}\n`;
+const required = (title, values) => claim(title, { 強さ: "必須", 前提: "`永続データ: 作り直せない`。二重に記録しうる。", 守るもの: "正しさ。二重に記録すると残高が合わない。", 判定: "兆候がある。", ...values });
+const defaulted = (title, values) => claim(title, { 強さ: "既定", 前提: "常に効く。", トレードオフ: "費用を払う。", 判定: "兆候がある。", ...values });
+const question = (title, values, body) => claim(title, { 問い: "同じ記録を二度書いたときにどうするか。", 前提: "`永続データ: 作り直せない`", 強さ: "必須", 守るもの: "正しさ。二重に記録すると残高が合わない。", 判定: "兆候がある。", ...values }, body);
+const MIXED_ROWS = "\n  - `外部の利用者: いる`: 必須\n  - `外部の利用者: いない`: 既定";
+const mixed = (values) => question("記録の形は一つに決める", { 問い: "記録の形をどこで決めるか？", 前提: "常に", 強さ: MIXED_ROWS, トレードオフ: "決める手間を払う。", 根拠: "[q](./q.md)", ...values });
+const rule = (title, values) => claim(title, { 前提: "`変更の性質: 調べる`", 強さ: "既定", トレードオフ: "並べて調べる速さを失う。", 判定: "兆候がある。", ...values });
+const revision = (values) => `# 貢献\n\n${rule("委譲は四体までにする", values)}`;
+const legacyRevision = (values) => `# 貢献\n\n## 改訂の規律\n\n#${rule("委譲は四体までにする", { 前提: "別の作業体に任せるとき。", ...values })}`;
+const fix = (values) => `# 直す\n\n${rule("直す前に再現する", values)}`;
+const means = (title, target, values) => claim(title, { 実現する: target, 判定: "兆候がある。", ...values });
+const formation = (values) => `# formation\n\n## 概要\n\n概要。\n\n${means("型で封じる", "[a](../../principles/g/a.md)", values)}`;
+const rdb = (values) => `# 関係データベース\n\n${means("行を一意にする", "[q](../principles/records/q.md)", values)}`;
+const git = (target = "[観測](../process/README.md#観測で主張を支える)、[委譲](../CONTRIBUTING.md#委譲は四体までにする)") => `# Git\n\n${means("版を残す", target)}`;
 
-const required = (claim, fields = {}) =>
-  `## ${claim}\n\n何をするかを書く。\n\n${fieldLines({ 強さ: "必須", 前提: "`永続データ: 作り直せない`。二重に記録しうる。", 守るもの: "正しさ。二重に記録すると残高が合わない。", 判定: "兆候がある。", ...fields })}\n`;
-
-const defaulted = (claim, fields = {}) =>
-  `## ${claim}\n\n何をするかを書く。\n\n${fieldLines({ 強さ: "既定", 前提: "常に効く。", トレードオフ: "費用を払う。", 判定: "兆候がある。", ...fields })}\n`;
-
-const means = (claim, fields = {}) =>
-  `## ${claim}\n\nこの言語でのやり方。\n\n${fieldLines({ 実現する: "[a](../../norms/g/a.md)", 判定: "兆候がある。", ...fields })}\n`;
-
-/** 規範 a の H3（誤りやすい点、根拠となる事実、例）。 */
-const NORM_A_SUBSECTIONS =
-  "### 誤りやすい点\n\n本文。\n\n### 根拠となる事実\n\n- RFC 9110 は冪等の方法を定める\n  （RFC 9110 section 9.2.2、2026-12-01 確認）。\n- 二つ目の事実（製品の文書、2026-12-02 確認）\n\n### 例\n\n```text\n- 強さ: 不正\n### 見出しでもない\n```\n";
-
-const adoption = (omit = null, extra = "") =>
-  `# x\n\n${["用途", "採用", "判断基準", "撤回の契機"]
-    .filter((heading) => heading !== omit)
-    .map((heading) => `## ${heading}\n\n本文。${heading === "採用" ? extra : ""}\n`)
-    .join("\n")}`;
-
-const PRACTICES = "### 性質を確かめる\n\n[g](../norms/g/README.md) と [c](../norms/c/) を読む。\n";
-
-/** process の性質のファイル。omit の H2 は書かない。 */
-const processDoc = (omit = null, practices = PRACTICES) =>
-  `# 性質\n\n${["実践", "止める条件"]
-    .filter((heading) => heading !== omit)
-    .map((heading) => `## ${heading}\n\n${heading === "実践" ? practices : "本文。\n"}`)
-    .join("\n")}`;
-
-/** CONTRIBUTING の改訂の規律の節。 */
-const revisionRule = (fields = {}) =>
-  `## 委譲は四体までにする\n\n本文。\n\n${fieldLines({ 強さ: "既定", 前提: "委譲する。", トレードオフ: "並行の速さを失う。", 判定: "五体目を作る。", ...fields })}\n`;
-
-const CONTRACTS = "### 観測で主張を支える\n\n本文。\n\n- 判定: 観測の無い主張がある。\n";
-
-/** process/README.md。contracts は `## 契約` の中身（null なら節を書かない）、rows は `## 変更の性質` の表に載せる性質のファイルの名。 */
-const processReadme = ({ contracts = CONTRACTS, rows = ["review"], extra = "" } = {}) =>
-  `# process\n\n${contracts === null ? "" : `## 契約\n\n${contracts}\n`}## 変更の性質\n\n| 性質 | 実践 |\n| --- | --- |\n${rows.map((name) => `| 調べる | [${name}](./${name}.md) |\n`).join("")}${extra}`;
-
-const skill = (name, description) => `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${name}\n`;
-
-const VOCABULARY_ROWS = [
+const VOCABULARY = [
   "| 永続データ | なし / 作り直せる / 作り直せない | 残すデータ |",
   "| 利用者 | 所有者だけ / 不特定 | 使う人 |",
   "| 外部の利用者 | いない / いる | 形に依存する相手 |",
   "| 計画停止 | 許す / 許さない | 計画したメンテナンス |",
+  "| 変更の性質 | 調べる / 直す | 変更の種類 |",
 ];
+const rootReadme = (rows = VOCABULARY) => [
+  "# 標準", "", "[主題](./principles/) [関心](./concerns/README.md) [外部](https://example.com/x.md) [節](#用語) [二つ目](#用語-1) [API](#api-の形を決める) [型](#型操作失敗を決める)",
+  `[リンク付き](#x-と-y) [符号化](#${encodeURIComponent("用語")}) [フォルダの見出し](./principles/g/#規範) [md 以外](./skills/demo/scripts/run.sh#L1)`, "",
+  "```markdown", "[壊れたリンクでも fence の中は見ない](./missing.md#無い)", "```", "", "`[inline code も見ない](./missing.md)`", "",
+  "## 用語", "", "## API の形を決める", "", "### 型、操作、失敗を決める", "", "### [x](./principles/README.md) と `y`", "", "## 用語", "",
+  "### 前提の語彙", "", "`利用者: 誰か` と root の README に書いても照合しない。", "", "| 性質 | 値 | 意味 |", "|---|---|---|", ...rows, "",
+].join("\n");
+const layer = (slug, section) => `# ${slug}\n\n## ${section}\n\n${MARKERS}`;
+const group = (slug, { target = "対象の説明。", premise = null, section = "規範" } = {}) => `# ${slug}\n\n${fields({ 対象: target, 前提: premise })}\n\n## ${section}\n\n${MARKERS}\n## 索引の外\n\n残す本文。\n`;
+const concern = (premise = "`外部の利用者: いる`") => group("c", { target: "外との契約。", premise });
+const TECH_ROWS = [
+  "| Rust | [rust/](./rust/README.md) | Rust |",
+  "| Git | [git.md](./git.md) | Git、commit |",
+  "| 関係データベース | [rdb.md](./rdb.md) | 外部キー、SQL、トランザクション |",
+  "| X | [x.md](./x.md) | |",
+  "| 言語の選択 | [languages.md](./languages.md) | |",
+];
+const ADOPTION_TABLE = "| 用途 | 採用 | 前提 |\n|---|---|---|\n";
+const meansReadme = (rows = TECH_ROWS, adoptionRows = "| 版を残す | [x](./x.md) | [手段](./rdb.md) を使う |\n") => `# means\n\n## 技術\n\n| 技術 | 置き場 | 語 |\n|---|---|---|\n${rows.join("\n")}\n\n## 採用\n\n### 開発\n\n${ADOPTION_TABLE}${adoptionRows}\n## 手段\n\n${MARKERS}`;
+const rustReadme = (tail = "| HTTP | [axum](./axum.md) | サーバーがある |\n") => `# rust\n\n## 言語の採用\n\n- 前提: 言語を選んだとき。\n\n## 採用\n\n${ADOPTION_TABLE}${tail}`;
+const adoption = (omit, extra = "") => `# 製品\n\n${["用途", "採用", "判断基準", "撤回の契機"].filter((heading) => heading !== omit).map((heading) => `## ${heading}\n\n本文。${heading === "採用" ? extra : ""}\n`).join("\n")}`;
+const CONTRACTS = "### 観測で主張を支える\n\n本文。\n\n- 判定: 観測の無い主張がある。\n";
+const processReadme = (contracts = CONTRACTS, rows = ["review", "fix"]) => `# process\n\n${contracts === null ? "" : `## 契約\n\n${contracts}\n`}## 変更の性質\n\n| 性質 | 実践 |\n|---|---|\n${rows.map((name) => `| 調べる | [${name}](./${name}.md) |\n`).join("")}`;
+const PRACTICES = "### 性質を確かめる\n\n[g](../principles/g/README.md) と [c](../concerns/c/) を読む。\n";
+const processDoc = (practices = PRACTICES) => `# 性質\n\n## 実践\n\n${practices}\n## 止める条件\n\n本文。\n`;
+const HISTORY = (rows) => `旧パス\t新パス\t状態\t理由\n${rows.join("\n")}\n`;
+const FACTS = "### 誤りやすい点\n\n本文。\n\n### 根拠となる事実\n\n- RFC 9110 は冪等の方法を定める\n  （RFC 9110 section 9.2.2、2026-12-01 確認）。\n\n### 例\n\n```text\n- 強さ: 不正\n### 見出しでもない\n```\n";
+const skill = (name, description) => `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${name}\n`;
 
-const rootReadme = (rows = VOCABULARY_ROWS, header = "| 性質 | 値 | 意味 |") =>
-  [
-    "# 標準",
-    "",
-    "[規範](./norms/) [グループの索引](./norms/README.md) [外部](https://example.com/x.md) [節](#用語) [二つ目](#用語-1) [API](#api-の形を決める) [型](#型操作失敗を決める)",
-    `[リンク付き](#x-と-y) [符号化](#${encodeURIComponent("用語")}) [フォルダの見出し](./norms/g/#規範) [md 以外](./skills/demo/scripts/run.sh#L1)`,
-    "",
-    "```markdown",
-    "[壊れたリンクでも fence の中は見ない](./missing.md#無い)",
-    "```",
-    "",
-    "`[inline code も見ない](./missing.md)`",
-    "",
-    "## 用語",
-    "",
-    "## API の形を決める",
-    "",
-    "### 型、操作、失敗を決める",
-    "",
-    "### [x](./norms/README.md) と `y`",
-    "",
-    "## 用語",
-    "",
-    "### 前提の語彙",
-    "",
-    "前提は `性質: 値` で書く。`利用者: 誰か` と root の README に書いても照合しない。",
-    "",
-    header,
-    "|---|---|---|",
-    ...rows,
-    "",
-  ].join("\n");
-
-const groupReadme = (name) => `# ${name}\n\n説明。\n\n## 規範\n\n<!-- generated:begin -->\n<!-- generated:end -->\n\n## グループの外\n\n本文。\n`;
-
-/** 検査を通る最小の標準（グループの README の生成部分は makeStandard が書く）。 */
-function validStandard() {
+function fixture() {
   return {
     "README.md": rootReadme(),
-    "CONTRIBUTING.md": `# 貢献\n\n[README の節](./README.md#用語)\n\n${revisionRule()}`,
-    "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n- [c](c/README.md)\n",
-    "norms/g/README.md": groupReadme("g"),
-    "norms/g/a.md": `${required("規範 a を言い切る")}\n${NORM_A_SUBSECTIONS}`,
-    "norms/g/e.md": defaulted("規範 e を言い切る", { 前提: "`利用者: 所有者だけ / 不特定`、`永続データ: なし`。後の文。", 対立する: "[f](./f.md)" }),
-    "norms/g/f.md": defaulted("規範 f を言い切る", { 前提: "`a|b。c` が効く。後の文。", 対立する: "[e](./e.md)" }),
-    "norms/c/README.md": groupReadme("c"),
-    "norms/c/b.md": defaulted("保証 b を言い切る", { 実現する: "[d](./d.md)", 詳細化する: "[e](../g/e.md)" }),
-    "norms/c/d.md": required("保証 d を言い切る", { 前提: "`外部の利用者: いる`\n  のシステム。後の文。", 守るもの: "正しさ、契約。外部の利用者の読む値が変わる。", 詳細化する: "[a](../g/a.md)" }),
-    "structure/README.md": "# structure\n\n[tools](../tools/build/)\n\n- 判定: README の欄は手段として数えない。\n\n`key: value` は語彙の項ではなく、`計画停止: 許さない` のシステムでは止めない。\n",
-    "structure/core/layout.md": `# core\n\n## フォルダ構成\n\n概観の表。\n\n${means("core は use-case を持つ")}`,
-    "tools/README.md": "# tools\n",
-    "tools/build/README.md": "# build\n\n[x](./x.md)\n",
-    "tools/build/x.md": adoption(null, "\n\n現行の設定（2026-12-02 確認、x 1.2.3）:\n\n- 既定は無効。\n"),
-    "languages/README.md": "# languages\n\n現行の設定は採用ファイルに置く。\n",
-    "languages/rust/README.md": "# rust\n",
-    "languages/rust/formation.md": `# formation\n\n## 概要\n\n概要。\n\n${means("型で封じる")}\n${means("所有を分ける", { 前提: "共有がある。", 実現する: "[a](../../norms/g/a.md)、[d](../../norms/c/d.md)" })}`,
-    "languages/rust/axum.md": adoption(),
-    "process/README.md": processReadme(),
+    [CONTRIBUTING]: revision(),
+    "principles/README.md": layer("principles", "主題"),
+    "concerns/README.md": layer("concerns", "関心"),
+    [`${P}README.md`]: group("g"),
+    [`${C}README.md`]: concern(),
+    [`${Q}README.md`]: group("records", { target: "記録の | 形。", section: "問い" }),
+    [FIRST]: question("記録は一度だけ書く"),
+    [SECOND]: mixed(),
+    [A]: `${required("規範 a を言い切る")}\n${FACTS}`,
+    [E]: defaulted("規範 e を言い切る", { 前提: "`利用者: 所有者だけ / 不特定`、`永続データ: なし`。後の文。", 対立する: "[f](./f.md)" }),
+    [F]: defaulted("規範 f を言い切る", { 前提: "`a|b。c` が効く。後の文。", 対立する: "[e](./e.md)" }),
+    [B]: defaulted("保証 b を言い切る", { 実現する: "[d](./d.md)", 詳細化する: "[e](../../principles/g/e.md)、[q](../../principles/records/q.md)" }),
+    [D]: required("保証 d を言い切る", { 前提: "`外部の利用者: いる`\n  のシステム。後の文。", 守るもの: "正しさ、契約。外部の利用者の読む値が変わる。", 詳細化する: "[a](../../principles/g/a.md)" }),
+    [MEANS]: meansReadme(),
+    [RUST]: rustReadme(),
+    [FORM]: `${formation()}\n${means("所有を分ける", "[a](../../principles/g/a.md)、[d](../../concerns/c/d.md)", { 前提: "共有がある。" })}`,
+    "means/rust/axum.md": adoption(),
+    "means/x.md": adoption(null, "\n\n現行の設定（2026-12-02 確認、x 1.2.3）:\n\n- 既定は無効。\n"),
+    "means/languages.md": "# languages\n\n現行の設定は採用ファイルに置く。`計画停止: 許す` を選ぶ。\n",
+    [RDB]: rdb(),
+    [GIT]: git(),
+    [PROCESS]: processReadme(),
     "process/review.md": processDoc(),
-    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nnorms/c/old.md\tnorms/c/d.md\t統合\t同じ保証を言っていた\nnorms/c/gone.md\t\t削除\t規範の外の知識\nnorms/c/split.md\tnorms/c/b.md、norms/c/d.md#保証-d-を言い切る\t分割\t強さが違う二つを持っていた\n",
+    "process/fix.md": fix(),
+    [MOVES]: HISTORY([`concerns/c/old.md\t${D}\t統合\t同じ保証`, "concerns/c/gone.md\t\t削除\t規範の外", `concerns/c/split.md\t${B}、${D}#保証-d-を言い切る\t分割\t二つに分けた`]),
     "skills/demo/SKILL.md": skill("demo", "あ".repeat(100)),
     "skills/demo/scripts/run.mjs": "export const ok = 1;\n",
     "skills/demo/scripts/run.sh": "#!/usr/bin/env bash\necho ok\n",
@@ -134,525 +122,510 @@ function validStandard() {
 
 function writeFiles(root, files) {
   for (const [file, content] of Object.entries(files)) {
-    if (content === null) {
-      fs.rmSync(path.join(root, file), { force: true });
-      continue;
-    }
-    fs.mkdirSync(path.join(root, path.dirname(file)), { recursive: true });
-    fs.writeFileSync(path.join(root, file), content);
+    const target = path.join(root, file);
+    if (content === null) { fs.rmSync(target, { force: true }); continue; }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content);
   }
 }
 
-/** 標準を一時ディレクトリに作る。generate なら索引を生成し、after のファイルは生成の後に書く。 */
-function makeStandard(overrides = {}, { generate = true, after = {} } = {}) {
+function withStandard(overrides, body, { generate = false, after = {} } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "standard-verify-test."));
-  writeFiles(root, { ...validStandard(), ...overrides });
-  if (generate) writeIndexes(root);
-  writeFiles(root, after);
-  return root;
+  try {
+    writeFiles(root, { ...fixture(), ...overrides });
+    if (generate) writeIndexes(root);
+    writeFiles(root, after);
+    return body(root);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 }
 
-function run(script, args) {
+function run(script, root, ...args) {
   const command = script.endsWith(".mjs") ? "node" : "bash";
-  const result = spawnSync(command, [path.join(SCRIPTS, script), ...args], { encoding: "utf8" });
+  const result = spawnSync(command, [path.join(SCRIPTS, script), "--standard-root", root, ...args], { encoding: "utf8" });
+  if (result.error) throw result.error;
   return { status: result.status, output: `${result.stdout}${result.stderr}` };
 }
-
-const verify = (root, ...args) => run("verify.sh", ["--standard-root", root, ...args]);
-
-function withStandard(overrides, options, body) {
-  const root = makeStandard(overrides, options);
-  try {
-    body(root);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
+const readFile = (root, file) => fs.readFileSync(path.join(root, file), "utf8");
+const diagnostics = (root, check, allowLegacy) => verifyStandard(root, { only: [check], allowLegacy }).results.get(check).join("\n");
+function reject(check, overrides, pattern, allowLegacy) {
+  withStandard(overrides, (root) => assert.match(diagnostics(root, check, allowLegacy), pattern));
+}
+function accept(check, overrides = {}, allowLegacy) {
+  withStandard(overrides, (root) => assert.equal(diagnostics(root, check, allowLegacy), ""));
 }
 
-function expectRejected(overrides, pattern, ...args) {
-  expectRejectedWith(overrides, {}, pattern, ...args);
-}
-
-function expectRejectedWith(overrides, options, pattern, ...args) {
-  withStandard(overrides, options, (root) => {
-    const result = verify(root, ...args);
-    assert.equal(result.status, 1, result.output);
-    assert.match(result.output, pattern);
-  });
-}
-
-function expectAccepted(overrides, ...args) {
-  withStandard(overrides, {}, (root) => {
-    const result = verify(root, ...args);
-    assert.equal(result.status, 0, result.output);
-  });
-}
-
-test("正しい標準を受理する", () => {
-  const root = makeStandard();
-  try {
-    const result = verify(root);
+test("新旧の規範・手段・採用・作業の規律・生成部分を持つ標準全体を受理する", () => {
+  withStandard({}, (root) => {
+    const result = run("verify.sh", root);
     assert.equal(result.status, 0, result.output);
     assert.doesNotMatch(result.output, /FAIL/);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
+  }, { generate: true });
 });
 
-test("リンク先のないファイルとディレクトリへの相対リンクを拒否する", () => {
-  expectRejected({ "docs/guide.md": "# g\n\n[x](./missing.md)\n" }, /docs\/guide\.md:3: リンク先がない: \.\/missing\.md/);
-  expectRejected({ "docs/guide.md": "# g\n\n[d](./nowhere/)\n" }, /docs\/guide\.md:3: リンク先がない: \.\/nowhere\//);
+test("相対リンクの先とアンカーを照合し、コード中の例は見ない", () => {
+  const doc = (body) => ({ "docs/guide.md": `# g\n\n${body}\n` });
+  for (const [body, message] of [
+    ["[x](./missing.md)", /docs\/guide\.md:3: リンク先がない: \.\/missing\.md/],
+    ["[d](./nowhere/)", /リンク先がない: \.\/nowhere\//],
+    ["## 手順\n\n[x](#手順-1)", /docs\/guide\.md:5: リンク先に見出しがない: #手順-1/],
+    ["[x](../principles/g/#グループの中)", /リンク先に見出しがない: \.\.\/principles\/g\/#グループの中/],
+    ["[x](../README.md#API-の形を決める)", /リンク先に見出しがない/],
+  ]) reject("links", doc(body), message);
+  reject("links", { ...doc("[x](../means/rust/#x)"), [RUST]: null }, /means\/rust\/README\.md がない/);
+  accept("links", doc("## `型` と [語](../README.md)\n\n[x](#型-と-語) [y](../means/x.md#撤回の契機)"));
 });
 
-test("リンクのアンカーが先の見出しに無ければ拒否する", () => {
-  expectRejected({ "docs/guide.md": "# g\n\n## 手順\n\n[x](#手順-1)\n" }, /docs\/guide\.md:5: リンク先に見出しがない: #手順-1/);
-  expectRejected({ "docs/guide.md": "# g\n\n[x](../README.md#api-の形)\n" }, /docs\/guide\.md:3: リンク先に見出しがない: \.\.\/README\.md#api-の形/);
-  expectRejected({ "docs/guide.md": "# g\n\n[x](../norms/g/#グループの中)\n" }, /リンク先に見出しがない: \.\.\/norms\/g\/#グループの中/);
-  expectRejected({ "docs/guide.md": "# g\n\n[x](../tools/#x)\n", "tools/README.md": null }, /リンク先に見出しがない: \.\.\/tools\/#x（tools\/README\.md がない）/);
-  expectRejected({ "docs/guide.md": "# g\n\n[x](../README.md#API-の形を決める)\n" }, /リンク先に見出しがない/);
-  expectAccepted({ "docs/guide.md": "# g\n\n## `型` と [語](../README.md)\n\n[x](#型-と-語) [y](../README.md#型操作失敗を決める) [z](../tools/build/x.md#撤回の契機)\n" }, "--only", "links");
+test("見出しのアンカーは描画した文字から作り、重なれば番号を進める", () => {
+  const doc = "# g\n\n## _操作_\n\n## 操作\n\n## 操作-1\n\n## snake_case と `a_b` の __名__\n\n## A &#x110000; B &#9999999; C &#0; D &#xD800; E\n\n";
+  accept("links", { "docs/guide.md": `${doc}[a](#操作) [b](#操作-1) [c](#操作-1-1) [d](#snake_case-と-a_b-の-名) [e](#a--b--c--d--e)\n` });
+  reject("links", { "docs/guide.md": `${doc}[a](#_操作_)\n` }, /リンク先に見出しがない: #_操作_/);
+  const section = (title) => means(title, "[a](../../principles/g/a.md)");
+  withStandard({ [FORM]: `# formation\n\n${section("_型で封じる_")}\n${section("型で封じる")}\n${section("型で封じる-1")}` }, (root) => {
+    const readme = readFile(root, MEANS);
+    for (const anchor of ["型で封じる", "型で封じる-1", "型で封じる-1-1"]) assert.ok(readme.includes(`(./rust/formation.md#${anchor})`), readme);
+    assert.equal(diagnostics(root, "links"), "");
+  }, { generate: true });
 });
 
-test("見出しのアンカーは描画した文字から作り、先に割り当てたアンカーと重なれば番号を進める", () => {
-  const doc = "# g\n\n## _操作_\n\n## 操作\n\n## 操作-1\n\n## snake_case と `a_b` の __名__\n\n";
-  expectAccepted({ "docs/guide.md": `${doc}[a](#操作) [b](#操作-1) [c](#操作-1-1) [d](#snake_case-と-a_b-の-名)\n` }, "--only", "links");
-  expectRejected({ "docs/guide.md": `${doc}[a](#_操作_)\n` }, /docs\/guide\.md:\d+: リンク先に見出しがない: #_操作_/, "--only", "links");
-  // 範囲外の数値文字参照は U+FFFD として描き、アンカーからは除く。
-  expectAccepted({ "docs/guide.md": "# g\n\n## A &#x110000; B &#9999999; C &#0; D &#xD800; E\n\n[a](#a--b--c--d--e)\n" }, "--only", "links");
+test("主題・関心の README は slug の H1 と最初の H2 より前の対象を持つ", () => {
+  const file = `${P}README.md`;
+  reject("norms", { [file]: null }, /principles\/g\/README\.md: README\.md がない/);
+  reject("norms", { [file]: group("別の題") }, /H1 は `# g` 一つにする/);
+  reject("norms", { [file]: group("g", { target: "" }) }, /空でない `- 対象:` が必要/);
+  reject("norms", { [file]: group("g").replace("## 規範", "- 対象: 二つ目。\n\n## 規範") }, /「g」に `- 対象:` が複数ある/);
+  reject("norms", { [file]: group("g").replace("残す本文。", "- 対象: 後置。") }, /`- 対象:` は最初の H2 より前に置く/);
+  reject("norms", { [file]: group("g", { premise: "常に" }) }, /主題の README は `- 前提:` を持たない/);
+  reject("norms", { [`${C}README.md`]: concern(null) }, /concerns\/c\/README\.md: 最初の H2 より前に `- 前提:` が必要/);
 });
 
-test("index.mjs は手段の節へ GitHub が描くアンカーでリンクする", () => {
-  const formation = `# formation\n\n${means("_型で封じる_")}\n${means("型で封じる")}\n${means("型で封じる-1")}`;
-  withStandard({ "languages/rust/formation.md": formation }, {}, (root) => {
-    const readme = fs.readFileSync(path.join(root, "norms/g/README.md"), "utf8");
-    assert.match(readme, /\(\.\.\/\.\.\/languages\/rust\/formation\.md#型で封じる\)/);
-    assert.match(readme, /\(\.\.\/\.\.\/languages\/rust\/formation\.md#型で封じる-1\)/);
-    assert.match(readme, /\(\.\.\/\.\.\/languages\/rust\/formation\.md#型で封じる-1-1\)/);
-    const result = verify(root, "--only", "links,indexes");
+test("関心の前提は式か常にで、同じ性質の値が全く重ならない規範に違反を報告する", () => {
+  const doc = (premise) => ({ [`${C}README.md`]: concern(premise) });
+  reject("premises", doc("外の利用者がいる。"), /concerns\/c\/README\.md:\d+: 前提「外の利用者がいる。」に語彙の項でない文字がある/);
+  reject("premises", { [B]: question("保証 b", { 前提: "`外部の利用者: いない`" }) }, /concerns\/c\/b\.md:\d+: 性質「外部の利用者」の値（いない）が concerns\/c\/README\.md の前提（いる）と矛盾する/);
+  accept("premises", { [B]: question("保証 b", { 前提: "`外部の利用者: いない / いる`" }) });
+  accept("premises", doc("常に"));
+});
+
+test("旧い規範の必須欄・強さ・守るもの・トレードオフ・関係の規則を保つ", () => {
+  for (const [values, message] of [
+    [{ 前提: null }, /principles\/g\/a\.md:1: 「規範 a」に `- 前提:` の欄がない/],
+    [{ 判定: null }, /`- 判定:` の欄がない/],
+    [{ 強さ: "推奨" }, /強さは `必須` か `既定` のどちらか一語にする/],
+    [{ 適用: "常に。" }, /`- 適用:` は `- 前提:` に改めた/],
+    [{ 守るもの: null }, /必須の「規範 a」に `- 守るもの:` がない/],
+    [{ 守るもの: "変更の容易さ。直しにくい。" }, /守るものは「正しさ」「安全とセキュリティ」「法令と個人情報」「契約」の一つ以上/],
+    [{ 守るもの: "正しさ" }, /「。」の後に壊れ方を書く/],
+    [{ 実現する: "[d](../../concerns/c/d.md)" }, /`- 実現する:` は既定のやり方を書く既定の規範だけが持つ/],
+    [{ 対立する: "[e](./e.md)" }, /必須の規範は `- 対立する:` を持たない/],
+  ]) reject("norms", { [A]: required("規範 a", values) }, message);
+  reject("norms", { [A]: `${required("規範 a")}- 判定: 二つ目。\n` }, /「規範 a」に `- 判定:` が複数ある/);
+  reject("norms", { [B]: defaulted("保証 b", { 守るもの: "正しさ。壊れる。" }) }, /既定の規範は `- 守るもの:` を持たない/);
+  reject("norms", { [B]: defaulted("保証 b", { トレードオフ: null }) }, /既定の「保証 b」に `- トレードオフ:` がない/);
+});
+
+test("規範の見出しの階層、出典の形、両層での slug の重複を照合する", () => {
+  const a = required("規範 a");
+  for (const [body, message] of [
+    [`# 題\n\n${a}`, /principles\/g\/a\.md:1: H1 を置かない/],
+    [`${a}\n## 二つ目\n`, /H2 はちょうど一つにする（2 個ある）/],
+    [`${a}\n### 背景\n\n本文。`, /H3 は .*だけにする（「背景」がある）/],
+    [`${a}\n### 例\n\n### 例\n`, /`### 例` が複数ある/],
+    [`${a}\n### 例\n\n### 誤りやすい点\n`, /H3 は 誤りやすい点、根拠となる事実、例 の順に置く/],
+  ]) reject("norms", { [A]: body }, message);
+  reject("norms", { [`${C}a.md`]: question("別の規範") }, /識別子 a が .* と重なる/);
+  const facts = (body) => ({ [A]: `${a}\n### 根拠となる事実\n\n${body}` });
+  for (const text of ["- 出典のない事実。", "- 日付のない事実（RFC 9110）。", "- 括弧の入れ子（RFC（9110）、2026-12-01 確認）。", "- 事実（RFC 9110、2026-12-01 確認）。後に文が続く。"]) reject("norms", facts(text), /根拠となる事実の項は `（<出典>、YYYY-MM-DD 確認）` で終える/);
+  reject("norms", facts("事実を文で書く（RFC 9110、2026-12-01 確認）。"), /箇条（`- `）と字下げの続きだけにする/);
+  accept("norms", facts("- 一つ目（RFC 9110、2026-12-01 確認）\n- 二つ目は\n  続きの行で終える（製品の文書 v2、2026-12-02 確認）。\n"));
+});
+
+test("問いの規範は問いの形、所定の欄、強さに応じた欄を持つ", () => {
+  const q = (values) => ({ [FIRST]: question("記録は一度だけ書く", values) });
+  for (const [values, message] of [
+    [{ 問い: "記録は一度だけ書く。" }, /は「か」か「？」で終える/],
+    [{ 問い: "" }, /は「か」か「？」で終える/],
+    [{ 前提: null }, /`- 前提:` の欄がない/],
+    [{ 判定: null }, /`- 判定:` の欄がない/],
+    [{ 強さ: null }, /`- 強さ:` の欄がない/],
+    [{ 強さ: "既定" }, /強さに必須を含まない.* `- 守るもの:` を持たない/],
+    [{ 強さ: "既定", 守るもの: null }, /強さに既定を含む.* `- トレードオフ:` がない/],
+    [{ 守るもの: null }, /強さに必須を含む.* `- 守るもの:` がない/],
+    [{ 対立する: "[r](./r.md)" }, /必須の規範は `- 対立する:` を持たない/],
+    [{ 強さ: "推奨" }, /強さは `必須` か `既定` の一語にするか/],
+    [{ 強さ: "" }, /強さが空で、前提ごとの行.*がない/],
+    [{ 強さ: "\n  - `外部の利用者: いる`: 推奨" }, /強さの行は `  - <前提の式>: 必須` か `  - <前提の式>: 既定` にする/],
+    [{ 強さ: "\n  - `外部の利用者: いる` 必須" }, /強さの行は/],
+  ]) reject("norms", q(values), message);
+  for (const name of ["実現する", "詳細化する", "適用", "主題", "媒体"]) reject("norms", q({ [name]: "値" }), new RegExp(`問いの規範.* \`- ${name}:\` を持たない`));
+  reject("norms", { [SECOND]: mixed({ トレードオフ: null }) }, /強さに既定を含む.* `- トレードオフ:` がない/);
+  accept("norms", q({ 問い: "同じ記録を二度書いたときにどうするか", 範囲の注: "一つのシステムに限る。" }));
+});
+
+test("前提の式と強さの行を前提の語彙で照合する", () => {
+  const q = (value) => ({ [FIRST]: question("記録は一度だけ書く", { 前提: value }) });
+  for (const [value, message] of [
+    ["`永続データ: 作り直せない` のシステム。", /に語彙の項でない文字がある/],
+    ["永続データを作り直せない。", /に語彙の項でない文字がある/],
+    ["`永続データ: 作り直せない`、`外部の利用者: いる` か `計画停止: 許す`", /は「、」と「か」を混ぜない/],
+    ["`永続データ: ある`", /値「ある」は性質「永続データ」の値/],
+    ["`保存: あり`", /性質「保存」が前提の語彙にない/],
+  ]) reject("premises", q(value), message);
+  accept("premises", q("`永続データ: 作り直せない` 、 `外部の利用者: いる`。"));
+  accept("premises", q("`永続データ: 作り直せない`か`永続データ: 作り直せる`"));
+  for (const [row, message] of [["常に", /強さの行の前提に `常に` は使えない/], ["外部の利用者がいる", /に語彙の項でない文字がある/], ["`外部の利用者: 全員`", /値「全員」は性質「外部の利用者」の値/]]) reject("premises", { [SECOND]: mixed({ 強さ: `\n  - ${row}: 必須` }) }, message);
+  reject("premises", { [D]: required("保証 d", { 前提: "`外部の利用者: いる`\n  か `利用者: 誰でも`。" }) }, /concerns\/c\/d\.md:\d+: `利用者: 誰でも` の値「誰でも」/);
+  reject("premises", { [FORM]: formation({ 前提: "`共有: ある`。" }) }, /前提の `共有: ある` の性質「共有」が前提の語彙にない/);
+  reject("premises", { [CONTRIBUTING]: revision({ 前提: "委譲する。" }) }, /CONTRIBUTING\.md:\d+: 前提「委譲する。」に語彙の項でない文字がある/);
+  reject("premises", { "process/fix.md": fix({ 前提: "`変更の性質: 直す`、`変更の性質: 調べる` か `計画停止: 許す`" }) }, /process\/fix\.md:\d+: 前提「.*」は「、」と「か」を混ぜない/);
+  accept("premises", { [F]: defaulted("規範 f", { 前提: "共有がある。" }) });
+});
+
+test("前提の語彙の表と性質の使用を照合し、欄の外では語彙にある性質の値だけを見る", () => {
+  const rows = [...VOCABULARY, "| テナント | 一つ / 複数 | 顧客の単位 |"];
+  reject("premises", { "README.md": rootReadme(rows) }, /性質「テナント」を CONTRIBUTING\.md、principles、concerns、means、process のどこも/);
+  reject("premises", { "README.md": rootReadme().replace("| 性質 | 値 | 意味 |", "| 性質 | 値 |") }, /見出し `前提の語彙` の節に `\| 性質 \| 値 \| 意味 \|` の表がない/);
+  reject("premises", { "process/review.md": processDoc(`${PRACTICES}\n\n\x60利用者: 不特定 / 全員\x60 に渡す。\n`) }, /process\/review\.md:\d+: `利用者: 不特定 \/ 全員` の値「全員」/);
+  accept("premises", { "README.md": rootReadme(rows), [RDB]: rdb({ 前提: "`テナント: 複数`" }) });
+  accept("premises", { "means/languages.md": "# languages\n\n`key: value`。`計画停止: 許す`。\n\n```text\n`計画停止: 不明`\n```\n" });
+});
+
+test("技術の表は所定の節・列で、実在する置き場を使い means 直下の項目を一度ずつ載せる", () => {
+  for (const [text, message] of [
+    [meansReadme().replace("## 技術", "## 媒体"), /means\/README\.md: 見出し `## 技術` の節に/],
+    [meansReadme().replace("| 技術 | 置き場 | 語 |", "| 技術 | 語 |"), /`\| 技術 \| 置き場 \| 語 \|` の表がない/],
+    [meansReadme([...TECH_ROWS, "| 断片 | [formation.md](./rust/formation.md) |"]), /技術の表は技術名、置き場、語の三列/],
+    [meansReadme([...TECH_ROWS, "| 素のパス | x.md | |"]), /置き場は means\/ の下の項目へのリンクにする/],
+    [meansReadme([...TECH_ROWS, "| 不在 | [absent.md](./absent.md) | |"]), /置き場「absent\.md」は means\/ の下にある実在/],
+    [meansReadme([...TECH_ROWS, "| 範囲外 | [x.md](../x.md) | |"]), /置き場「\.\.\/x\.md」は means\/ の下/],
+    [meansReadme([...TECH_ROWS, "| 別の Rust | [rust](./rust/) | |"]), /置き場「rust」は技術の表に一度だけ載せる/],
+    [meansReadme([...TECH_ROWS, "| Rust | [formation.md](./rust/formation.md) | |"]), /技術「Rust」が複数行にある/],
+    [meansReadme(TECH_ROWS.filter((row) => !row.includes("rdb.md"))), /means\/rdb\.md が技術の表に載っていない/],
+  ]) reject("technologies", { [MEANS]: text }, message);
+});
+
+test("問いと作業の規律から技術の語を検出し、例と出典の節・リンク先・語彙の項は除く", () => {
+  const q = (body, values) => ({ [FIRST]: question("記録は一度だけ書く", values, body) });
+  for (const [body, message] of [
+    ["一意（SQL）にする。", /principles\/records\/q\.md:3: 技術「関係データベース」の語「SQL」がある/],
+    ["外部キーで守る。", /語「外部キー」がある/],
+    ["[SQL の手段](../../means/rdb.md) を見る。", /語「SQL」がある/],
+    ["本文。\n\n```sql\nSELECT 1; -- SQL\n```", /語「SQL」がある/],
+    ["`保存先: Git` のとき。", /技術「Git」の語「Git」がある/],
+  ]) reject("technologies", q(body), message);
+  reject("technologies", q("SQL のトランザクションを使う。"), /語「SQL」がある[\s\S]*語「トランザクション」がある/);
+  reject("technologies", { [FIRST]: question("SQL で一意にする") }, /principles\/records\/q\.md:1: 技術「関係データベース」の語「SQL」がある/);
+  reject("technologies", q("本文。", { 判定: "`git commit` の履歴が無い。" }), /技術「Git」の語「commit」がある/);
+  reject("technologies", { [CONTRIBUTING]: revision({ 判定: "commit を分けない。" }) }, /CONTRIBUTING\.md:\d+: 技術「Git」の語「commit」がある/);
+  reject("technologies", { "process/fix.md": `${fix()}\n### 記録する\n\ncommit に再現手順を書く。\n` }, /process\/fix\.md:\d+: 技術「Git」の語「commit」がある/);
+  accept("technologies", q("SQLite、MySQL_x、GitHub と gitの話。\n\n[手段](../../means/SQL.md) と [版][git] を見る。\n\n[git]: ../../means/git.md#commit\n\n`計画停止: Git` のとき。"));
+  accept("technologies", { [FIRST]: `${question("記録する")}\n### 根拠となる事実\n\n- SQL の規格（ISO 9075、2026-12-01 確認）。\n\n### 例\n\nSQL の一意制約。\n\n#### 外部キー\n\nトランザクション。\n` });
+  accept("technologies", { "process/fix.md": `${fix()}\n## 範囲外\n\ncommit に書く。\n`, [E]: defaulted("規範 e", { 前提: "SQL を使う。" }) });
+});
+
+test("手段の節には実現すると判定が必須、前提以外の欄を足せない", () => {
+  for (const name of ["実現する", "判定"]) reject("means", { [FORM]: formation({ [name]: null }) }, new RegExp(`means/rust/formation\\.md:\\d+: 手段の節「型で封じる」に \x60- ${name}:\x60 がない`));
+  for (const name of ["強さ", "守るもの", "トレードオフ", "対立する", "根拠", "媒体", "適用"]) reject("means", { [FORM]: formation({ [name]: "値" }) }, new RegExp(`手段の節「型で封じる」は \x60- ${name}:\x60 を持たない`));
+  accept("means", { [RDB]: rdb({ 前提: "`永続データ: 作り直せない`" }) });
+});
+
+test("手段の実現するのリンク先は規範か作業の規律の節、移行中のみ旧契約の節でもよい", () => {
+  accept("relations", { [GIT]: git("[直す](../process/fix.md#直す前に再現する)、[a](../principles/g/a.md)") }, false);
+  accept("relations", { [GIT]: git("[観測](../process/README.md#観測で主張を支える)") });
+  for (const link of ["[process](../process/README.md)", "[実践](../process/review.md#性質を確かめる)", "[変更の性質](../process/README.md#変更の性質)", "[手段](./rdb.md#行を一意にする)"]) reject("relations", { [GIT]: git(link) }, /means\/git\.md:\d+: `- 実現する:` の先 .* が規範でも、.*アンカー付きリンクでもない/);
+  reject("relations", { [GIT]: git("版を残す規範") }, /`- 実現する:` に規範か節へのリンクがない/);
+});
+
+test("根拠は規範を指し、主題から関心に向かわず、詳細化するも含めて循環しない", () => {
+  const q = (target) => ({ [FIRST]: question("記録は一度だけ書く", { 根拠: target }) });
+  reject("relations", q("[b](../../concerns/c/b.md)"), /principles の規範は concerns の規範 concerns\/c\/b\.md を根拠にしない/);
+  accept("relations", { [B]: question("保証 b", { 根拠: "[q](../../principles/records/q.md)" }) });
+  reject("relations", q("[r](./r.md)"), /循環する: principles\/records\/(q|r)\.md → principles\/records\/(r|q)\.md → principles\/records\/\1\.md/);
+  reject("relations", q("[q](./q.md)"), /`- 根拠:` が自分自身を指す/);
+  reject("relations", q("[process](../../process/README.md)"), /が principles\/ または concerns\/ の規範ではない/);
+  reject("relations", { [A]: required("規範 a", { 詳細化する: "[d](../../concerns/c/d.md)" }) }, /詳細化する:` と `- 根拠:` が循環する/);
+  reject("relations", { [B]: defaulted("保証 b", { 詳細化する: "[b](./b.md)" }) }, /`- 詳細化する:` が自分自身を指す/);
+  reject("relations", { [B]: defaulted("保証 b", { 詳細化する: "[g](../../principles/g/README.md)" }) }, /`- 詳細化する:` の先 .*README\.md が principles\/ または concerns\/ の規範ではない/);
+});
+
+test("対立は両側に書き、必須を対立の先にしない", () => {
+  reject("relations", { [F]: defaulted("規範 f") }, /principles\/g\/e\.md:\d+: 対立が片側だけにある/);
+  reject("relations", { [E]: defaulted("規範 e", { 対立する: "[f](./f.md)、[a](./a.md)" }) }, /対立の先 principles\/g\/a\.md が必須/);
+  reject("relations", { [SECOND]: mixed({ 対立する: "[q](./q.md)" }) }, /対立の先 principles\/records\/q\.md が必須/);
+});
+
+test("採用の台帳とファイルを両方向に照合し、前提列のリンクは採用とみなさない", () => {
+  reject("adoptions", { "means/x.md": adoption("用途") }, /means\/x\.md: 見出し `## 用途` がない/);
+  reject("adoptions", { "means/rust/axum.md": adoption("判断基準") }, /means\/rust\/axum\.md: 見出し `## 判断基準` がない/);
+  reject("adoptions", { "means/x.md": adoption(null, "\n\n現行の設定:\n") }, /means\/x\.md:\d+: 「現行の設定」に確かめた日付とバージョンを書く/);
+  reject("adoptions", { [RUST]: rustReadme(""), [MEANS]: meansReadme(TECH_ROWS, "| 版を残す | [x](./x.md)、[axum](./rust/axum.md) | 条件 |\n") }, /means\/rust\/axum\.md: means\/rust\/README\.md の `## 採用` の表に載っていない/);
+  reject("adoptions", { [RUST]: rustReadme("本文の [axum](./axum.md) は表でない。\n") }, /means\/rust\/axum\.md: .*表に載っていない/);
+  reject("adoptions", { "means/x.md": null }, /means\/README\.md:\d+: 採用ファイル means\/x\.md がない/);
+  accept("adoptions");
+});
+
+test("process の台帳の一覧行に各ファイルを一度ずつ載せる", () => {
+  reject("ledgers", { [PROCESS]: processReadme(CONTRACTS, ["fix"]) }, /性質のファイル review\.md へのリンクを `## 変更の性質` の一覧.*に載せていない/);
+  reject("ledgers", { [PROCESS]: `${processReadme(CONTRACTS, ["fix"])}\n本文から [review](./review.md) にリンクする。` }, /性質のファイル review\.md.*に載せていない/);
+  reject("ledgers", { [PROCESS]: processReadme(CONTRACTS, ["review", "review", "fix"]) }, /性質のファイル review\.md を `## 変更の性質` の一覧の 2 行に載せている/);
+  reject("ledgers", { [PROCESS]: processReadme().replace("## 変更の性質", "## 別の節") }, /見出し `## 変更の性質` がない/);
+  accept("ledgers", { [PROCESS]: `${processReadme(CONTRACTS, [])}\n- [review](./review.md#実践)\n- [fix](./fix.md)\n` });
+});
+
+test("process の旧契約と実践は移行中、作業の規律と混ぜて置ける", () => {
+  reject("processes", { [PROCESS]: processReadme("### 観測で主張を支える\n\n本文。\n") }, /契約「観測で主張を支える」に `- 判定:` の欄がない/);
+  reject("processes", { [PROCESS]: processReadme(null) }, /見出し `## 契約` がない/);
+  reject("processes", { [PROCESS]: processReadme("契約を文で書く。\n") }, /`## 契約` に契約の見出し.*がない/);
+  reject("processes", { "process/review.md": processDoc("実践を文で書く。\n") }, /`## 実践` に実践の見出し.*がない/);
+  reject("processes", { "process/review.md": processDoc().replace("## 止める条件", "## 別の節") }, /見出し `## 止める条件` がない/);
+  accept("processes", { [PROCESS]: `${processReadme()}\n${rule("新しい規律")}` });
+  accept("processes", { [CONTRIBUTING]: legacyRevision() });
+  accept("premises", { [CONTRIBUTING]: legacyRevision() });
+});
+
+test("作業の規律では欄・強さ・前提・根拠を照合する", () => {
+  for (const [values, message] of [
+    [{ 前提: null }, /`- 前提:` の欄がない/],
+    [{ 判定: null }, /`- 判定:` の欄がない/],
+    [{ 強さ: "推奨" }, /強さは `必須` か `既定` の一語にするか/],
+    [{ 強さ: MIXED_ROWS, 守るもの: "正しさ。壊れる。", トレードオフ: null }, /強さに既定を含む.* `- トレードオフ:` がない/],
+    [{ 強さ: "必須" }, /強さに必須を含む.* `- 守るもの:` がない/],
+    [{ 守るもの: "正しさ。壊れる。" }, /強さに必須を含まない.* `- 守るもの:` を持たない/],
+    [{ 実現する: "[q](../principles/records/q.md)" }, /作業の規律.*は `- 実現する:` を持たない/],
+    [{ 問い: "直すか。" }, /作業の規律.*は `- 問い:` を持たない/],
+  ]) reject("processes", { "process/fix.md": fix(values) }, message);
+  reject("relations", { [CONTRIBUTING]: revision({ 根拠: "[review](./process/review.md)" }) }, /CONTRIBUTING\.md:\d+: `- 根拠:` の先 .* が principles\/ または concerns\/ の規範ではない/);
+  accept("relations", { "process/fix.md": fix({ 根拠: "[q](../principles/records/q.md)" }) });
+});
+
+test("移行を閉じると旧規範、旧関係、索引と旧契約の型を拒否する", () => {
+  withStandard({}, (root) => {
+    const report = verifyStandard(root, { allowLegacy: false });
+    assert.match(report.results.get("norms").join("\n"), /concerns\/c\/b\.md:1: 旧い型の規範は置かない/);
+    for (const name of ["詳細化する", "実現する"]) assert.match(report.results.get("norms").join("\n"), new RegExp(`concerns/c/b\\.md:\\d+: 規範は \x60- ${name}:\x60 を持たない`));
+    assert.match(report.results.get("indexes").join("\n"), /concerns\/c\/README\.md: 見出し `## 問い` がない/);
+    assert.match(report.results.get("processes").join("\n"), /process\/README\.md:5: 契約「観測で主張を支える」が旧い型を使っている/);
+    assert.match(report.results.get("relations").join("\n"), /means\/git\.md:\d+: `- 実現する:` の先 .*#観測で主張を支える が規範でも、作業の規律の節.*でもない/);
+  }, { generate: true });
+  reject("premises", { [CONTRIBUTING]: legacyRevision() }, /CONTRIBUTING\.md:\d+: 前提「別の作業体に任せるとき。」に語彙の項でない文字がある/, false);
+  accept("norms", { [A]: question("規範 a"), [B]: question("保証 b"), [D]: question("保証 d"), [E]: question("規範 e"), [F]: question("規範 f") }, false);
+});
+
+test("index.mjs --write は両層、問いと旧規範、技術ごとの手段の索引を生成する", () => {
+  const generated = (root, file) => readFile(root, file).split("<!-- generated:begin -->\n")[1].split("<!-- generated:end -->")[0];
+  withStandard({}, (root) => {
+    const result = run("index.mjs", root, "--write");
     assert.equal(result.status, 0, result.output);
+    assert.equal(generated(root, "principles/README.md"), "\n| 主題 | 対象 |\n|---|---|\n| [g](./g/README.md) | 対象の説明。 |\n| [records](./records/README.md) | 記録の \\| 形。 |\n\n");
+    assert.equal(generated(root, "concerns/README.md"), "\n| 関心 | 前提 | 対象 |\n|---|---|---|\n| [c](./c/README.md) | `外部の利用者: いる` | 外との契約。 |\n\n");
+    assert.equal(generated(root, `${Q}README.md`), [
+      "", "| 問い | 答え | 強さ | 前提 |", "|---|---|---|---|",
+      "| 同じ記録を二度書いたときにどうするか。 | [記録は一度だけ書く](./q.md) | 必須 | `永続データ: 作り直せない` |",
+      "| 記録の形をどこで決めるか？ | [記録の形は一つに決める](./r.md) | 混在 | 常に |",
+      "", "### 手段", "", "- [q](./q.md)", "  - [行を一意にする](../../means/rdb.md#行を一意にする)（means/rdb.md）", "", "",
+    ].join("\n"));
+    assert.equal(generated(root, `${P}README.md`), [
+      "", "| 規範 | 強さ | 前提 |", "|---|---|---|",
+      "| [規範 a を言い切る](./a.md) | 必須 | `永続データ: 作り直せない`。 |",
+      "| [規範 e を言い切る](./e.md) | 既定 | `利用者: 所有者だけ / 不特定`、`永続データ: なし`。 |",
+      "| [規範 f を言い切る](./f.md) | 既定 | `a\\|b。c` が効く。 |",
+      "", "### 手段", "", "- [a](./a.md)",
+      "  - [型で封じる](../../means/rust/formation.md#型で封じる)（means/rust/formation.md）",
+      "  - [所有を分ける](../../means/rust/formation.md#所有を分ける)（means/rust/formation.md）", "", "",
+    ].join("\n"));
+    assert.match(generated(root, `${C}README.md`), /  - \[保証 b を言い切る\]\(\.\/b\.md\)（concerns\/c\/b\.md）/);
+    assert.equal(generated(root, MEANS), [
+      "", "### Rust", "", "- [型で封じる](./rust/formation.md#型で封じる): [規範 a を言い切る](../principles/g/a.md)",
+      "- [所有を分ける](./rust/formation.md#所有を分ける): [規範 a を言い切る](../principles/g/a.md)、[保証 d を言い切る](../concerns/c/d.md)",
+      "", "### Git", "", "- [版を残す](./git.md#版を残す): [観測で主張を支える](../process/README.md#観測で主張を支える)、[委譲は四体までにする](../CONTRIBUTING.md#委譲は四体までにする)",
+      "", "### 関係データベース", "", "- [行を一意にする](./rdb.md#行を一意にする): [記録は一度だけ書く](../principles/records/q.md)", "", "",
+    ].join("\n"));
+    assert.ok(readFile(root, MEANS).includes("| 版を残す | [x](./x.md) | [手段](./rdb.md) を使う |"));
+    assert.ok(readFile(root, `${P}README.md`).endsWith("## 索引の外\n\n残す本文。\n"));
+    assert.equal(diagnostics(root, "indexes"), "");
+    assert.equal(diagnostics(root, "links"), "");
   });
 });
 
-test("規範の欄の欠落、強さの不正な値、欄の重複を拒否する", () => {
-  expectRejected({ "norms/g/a.md": required("規範 a", { 前提: null }) }, /norms\/g\/a\.md:1: 「規範 a」に `- 前提:` の欄がない/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 判定: null }) }, /`- 判定:` の欄がない/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 強さ: "推奨" }) }, /強さは `必須` か `既定` のどちらか一語にする/);
-  expectRejected({ "norms/g/a.md": `${required("規範 a")}- 判定: 二つ目。\n` }, /「規範 a」に `- 判定:` が複数ある/);
-  expectRejected({ "norms/g/a.md": `${required("規範 a")}\n## 二つ目\n` }, /H2 はちょうど一つにする（2 個ある）/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 前提: null, 適用: "常に。" }) }, /`- 適用:` は `- 前提:` に改めた/);
+test("旧い型が一件でも残るディレクトリは従来の規範の索引を使う", () => {
+  withStandard({ [A]: question("問いのある規範") }, (root) => {
+    assert.match(readFile(root, `${P}README.md`), /## 規範[\s\S]*\| \[問いのある規範\]\(\.\/a\.md\) \| 必須/);
+    assert.equal(diagnostics(root, "indexes"), "");
+  }, { generate: true });
 });
 
-test("規範の H1、決まった H3 の外、H3 の重複と順序の誤りを拒否する", () => {
-  expectRejected({ "norms/g/a.md": `# 題\n\n${required("規範 a")}` }, /norms\/g\/a\.md:1: H1 を置かない/);
-  expectRejected({ "norms/g/a.md": `${required("規範 a")}\n### 背景\n\n本文。\n` }, /norms\/g\/a\.md:\d+: H3 は .*だけにする（「背景」がある）/);
-  expectRejected({ "norms/g/a.md": `${required("規範 a")}\n### 例\n\n一つ目。\n\n### 例\n\n二つ目。\n` }, /`### 例` が複数ある/);
-  expectRejected({ "norms/g/a.md": `${required("規範 a")}\n### 例\n\n本文。\n\n### 誤りやすい点\n\n本文。\n` }, /H3 は 誤りやすい点、根拠となる事実、例 の順に置く（`### 誤りやすい点` が `### 例` より後にある）/);
-});
-
-test("根拠となる事実の項が出典と確認日で終わらないか、箇条でない行を持てば拒否する", () => {
-  const facts = (body) => ({ "norms/g/a.md": `${required("規範 a")}\n### 根拠となる事実\n\n${body}` });
-  expectRejected(facts("- 出典のない事実。\n"), /norms\/g\/a\.md:\d+: 根拠となる事実の項は `（<出典>、YYYY-MM-DD 確認）` で終える/);
-  expectRejected(facts("- 日付のない事実（RFC 9110）。\n"), /根拠となる事実の項は/);
-  expectRejected(facts("- 括弧の入れ子（RFC（9110）、2026-12-01 確認）。\n"), /根拠となる事実の項は/);
-  expectRejected(facts("- 事実（RFC 9110、2026-12-01 確認）。後に文が続く。\n"), /根拠となる事実の項は/);
-  expectRejected(facts("事実を文で書く（RFC 9110、2026-12-01 確認）。\n"), /`### 根拠となる事実` の下は箇条（`- `）と字下げの続きだけにする/);
-  expectAccepted(facts("- 一つ目（RFC 9110、2026-12-01 確認）\n- 二つ目は\n  続きの行で終える（製品の文書 v2、2026-12-02 確認）。\n"), "--only", "norms");
-});
-
-test("必須は守るものを目的の語で持ち、既定は守るものを持たずトレードオフを持つ", () => {
-  expectRejected({ "norms/g/a.md": required("規範 a", { 守るもの: null }) }, /必須の「規範 a」に `- 守るもの:` がない/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 守るもの: "変更の容易さ。直しにくい。" }) }, /守るものは「正しさ」「安全とセキュリティ」「法令と個人情報」「契約」の一つ以上/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 守るもの: "正しさ" }) }, /「。」の後に壊れ方を書く/);
-  expectRejected({ "norms/c/b.md": defaulted("保証 b", { 守るもの: "正しさ。壊れる。" }) }, /既定の規範は `- 守るもの:` を持たない/);
-  expectRejected({ "norms/c/b.md": defaulted("保証 b", { トレードオフ: null }) }, /既定の「保証 b」に `- トレードオフ:` がない/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 実現する: "[d](../c/d.md)" }) }, /`- 実現する:` は既定のやり方を書く既定の規範だけが持つ/);
-});
-
-test("規範の識別子は norms のグループをまたいで一意にする", () => {
-  expectRejected({ "norms/c/a.md": defaulted("同名の規範") }, /識別子 a が .* と重なる/);
-});
-
-test("前提の語彙の外の性質と値、使われない性質、語彙の表の欠落を拒否する", () => {
-  expectRejected({ "norms/g/a.md": required("規範 a", { 前提: "`保存: あり`。" }) }, /norms\/g\/a\.md:\d+: 前提の `保存: あり` の性質「保存」が前提の語彙にない/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 前提: "`永続データ: ある`。" }) }, /norms\/g\/a\.md:\d+: `永続データ: ある` の値「ある」は性質「永続データ」の値（なし \/ 作り直せる \/ 作り直せない）にない/);
-  expectRejected({ "norms/c/d.md": required("保証 d", { 前提: "`外部の利用者: いる`\n  か `利用者: 誰でも`。" }) }, /norms\/c\/d\.md:\d+: `利用者: 誰でも` の値「誰でも」/);
-  expectRejected({ "process/review.md": processDoc(null, `${PRACTICES}\n### 渡す\n\n\`利用者: 不特定 / 全員\` に渡す。\n`) }, /process\/review\.md:\d+: `利用者: 不特定 \/ 全員` の値「全員」/);
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 前提: "`共有: ある`。" })}` }, /languages\/rust\/formation\.md:\d+: 前提の `共有: ある` の性質「共有」が前提の語彙にない/);
-  expectRejected({ "tools/README.md": "# tools\n\n`計画停止: 許可` のシステムでは止めない。\n" }, /tools\/README\.md:3: `計画停止: 許可` の値「許可」は性質「計画停止」の値/);
-  expectRejected({ "README.md": rootReadme([...VOCABULARY_ROWS, "| テナント | 一つ / 複数 | 顧客の単位 |"]) }, /README\.md: 前提の語彙の性質「テナント」を norms、process、structure、tools、languages のどこも `テナント: <値>` で使っていない/);
-  expectRejected({ "README.md": rootReadme(VOCABULARY_ROWS, "| 性質 | 値 |") }, /README\.md: 見出し `前提の語彙` の節に `\| 性質 \| 値 \| 意味 \|` の表がない/);
-  expectRejected({ "README.md": "# 標準\n\n## 用語\n\n## 用語\n" }, /README\.md: 見出し `前提の語彙` の節に/);
-  expectAccepted({ "tools/README.md": "# tools\n\n`Content-Type: application/json` と ```計画停止: 不明``` の外の `key: value` は照合しない。\n\n```text\n`計画停止: 不明`\n```\n" }, "--only", "premises");
-});
-
-test("index.mjs はグループの README の marker の間を決まった形で書く", () => {
-  withStandard({}, {}, (root) => {
-    const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-    assert.equal(
-      read("norms/g/README.md"),
-      [
-        "# g",
-        "",
-        "説明。",
-        "",
-        "## 規範",
-        "",
-        "<!-- generated:begin -->",
-        "",
-        "| 規範 | 強さ | 前提 |",
-        "|---|---|---|",
-        "| [規範 a を言い切る](./a.md) | 必須 | `永続データ: 作り直せない`。 |",
-        "| [規範 e を言い切る](./e.md) | 既定 | `利用者: 所有者だけ / 不特定`、`永続データ: なし`。 |",
-        "| [規範 f を言い切る](./f.md) | 既定 | `a\\|b。c` が効く。 |",
-        "",
-        "### 手段",
-        "",
-        "- [a](./a.md)",
-        "  - [型で封じる](../../languages/rust/formation.md#型で封じる)（languages/rust/formation.md）",
-        "  - [所有を分ける](../../languages/rust/formation.md#所有を分ける)（languages/rust/formation.md）",
-        "  - [core は use-case を持つ](../../structure/core/layout.md#core-は-use-case-を持つ)（structure/core/layout.md）",
-        "",
-        "<!-- generated:end -->",
-        "",
-        "## グループの外",
-        "",
-        "本文。",
-        "",
-      ].join("\n"),
-    );
-    assert.equal(
-      read("norms/c/README.md").split("<!-- generated:begin -->\n")[1].split("<!-- generated:end -->")[0],
-      [
-        "",
-        "| 規範 | 強さ | 前提 |",
-        "|---|---|---|",
-        "| [保証 d を言い切る](./d.md) | 必須 | `外部の利用者: いる` のシステム。 |",
-        "| [保証 b を言い切る](./b.md) | 既定 | 常に効く。 |",
-        "",
-        "### 手段",
-        "",
-        "- [d](./d.md)",
-        "  - [所有を分ける](../../languages/rust/formation.md#所有を分ける)（languages/rust/formation.md）",
-        "  - [保証 b を言い切る](./b.md)（norms/c/b.md）",
-        "",
-        "",
-      ].join("\n"),
-    );
-  });
-});
-
-test("index.mjs は生成と違うファイルを STALE で示し、--write の後は verify の indexes が通る", () => {
-  withStandard({}, { generate: false }, (root) => {
-    const index = (...args) => run("index.mjs", ["--standard-root", root, ...args]);
-    const stale = index();
+test("索引の欠落・不一致・marker の誤りを報告し、生成不能な場合は何も書かない", () => {
+  withStandard({}, (root) => {
+    const stale = run("index.mjs", root);
     assert.equal(stale.status, 1, stale.output);
-    assert.match(stale.output, /^STALE norms\/c\/README\.md$/m);
-    assert.match(verify(root, "--only", "indexes").output, /norms\/g\/README\.md:7: 生成部分が規範と合わない（node skills\/standard-update\/scripts\/index\.mjs --write で書き直す）/);
-
-    const written = index("--write");
-    assert.equal(written.status, 0, written.output);
-    assert.match(written.output, /WROTE norms\/g\/README\.md/);
-    const accepted = verify(root, "--only", "indexes");
-    assert.equal(accepted.status, 0, accepted.output);
-    assert.equal(index().status, 0);
-
-    fs.writeFileSync(path.join(root, "norms/g/f.md"), defaulted("規範 f を言い切る", { 前提: "`計画停止: 許さない`。", 対立する: "[e](./e.md)" }));
-    const changed = verify(root, "--only", "indexes");
-    assert.equal(changed.status, 1, changed.output);
-    assert.match(changed.output, /norms\/g\/README\.md:7: 生成部分が規範と合わない（node skills\/standard-update\/scripts\/index\.mjs --write で書き直す）/);
-    assert.match(index().output, /^STALE norms\/g\/README\.md$/m);
-    assert.equal(index("--write").status, 0);
-    assert.equal(verify(root, "--only", "indexes").status, 0);
-    assert.match(fs.readFileSync(path.join(root, "norms/g/README.md"), "utf8"), /\| \[規範 f を言い切る\]\(\.\/f\.md\) \| 既定 \| `計画停止: 許さない`。 \|/);
+    for (const file of ["principles/README.md", "concerns/README.md", `${P}README.md`, `${Q}README.md`, MEANS]) assert.ok(stale.output.includes(`STALE ${file}\n`), stale.output);
+    assert.equal(run("index.mjs", root, "--write").status, 0);
+    writeFiles(root, { [F]: defaulted("規範 f の新しい題") });
+    assert.match(diagnostics(root, "indexes"), /principles\/g\/README\.md:\d+: 生成部分が規範と合わない/);
+    assert.equal(run("index.mjs", root, "--write").status, 0);
+    assert.equal(run("index.mjs", root).status, 0);
   });
-});
-
-test("index.mjs --write は marker の無いグループの README を示して何も書かずに exit 2 で終わる", () => {
-  withStandard({ "norms/c/README.md": "# c\n\n## 規範\n" }, { generate: false }, (root) => {
-    const result = run("index.mjs", ["--standard-root", root, "--write"]);
-    assert.equal(result.status, 2, result.output);
-    assert.match(result.output, /FAIL norms\/c\/README\.md: `<!-- generated:begin -->` と `<!-- generated:end -->` の行がない/);
-    assert.match(fs.readFileSync(path.join(root, "norms/g/README.md"), "utf8"), /<!-- generated:begin -->\n<!-- generated:end -->/);
-    assert.match(run("index.mjs", ["--standard-root", root]).output, /STALE norms\/c\/README\.md: `<!-- generated:begin -->` と/);
-    assert.equal(run("index.mjs", ["--standard-root", root, "--unknown"]).status, 2);
+  const readme = group("g");
+  for (const [replacement, message] of [
+    ["", /`<!-- generated:begin -->` と `<!-- generated:end -->` の行がない/],
+    ["<!-- generated:begin -->\n", /`<!-- generated:end -->` の行がない/],
+    [`<!-- generated:begin -->\n${MARKERS}`, /`<!-- generated:begin -->` の行が複数ある/],
+    ["<!-- generated:end -->\n<!-- generated:begin -->\n", /`<!-- generated:end -->` が `<!-- generated:begin -->` より前にある/],
+    [`## 別の節\n\n${MARKERS}`, /`<!-- generated:begin -->` が `## 規範` の節の外にある/],
+    [`\x60\x60\x60markdown\n${MARKERS}\x60\x60\x60\n`, /行がない（`## 規範` の節の、code fence の外に置く）/],
+  ]) reject("indexes", { [`${P}README.md`]: readme.replace(MARKERS, replacement) }, message);
+  withStandard({ [`${P}README.md`]: readme.replace(MARKERS, "") }, (root) => {
+    const failed = run("index.mjs", root, "--write");
+    assert.equal(failed.status, 2, failed.output);
+    assert.match(failed.output, /FAIL principles\/g\/README\.md:/);
+    assert.equal(readFile(root, MEANS), meansReadme());
   });
+  withStandard({}, (root) => assert.match(diagnostics(root, "indexes"), /concerns\/README\.md:.*見出し `## 関心` がない/), { generate: true, after: { "concerns/README.md": layer("concerns", "別の節") } });
 });
 
-test("グループの README の marker の欠け、重複、順序の誤りと、手で直した生成部分を拒否する", () => {
-  expectRejected({ "norms/c/README.md": "# c\n\n## 規範\n\n<!-- generated:begin -->\n" }, /norms\/c\/README\.md: `<!-- generated:end -->` の行がない/);
-  expectRejected({ "norms/c/README.md": "# c\n\n## 規範\n\n<!-- generated:begin -->\n<!-- generated:begin -->\n<!-- generated:end -->\n" }, /norms\/c\/README\.md:6: `<!-- generated:begin -->` の行が複数ある/);
-  expectRejected({ "norms/c/README.md": "# c\n\n## 規範\n\n<!-- generated:end -->\n<!-- generated:begin -->\n" }, /norms\/c\/README\.md:5: `<!-- generated:end -->` が `<!-- generated:begin -->` より前にある/);
-  expectRejected({ "norms/c/README.md": null }, /norms\/c\/README\.md: README\.md がない/);
-  expectRejectedWith({}, { after: { "norms/c/README.md": "# c\n\n## 規範\n\n<!-- generated:begin -->\n| 規範 | 強さ | 前提 |\n|---|---|---|\n<!-- generated:end -->\n" } }, /norms\/c\/README\.md:5: 生成部分が規範と合わない/);
-});
-
-test("グループの README の marker は `## 規範` の節の、code fence の外に置く", () => {
-  const readme = (body) => `# c\n\n説明。\n\n${body}`;
-  expectRejected(
-    { "norms/c/README.md": readme("## 規範\n\n本文。\n\n## グループの外\n\n<!-- generated:begin -->\n<!-- generated:end -->\n") },
-    /norms\/c\/README\.md:11: `<!-- generated:begin -->` が `## 規範` の節の外にある/,
-  );
-  expectRejected(
-    { "norms/c/README.md": readme("## 規範\n\n```markdown\n<!-- generated:begin -->\n<!-- generated:end -->\n```\n") },
-    /norms\/c\/README\.md: `<!-- generated:begin -->` と `<!-- generated:end -->` の行がない（`## 規範` の節の、code fence の外に置く）/,
-  );
-  expectRejected({ "norms/c/README.md": readme("<!-- generated:begin -->\n<!-- generated:end -->\n") }, /norms\/c\/README\.md: 見出し `## 規範` がない/);
-  // fence の中の例は生成に使わず、そのまま残す。
-  const withExample = readme("## 規範\n\n<!-- generated:begin -->\n<!-- generated:end -->\n\n## 書き方\n\n```markdown\n<!-- generated:begin -->\n<!-- generated:end -->\n```\n");
-  withStandard({ "norms/c/README.md": withExample }, {}, (root) => {
-    const text = fs.readFileSync(path.join(root, "norms/c/README.md"), "utf8");
-    assert.match(text, /## 規範\n\n<!-- generated:begin -->\n\n\| 規範 \| 強さ \| 前提 \|/);
-    assert.match(text, /```markdown\n<!-- generated:begin -->\n<!-- generated:end -->\n```\n$/);
-    const result = verify(root, "--only", "indexes");
+test("問いの重複候補は同じディレクトリで前提が重なる対にだけ NOTE で示す", () => {
+  const twin = (values = {}) => question("記録は二度書かない", { 問い: "同じ記録を二度書いたときにどうするか？", ...values });
+  withStandard({ [`${Q}s.md`]: twin() }, (root) => {
+    const result = run("verify.sh", root);
     assert.equal(result.status, 0, result.output);
-  });
+    assert.match(result.output, /^NOTE 問いの重複候補: principles\/records\/q\.md と principles\/records\/s\.md（principles\/records、類似度 1\.00）$/m);
+    assert.ok(result.output.indexOf("NOTE") > result.output.indexOf("PASS skills"), result.output);
+    assert.doesNotMatch(run("verify.sh", root, "--only", "links").output, /NOTE/);
+  }, { generate: true });
+  for (const [overrides, expected] of [
+    [{ [`${Q}s.md`]: twin({ 前提: "`永続データ: 作り直せる`" }) }, false],
+    [{ [`${Q}s.md`]: twin({ 前提: "`永続データ: 作り直せる` か `永続データ: 作り直せない`" }) }, true],
+    [{ [`${Q}s.md`]: twin({ 前提: "`永続データ: 作り直せない`、`外部の利用者: いる`" }) }, true],
+    [{ [`${P}s.md`]: twin() }, false],
+    [{ [`${Q}s.md`]: twin({ 問い: "保存の期限を誰が決めるか？" }) }, false],
+  ]) withStandard(overrides, (root) => assert.equal(verifyStandard(root, { only: ["norms"] }).notes.length, Number(expected)));
 });
 
-test("手段の節は実現すると判定を持ち、強さと守るものを持たない", () => {
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: null })}` }, /languages\/rust\/formation\.md:3: 手段の節「型で封じる」に `- 実現する:` がない/);
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 判定: null })}` }, /手段の節「型で封じる」に `- 判定:` がない/);
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 強さ: "必須" })}` }, /手段の節「型で封じる」は `- 強さ:` を持たない/);
-  expectRejected({ "structure/core/layout.md": `# core\n\n${means("core に置く", { 守るもの: "正しさ。壊れる。" })}` }, /手段の節「core に置く」は `- 守るもの:` を持たない/);
-  expectRejected({ "tools/build/x.md": `${adoption()}\n### 規律\n\n- 適用: 常に。\n- 判定: 兆候。\n- 実現する: [a](../../norms/g/a.md)\n` }, /tools\/build\/x\.md:\d+: `- 適用:` は `- 前提:` に改めた/);
+test("移動先の種別は現行レイアウトに従う", () => {
+  assert.equal(pathKind(FIRST), "規範");
+  assert.equal(pathKind(`${D}#保証-d-を言い切る`), "規範");
+  assert.equal(pathKind(`${P}README.md`), "それ以外");
+  assert.equal(pathKind("norms/g/a.md"), "それ以外");
+  assert.equal(pathKind(`${RDB}#行を一意にする`), "手段");
 });
 
-test("関係の先は規範でなければならず、リンクを持つ", () => {
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: "[core](../../structure/core/layout.md)" })}` }, /`- 実現する:` の先 \.\.\/\.\.\/structure\/core\/layout\.md が norms の規範ではない/);
-  expectRejected({ "languages/rust/formation.md": `# formation\n\n${means("型で封じる", { 実現する: "冪等の規範" })}` }, /`- 実現する:` に規範へのリンクがない/);
-  expectRejected({ "norms/c/b.md": defaulted("保証 b", { 詳細化する: "[b](./b.md)" }) }, /`- 詳細化する:` が自分自身を指す/);
-  expectRejected({ "norms/c/b.md": defaulted("保証 b", { 詳細化する: "[g](../g/README.md)" }) }, /norms\/c\/b\.md:\d+: `- 詳細化する:` の先 \.\.\/g\/README\.md が norms の規範ではない/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ 実現する: "[review](./process/review.md)" })}` }, /CONTRIBUTING\.md:\d+: `- 実現する:` の先 .* が norms の規範ではない/);
-});
-
-test("詳細化するの循環と、片側だけの対立、必須との対立を拒否する", () => {
-  expectRejected({ "norms/g/a.md": required("規範 a", { 詳細化する: "[d](../c/d.md)" }) }, /`- 詳細化する:` が循環する: norms\/c\/d\.md → norms\/g\/a\.md → norms\/c\/d\.md/);
-  expectRejected({ "norms/g/f.md": defaulted("規範 f") }, /norms\/g\/e\.md:\d+: 対立が片側だけにある/);
-  expectRejected({ "norms/g/e.md": defaulted("規範 e", { 対立する: "[f](./f.md)、[a](./a.md)" }) }, /対立の先 norms\/g\/a\.md が必須/);
-  expectRejected({ "norms/g/a.md": required("規範 a", { 対立する: "[e](./e.md)" }) }, /必須の規範は `- 対立する:` を持たない/);
-});
-
-test("norms/README.md がグループのフォルダを一覧の行に載せていないと拒否する", () => {
-  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n" }, /norms\/README\.md: グループ norms\/c\/ へのリンクを `## グループ` の一覧（箇条か表の行）に載せていない/);
-  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n\n説明の文から [c](./c/) を指すだけでは載せたことにならない。\n" }, /グループ norms\/c\/ へのリンクを `## グループ` の一覧/);
-  expectRejected({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n\n## グループどうしの関係\n\n- [c](./c/) は別の節の箇条。\n" }, /グループ norms\/c\/ へのリンクを `## グループ` の一覧/);
-  expectRejected({ "norms/README.md": null }, /norms\/README\.md: README\.md がない/);
-  expectAccepted({ "norms/README.md": "# norms\n\n## グループ\n\n| グループ | 問い |\n|---|---|\n| [g](./g/README.md) | 問い |\n| [c](./c/) | 問い |\n" }, "--only", "ledgers");
-});
-
-test("norms/README.md の `## グループ` の一覧は各グループを一度だけ載せる", () => {
-  expectRejected(
-    { "norms/README.md": "# norms\n\n## グループ\n\n| 主題 | グループ |\n|---|---|\n| 甲 | [g](./g/) |\n| 乙 | [g](./g/README.md) |\n| 乙 | [c](./c/) |\n" },
-    /norms\/README\.md:8: グループ norms\/g\/ を `## グループ` の一覧の 2 行に載せている（一度だけ載せる）/,
-  );
-  expectRejected({ "norms/README.md": "# norms\n\n- [g](./g/)\n- [c](./c/)\n" }, /norms\/README\.md: 見出し `## グループ` がない/);
-  expectAccepted({ "norms/README.md": "# norms\n\n## グループ\n\n- [g](./g/)\n- [c](./c/)\n\n## グループどうしの関係\n\n- [g](./g/) は [c](./c/README.md) を詳細化する。\n" }, "--only", "ledgers");
-});
-
-test("process/README.md の `## 変更の性質` が性質のファイルを一度ずつ載せていないと拒否する", () => {
-  expectRejected({ "process/README.md": processReadme({ rows: [] }) }, /process\/README\.md: 性質のファイル review\.md へのリンクを `## 変更の性質` の一覧（箇条か表の行）に載せていない/);
-  expectRejected(
-    { "process/README.md": processReadme({ rows: [], extra: "\n本文から [review](./review.md) を指すだけでは載せたことにならない。\n" }) },
-    /性質のファイル review\.md へのリンクを `## 変更の性質` の一覧/,
-  );
-  expectRejected({ "process/README.md": processReadme({ contracts: `${CONTRACTS}- [review](./review.md) は契約の節の箇条。\n`, rows: [] }) }, /性質のファイル review\.md へのリンクを `## 変更の性質` の一覧/);
-  expectRejected({ "process/README.md": processReadme({ rows: ["review", "review"] }) }, /process\/README\.md:\d+: 性質のファイル review\.md を `## 変更の性質` の一覧の 2 行に載せている（一度だけ載せる）/);
-  expectRejected({ "process/README.md": `# process\n\n## 契約\n\n${CONTRACTS}\n- [review](./review.md)\n` }, /process\/README\.md: 見出し `## 変更の性質` がない/);
-  expectAccepted({ "process/README.md": processReadme({ rows: [], extra: "- [review](./review.md#実践)\n" }) }, "--only", "ledgers");
-});
-
-test("採用ファイルの見出しの欠落と、日付とバージョンのない現行の設定を拒否する", () => {
-  expectRejected({ "tools/build/x.md": adoption("判断基準") }, /tools\/build\/x\.md: 見出し `## 判断基準` がない/);
-  expectRejected({ "tools/build/x.md": adoption(null, "\n\n現行の設定:\n\n- 既定は無効。\n") }, /tools\/build\/x\.md:\d+: 「現行の設定」に確かめた日付とバージョンを書く/);
-  expectRejected({ "tools/build/y.md": "# y\n\n本文。\n" }, /tools\/build\/y\.md: tools のファイルは採用ファイルで、見出し `## 用途` を持つ/);
-});
-
-test("process の見出しの欠落と、改訂の規律の欄の誤りを拒否する", () => {
-  expectRejected({ "process/review.md": processDoc("止める条件") }, /process\/review\.md: 見出し `## 止める条件` がない/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ 強さ: "必須" })}` }, /改訂の規律「委譲は四体までにする」の強さは既定にする/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ トレードオフ: null })}` }, /CONTRIBUTING\.md:3: 「委譲は四体までにする」に `- トレードオフ:` の欄がない/);
-  expectRejected({ "CONTRIBUTING.md": `# 貢献\n\n${revisionRule({ 守るもの: "正しさ。壊れる。" })}` }, /改訂の規律「委譲は四体までにする」は `- 守るもの:` を持たない/);
-});
-
-test("process の契約に判定が無いか、契約と実践の見出しが無ければ拒否する", () => {
-  expectRejected({ "process/README.md": processReadme({ contracts: "### 観測で主張を支える\n\n本文。\n" }) }, /process\/README\.md:5: 契約「観測で主張を支える」に `- 判定:` の欄がない/, "--only", "processes");
-  expectRejected({ "process/README.md": processReadme({ contracts: null }) }, /process\/README\.md: 見出し `## 契約` がない/, "--only", "processes");
-  expectRejected({ "process/README.md": processReadme({ contracts: "契約を文で書く。\n" }) }, /process\/README\.md: `## 契約` に契約の見出し（`### <契約>`）がない/, "--only", "processes");
-  expectRejected({ "process/review.md": processDoc(null, "実践を文で書く。\n") }, /process\/review\.md: `## 実践` に実践の見出し（`### <実践>`）がない/, "--only", "processes");
-  expectAccepted({ "process/review.md": `${processDoc()}\n## 範囲外\n\n### 範囲外の H3 は実践でない\n` }, "--only", "processes");
-});
-
-test("process/README.md と性質のファイルに `- 強さ:` の節があると拒否する", () => {
-  expectRejected({ "process/README.md": processReadme({ extra: `\n${revisionRule()}` }) }, /process\/README\.md:\d+: 「委譲は四体までにする」が `- 強さ:` を持つ（process は契約と実践だけを置き/);
-  expectRejected({ "process/review.md": processDoc(null, `${PRACTICES}\n### 規律\n\n- 強さ: 既定\n- 前提: 常に。\n- トレードオフ: 費用。\n- 判定: 兆候。\n`) }, /process\/review\.md:\d+: 「規律」が `- 強さ:` を持つ（process は契約と実践だけを置き/);
-});
-
-test("移動表の残った古いパス、無い新しいパス、不正な状態、理由の欠落を拒否する", () => {
-  const moves = (row) => ({ "docs/moves-20261202.tsv": `旧パス\t新パス\t状態\t理由\n${row}\n` });
-  expectRejected(moves("norms/c/b.md\tnorms/c/d.md\t統合\t重複"), /docs\/moves-20261202\.tsv:2: 古いパス norms\/c\/b\.md がまだある/);
-  const root = makeStandard(moves("norms/c/b.md\tnorms/c/d.md\t分割\t前提の違う判断を分けた"));
-  try {
-    assert.equal(verify(root, "--only", "moves").status, 0, "分割は古い識別子が残ってよい");
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
-  expectRejected(moves("norms/c/old.md\tnorms/c/none.md\t移動\t置き場"), /新しいパス norms\/c\/none\.md がない/);
-  expectRejected(moves("norms/c/old.md\tnorms/c/d.md\t改名\t置き場"), /状態「改名」は 移動・統合・分割・削除 のどれかにする/);
-  expectRejected(moves("norms/c/old.md\tnorms/c/d.md\t移動\t"), /理由がない/);
-  expectRejected({ "docs/moves-20261202.tsv": "old\tnew\nnorms/c/old.md\tnorms/c/d.md\n" }, /見出しの行は/);
-});
-
-test("移動表の無い新しいパスは、後の移動表がそれを移した先で解決する", () => {
-  const tables = (earlier, later) => ({
-    "docs/moves-20261202.tsv": `旧パス\t新パス\t状態\t理由\n${earlier}\n`,
-    "docs/moves-20261215.tsv": `旧パス\t新パス\t状態\t理由\n${later}\n`,
-  });
-  const accepted = (overrides, message) => {
-    const root = makeStandard(overrides);
-    try {
-      const result = verify(root, "--only", "moves");
-      assert.equal(result.status, 0, `${message}\n${result.output}`);
-    } finally {
-      fs.rmSync(root, { recursive: true, force: true });
-    }
+test("同じパスを再使用しても移動は表の時点順、本文のリンクは現在の実在で照合する", () => {
+  const old = "norms/c/d.md";
+  const overrides = {
+    [MOVES]: HISTORY([`${D}\t${old}\t移動\t旧配置から移す`, `concerns/c/outbox.md\t${old}\t統合\t同じ保証`]),
+    [NEXT_MOVES]: HISTORY([`${old}\t${D}\t移動\t新しい配置で同じパスを使う`]),
+    "docs/guide.md": `# g\n\n[いまの保証](../${D}#保証-d-を言い切る)\n`,
   };
-  accepted(tables("concerns/c/old.md\tconcerns/c/mid.md#x\t移動\t置き場", "concerns/c/mid.md\tnorms/c/d.md\t移動\t置き場を一つにした"), "後の表で移された先があれば解決する");
-  accepted(
-    {
-      ...tables("concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場", "concerns/c/mid.md\tconcerns/c/last.md、norms/c/b.md\t分割\t二つに分けた"),
-      "docs/moves-20261220.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/last.md\tnorms/c/d.md\t移動\t置き場を一つにした\n",
-    },
-    "連鎖を何段でも辿る",
-  );
-  accepted(tables("concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場", "concerns/c/mid.md\t\t削除\t規範の外の知識"), "後の表で削除で終われば解決する");
-  expectRejected(tables("concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場", "concerns/c/mid.md\tnorms/c/none.md\t移動\t置き場"), /docs\/moves-20261202\.tsv:2: 新しいパス concerns\/c\/mid\.md がない/);
-  expectRejected(tables("concerns/c/mid.md\tnorms/c/d.md\t移動\t置き場", "concerns/c/old.md\tconcerns/c/mid.md\t移動\t置き場"), /docs\/moves-20261215\.tsv:2: 新しいパス concerns\/c\/mid\.md がない/);
-});
-
-test("移動表の節（#…）は先のファイルの見出しと照合し、同じファイルの中で節を移した行も辿る", () => {
-  const tables = (earlier, later = null) => ({
-    "docs/moves-20261202.tsv": `旧パス\t新パス\t状態\t理由\n${earlier}\n`,
-    ...(later === null ? {} : { "docs/moves-20261215.tsv": `旧パス\t新パス\t状態\t理由\n${later}\n` }),
+  accept("moves", overrides);
+  accept("links", overrides);
+  withStandard(overrides, (root) => {
+    const traced = run("moves.mjs", root, "concerns/c/outbox.md");
+    assert.equal(traced.status, 0, traced.output);
+    assert.match(traced.output, /docs\/moves-20261215\.tsv:2 移動: norms\/c\/d\.md → concerns\/c\/d\.md/);
+    assert.match(traced.output, /LEAF 規範 ある concerns\/c\/d\.md/);
   });
-  expectRejected(tables("concerns/c/old.md\ttools/build/x.md#無い節\t移動\t置き場"), /docs\/moves-20261202\.tsv:2: 新しいパス tools\/build\/x\.md#無い節 がない/, "--only", "moves");
-  expectAccepted(tables("concerns/c/old.md\ttools/build/x.md#撤回の契機\t移動\t置き場"), "--only", "moves");
-  expectAccepted(tables("concerns/c/old.md\ttools/build/x.md#古い節\t移動\t置き場", "tools/build/x.md#古い節\ttools/build/x.md#撤回の契機\t移動\t節の名を変えた"), "--only", "moves");
-  expectRejected(tables("concerns/c/old.md\ttools/build/x.md#古い節\t移動\t置き場", "tools/build/x.md#別の節\ttools/build/x.md#撤回の契機\t移動\t節の名を変えた"), /docs\/moves-20261202\.tsv:2: 新しいパス tools\/build\/x\.md#古い節 がない/, "--only", "moves");
-  expectRejected(tables("tools/build/x.md#撤回の契機\tnorms/c/d.md\t移動\t規範にした"), /docs\/moves-20261202\.tsv:2: 古いパス tools\/build\/x\.md#撤回の契機 がまだある/, "--only", "moves");
+  reject("links", { ...overrides, "docs/guide.md": `# g\n\n[古いパス](../${old})\n` }, /リンク先がない: \.\.\/norms\/c\/d\.md/);
+  reject("moves", { ...overrides, [NEXT_MOVES]: null }, /古いパス concerns\/c\/d\.md がまだある[\s\S]*新しいパス norms\/c\/d\.md がない/);
 });
 
-test("moves.mjs は現存する途中の移動先の同じ表の分割と、ファイルから外へ移した節まで辿り、葉を種類で分ける", () => {
-  const moves = {
-    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/older.md\tconcerns/c/old.md\t統合\t同じ保証\n",
-    "docs/moves-20261215.tsv":
-      "旧パス\t新パス\t状態\t理由\nconcerns/c/old.md\tnorms/c/d.md\t移動\tグループに置いた\nnorms/c/d.md\tnorms/c/d.md、norms/g/a.md\t分割\t判断ごとに分けた\ntools/build/x.md#古い規律\tprocess/review.md\t移動\t作業の実践にした\nconcerns/c/gone.md\t\t削除\t規範の外\n",
-  };
-  withStandard(moves, {}, (root) => {
-    const trace = (...paths) => run("moves.mjs", ["--standard-root", root, ...paths]);
-    const chain = trace("concerns/c/older.md");
-    assert.equal(chain.status, 0, chain.output);
-    assert.match(chain.output, /docs\/moves-20261202\.tsv:2 統合: concerns\/c\/older\.md → concerns\/c\/old\.md\n.*docs\/moves-20261215\.tsv:2 移動: .*\n.*docs\/moves-20261215\.tsv:3 分割: norms\/c\/d\.md → norms\/c\/d\.md、norms\/g\/a\.md/);
-    assert.match(chain.output, /LEAF 規範 ある norms\/c\/d\.md（分割の元に残る部分）\n {2}LEAF 規範 ある norms\/g\/a\.md\n {2}SPLIT 行き先が 2 つある/);
-    // 現存するパスからも同じ表の分割の行を辿る。
-    assert.match(trace("norms/c/d.md").output, /SPLIT 行き先が 2 つある/);
-    const section = trace("tools/build/x.md");
-    assert.equal(section.status, 0, section.output);
-    assert.match(section.output, /LEAF それ以外 ある process\/review\.md\n {2}LEAF 手段 ある tools\/build\/x\.md（分割の元に残る部分）/);
-    assert.match(section.output, /OUTSIDE 規範でない行き先が 2 つある（それ以外、手段）/);
-    assert.match(trace("concerns/c/gone.md").output, /LEAF それ以外 削除 concerns\/c\/gone\.md/);
-    const missing = trace("concerns/c/none.md");
-    assert.equal(missing.status, 1, missing.output);
-    assert.match(missing.output, /MISSING/);
+test("移動表の欠落、理由、状態と現存する古い識別子を拒否する", () => {
+  for (const [row, message] of [
+    [`${B}\t${D}\t統合\t重複`, /古いパス concerns\/c\/b\.md がまだある/],
+    ["concerns/c/old.md\tconcerns/c/none.md\t移動\t置き場", /新しいパス concerns\/c\/none\.md がない/],
+    [`concerns/c/old.md\t${D}\t改名\t置き場`, /状態「改名」は 移動・統合・分割・削除 のどれかにする/],
+    [`concerns/c/old.md\t${D}\t移動\t`, /理由がない/],
+    ["concerns/c/old.md\t\t移動\t置き場", /新しいパスがない/],
+  ]) reject("moves", { [MOVES]: HISTORY([row]) }, message);
+  reject("moves", { [MOVES]: "old\tnew\nold.md\tnew.md\n" }, /見出しの行は/);
+  accept("moves", { [MOVES]: HISTORY([`${B}\t${D}\t分割\t前提の違う判断を分けた`]) });
+});
+
+test("後の移動表だけが、失われた移動先を移動・分割・削除で解決する", () => {
+  const early = "norms/c/old.md\tnorms/c/mid.md\t移動\t置き場";
+  const later = (target, state = "移動") => `norms/c/mid.md\t${target}\t${state}\t置き場`;
+  const tables = (a, b) => ({ [MOVES]: HISTORY([a]), [NEXT_MOVES]: HISTORY([b]) });
+  accept("moves", tables(early, later(D)));
+  accept("moves", tables(early, later("", "削除")));
+  accept("moves", { ...tables(early, later(`norms/c/last.md、${B}`, "分割")), "docs/moves-20261220.tsv": HISTORY([`norms/c/last.md\t${D}\t移動\t置き場`]) });
+  reject("moves", tables(early, later("norms/c/none.md")), /docs\/moves-20261202\.tsv:2: 新しいパス norms\/c\/mid\.md がない/);
+  reject("moves", tables(later(D), early), /docs\/moves-20261215\.tsv:2: 新しいパス norms\/c\/mid\.md がない/);
+});
+
+test("移動表はアンカーを照合し、節だけを移す行も後の表で辿る", () => {
+  const early = (anchor) => `norms/c/old.md\tmeans/x.md#${anchor}\t移動\t置き場`;
+  const maps = (anchor, renamed = anchor) => ({ [MOVES]: HISTORY([early(anchor)]), [NEXT_MOVES]: HISTORY([`means/x.md#${renamed}\tmeans/x.md#撤回の契機\t移動\t節の名を変えた`]) });
+  reject("moves", { [MOVES]: HISTORY([early("無い節")]) }, /新しいパス means\/x\.md#無い節 がない/);
+  accept("moves", { [MOVES]: HISTORY([early("撤回の契機")]) });
+  accept("moves", maps("古い節"));
+  reject("moves", maps("古い節", "別の節"), /docs\/moves-20261202\.tsv:2: 新しいパス means\/x\.md#古い節 がない/);
+  reject("moves", { [MOVES]: HISTORY([`means/x.md#撤回の契機\t${D}\t移動\t規範にした`]) }, /古いパス means\/x\.md#撤回の契機 がまだある/);
+});
+
+test("moves.mjs は同じ表の分割、節だけの移動、削除を辿り、葉を種類で示す", () => {
+  const source = "norms/c/older.md";
+  withStandard({
+    [MOVES]: HISTORY([`${source}\tnorms/c/old.md\t統合\t同じ保証`]),
+    [NEXT_MOVES]: HISTORY([`norms/c/old.md\t${D}\t移動\t置き場`, `${D}\t${D}、${A}\t分割\t判断ごとに分けた`, "means/x.md#古い規律\tprocess/review.md\t移動\t作業の実践にした", "norms/c/gone.md\t\t削除\t規範の外"]),
+  }, (root) => {
+    const trace = (...paths) => run("moves.mjs", root, ...paths);
+    const traced = trace(source);
+    assert.equal(traced.status, 0, traced.output);
+    assert.match(traced.output, /docs\/moves-20261202\.tsv:2 統合:[\s\S]+docs\/moves-20261215\.tsv:2 移動:[\s\S]+docs\/moves-20261215\.tsv:3 分割:/);
+    assert.match(traced.output, /LEAF 規範 ある concerns\/c\/d\.md（分割の元に残る部分）\n {2}LEAF 規範 ある principles\/g\/a\.md\n {2}SPLIT 行き先が 2 つある/);
+    assert.match(trace(D).output, /SPLIT 行き先が 2 つある/);
+    assert.match(trace("means/x.md").output, /LEAF それ以外 ある process\/review\.md\n {2}LEAF 手段 ある means\/x\.md（分割の元に残る部分）[\s\S]+OUTSIDE 規範でない行き先が 2 つある/);
+    assert.match(trace("norms/c/gone.md").output, /LEAF それ以外 削除 norms\/c\/gone\.md/);
+    assert.equal(trace("norms/c/missing.md").status, 1);
     assert.equal(trace().status, 2);
   });
 });
 
-test("moves.mjs は元のパスを新パスに並べない分割でも、元に残った部分を後の表の移動まで辿る", () => {
-  // 2026-12-02 の concerns/messaging/outbox-delivery.md の連鎖と同じ形: 統合先を分割し、保証は元に残して後の表で移した。
-  const moves = {
-    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/outbox.md\tconcerns/r/effects.md\t統合\t同じ保証\nconcerns/r/effects.md\tconcerns/r/outbox.md\t分割\t既定の仕組みを分けた\n",
-    "docs/moves-20261215.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/r/outbox.md\tnorms/g/a.md\t移動\tグループに置いた\nconcerns/r/effects.md\tnorms/c/d.md\t移動\tグループに置いた\n",
-  };
-  withStandard(moves, {}, (root) => {
-    const traced = run("moves.mjs", ["--standard-root", root, "concerns/c/outbox.md"]);
-    assert.equal(traced.status, 0, traced.output);
-    assert.match(traced.output, /docs\/moves-20261215\.tsv:3 移動: concerns\/r\/effects\.md → norms\/c\/d\.md/);
-    assert.match(traced.output, /LEAF 規範 ある norms\/g\/a\.md\n {2}LEAF 規範 ある norms\/c\/d\.md（分割の元に残る部分）\n {2}SPLIT 行き先が 2 つある/);
-  });
-  // 元が今も無く、後の表でも移らないなら、元に残った部分は無い。
-  withStandard({ "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/r/effects.md\tnorms/g/a.md\t分割\t全てを分けた\n" }, {}, (root) => {
-    const traced = run("moves.mjs", ["--standard-root", root, "concerns/r/effects.md"]);
+test("moves.mjs は分割で元に残った部分を後の表で辿り、合流しても行き先を失わない", () => {
+  const src = "norms/c/a.md";
+  const dest = "norms/c/b.md";
+  for (const [later, leaf] of [[D, /LEAF 規範 ある principles\/g\/a\.md\n {2}LEAF 規範 ある concerns\/c\/d\.md（分割の元に残る部分）/], [dest, /LEAF 規範 ある principles\/g\/a\.md（分割の元に残る部分）/]]) {
+    withStandard({ [MOVES]: HISTORY([`${src}\t${dest}\t分割\t判断を分けた`]), [NEXT_MOVES]: HISTORY([`${src}\t${later}\t移動\t置き場`, `${dest}\t${A}\t移動\t置き場`]) }, (root) => {
+      const traced = run("moves.mjs", root, src);
+      assert.equal(traced.status, 0, traced.output);
+      assert.match(traced.output, leaf);
+      assert.equal(traced.output.match(/docs\/moves-20261215\.tsv:3 /g)?.length, 1, traced.output);
+    });
+  }
+  withStandard({ [MOVES]: HISTORY([`${src}\t${A}\t分割\t全てを分けた`]) }, (root) => {
+    const traced = run("moves.mjs", root, src);
     assert.equal(traced.status, 0, traced.output);
     assert.doesNotMatch(traced.output, /分割の元に残る部分|SPLIT/);
   });
 });
 
-test("moves.mjs は二つの枝が同じ行に合流しても、両方の枝を行き先まで辿る", () => {
-  // 分割で元に残った部分を後の表で分けた先へ統合し、分けた先をさらに移した形。二つ目の枝も 2026-12-15:3 の移動を通る。
-  const moves = {
-    "docs/moves-20261202.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/a.md\tconcerns/c/b.md\t分割\t前提の違う判断を分けた\n",
-    "docs/moves-20261215.tsv": "旧パス\t新パス\t状態\t理由\nconcerns/c/a.md\tconcerns/c/b.md\t統合\t同じ保証\nconcerns/c/b.md\tnorms/c/d.md\t移動\tグループに置いた\n",
-  };
-  withStandard(moves, {}, (root) => {
-    const traced = run("moves.mjs", ["--standard-root", root, "concerns/c/a.md"]);
-    assert.equal(traced.status, 0, traced.output);
-    assert.match(traced.output, /LEAF 規範 ある norms\/c\/d\.md/);
-    assert.doesNotMatch(traced.output, /MISSING|SPLIT|LEAF .* concerns\/c\/b\.md/);
-    assert.equal(traced.output.match(/docs\/moves-20261215\.tsv:3 /g)?.length, 1, traced.output);
-  });
-});
-
-test("Skill の name とディレクトリ名の不一致と、100 字を超える description を拒否する", () => {
-  expectRejected({ "skills/demo/SKILL.md": skill("other", "短い説明。") }, /skills\/demo\/SKILL\.md: frontmatter の name（other）がディレクトリ名 demo と一致しない/);
-  expectRejected({ "skills/demo/SKILL.md": skill("demo", "あ".repeat(101)) }, /description が 101 字ある（100 字以内）/);
-  expectRejected({ "skills/demo/SKILL.md": `---\nname: demo\ndescription: >\n  ${"い".repeat(60)}\n  ${"う".repeat(60)}\n---\n` }, /description が 121 字ある/);
-  expectRejected({ "skills/demo/SKILL.md": "# demo\n" }, /skills\/demo\/SKILL\.md: YAML frontmatter がない/);
-});
-
-test("--only で検査を絞り、絞った検査だけを報告する", () => {
-  const root = makeStandard({ "README.md": "# 標準\n\n[x](./missing.md)\n" });
-  try {
-    const result = verify(root, "--only", "norms,relations");
-    assert.equal(result.status, 0, result.output);
-    assert.match(result.output, /PASS norms[\s\S]*PASS relations/);
-    assert.doesNotMatch(result.output, /links/);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("不正な引数と標準でない root を使用法の誤りとして拒否する", () => {
-  const root = makeStandard({ "process/review.md": null });
-  try {
-    for (const args of [["--unknown"], ["--strict"], ["--only", "nope"], ["--standard-root", root, "--standard-root", root]]) {
-      assert.equal(run("verify.sh", args).status, 2, args.join(" "));
-    }
-    fs.rmSync(path.join(root, "norms"), { recursive: true });
-    const result = verify(root);
-    assert.equal(result.status, 2);
-    assert.match(result.output, /標準の root に norms がない/);
-    assert.equal(run("verify.sh", ["--standard-root", path.join(root, "missing")]).status, 2);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("skill-package-check は frontmatter と script の構文を検査する", () => {
-  const root = makeStandard();
-  try {
-    const valid = run("skill-package-check.sh", ["--standard-root", root]);
+test("skill の frontmatter、名前、説明の長さと script の構文を照合する", () => {
+  reject("skills", { "skills/demo/SKILL.md": skill("other", "短い説明。") }, /name（other）がディレクトリ名 demo と一致しない/);
+  reject("skills", { "skills/demo/SKILL.md": skill("demo", "あ".repeat(101)) }, /description が 101 字ある（100 字以内）/);
+  reject("skills", { "skills/demo/SKILL.md": `---\nname: demo\ndescription: >\n  ${"い".repeat(60)}\n  ${"う".repeat(60)}\n---\n` }, /description が 121 字ある/);
+  reject("skills", { "skills/demo/SKILL.md": "# demo\n" }, /YAML frontmatter がない/);
+  withStandard({}, (root) => {
+    const valid = run("skill-package-check.sh", root);
     assert.equal(valid.status, 0, valid.output);
     assert.match(valid.output, /PASS skills[\s\S]*PASS syntax/);
-
-    fs.writeFileSync(path.join(root, "skills/demo/scripts/run.mjs"), "export const = ;\n");
-    fs.writeFileSync(path.join(root, "skills/demo/scripts/run.sh"), "if then\n");
-    const broken = run("skill-package-check.sh", ["--standard-root", root]);
+    writeFiles(root, { "skills/demo/scripts/run.mjs": "export const = ;\n", "skills/demo/scripts/run.sh": "if then\n" });
+    const broken = run("skill-package-check.sh", root);
     assert.equal(broken.status, 1, broken.output);
     assert.match(broken.output, /構文エラー: .*run\.mjs/);
     assert.match(broken.output, /構文エラー: .*run\.sh/);
+  });
+});
 
-    fs.writeFileSync(path.join(root, "skills/demo/SKILL.md"), skill("demo", "あ".repeat(101)));
-    assert.match(run("skill-package-check.sh", ["--standard-root", root]).output, /description が 101 字ある/);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
+test("verify.sh は --only で検査を絞り、不正な引数や root は終了 status 2 で報告する", () => {
+  withStandard({ "README.md": "# 標準\n\n[x](./missing.md)\n" }, (root) => {
+    const result = run("verify.sh", root, "--only", "norms,relations");
+    assert.equal(result.status, 0, result.output);
+    assert.match(result.output, /PASS norms[\s\S]*PASS relations/);
+    assert.doesNotMatch(result.output, /links/);
+    for (const args of [["--unknown"], ["--strict"], ["--only", "nope"], ["--standard-root", root]]) assert.equal(run("verify.sh", root, ...args).status, 2, args.join(" "));
+    fs.rmSync(path.join(root, "principles"), { recursive: true });
+    const invalid = run("verify.sh", root);
+    assert.equal(invalid.status, 2, invalid.output);
+    assert.match(invalid.output, /標準の root に principles がない/);
+  });
 });

@@ -1,18 +1,27 @@
 // 標準本文の読み取り。verify.mjs（検査）と index.mjs（索引の生成）が共有する。
-// Markdown の行と見出し、相対リンク、節の欄、見出しのアンカー、逆引用符の項、前提の語彙、規範と手段の集まりを読む。
+// Markdown の行と見出し、相対リンク、節の欄、見出しのアンカー、逆引用符の項、前提の語彙と前提の式、強さの欄、
+// README の前提の語彙、技術の表、主題・関心の対象と前提、規範と手段の集まりを読む。
 import fs from "node:fs";
 import path from "node:path";
 
-// 規範は norms/<グループ>/<slug>.md に一つずつ置く。
-export const NORMS_DIR = "norms";
+export const ALLOW_LEGACY = true;
+export const PRINCIPLES_DIR = "principles";
+export const CONCERNS_DIR = "concerns";
+export const NORM_AREAS = [PRINCIPLES_DIR, CONCERNS_DIR];
 export const PROCESS_DIR = "process";
-export const MEANS_AREAS = ["structure", "tools", "languages"];
-export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "詳細化する", "対立する", "判定", "適用"];
+export const MEANS_DIR = "means";
+export const TECHNOLOGY_README = `${MEANS_DIR}/README.md`;
+export const TECHNOLOGY_TABLE_ERROR = "見出し `## 技術` の節に `| 技術 | 置き場 | 語 |` の表がない";
+export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "詳細化する", "対立する", "判定", "適用", "問い", "主題", "範囲の注", "根拠", "媒体", "対象"];
+// 強さの値。問いの規範と作業の規律では、前提ごとの行の強さが両方あれば要約を混在とする。
+export const STRENGTHS = ["必須", "既定"];
+export const MIXED_STRENGTH = "混在";
 const VOCABULARY_HEADING = "前提の語彙";
 const VOCABULARY_HEADER = ["性質", "値", "意味"];
+const TECHNOLOGY_HEADER = ["技術", "置き場", "語"];
 
 /**
- * Markdown を code fence の外の行と見出しに分ける。
+ * Markdown を code fence の外の行と見出しに分ける。lines は書いたままの行、body は fence の行と中身を空にした行。
  * fence は行頭 0〜3 個の空白に続く 3 文字以上の ` か ~ で、閉じは同じ文字で同じ長さ以上、後ろは空白だけ。
  * 閉じのない fence は文書末尾まで続く。
  */
@@ -40,7 +49,7 @@ export function parseMarkdown(text) {
     const heading = line.match(/^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/);
     if (heading) headings.push({ level: heading[1].length, text: (heading[2] ?? "").trim(), line: index + 1 });
   });
-  return { body, headings };
+  return { lines, body, headings };
 }
 
 const LINK = /!?\[(?:[^\]\\]|\\.)*\]\(\s*(<[^>\n]*>|[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g;
@@ -78,6 +87,26 @@ export function markdownLinks(body, firstLine = 1) {
 /** code fence と inline code の外にある、他のファイルかフォルダへの相対リンク（target が空でないもの）。 */
 export function relativeLinks(body, firstLine = 1) {
   return markdownLinks(body, firstLine).filter((link) => link.target !== "");
+}
+
+/**
+ * 行の中のリンクの先（`](…)` の括弧の中と、参照定義の先）を同じ長さの空白に替える。リンクの文字は残す。
+ * code span の中の `[x](y)` はリンクでないので替えない。
+ */
+export function blankLinkDestinations(text) {
+  let masked = text;
+  for (const span of codeSpans(text)) masked = `${masked.slice(0, span.start)}${" ".repeat(span.end - span.start)}${masked.slice(span.end)}`;
+  const chars = text.split("");
+  const blank = (start, end) => {
+    for (let index = start; index < end; index++) chars[index] = " ";
+  };
+  for (const match of masked.matchAll(LINK)) {
+    const head = match[0].match(/^!?\[(?:[^\]\\]|\\.)*\]\(/)[0].length;
+    blank(match.index + head, match.index + match[0].length - 1);
+  }
+  const definition = masked.match(REFERENCE_DEFINITION);
+  if (definition) blank(definition[0].length - definition[1].length, definition[0].length);
+  return chars.join("");
 }
 
 const ASCII_PUNCTUATION = /[!-/:-@[-`{-~]/;
@@ -257,12 +286,77 @@ export function codeSpans(text) {
   return spans;
 }
 
+/** code span が語彙の項（一つの逆引用符で囲んだ `性質: 値1 / 値2`）なら項を、そうでなければ null を返す。start と end は span の範囲。 */
+function vocabularyItem({ run, content, start, end }) {
+  const match = run === 1 && content.match(/^([^`:]+): (.+)$/);
+  return match ? { raw: content, property: match[1], values: match[2].split(" / "), start, end } : null;
+}
+
 /** 一つの逆引用符で囲んだ項のうち `性質: 値1 / 値2` の形のもの。二つ以上の逆引用符で囲めば語彙の項として読まない。 */
 export function vocabularyItems(text) {
-  return codeSpans(text).flatMap(({ run, content }) => {
-    const match = run === 1 && content.match(/^([^`:]+): (.+)$/);
-    return match ? [{ raw: content, property: match[1], values: match[2].split(" / ") }] : [];
+  return codeSpans(text).flatMap((span) => {
+    const item = vocabularyItem(span);
+    return item ? [item] : [];
   });
+}
+
+/**
+ * 前提の式を読む。式は語彙の項を `、`（全部）か `か`（どれか）でつないだもので、区切りの前後の空白と末尾の `。` を許し、
+ * 一つの式で二つの区切りを混ぜない。値 `常に` だけの前提（末尾の `。` を許す）はどの場合にも当てはまる。
+ * 返り値は { always: true }、{ operator: "、" | "か", items }（項が一つなら operator は "、"）、
+ * { error: "free" }（語彙の項でない文字が残る）、{ error: "mixed" }（区切りが混ざる）のどれか。
+ */
+export function parsePremise(text) {
+  const expression = text.trim().replace(/。$/, "").trim();
+  if (expression === "常に") return { always: true };
+  const items = [];
+  const separators = new Set();
+  let cursor = 0;
+  for (const span of codeSpans(expression)) {
+    const gap = expression.slice(cursor, span.start).trim();
+    if (items.length === 0 ? gap !== "" : gap !== "、" && gap !== "か") return { error: "free" };
+    if (items.length > 0) separators.add(gap);
+    const item = vocabularyItem(span);
+    if (!item) return { error: "free" };
+    items.push(item);
+    cursor = span.end;
+  }
+  if (items.length === 0 || expression.slice(cursor).trim() !== "") return { error: "free" };
+  if (separators.size > 1) return { error: "mixed" };
+  return { operator: separators.has("か") ? "か" : "、", items };
+}
+
+/**
+ * 強さの欄を読む。値があれば { value, rows: [] }。値が空なら { value: null, rows } で、rows は続く字下げの行ごとの
+ * { line, text, expression, value }。行が `- <前提の式>: <強さ>` の形（最後の `: ` で分ける）でなければ expression と value は null。
+ */
+export function readStrength(field) {
+  if (field.value !== "") return { value: field.value, rows: [] };
+  const rows = field.lines.slice(1).map((text, offset) => {
+    const match = text.match(/^\s+- (.+): (.+)$/);
+    return { line: field.line + 1 + offset, text, expression: match ? match[1].trim() : null, value: match ? match[2].trim() : null };
+  });
+  return { value: null, rows };
+}
+
+/** 強さが含む `必須` と `既定`。値の形ならその値、行の形なら形の正しい行の値から集める。 */
+export function strengthLevels(strength) {
+  const values = strength.value !== null ? [strength.value] : strength.rows.map((row) => row.value);
+  return new Set(values.filter((value) => STRENGTHS.includes(value)));
+}
+
+/** 強さの要約。全部が必須なら `必須`、全部が既定なら `既定`、両方あれば `混在`。どちらも無ければ値の形の値（無ければ null）。 */
+export function strengthSummary(strength) {
+  const levels = strengthLevels(strength);
+  if (levels.size === 2) return MIXED_STRENGTH;
+  if (levels.size === 1) return [...levels][0];
+  return strength.value;
+}
+
+/** 欄の最初の出現の文字（fieldText）。欄が無ければ空。 */
+export function firstFieldText(fields, name) {
+  const field = fields.get(name)?.[0];
+  return field ? fieldText(field) : "";
 }
 
 /** 逆引用符の外の最初の `。` まで（含む）。無ければ全体。 */
@@ -332,7 +426,10 @@ export function sectionLines(doc, heading) {
  * 返り値は名前ごとの出現の配列（値の行、行番号、値の中の相対リンク）。
  */
 export function sectionFields(doc, heading) {
-  const lines = sectionLines(doc, heading);
+  return collectFields(sectionLines(doc, heading));
+}
+
+function collectFields(lines) {
   const fields = new Map();
   let current = null;
   for (const entry of lines) {
@@ -350,7 +447,7 @@ export function sectionFields(doc, heading) {
     current = null;
   }
   for (const occurrences of fields.values()) {
-    for (const field of occurrences) field.links = relativeLinks(field.lines, field.line);
+    for (const field of occurrences) field.links = markdownLinks(field.lines, field.line);
   }
   return fields;
 }
@@ -368,7 +465,16 @@ export function makeReader(root) {
   };
 }
 
-export const resolveFrom = (file, target) => path.posix.normalize(path.posix.join(path.posix.dirname(file), target)).replace(/\/$/, "");
+export const resolveFrom = (file, target) => target === "" ? file : path.posix.normalize(path.posix.join(path.posix.dirname(file), target)).replace(/\/$/, "");
+
+export function decodeAnchor(anchor) {
+  if (!anchor) return anchor;
+  try {
+    return decodeURIComponent(anchor);
+  } catch {
+    return anchor;
+  }
+}
 
 /**
  * docs/moves-*.tsv をファイル名順に読む。行は { at（1 始まりの行番号）, raw（行の文字）, oldPath, targets, state, reason }。
@@ -386,9 +492,10 @@ export function readMoveTables(root) {
       const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
       const rows = lines.slice(1).flatMap((line, index) => {
         if (line === "") return [];
-        const [oldPath, newPaths = "", state = "", reason = ""] = line.split("\t");
+        const cells = line.split("\t");
+        const [oldPath, newPaths = "", state = "", reason = ""] = cells;
         const targets = newPaths.split(/[、;]\s*/).map((entry) => entry.trim()).filter(Boolean);
-        return [{ at: index + 2, oldPath, targets, state, reason }];
+        return [{ at: index + 2, raw: line, columns: cells.length, oldPath, targets, state, reason }];
       });
       return { file, header: lines[0], rows };
     });
@@ -406,43 +513,72 @@ export function movePathExists(root, read, target) {
   return headingAnchors(read(file)).includes(target.slice(hash + 1));
 }
 
+/** 今のレイアウトで規範を置くパスか（README は含まない）。 */
+export function isNormFile(file) {
+  const parts = file.split("/");
+  return NORM_AREAS.includes(parts[0]) && parts.length === 3 && parts[2] !== "README.md" && parts[2].endsWith(".md");
+}
+
 /**
- * norms の各グループの規範を集める。識別子はファイルのパスで、slug（basename）はグループをまたいで一意にする。
+ * 主題・関心と README を読む。fields は最初の H2 より前の欄（対象・前提）、norms はそのディレクトリの規範。
+ * README が無ければ doc は null。どちらの層にも同じ slug の規範を置けない。
  */
-export function collectNorms(root, read) {
+export function collectNormDirectories(root, read) {
+  return new Map(NORM_AREAS.map((area) => [area, childDirectories(root, area).map((dir) => {
+    const file = `${dir}/README.md`;
+    const doc = fs.existsSync(path.join(root, file)) ? read(file) : null;
+    const firstH2 = doc?.headings.find((heading) => heading.level === 2);
+    const lines = doc ? doc.body.slice(0, firstH2 ? firstH2.line - 1 : doc.body.length) : [];
+    return { area, dir, slug: path.posix.basename(dir), file, doc, fields: collectFields(lines.map((text, index) => ({ text, line: index + 1 }))), norms: [] };
+  })]));
+}
+
+/**
+ * 一規範一ファイル。H2 の節に `- 問い:` があれば kind は "question"、無ければ "legacy"。
+ * strength は問いの規範では強さの要約、旧い型では欄の値。欄が無ければ null。
+ */
+export function collectNorms(root, read, directories = collectNormDirectories(root, read)) {
   const norms = new Map();
-  for (const dir of childDirectories(root, NORMS_DIR)) {
-    for (const file of memberFiles(root, dir)) {
-      const doc = read(file);
-      const h2s = doc.headings.filter((heading) => heading.level === 2);
-      const heading = h2s[0] ?? null;
-      const fields = heading ? sectionFields(doc, heading) : new Map();
-      const strength = fields.get("強さ")?.[0]?.value ?? null;
-      norms.set(file, { file, doc, h2s, heading, fields, strength });
+  for (const groups of directories.values()) {
+    for (const group of groups) {
+      for (const file of memberFiles(root, group.dir)) {
+        const doc = read(file);
+        const h2s = doc.headings.filter((heading) => heading.level === 2);
+        const heading = h2s[0] ?? null;
+        const fields = heading ? sectionFields(doc, heading) : new Map();
+        const kind = fields.has("問い") ? "question" : "legacy";
+        const field = fields.get("強さ")?.[0];
+        const strength = !field ? null : kind === "question" ? strengthSummary(readStrength(field)) : field.value;
+        const norm = { file, group, kind, doc, h2s, heading, fields, strength };
+        group.norms.push(norm);
+        norms.set(file, norm);
+      }
     }
   }
   return norms;
 }
 
-/** structure、tools、languages の手段の節（README.md 以外のファイルで、欄を一つでも持つ見出し）を集める。 */
+/**
+ * means/ の手段の節（欄を持つ H2 以下の見出し）を README を含め再帰的に集める。
+ * 層の README は台帳、技術の README の `## 言語の採用` は言語を使う前提を記す採用の節。
+ */
 export function collectMeans(root, read) {
   const means = [];
-  for (const area of MEANS_AREAS) {
-    for (const file of markdownFiles(root, area)) {
-      if (path.posix.basename(file) === "README.md") continue;
-      const doc = read(file);
-      for (const heading of doc.headings) {
-        if (heading.level < 2) continue;
-        const fields = sectionFields(doc, heading);
-        if (fields.size > 0) means.push({ file, heading, fields });
-      }
+  for (const file of markdownFiles(root, MEANS_DIR)) {
+    if (file === TECHNOLOGY_README) continue;
+    const doc = read(file);
+    for (const heading of doc.headings) {
+      if (heading.level < 2) continue;
+      const fields = sectionFields(doc, heading);
+      if (file.endsWith("/README.md") && heading.level === 2 && heading.text === "言語の採用" && fields.size === 1 && fields.has("前提")) continue;
+      if (fields.size > 0) means.push({ file, heading, fields });
     }
   }
   return means;
 }
 
 /** 表の行をセルに分ける。`\|` はセルの区切りにしない。 */
-function tableCells(line) {
+export function tableCells(line) {
   return line
     .trim()
     .replace(/^\|/, "")
@@ -452,25 +588,55 @@ function tableCells(line) {
 }
 
 /**
- * root の README.md の見出し `前提の語彙` の節にある最初の表を読む。
- * 返り値は性質から値の配列への Map（表の順）。README か表が無いか、表のヘッダーが `| 性質 | 値 | 意味 |` でなければ null。
+ * `file` の見出しのうち `accept` に合う最初のものの節（次の同じか浅い見出しまで）にある最初の表の、ヘッダーと区切りの後の行。
+ * 要素は { cells, line }。ファイルか見出しか表が無いか、ヘッダーが `header` でなければ null。
  */
-export function readVocabulary(root, read) {
-  if (!fs.existsSync(path.join(root, "README.md"))) return null;
-  const doc = read("README.md");
-  const heading = doc.headings.find((candidate) => candidate.text === VOCABULARY_HEADING);
+function readTable(root, read, file, accept, header) {
+  if (!fs.existsSync(path.join(root, file))) return null;
+  const doc = read(file);
+  const heading = doc.headings.find(accept);
   if (!heading) return null;
   const next = doc.headings.find((candidate) => candidate.line > heading.line && candidate.level <= heading.level);
   const lines = doc.body.slice(heading.line, next ? next.line - 1 : doc.body.length);
   const start = lines.findIndex((line) => /^\s*\|/.test(line));
   if (start < 0) return null;
-  const header = tableCells(lines[start]);
-  if (header.length !== VOCABULARY_HEADER.length || header.some((cell, index) => cell !== VOCABULARY_HEADER[index])) return null;
-  const vocabulary = new Map();
-  for (const line of lines.slice(start + 2)) {
-    if (!/^\s*\|/.test(line)) break;
-    const [property, values = ""] = tableCells(line);
-    vocabulary.set(property, values.split(" / ").map((value) => value.trim()));
+  const cells = tableCells(lines[start]);
+  if (cells.length !== header.length || cells.some((cell, index) => cell !== header[index])) return null;
+  const separator = lines[start + 1] ? tableCells(lines[start + 1]) : [];
+  if (separator.length !== header.length || separator.some((cell) => !/^:?-+:?$/.test(cell))) return null;
+  const rows = [];
+  for (let index = start + 2; index < lines.length && /^\s*\|/.test(lines[index]); index++) {
+    rows.push({ cells: tableCells(lines[index]), line: heading.line + 1 + index });
   }
-  return vocabulary;
+  return rows;
+}
+
+/**
+ * root の README.md の見出し `前提の語彙` の節にある最初の表を読む。
+ * 返り値は性質から値の配列への Map（表の順）。README か表が無いか、表のヘッダーが `| 性質 | 値 | 意味 |` でなければ null。
+ */
+export function readVocabulary(root, read) {
+  const rows = readTable(root, read, "README.md", (heading) => heading.text === VOCABULARY_HEADING, VOCABULARY_HEADER);
+  if (!rows) return null;
+  return new Map(rows.map(({ cells: [property, values = ""] }) => [property, values.split(" / ").map((value) => value.trim())]));
+}
+
+/**
+ * means/README.md の `## 技術` の節にある最初の表を読む。
+ * 行は { name, place, words, line, columns }。place は means/ からの相対パス（末尾の `/` を除く）、words は `、` 区切り。
+ * 表が無いかヘッダーが `| 技術 | 置き場 | 語 |` でなければ null。
+ */
+export function readTechnologies(root, read) {
+  const rows = readTable(root, read, TECHNOLOGY_README, (heading) => heading.level === 2 && heading.text === "技術", TECHNOLOGY_HEADER);
+  return rows?.map(({ cells: [name, place = "", words = ""], cells, line }) => {
+    // 置き場はリンク `[rust/](./rust/README.md)` で、先が means/ の下の項目（ディレクトリは README.md を指す）。リンクでなければ place は null。
+    const target = place.match(/^\[[^\]]+\]\(([^)\s]+)\)$/)?.[1];
+    return {
+      name,
+      place: target === undefined ? null : target.replace(/^\.\//, "").replace(/\/README\.md$/, "").replace(/\/$/, ""),
+      words: words.split("、").map((word) => word.trim()).filter(Boolean),
+      line,
+      columns: cells.length,
+    };
+  }) ?? null;
 }

@@ -30,11 +30,11 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 
 | 扱わない分野 | 例 | システムの側を扱う置き場 |
 |---|---|---|
-| 組織とチームの運営 | 体制、オンコールの交代、人事と評価、見積もり、費用の配分、生産性の指標 | アラートは [alerting](./norms/alerting/README.md)、障害への対応は [incident](./process/incident.md) |
-| 事業と製品の企画 | 主な利用者の絞り方、集客、ブランドの口調、市場への参入 | 利用者の範囲は前提の語彙 `利用者`、仮説と実験は [requirements](./norms/requirements/README.md) と [change](./norms/change/README.md) |
-| 業種ごとの業務の方式 | 補充の発注、部品表と所要量、原価の計算の方式、取引の条件 | 業種をまたぐ型は [ledgers](./norms/ledgers/README.md)、指図と実績の消し込みは [reconciliation](./norms/ledgers/reconciliation.md)、原価を集める単位の受け渡しは [accounting-handoff](./norms/ledgers/accounting-handoff.md) |
-| 法令と会計の方針そのもの | 収益を計上する時点、請求書の記載事項、帳簿の保存年数 | 前提の語彙 `法令や契約の要求` で受け、記録と保持は [facts](./norms/facts/README.md)、法令の一覧と改正の追跡は [statutory-change-tracking](./norms/requirements/statutory-change-tracking.md) |
-| 選択肢にない言語の手段と採用 | Go、C++ | 規範は言語に依存せず適用される。言語の選択は [languages](./languages/README.md) |
+| 組織とチームの運営 | 体制、オンコールの交代、人事と評価、見積もり、費用の配分、生産性の指標 | アラートは [alerting](./concerns/alerting/README.md)、障害への対応は [incident](./process/incident.md) |
+| 事業と製品の企画 | 主な利用者の絞り方、集客、ブランドの口調、市場への参入 | 利用者の範囲は前提の語彙 `利用者`、仮説と実験は [requirements](./principles/requirements/README.md) と [change](./principles/change/README.md) |
+| 業種ごとの業務の方式 | 補充の発注、部品表と所要量、原価の計算の方式、取引の条件 | 業種をまたぐ型は [ledgers](./concerns/ledgers/README.md)、指図と実績の消し込みは [reconciliation](./concerns/ledgers/reconciliation.md)、原価を集める単位の受け渡しは [accounting-handoff](./concerns/ledgers/accounting-handoff.md) |
+| 法令と会計の方針そのもの | 収益を計上する時点、請求書の記載事項、帳簿の保存年数 | 前提の語彙 `法令や契約の要求` で受け、記録と保持は [data](./principles/data/README.md)、法令の一覧と改正の追跡は [statutory-change-tracking](./principles/requirements/statutory-change-tracking.md) |
+| 選択肢にない言語の手段と採用 | Go、C++ | 規範は言語に依存せず適用される。言語の選択は [means](./means/README.md) |
 
 ## 規律の読み方
 
@@ -44,9 +44,9 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 
 | 種類 | 何を言うか | 強さ | 置き場 |
 |---|---|---|---|
-| 規範 | 前提が成り立つシステムと成果物が持つべき性質、判断の基準、技術に依存しない既定のやり方 | 必須か既定 | [norms](./norms/README.md) のグループに、一つの規範を一つのファイルで |
-| 手段 | 規範を、構成、ツール、言語で実現するやり方と、そこで規範が破れる兆候 | 持たない | [structure](./structure/README.md)、[tools](./tools/README.md)、[languages](./languages/README.md) のファイルの節 |
-| 採用 | 用途ごとに選んだツール、基盤、ライブラリと、バージョンに依存する事実（現行の設定） | 持たない | tools と languages の採用ファイル |
+| 規範 | 前提が成り立つシステムと成果物が持つべき性質、判断の基準、技術に依存しない既定のやり方 | 必須か既定 | [principles](./principles/README.md) の主題か [concerns](./concerns/README.md) の関心に、一つの規範を一つのファイルで |
+| 手段 | 規範を、構成、ツール、言語で実現するやり方と、そこで規範が破れる兆候 | 持たない | [means](./means/README.md) のファイルの節 |
+| 採用 | 用途ごとに選んだツール、基盤、ライブラリと、バージョンに依存する事実（現行の設定） | 持たない | [means](./means/README.md) の採用ファイル |
 | 契約 | どの作業でも作業者が成り立たせること（成果の範囲、持ち主の決定、未決の点、不確実性、戻せない操作、根拠、テストオラクル、検査の時点、原因、構造） | 例外なく適用される。欄は判定だけを持つ | [process の README](./process/README.md) の `## 契約` に、一つの契約を一つの節で |
 | 実践 | 変更の性質（原因が分からない、振る舞いを変えない、データと外部の契約に触れる、公開と反映など）ごとに契約へ加えるやり方と、止める条件 | 性質が当たる変更に既定として適用される。欄は持たない | [process](./process/README.md) の性質ごとのファイル |
 | 改訂の規律 | 標準そのものを変えるときの判断 | 既定 | [CONTRIBUTING](./CONTRIBUTING.md) |
@@ -73,7 +73,7 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 規律が適用されるかどうかは、前提の欄の全体で確かめます。
 
 前提が成り立たないシステムにとって、その規律は非適用です。非適用は逸脱ではなく、記録は要りません。必須の規律も、前提が成り立たなければ非適用です。
-前提に書いていない事情（システムが小さい、利用者が少ない、期限が近い）は、規律を非適用にする理由になりません。前提が成り立つ既定の規範をどの重さで実現するかは [proportional-mechanisms](./norms/scope/proportional-mechanisms.md) が決めます。
+前提に書いていない事情（システムが小さい、利用者が少ない、期限が近い）は、規律を非適用にする理由になりません。前提が成り立つ既定の規範をどの重さで実現するかは [proportional-mechanisms](./principles/scope/proportional-mechanisms.md) が決めます。
 
 前提が成り立つかを、対象の性質を確かめずに決めません。プロジェクトが性質を書いていなければ、判断に要る性質だけをコードと設定から確かめます。性質をプロジェクトへ書き足すのは、新しいシステムを作るときと、所有者が求めたときだけです（「[プロジェクトの性質](#プロジェクトの性質)」）。
 確かめられない間、必須の規律は適用されるものとして扱い、確かめるべき性質を報告に残します。報告と答えに残す未確認の性質は、その値で結論が変わるものだけにします。既定の規律と手段は、確かめてから従います。
@@ -121,18 +121,17 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 
 前提が成り立つのに既定の規範や手段に従わないことを逸脱と呼びます。
 理由には、技術的制約だけでなく、コスト、規模、期限、組織や顧客の指定も認めます。
-現在も有効な逸脱だけを、システムの性質と同じ箇所に一覧で置きます。一項目に書くもの（外した既定と代わりに採ったもの、理由、決めた者、見直しの契機）と、エージェントが書いた項目の扱いは [decision-records](./norms/documentation/decision-records.md) が定めます。
+現在も有効な逸脱だけを、システムの性質と同じ箇所に一覧で置きます。一項目に書くもの（外した既定と代わりに採ったもの、理由、決めた者、見直しの契機）と、エージェントが書いた項目の扱いは [decision-records](./principles/documentation/decision-records.md) が定めます。
 必須の規範から逸脱することはできません。必須の規範が現場の事実と合わないときは、標準の欠陥として報告します（報告先の決め方は [CONTRIBUTING](./CONTRIBUTING.md)）。
-既存の構成と既定の手段の差を揃えるか残すかの比べ方は、[structure/skeleton](./structure/skeleton.md#既存の構成が下の置き方と違えば規範に反する差と手段だけの差を分け手段だけの差は揃える便益とコストを比べてから揃えるか残すかを決める) にあります。
+既存の構成と既定の手段の差を揃えるか残すかの比べ方は、[means/skeleton](./means/skeleton/README.md#既存の構成が下の置き方と違えば規範に反する差と手段だけの差を分け手段だけの差は揃える便益とコストを比べてから揃えるか残すかを決める) にあります。
 
 ## 置き場
 
 | 領域 | 持つもの | 置かないもの |
 |---|---|---|
-| [norms](./norms/README.md) | 判断の主題ごとのグループに分けた規範と、主題からグループへの索引 | 言語や製品の具体、特定のスキーマ、ライブラリ、配置の規則、作業の手順 |
-| [structure](./structure/README.md) | プロジェクトのコードと単位の置き場という手段 | 規範の言い直し |
-| [tools](./tools/README.md) | 言語に依存しないツール、自運用の基盤、外部サービスの採用と、それを使う手段 | 言語のエコシステムで採用したライブラリとツール |
-| [languages](./languages/README.md) | 実装単位ごとの言語の選択、言語ごとの機構という手段、言語固有の規約、エコシステムの採用 | 上位の規範の言い直し |
+| [principles](./principles/README.md) | どのシステムにも出る判断の主題ごとに分けた規範と、主題の索引 | 言語や製品の具体、特定のスキーマ、ライブラリ、配置の規則、作業の手順 |
+| [concerns](./concerns/README.md) | 前提が成り立つシステムにだけ出る関心ごとに分けた規範と、関心の前提と索引 | principles と同じ |
+| [means](./means/README.md) | 技術（製品、言語とエコシステム、規格、配置の規約 [skeleton](./means/skeleton/README.md)）で規範を実現する手段と、技術の採用 | 規範の主張と理由の言い直し |
 | [process](./process/README.md) | どの作業でも成り立たせる契約と、変更の性質ごとの実践 | 何を満たすべきかの規範、作業の種類ごとの手順、作業者の作法（尋ね方、委譲、引き継ぎ、報告の書き方） |
 
 ## 規律の関係
@@ -142,25 +141,25 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 | 欄 | 書くもの |
 |---|---|
 | 守るもの | 必須の規律が守る目的と、破れたときの壊れ方 |
-| 実現する | 手段が満たす規範。規範から規範へは、技術に依存しない既定のやり方を書く既定の規範だけが使う（[transactional-outbox](./norms/messaging/transactional-outbox.md) が [post-commit-effects](./norms/messaging/post-commit-effects.md) を実現する） |
+| 実現する | 手段が満たす規範。規範から規範へは、技術に依存しない既定のやり方を書く既定の規範だけが使う（[transactional-outbox](./concerns/messaging/transactional-outbox.md) が [post-commit-effects](./concerns/messaging/post-commit-effects.md) を実現する） |
 | 詳細化する | 同じ判断を、より狭い前提か、より狭い関心で具体化する。狭い側は、一般の側の主張と前提を言い直さない |
 | 対立する | 二つの既定の規範がぶつかる。優先と条件は「トレードオフ」に書く |
 
 必須と既定がぶつかれば必須が勝つので、欄に書きません。必須どうしの衝突は要件として決めます。
 判断の一部を別の規律に任せる関係（「…は X が持つ」）は、欄を設けず本文のリンクで書き、任せた判断を言い直しません。
-記述が食い違ったら、規範（norms）を正とし、手段と process の側を標準の欠陥として報告します。
+記述が食い違ったら、規範（principles と concerns）を正とし、手段と process の側を標準の欠陥として報告します。
 
 ### 衝突の扱い
 
 既定の規範どうしの既知の対立は「対立する」の欄に、既定の優先は「トレードオフ」に書きます。
 そこに書いていない衝突は、[目的](#目的)の優先で決め、次の点だけを足します。
 
-- 守るものどうしの衝突は設計の規範では解かず、要件として決めます（[requirements](./norms/requirements/README.md)）。
-- 仕組みの重さは、[proportional-mechanisms](./norms/scope/proportional-mechanisms.md) が対象の大きさと寿命で決めます。性能が変更の容易さに勝つのは、[optimize-after-measurement](./norms/scope/optimize-after-measurement.md) の計測が根拠を示した箇所だけです。
-- データの最適化どうしの衝突は、[data-optimization-order](./norms/facts/data-optimization-order.md) の順で決めます。
+- 守るものどうしの衝突は設計の規範では解かず、要件として決めます（[requirements](./principles/requirements/README.md)）。
+- 仕組みの重さは、[proportional-mechanisms](./principles/scope/proportional-mechanisms.md) が対象の大きさと寿命で決めます。性能が変更の容易さに勝つのは、[optimize-after-measurement](./principles/scope/optimize-after-measurement.md) の計測が根拠を示した箇所だけです。
+- データの最適化どうしの衝突は、[data-optimization-order](./concerns/persistence/data-optimization-order.md) の順で決めます。
 
 これでも決まらなければ、どちらかに読み替えずに報告します。
-既定の優先から外れる選択をしたときは、その理由と見直しの契機を決定の記録に残します（[decision-records](./norms/documentation/decision-records.md)）。
+既定の優先から外れる選択をしたときは、その理由と見直しの契機を決定の記録に残します（[decision-records](./principles/documentation/decision-records.md)）。
 
 ## 索引
 
@@ -169,15 +168,16 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 | 入口 | 置き場 |
 |---|---|
 | 作業から契約と実践 | [process の README](./process/README.md) の契約と、変更の性質の表 |
-| 主題からグループ | [norms の README](./norms/README.md) |
-| グループから規範と手段 | グループの README の `## 規範` の生成部分（規範、強さ、前提の最初の文の表と、規範を実現する手段） |
+| 主題からグループ | [principles の README](./principles/README.md)、[concerns の README](./concerns/README.md) |
+| 主題と関心から規範 | 主題と関心の README の `## 規範` の生成部分（規範、強さ、前提の最初の文の表と、規範を実現する手段） |
+| 技術から手段 | [means の README](./means/README.md) の `## 手段` の生成部分 |
 
 規律の書き方と索引の作り方は [CONTRIBUTING](./CONTRIBUTING.md#規律の型) にあります。
 
 ## 適用のしかた
 
 作業の初めに [process の README](./process/README.md) を読み、変更に当たる性質のファイルだけを足して読みます。
-設計の判断に迷ったら、[norms の README](./norms/README.md) から題目でグループを引き、グループの README から当たる規範だけを読みます。規範を毎回は読みません。
+設計の判断に迷ったら、[principles の README](./principles/README.md) と [concerns の README](./concerns/README.md) から題目で主題か関心を引き、その README から当たる規範だけを読みます。規範を毎回は読みません。
 
 ### 違反の重さ
 
@@ -197,31 +197,31 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 |---|---|
 | 規律 | 標準が定める一つの判断。規範、手段、採用、契約、実践、改訂の規律の総称 |
 | 契約 | 守るものの一つの、実在する利用者との契約（互換と、合意した可用性を含む）。主張の種類の契約（どの作業でも作業者が成り立たせること）を指すときは「process の契約」と書く |
-| 規範 | norms が定める、前提が成り立つシステムと成果物の性質と、判断の基準 |
+| 規範 | principles と concerns が定める、前提が成り立つシステムと成果物の性質と、判断の基準 |
 | 手段 | 規範を実現する構成、ツール、言語でのやり方 |
 | 規約 | 内容より揃っていることに価値がある置き場と名前の決めごと。技術に依存するものは手段と採用に、技術に依存しないものは規範に書く |
-| 採用 | 用途ごとに既定として選んだツール、基盤、ライブラリ（tools、languages） |
+| 採用 | 用途ごとに既定として選んだツール、基盤、ライブラリ（means） |
 | 前提 | 規律が適用されるためのシステムの条件。成り立たなければ非適用 |
 | 非適用 | 前提が成り立たないために規律が適用されない状態。逸脱ではない |
 | 逸脱 | 前提が成り立つのに既定に従わないこと |
-| 決定の記録 | 判断の理由を後から辿れる状態。何を記録するかは [decision-records](./norms/documentation/decision-records.md)、情報ごとの置き場は [information-owners](./norms/documentation/information-owners.md) が定める |
+| 決定の記録 | 判断の理由を後から辿れる状態。何を記録するかは [decision-records](./principles/documentation/decision-records.md)、情報ごとの置き場は [information-owners](./principles/documentation/information-owners.md) が定める |
 | 正本 | 一つの情報について、変更の起点となる唯一の置き場 |
 | コンテキスト | 業務規則と変更理由が独立した所有の境界（境界付けられたコンテキスト） |
 | 集約 | 同時に守る不変条件と、その状態を所有するモデルの単位 |
 | 業務の確定 | 業務として取り消しで済まなくなる時点。データベースのコミットとは区別する |
 | コミット | データベースのトランザクションの確定。Git のコミットは「Git のコミット」と書いて区別する |
-| 公開 API | モジュールやパッケージの外から使える宣言。呼び出し側への公開 API と、組み立てのための公開 API を区別する（[core](./structure/core/layout.md)） |
+| 公開 API | モジュールやパッケージの外から使える宣言。呼び出し側への公開 API と、組み立てのための公開 API を区別する（[core](./means/skeleton/core/layout.md)） |
 | 境界 | 信頼、所有、プロセス、契約のいずれかが変わる場所。信頼境界、コンテキストの境界、プロセスの境界、契約の境界のように、どの境界かを明示する |
 | 認証主体 | 信頼境界で資格情報を検証して決めた、要求している主体 |
 | UI | 利用者が判断し操作する手段（画面、拡張の UI、console の対話） |
 | 期待値の出所 | 検査の期待値を決める、検証対象と別の根拠（要求、合意した例、外部の契約、独立したモデル、既知の欠陥） |
 | 判定 | 一つの検査を、決まった内容と入力に対して終わりまで実行して得た合格か不合格。時間切れ、未起動、途中の打ち切りは判定に至らない未確認で、受入にも再利用にも使わない |
 | テストオラクル | 合否を決めるもの。テストのアサーションと期待値、スナップショットとベースライン、性質と生成の範囲、形式モデル、判定のスクリプトと設定、モデルによる判定を含む |
-| 受入 | 送る候補が、変更の触れる性質をすべて満たすかを、同じ候補と前提（環境、依存と外部のバージョン、設定）に対する成立した判定で決めること。業務の受入条件（[executable-specification](./norms/verification-strategy/executable-specification.md)）と区別するときは「変更の受入」と書く |
+| 受入 | 送る候補が、変更の触れる性質をすべて満たすかを、同じ候補と前提（環境、依存と外部のバージョン、設定）に対する成立した判定で決めること。業務の受入条件（[executable-specification](./principles/verification/executable-specification.md)）と区別するときは「変更の受入」と書く |
 | 分析 | 検査全体の弱点、選択の漏れ、自動の検証が覆わない欠陥を調べる、受入を待たせない実行 |
-| 証跡 | 法令、契約、業務の説明責任のために残す、操作と主体と時刻の記録（[audit-trail](./norms/audit-trail/README.md)）。検証の結果には使わない |
+| 証跡 | 法令、契約、業務の説明責任のために残す、操作と主体と時刻の記録（[audit-trail](./concerns/audit-trail/README.md)）。検証の結果には使わない |
 
-キャンセル、期限、待ち合わせ（join）、終了の語は [concurrency](./norms/concurrency/README.md) が、データを分ける語（リソース、業務事実、期間、導出データなど）は [facts](./norms/facts/README.md) が定めます。
+キャンセル、期限、待ち合わせ（join）、終了の語は [concurrency](./concerns/concurrency/README.md) が、データを分ける語（リソース、業務事実、期間、導出データなど）は [data](./principles/data/README.md) が定めます。
 
 ## プロジェクトからの参照
 
@@ -236,7 +236,7 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 プロジェクトは、自分の性質を、最上位の README かエージェント向けの指示ファイルのどちらか一か所に、前提の語彙で書きます。
 語彙で言えない事実のうち、規範の前提を左右するものは、同じ箇所に一文で足します。
 性質が変わったら（配布を始めた、利用者を招いた）、同じ箇所を書き換えます。書き換えで前提が成り立つようになった規律は、そのときから適用されます。
-現在も適用されている既定からの逸脱の一覧も、同じ箇所に置きます（[decision-records](./norms/documentation/decision-records.md)）。
+現在も適用されている既定からの逸脱の一覧も、同じ箇所に置きます（[decision-records](./principles/documentation/decision-records.md)）。
 
 ```text
 アーキテクチャの標準は <標準リポジトリの場所> にある。準拠の基準は、常に現在の標準本文である。

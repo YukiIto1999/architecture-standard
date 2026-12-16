@@ -8,32 +8,32 @@
 ### システムの性質を書き、その性質で前提が成り立つ単位と機構だけを置く
 
 システムの性質を確かめ、プロジェクトの最上位の README かエージェント向けの指示ファイルに前提の語彙で書く（[プロジェクトの性質](../README.md#プロジェクトの性質)）。以後は、この性質で前提が成り立つ規範と手段だけを読む。
-置く単位は [skeleton](../structure/skeleton.md) の最小の形から始め、性質で前提が成り立つ契機の単位だけを足す。今の性質で前提が成り立たない単位、機構、ツールを、将来の用意として置かない（[proportional-mechanisms](../norms/scope/proportional-mechanisms.md)）。状態の正本がシステムの外の既存の置き場にあるなら、コピーを保存するデータストアを置かない（[source-stays-in-place](../norms/facts/source-stays-in-place.md)）。
+置く単位は [skeleton](../means/skeleton/README.md) の最小の形から始め、性質で前提が成り立つ契機の単位だけを足す。今の性質で前提が成り立たない単位、機構、ツールを、将来の用意として置かない（[proportional-mechanisms](../principles/scope/proportional-mechanisms.md)）。状態の正本がシステムの外の既存の置き場にあるなら、コピーを保存するデータストアを置かない（[source-stays-in-place](../principles/data/source-stays-in-place.md)）。
 
 ### 作る前に、既製のものと既にあるもので目的を満たせるかを、目的の具体例で試す
 
-目的と必須の要件を言葉にし（[purpose-driven-requirements](../norms/requirements/purpose-driven-requirements.md)）、既製のものと既にあるものに目的の具体例を当てて試す（[reuse-before-new](../norms/scope/reuse-before-new.md)）。満たせれば、設計は使い方と足りない部分だけにする。
-利用者の行動か業務の結果を変えるための機能なら、期待する指標の変化、測り方、判定のしきい値と時期を成果の仮説として書く（[outcome-hypotheses](../norms/requirements/outcome-hypotheses.md)）。
+目的と必須の要件を言葉にし（[purpose-driven-requirements](../principles/requirements/purpose-driven-requirements.md)）、既製のものと既にあるものに目的の具体例を当てて試す（[reuse-before-new](../principles/scope/reuse-before-new.md)）。満たせれば、設計は使い方と足りない部分だけにする。
+利用者の行動か業務の結果を変えるための機能なら、期待する指標の変化、測り方、判定のしきい値と時期を成果の仮説として書く（[outcome-hypotheses](../principles/requirements/outcome-hypotheses.md)）。
 
 ### 語、規則、境界の候補は、業務の専門家と業務の出来事から出す
 
 業務の専門家がいるシステムでは、専門家と作る人が同じ場で、業務で起きる出来事を時間の順に並べるか、業務の筋書きを具体的なストーリーとして語り、語、規則、境界の候補を出してから決める。コードの構造やテーブルの一覧から語を決めると、業務に無い区別と、業務にある区別の欠落がそのまま型になる。
-稼働中のシステムを置き換えるなら、まず現行の業務と振る舞いをこの形で洗い出し、忠実さの線と機能ごとの切り替えの順を決める（[legacy-replacement](../norms/change/legacy-replacement.md)）。
-永続データがあれば、リソースの単位、同一性、範囲を、キーとテーブルより前に決める（[resource-identity](../norms/persistence/resource-identity.md)）。
+稼働中のシステムを置き換えるなら、まず現行の業務と振る舞いをこの形で洗い出し、忠実さの線と機能ごとの切り替えの順を決める（[legacy-replacement](../principles/change/legacy-replacement.md)）。
+永続データがあれば、リソースの単位、同一性、範囲を、キーとテーブルより前に決める（[resource-identity](../principles/data/resource-identity.md)）。
 
 ### 法令と契約が求める記録と期間は、最初の受入条件に入れる
 
-`法令や契約の要求: あり` のシステムでは、従う法令と契約を一覧にして改正の追い方を決め（[statutory-change-tracking](../norms/requirements/statutory-change-tracking.md)）、法令が求める時間の記録（[statutory-time-records](../norms/time/statutory-time-records.md)）と、記録を保存してよい期間（[retention-deletion](../norms/facts/retention-deletion.md)）を受入条件に入れる。品目の出所と行き先を辿る義務があれば、辿る粒度と、記録を作る時点でつなぐ投入と産出を要件にする（[lot-traceability](../norms/ledgers/lot-traceability.md)）。
+`法令や契約の要求: あり` のシステムでは、従う法令と契約を一覧にして改正の追い方を決め（[statutory-change-tracking](../principles/requirements/statutory-change-tracking.md)）、法令が求める時間の記録（[statutory-time-records](../concerns/time/statutory-time-records.md)）と、記録を保存してよい期間（[retention-deletion](../concerns/retention/retention-deletion.md)）を受入条件に入れる。品目の出所と行き先を辿る義務があれば、辿る粒度と、記録を作る時点でつなぐ投入と産出を要件にする（[lot-traceability](../concerns/ledgers/lot-traceability.md)）。
 これらはデータの持ち方を決めるので、後から足すと、既に保存したデータを移すことになる。
 
 ### 案は採否を分けるものだけを、結果、失敗の影響、運用と移行のコストで比べる
 
 現行を残す案に加え、責務や工程をなくす案、統合する案、実行時の検査を型や静的検査へ移す案、既存の機構に任せる案のうち、採否を分けるものだけを比べる。比べる軸は、得られる結果、失敗の影響、運用と移行のコストである。採否を分けない候補を並べると、比べる時間が判断の価値を上回る。
-根拠が資料、契約、現行の観測で足りない判断は、その判断に絞った使い捨ての実験で根拠を得る（[throwaway-experiments](../norms/change/throwaway-experiments.md)）。戻せない判断は、それを下さなければ先へ進めない時点まで遅らせる（[defer-decisions](../norms/change/defer-decisions.md)）。
+根拠が資料、契約、現行の観測で足りない判断は、その判断に絞った使い捨ての実験で根拠を得る（[throwaway-experiments](../principles/change/throwaway-experiments.md)）。戻せない判断は、それを下さなければ先へ進めない時点まで遅らせる（[defer-decisions](../principles/change/defer-decisions.md)）。
 
 ### 構造を決める前に、順位を付けた品質特性のシナリオに案を当てる
 
-新しいシステムか、構造を大きく変える設計では、決める前に、順位を付けた品質特性のシナリオ（[verifiable-requirements](../norms/requirements/verifiable-requirements.md)）ごとに案を当てはめる。シナリオを満たせなくする判断（リスク）、少し変えると応答が大きく変わる判断（感度ポイント）、あるシナリオを良くすると別のシナリオを悪くする判断（トレードオフ）を書き出し、リスクには影響と起こりやすさで重みを付ける。
+新しいシステムか、構造を大きく変える設計では、決める前に、順位を付けた品質特性のシナリオ（[verifiable-requirements](../principles/requirements/verifiable-requirements.md)）ごとに案を当てはめる。シナリオを満たせなくする判断（リスク）、少し変えると応答が大きく変わる判断（感度ポイント）、あるシナリオを良くすると別のシナリオを悪くする判断（トレードオフ）を書き出し、リスクには影響と起こりやすさで重みを付ける。
 リスクは、書いた本人だけでなく、案の経緯を知らない別の作業者にも挙げさせる。同じ理解から挙げたリスクは、同じ見落としを持つ。
 
 ### 既存のシステムの構造を決め直すときは、変更が影響する判断だけを決め直す
@@ -43,7 +43,7 @@
 
 ### 開発環境と依存サービスを、宣言とロックファイルから再現できるようにする
 
-ソースと文書をバージョン管理し、開発環境と開発用の依存サービスを宣言とロックファイルから再現できるようにする（[pinned-dependencies](../norms/supply-chain/pinned-dependencies.md)）。使うツールは [tools の採用の一覧](../tools/README.md#採用の一覧) から、前提が成り立つものを選ぶ。server か worker を置くなら、実行基盤とアプリケーションの分担を [worker](../structure/surfaces/worker/layout.md) の手段で決める。
+ソースと文書をバージョン管理し、開発環境と開発用の依存サービスを宣言とロックファイルから再現できるようにする（[pinned-dependencies](../principles/dependencies/pinned-dependencies.md)）。使うツールは [means の採用](../means/README.md#採用) から、前提が成り立つものを選ぶ。server か worker を置くなら、実行基盤とアプリケーションの分担を [worker](../means/skeleton/surfaces/worker/layout.md) の手段で決める。
 
 ### 最初の機能の前に、最も薄い一本の経路をデプロイ先まで通す
 

@@ -2,20 +2,29 @@
 // 移動表の連鎖を辿る。古いパス（ベースラインや古い報告が指す規範）ごとに、docs/moves-*.tsv の行を、現存する途中の移動先の分割の行と、
 // 分割で元のパスに残った部分まで辿り、行き先の葉を、規範、手段、それ以外に分けて示す。
 // 分割の葉が二つ以上なら、どれに当たるかは古い判定と該当箇所で選ぶ。
-// 照合の単位は規範（norms/<グループ>/<規範>.md）だけで、ほかの種類の葉は規範の違反として比べない。
+// 照合の単位は規範（principles/<主題>/<規範>.md、concerns/<関心>/<規範>.md）だけで、ほかの種類の葉は規範の違反として比べない。
 // 今の標準に無い葉が一つでもあれば exit 1、引数の誤りは exit 2。
 // usage: moves.mjs [--standard-root ROOT] PATH...
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MEANS_AREAS, NORMS_DIR, isDirectory, makeReader, movePathExists, readMoveTables } from "./standard-model.mjs";
+import { MEANS_DIR, NORM_AREAS, isDirectory, isNormFile, makeReader, movePathExists, readMoveTables } from "./standard-model.mjs";
 
 /** 移動表のパスの種類。規範だけが照合の単位になる。 */
 export function pathKind(target) {
   const file = target.replace(/#.*$/, "");
-  const parts = file.split("/");
-  if (parts[0] === NORMS_DIR && parts.length === 3 && file.endsWith(".md") && parts[2] !== "README.md") return "規範";
-  if (MEANS_AREAS.includes(parts[0])) return "手段";
+  if (isNormFile(file)) return "規範";
+  if (file.startsWith(`${MEANS_DIR}/`)) return "手段";
   return "それ以外";
+}
+
+/** `target` 自体か、それを含むファイル全体を指すパスか。節の移動は別の節やファイル全体の移動を意味しない。 */
+export function coversPath(candidate, target) {
+  return candidate === target || (target.includes("#") && candidate === target.slice(0, target.indexOf("#")));
+}
+
+/** 別のパスから `target` へ内容を入れたか。元を残す分割の同一パスは再導入に数えない。 */
+export function introducesPath(row, target) {
+  return row.state !== "削除" && !coversPath(row.oldPath, target) && row.targets.some((candidate) => coversPath(candidate, target));
 }
 
 /**
@@ -26,6 +35,7 @@ export function pathKind(target) {
  * 分割の行が新パスに元のパスを並べなくても、元のパスが今あるか、後の行（同じ表を含む）で元のパスが移るなら、元に残った部分として辿る。
  * 2026-12-02 の表には、元に一部を残す分割で元を並べない行がある。元に残った部分の印（keptBySplit）は、その後の分割でない行でも保つ。
  * 同じ行は一つの経路で二度辿らないので、分割で元のパスが自分に残る行でも終わる。別の枝が同じ行に合流したら、その行の先も枝ごとに辿る。
+ * 後の表で同じパスが再使用されても、以前の表へ戻らない。別のパスからの統合は元の内容の移動とはみなさない。
  * 辿った行と葉は初めに現れた順に一度だけ返し、元に残った部分の印は、どれかの枝で付けば付ける。
  */
 export function traceMoves(root, start, { tables = readMoveTables(root), read = makeReader(root) } = {}) {
@@ -43,9 +53,12 @@ export function traceMoves(root, start, { tables = readMoveTables(root), read = 
     return new Set(onPath).add(key);
   };
   const openRows = (onPath, table) => table.rows.filter((candidate) => !onPath.has(`${table.file}:${candidate.at}`));
-  const movesLater = (onPath, current, tableIndex) => {
-    const file = current.replace(/#.*$/, "");
-    return tables.slice(tableIndex).some((table) => openRows(onPath, table).some((candidate) => candidate.oldPath === current || candidate.oldPath === file));
+  const keptInHistory = (onPath, current, tableIndex) => {
+    for (let index = tableIndex; index < tables.length; index++) {
+      const open = openRows(onPath, tables[index]);
+      if (open.some((candidate) => coversPath(candidate.oldPath, current))) return true;
+    }
+    return movePathExists(root, read, current);
   };
   const walk = (current, tableIndex, keptBySplit, onPath) => {
     const file = current.replace(/#.*$/, "");
@@ -58,7 +71,7 @@ export function traceMoves(root, start, { tables = readMoveTables(root), read = 
         else for (const target of row.targets) walk(target, index, false, branch);
         keptBySplit = true;
       }
-      const row = open.find((candidate) => candidate.oldPath === current || candidate.oldPath === file);
+      const row = open.find((candidate) => candidate.oldPath === current) ?? open.find((candidate) => candidate.oldPath === file);
       if (!row) continue;
       const branch = take(onPath, table, row);
       if (row.state === "削除" || row.targets.length === 0) {
@@ -66,7 +79,7 @@ export function traceMoves(root, start, { tables = readMoveTables(root), read = 
         return;
       }
       const split = row.state === "分割";
-      const keptUnlisted = split && !row.targets.includes(row.oldPath) && (movePathExists(root, read, row.oldPath) || movesLater(branch, row.oldPath, index));
+      const keptUnlisted = split && !row.targets.includes(row.oldPath) && keptInHistory(branch, row.oldPath, index);
       for (const target of row.targets) walk(target, index, split ? target === row.oldPath : keptBySplit, branch);
       if (keptUnlisted) walk(row.oldPath, index, true, branch);
       return;
@@ -105,7 +118,9 @@ function main(argv) {
   }
   if (starts.length === 0) usageError("辿る古いパスを一つ以上指定する");
   const root = path.resolve(rootArg ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
-  if (!isDirectory(path.join(root, NORMS_DIR))) usageError(`標準の root に ${NORMS_DIR} がない: ${root}`);
+  for (const dir of NORM_AREAS) {
+    if (!isDirectory(path.join(root, dir))) usageError(`標準の root に ${dir} がない: ${root}`);
+  }
   const tables = readMoveTables(root);
   const read = makeReader(root);
   let missing = false;

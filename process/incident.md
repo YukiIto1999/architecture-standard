@@ -1,7 +1,7 @@
 # 稼働中の障害と演習
 
 稼働するシステムで、利用者に見える影響、データの損失、改ざん、漏えいの恐れに気付いたときと、法令が届け出を求める事由（配った製品の脆弱性の悪用、製品のセキュリティに影響する重大な事故、個人情報の漏えい）に当たる恐れに気付いたときに当たる。防御と運用の穴を、攻撃者と障害の視点で前もって探す演習も含む。
-障害の最中は、原因の解明より影響を止めることと知らせることが先に立ち、届け出の期限は気付いた時点から進む。前もって決めていないこと（誰が宣言するか、どの経路で知らせるか、どう戻すか）は、障害の最中には決められない。人を呼ぶ契機は [symptom-based-alerts](../norms/alerting/symptom-based-alerts.md) と [outside-in-monitoring](../norms/alerting/outside-in-monitoring.md) が決める。
+障害の最中は、原因の解明より影響を止めることと知らせることが先に立ち、届け出の期限は気付いた時点から進む。前もって決めていないこと（誰が宣言するか、どの経路で知らせるか、どう戻すか）は、障害の最中には決められない。人を呼ぶ契機は [symptom-based-alerts](../concerns/alerting/symptom-based-alerts.md) と [outside-in-monitoring](../concerns/alerting/outside-in-monitoring.md) が決める。
 
 ## 実践
 
@@ -20,29 +20,29 @@
 
 届け出の期限は、封じ込めの完了でも障害の宣言でもなく、気付いた時点から数える。届け出の事由に当たる恐れに気付いたら、宣言の前でも、宣言の基準に満たなくても、気付いた時刻とともに、前もって決めた届け出の判断を担う人（届かないときは代わり）へ渡す。受けた人は、影響を止める作業と並行して次を行う。
 
-- 配った製品の脆弱性が悪用されているか、製品のセキュリティに影響する重大な事故に当たるなら、前もって判定した対象の市場、届け先、段階ごとの期限に従って届け出る（[statutory-vulnerability-reporting](../norms/vulnerabilities/statutory-vulnerability-reporting.md)）。
-- 個人情報の漏えい、滅失、毀損かそのおそれなら、報告の要否を判定し、当局への報告と本人への通知を期限に従って行う（[breach-response](../norms/privacy/breach-response.md)）。
+- 配った製品の脆弱性が悪用されているか、製品のセキュリティに影響する重大な事故に当たるなら、前もって判定した対象の市場、届け先、段階ごとの期限に従って届け出る（[statutory-vulnerability-reporting](../concerns/vulnerabilities/statutory-vulnerability-reporting.md)）。
+- 個人情報の漏えい、滅失、毀損かそのおそれなら、報告の要否を判定し、当局への報告と本人への通知を期限に従って行う（[breach-response](../concerns/privacy/breach-response.md)）。
 
 届け出は利用者への告知と別の義務で、告知で代えない。侵害の範囲が分からないうちに期限が来る届け出は、分かっていることで出し、後の報告で補う。
 
 ### 原因の特定より先に、影響を止める
 
-直前の変更が疑わしければ戻すか公開を止め（[progressive-exposure](../norms/change/progressive-exposure.md)、[incremental-reversible-change](../norms/change/incremental-reversible-change.md)）、機能を止める運用の切り替え（[config-vs-flags](../norms/configuration/config-vs-flags.md)）とレート制限（[resilience](../norms/resilience/README.md)）を使う。戻す先は、修正済みの脆弱性が再び入らないバージョンから選ぶ（[known-vulnerabilities](../norms/vulnerabilities/known-vulnerabilities.md)）。
+直前の変更が疑わしければ戻すか公開を止め（[progressive-exposure](../principles/change/progressive-exposure.md)、[incremental-reversible-change](../principles/change/incremental-reversible-change.md)）、機能を止める運用の切り替え（[config-vs-flags](../concerns/configuration/config-vs-flags.md)）とレート制限（[resilience](../concerns/resilience/README.md)）を使う。戻す先は、修正済みの脆弱性が再び入らないバージョンから選ぶ（[known-vulnerabilities](../principles/dependencies/known-vulnerabilities.md)）。
 侵害の疑いがあれば、被害が進んでいない限り、侵入の範囲（触れたマシン、資格情報、足場）を把握してから一斉に封じ込める。一部だけを先に遮断すると、攻撃者に気付かれて残りの足場を使われる。データの持ち出しや破壊が進んでいるなら、遮断を先にする。
 
 ### 証拠は、消す操作の前に消えやすい順に取り、侵害されたマシンは作り直す
 
 証拠は、作り直し、ログの消去、電源を切る操作の前に、消えやすい順（メモリ、プロセスと接続の一覧、一時ディレクトリ、ディスク、外部に送ったログ）に取り、誰がいつ何をどう取ったかを記録する。
-侵害されたマシンは修復して使わず、既知の正常な成果物から作り直す。漏れたシークレットは所有者へ直ちに伝え、所有者が決めたら失効させる（[secret-lifecycle](../norms/secrets/secret-lifecycle.md)）。そのマシンが触れた可能性のある資格情報の一覧を所有者へ渡してローテーションを勧め、するかは所有者が決める。
+侵害されたマシンは修復して使わず、既知の正常な成果物から作り直す。漏れたシークレットは所有者へ直ちに伝え、所有者が決めたら失効させる（[secret-lifecycle](../concerns/secrets/secret-lifecycle.md)）。そのマシンが触れた可能性のある資格情報の一覧を所有者へ渡してローテーションを勧め、するかは所有者が決める。
 
 ### 利用者へは、障害の起きたシステムに依存しない経路で、次に知らせる時刻とともに知らせる
 
-影響を受ける利用者へ、影響の範囲、分かっていること、次に知らせる時刻を知らせる。合意した可用性があるシステムは、合意が定める告知の経路と期限を守る（[availability-agreements](../norms/service-levels/availability-agreements.md)）。知らせる経路（ステータスページなど）は、障害の起きたシステムとその認証基盤に依存させない（[rebuild-from-loss](../norms/recovery/rebuild-from-loss.md)）。
+影響を受ける利用者へ、影響の範囲、分かっていること、次に知らせる時刻を知らせる。合意した可用性があるシステムは、合意が定める告知の経路と期限を守る（[availability-agreements](../concerns/service-levels/availability-agreements.md)）。知らせる経路（ステータスページなど）は、障害の起きたシステムとその認証基盤に依存させない（[rebuild-from-loss](../concerns/recovery/rebuild-from-loss.md)）。
 
 ### 復旧は利用者から見た指標で確かめ、誤って書いた一部の値は別の場所へ戻してから書き戻す
 
-復旧は、作業の完了でなく、利用者から見た指標と外形の監視が目標の範囲に戻ったことで確かめる（[service-level-objectives](../norms/service-levels/service-level-objectives.md)）。
-データを失ったか誤って書いたなら、失い方で戻し方を分ける（[restorable-backups](../norms/recovery/restorable-backups.md)）。正本の全体を失ったなら、バックアップから正本を戻し、戻した時点と失った範囲を確かめて知らせる。正本の一部の値を誤って書いたなら、誤りの前の時点のバックアップを本番と別の場所へ戻し、誤った範囲だけをそこから書き戻すか、復元ポイントより後の正しい書き込みを再び適用する。どちらでも、誤りの後に入った正しい更新を失わないことと、残る損失が約束した範囲に収まることを確かめてから正本へ反映する。正本の全体を誤りの前のスナップショットで上書きすると、誤りの後の正しい更新を新たに失う。
+復旧は、作業の完了でなく、利用者から見た指標と外形の監視が目標の範囲に戻ったことで確かめる（[service-level-objectives](../concerns/service-levels/service-level-objectives.md)）。
+データを失ったか誤って書いたなら、失い方で戻し方を分ける（[restorable-backups](../concerns/recovery/restorable-backups.md)）。正本の全体を失ったなら、バックアップから正本を戻し、戻した時点と失った範囲を確かめて知らせる。正本の一部の値を誤って書いたなら、誤りの前の時点のバックアップを本番と別の場所へ戻し、誤った範囲だけをそこから書き戻すか、復元ポイントより後の正しい書き込みを再び適用する。どちらでも、誤りの後に入った正しい更新を失わないことと、残る損失が約束した範囲に収まることを確かめてから正本へ反映する。正本の全体を誤りの前のスナップショットで上書きすると、誤りの後の正しい更新を新たに失う。
 
 ### 振り返りには障害を許した仕組みの欠けを書き、対策は終わるまで追う
 
@@ -51,23 +51,23 @@
 ### 演習のシナリオは、起こしてはならない業務の結果と、それを防ぐ制御から選ぶ
 
 `利用者: 特定の人 / 不特定多数` か `アクセス元: 組織内ネットワーク / インターネット` で稼働するシステムは演習を行い、頻度と対象はプロジェクトが決める。
-シナリオは、再現しやすい故障からでなく、リスクの大きいものから選ぶ。システムが起こしてはならない業務の結果（誤った支払い、データの消失、他人のデータの表示、止まってはならない受付の停止）、その結果を防ぐ制御（検証、認可、上限、警報、人の判断）と、制御が欠ける、遅れる、誤った値を受け取る場合、制御が依存するもの（外部のサービス、IdP、データストア、時刻）の故障に照らし、選んだ理由を演習の記録に残す。脅威の洗い出し（[threat-model](../norms/threats/threat-model.md)）があれば、その信頼境界と abuse case を使う。
+シナリオは、再現しやすい故障からでなく、リスクの大きいものから選ぶ。システムが起こしてはならない業務の結果（誤った支払い、データの消失、他人のデータの表示、止まってはならない受付の停止）、その結果を防ぐ制御（検証、認可、上限、警報、人の判断）と、制御が欠ける、遅れる、誤った値を受け取る場合、制御が依存するもの（外部のサービス、IdP、データストア、時刻）の故障に照らし、選んだ理由を演習の記録に残す。脅威の洗い出し（[threat-model](../concerns/threats/threat-model.md)）があれば、その信頼境界と abuse case を使う。
 
 ### 攻撃の検証と障害の注入は、本番と同じ構成で隔離した環境で行う
 
 稼働するシステムで行うのは、本番にしかない性質（本番の負荷、データの量と形、外部の接続、本番の設定と権限）を確かめる必要があり、隔離した環境では確かめられないときに限る。そのときは、対象、許す影響、時間枠、止める条件、止める人を、システムの所有者と書面で決めてから始める。
-障害（依存先の停止、遅延、プロセスの停止、リソースの枯渇）を注入するときは、先に正常な状態を利用者から見た指標で定め、注入の間その指標が保たれるかを確かめる（[resilience](../norms/resilience/README.md)）。影響の範囲を小さくして始め、指標が外れたら止めて元に戻す。
+障害（依存先の停止、遅延、プロセスの停止、リソースの枯渇）を注入するときは、先に正常な状態を利用者から見た指標で定め、注入の間その指標が保たれるかを確かめる（[resilience](../concerns/resilience/README.md)）。影響の範囲を小さくして始め、指標が外れたら止めて元に戻す。
 
 ### 攻撃者の視点の検証は、自動のスキャンで見つからないものに絞り、検知されたかも確かめる
 
-[threat-model](../norms/threats/threat-model.md) の信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、シークレットの扱いを確かめる（[untrusted-input](../norms/untrusted-input/README.md)、[authentication](../norms/authentication/README.md)、[authorization](../norms/authorization/README.md)、[secrets](../norms/secrets/README.md) のうち前提が成り立つもの）。確かめる要件の一覧は、Web アプリケーションと API なら OWASP ASVS のレベルから選ぶ。Top 10 はランキングであり、検証項目の一覧ではない。
-既知の種類の脆弱性はデプロイ前の自動のスキャン（[dynamic-security-testing](../norms/vulnerabilities/dynamic-security-testing.md)）に任せ、演習では業務の論理、認可の抜け、操作の組み合わせを確かめる。実行した攻撃が、セキュリティイベントの記録と警報で検知されたかも確かめる（[security-event-trail](../norms/audit-trail/security-event-trail.md)）。
+[threat-model](../concerns/threats/threat-model.md) の信頼境界ごとの abuse case を攻撃者の視点で実行し、認証、認可、入力の検証、シークレットの扱いを確かめる（[untrusted-input](../concerns/untrusted-input/README.md)、[authentication](../concerns/authentication/README.md)、[authorization](../concerns/authorization/README.md)、[secrets](../concerns/secrets/README.md) のうち前提が成り立つもの）。確かめる要件の一覧は、Web アプリケーションと API なら OWASP ASVS のレベルから選ぶ。Top 10 はランキングであり、検証項目の一覧ではない。
+既知の種類の脆弱性はデプロイ前の自動のスキャン（[dynamic-security-testing](../concerns/vulnerabilities/dynamic-security-testing.md)）に任せ、演習では業務の論理、認可の抜け、操作の組み合わせを確かめる。実行した攻撃が、セキュリティイベントの記録と警報で検知されたかも確かめる（[security-event-trail](../concerns/audit-trail/security-event-trail.md)）。
 作った人の想定外の問題は自己診断では見つからないので、公開の前、信頼境界を変えた大きな変更の後、失ったときの影響が大きい資産を持つシステムでは、外部の診断を加える。
 
 ### 運用の訓練は、手順を知る人を除いて行い、復元と再構築は実際に別の環境で行う
 
-一人か少数の人だけが知る手順と資格情報の所在は、その人を除いた人が、書かれた手順だけで実行できるかを訓練し、実行できなかった箇所を手順と資格情報の置き場へ反映する（[rebuild-from-loss](../norms/recovery/rebuild-from-loss.md)）。
-権限の剥奪、シークレットの差し替え、IdP と昇格の仕組みが止まったときの緊急の経路での操作（[short-lived-credentials](../norms/secrets/short-lived-credentials.md)）、バックアップからの復元、デプロイ先の再構築を、上の実践の流れで訓練する。復元と再構築は実際に別の環境で行い、復元には最も古い基点から戻す経路を含め、かかった時間を約束した時間と比べる（[restorable-backups](../norms/recovery/restorable-backups.md)）。
+一人か少数の人だけが知る手順と資格情報の所在は、その人を除いた人が、書かれた手順だけで実行できるかを訓練し、実行できなかった箇所を手順と資格情報の置き場へ反映する（[rebuild-from-loss](../concerns/recovery/rebuild-from-loss.md)）。
+権限の剥奪、シークレットの差し替え、IdP と昇格の仕組みが止まったときの緊急の経路での操作（[short-lived-credentials](../concerns/secrets/short-lived-credentials.md)）、バックアップからの復元、デプロイ先の再構築を、上の実践の流れで訓練する。復元と再構築は実際に別の環境で行い、復元には最も古い基点から戻す経路を含め、かかった時間を約束した時間と比べる（[restorable-backups](../concerns/recovery/restorable-backups.md)）。
 
 ## 止める条件
 

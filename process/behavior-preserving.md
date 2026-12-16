@@ -13,20 +13,20 @@
 
 ### 変える前に、現在の振る舞いを固定するセーフティネットを置き、それが違反で落ちることを確かめる
 
-セーフティネット（[characterize-before-change](../norms/test-code/characterize-before-change.md)）は現在の振る舞いを固定し、意図された仕様を固定しない。守る性質を破る変更を加えて判定が失敗することを確かめてから使う（[judges-fail-on-violation](../norms/verification-strategy/judges-fail-on-violation.md)）。落ちないセーフティネットの合格は、振る舞いを保った証拠にならない。
+セーフティネット（[characterize-before-change](../principles/test-code/characterize-before-change.md)）は現在の振る舞いを固定し、意図された仕様を固定しない。守る性質を破る変更を加えて判定が失敗することを確かめてから使う（[judges-fail-on-violation](../principles/verification/judges-fail-on-violation.md)）。落ちないセーフティネットの合格は、振る舞いを保った証拠にならない。
 現在の振る舞いが誤りだと分かっても、この変更の中では直さない。振る舞いの変更として分け、所有者に示す。
 
 ### 閉じた意味の単位で分けて進め、段階ごとにセーフティネットを通す
 
-構造は、閉じた意味の単位（一つの利用者の目的、パイプラインのステージ、状態機械の状態、公開 API の境界）で分けて変える（[split-by-change-reason](../norms/modularity/split-by-change-reason.md)、[coupling-by-distance](../norms/modularity/coupling-by-distance.md)）。技術のレイヤーやファイルの大きさで分けると、一つの変更の理由が複数の単位に散る。各段階は、セーフティネットが通る状態で終える。
+構造は、閉じた意味の単位（一つの利用者の目的、パイプラインのステージ、状態機械の状態、公開 API の境界）で分けて変える（[split-by-change-reason](../principles/modularity/split-by-change-reason.md)、[coupling-by-distance](../principles/modularity/coupling-by-distance.md)）。技術のレイヤーやファイルの大きさで分けると、一つの変更の理由が複数の単位に散る。各段階は、セーフティネットが通る状態で終える。
 
 ### 置き換えた古い経路は、同じ段階で消す
 
-新しい構造へ移したら、古い経路、重複、アダプター、フォールバック、不要になった抽象を同じ段階で消す。両方が残ると、次の変更がどちらにも倣いうる、変える箇所が二倍になる、利用者のいない互換が残る（[compatibility-only-for-real-consumers](../norms/compatibility/compatibility-only-for-real-consumers.md)）。外部の利用者がいる契約を閉じるなら、[data-and-contracts](./data-and-contracts.md) に従う。
+新しい構造へ移したら、古い経路、重複、アダプター、フォールバック、不要になった抽象を同じ段階で消す。両方が残ると、次の変更がどちらにも倣いうる、変える箇所が二倍になる、利用者のいない互換が残る（[compatibility-only-for-real-consumers](../concerns/compatibility/compatibility-only-for-real-consumers.md)）。外部の利用者がいる契約を閉じるなら、[data-and-contracts](./data-and-contracts.md) に従う。
 
 ### 標準へ揃える変更は、外側のルートの単位から内側の core へ進め、揃えない箇所は理由を残す
 
-architecture-standard へ揃える変更は、[skeleton](../structure/skeleton.md) の外側のルートの単位から内側の core へ進める。外側の境界が揃う前に内側を揃えると、境界を動かしたときに内側をもう一度変える。揃えない箇所は、理由と見直しの契機を決定の記録に残す（[decision-records](../norms/documentation/decision-records.md)）。
+architecture-standard へ揃える変更は、[skeleton](../means/skeleton/README.md) の外側のルートの単位から内側の core へ進める。外側の境界が揃う前に内側を揃えると、境界を動かしたときに内側をもう一度変える。揃えない箇所は、理由と見直しの契機を決定の記録に残す（[decision-records](../principles/documentation/decision-records.md)）。
 
 ## 止める条件
 

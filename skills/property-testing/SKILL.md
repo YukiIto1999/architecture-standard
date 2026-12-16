@@ -6,15 +6,15 @@ description: 公開契約の不変条件、境界入力、操作列を生成で�
 # 契約を入力と操作列で検査する
 
 生成による検査を作る、補強する、失敗を分類する作業の入口である。
-検査の規律は標準の `norms/verification-strategy/` と `norms/test-code/` の規範と、言語ごとの採用ファイルにあり、この skill は作業の順序と報告の形だけを持つ。以下のパスは標準のルートからの相対パスである。
+検査の規律は標準の `principles/verification/` と `principles/test-code/` の規範と、言語ごとの採用ファイルにあり、この skill は作業の順序と報告の形だけを持つ。以下のパスは標準のルートからの相対パスである。
 機能の実装全般の TDD、関数ごとのテストの自動追加、バイナリのファジング、性能の計測、UI の e2e テストには使わない。
 
 ## 入口
 
 1. 対象プロジェクト、公開のエントリポイント、検査する保証、作るのか読むだけか、実行してよい範囲を決める。標準のルートとシステムの性質の扱いは standard-apply の入口に従う。
 2. 次を読む。
-   - 規範: `norms/verification-strategy/` の choose-technique-by-property、generate-input-domains、model-based-state-testing、independent-oracle、exploratory-testing、judges-fail-on-violation と、`norms/test-code/` の deterministic-tests。狙った条件に当たる入力が 0 件の実行を合格にしない扱いは `process/README.md` の契約にある。
-   - 手段と採用: 対象の言語の採用ファイル（`languages/rust/proptest.md`、`languages/typescript/fast-check.md`、`languages/csharp/cscheck.md`）と、テストの置き場の `structure/tests/layout.md`。
+   - 規範: `principles/verification/` の choose-technique-by-property、generate-input-domains、model-based-state-testing、independent-oracle、exploratory-testing、judges-fail-on-violation と、`principles/test-code/` の deterministic-tests。狙った条件に当たる入力が 0 件の実行を合格にしない扱いは `process/README.md` の契約にある。
+   - 手段と採用: 対象の言語の採用ファイル（`means/rust/proptest.md`、`means/typescript/fast-check.md`、`means/csharp/cscheck.md`）と、テストの置き場の `means/skeleton/tests/layout.md`。
 3. 対象の公開契約、入力のチャネル、プロデューサーとコンシューマー、関連するテスト、マニフェストとロックファイル、検証のタスクを読む。ジェネレーターとランナーの API は、使っているバージョンのもので確かめる。
 
 ## 順序

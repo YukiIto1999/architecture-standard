@@ -1,0 +1,582 @@
+旧パス	新パス	状態	理由
+languages/csharp/README.md	means/csharp/README.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/archunit-net.md	means/csharp/archunit-net.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/aspnet-core.md	means/csharp/aspnet-core.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/banned-api-analyzers.md	means/csharp/banned-api-analyzers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/connection.md	means/csharp/connection.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/consoleappframework.md	means/csharp/consoleappframework.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/conventions.md	means/csharp/conventions.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/coordination.md	means/csharp/coordination.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/coverlet-mtp.md	means/csharp/coverlet-mtp.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/cscheck.md	means/csharp/cscheck.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/csharpier.md	means/csharp/csharpier.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/dapper-aot.md	means/csharp/dapper-aot.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/dapper.md	means/csharp/dapper.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/duende-access-token-management.md	means/csharp/duende-access-token-management.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/effectsystem.md	means/csharp/effectsystem.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/formation.md	means/csharp/formation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/grate.md	means/csharp/grate.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/inspection.md	means/csharp/inspection.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/microsoft-codeanalysis-analyzers.md	means/csharp/microsoft-codeanalysis-analyzers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/mutation-dotnet.md	means/csharp/mutation-dotnet.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/npgsql.md	means/csharp/npgsql.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/publication.md	means/csharp/publication.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/reqnroll.md	means/csharp/reqnroll.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/roslyn-documentation-comment-analyzer.md	means/csharp/roslyn-documentation-comment-analyzer.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/sonaranalyzer-csharp.md	means/csharp/sonaranalyzer-csharp.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/stackexchange-redis.md	means/csharp/stackexchange-redis.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/streamjsonrpc.md	means/csharp/streamjsonrpc.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/testcontainers.md	means/csharp/testcontainers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/translation.md	means/csharp/translation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/tunit.md	means/csharp/tunit.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/typemodeling.md	means/csharp/typemodeling.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/csharp/wolverine.md	means/csharp/wolverine.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/README.md	means/rust/README.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/apalis.md	means/rust/apalis.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/async-trait.md	means/rust/async-trait.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/axum.md	means/rust/axum.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/cargo-auditable.md	means/rust/cargo-auditable.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/cargo-llvm-cov.md	means/rust/cargo-llvm-cov.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/cargo-mutants.md	means/rust/cargo-mutants.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/cargo-nextest.md	means/rust/cargo-nextest.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/cargo-semver-checks.md	means/rust/cargo-semver-checks.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/clap.md	means/rust/clap.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/clippy.md	means/rust/clippy.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/connection.md	means/rust/connection.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/conventions.md	means/rust/conventions.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/coordination.md	means/rust/coordination.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/cucumber.md	means/rust/cucumber.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/formation.md	means/rust/formation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/inspection.md	means/rust/inspection.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/jsonwebtoken.md	means/rust/jsonwebtoken.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/openidconnect.md	means/rust/openidconnect.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/proptest.md	means/rust/proptest.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/publication.md	means/rust/publication.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/redis.md	means/rust/redis.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/reqwest.md	means/rust/reqwest.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/rustfmt.md	means/rust/rustfmt.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/serde.md	means/rust/serde.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/sqlx-cli.md	means/rust/sqlx-cli.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/sqlx.md	means/rust/sqlx.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/syn.md	means/rust/syn.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/tauri.md	means/rust/tauri.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/testcontainers.md	means/rust/testcontainers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/thiserror.md	means/rust/thiserror.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/tokio-util.md	means/rust/tokio-util.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/tokio.md	means/rust/tokio.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/tower-lsp-server.md	means/rust/tower-lsp-server.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/tower-sessions.md	means/rust/tower-sessions.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/tower.md	means/rust/tower.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/rust/translation.md	means/rust/translation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/selection.md	means/languages.md	移動	置き場を役割で分け、言語の選択を means/languages.md に置いた
+languages/typescript/README.md	means/typescript/README.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/axe-core-playwright.md	means/typescript/axe-core-playwright.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/chromium.md	means/typescript/chromium.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/connection.md	means/typescript/connection.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/conventions.md	means/typescript/conventions.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/coordination.md	means/typescript/coordination.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/cucumber-js.md	means/typescript/cucumber-js.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/eslint-plugin-sonarjs.md	means/typescript/eslint-plugin-sonarjs.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/fast-check.md	means/typescript/fast-check.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/formation.md	means/typescript/formation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/inspection.md	means/typescript/inspection.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/knip.md	means/typescript/knip.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/kobalte.md	means/typescript/kobalte.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/mutator.md	means/typescript/mutator.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/opentelemetry-js.md	means/typescript/opentelemetry-js.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/oxfmt.md	means/typescript/oxfmt.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/oxlint.md	means/typescript/oxlint.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/playwright.md	means/typescript/playwright.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/publication.md	means/typescript/publication.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/solidjs.md	means/typescript/solidjs.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/tailwind.md	means/typescript/tailwind.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/testcontainers.md	means/typescript/testcontainers.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/translation.md	means/typescript/translation.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/ts-results-es.md	means/typescript/ts-results-es.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/tsdoc.md	means/typescript/tsdoc.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/tsrs.md	means/typescript/tsrs.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/typescript-compiler-api.md	means/typescript/typescript-compiler-api.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/valibot.md	means/typescript/valibot.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/viewer.md	means/typescript/viewer.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/vite-plus.md	means/typescript/vite-plus.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/vite.md	means/typescript/vite.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/vitest.md	means/typescript/vitest.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/vscode-jsonrpc.md	means/typescript/vscode-jsonrpc.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+languages/typescript/vscode.md	means/typescript/vscode.md	移動	置き場を役割で分け、言語とエコシステムの手段と採用を means の言語のフォルダに置いた
+norms/accessibility/README.md	concerns/accessibility/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/accessibility/accessible-documents.md	concerns/accessibility/accessible-documents.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/accommodation-requests.md	concerns/accessibility/accommodation-requests.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/cjk-text-contrast.md	concerns/accessibility/cjk-text-contrast.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/keyboard-operation.md	concerns/accessibility/keyboard-operation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/mandated-conformance.md	concerns/accessibility/mandated-conformance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/accessibility/wcag-conformance.md	concerns/accessibility/wcag-conformance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 accessibility として concerns に置いた
+norms/ai/README.md	concerns/ai/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/ai/adoption-against-baseline.md	concerns/ai/adoption-against-baseline.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/agent-memory.md	concerns/ai/agent-memory.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/agent-tool-surface.md	concerns/ai/agent-tool-surface.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/eval-data-separation.md	concerns/ai/eval-data-separation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/evals-from-error-analysis.md	concerns/ai/evals-from-error-analysis.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/fallible-output-presentation.md	concerns/ai/fallible-output-presentation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/model-call-limits.md	concerns/ai/model-call-limits.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/model-terms-and-obligations.md	concerns/ai/model-terms-and-obligations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/production-quality-monitoring.md	concerns/ai/production-quality-monitoring.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/rule-bounded-model-decisions.md	concerns/ai/rule-bounded-model-decisions.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/structured-model-output.md	concerns/ai/structured-model-output.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/untrusted-content-capability-limits.md	concerns/ai/untrusted-content-capability-limits.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/versioned-model-changes.md	concerns/ai/versioned-model-changes.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/ai/workflow-before-autonomy.md	concerns/ai/workflow-before-autonomy.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ai として concerns に置いた
+norms/alerting/README.md	concerns/alerting/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/alerting/alert-lifecycle.md	concerns/alerting/alert-lifecycle.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 alerting として concerns に置いた
+norms/alerting/outside-in-monitoring.md	concerns/alerting/outside-in-monitoring.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 alerting として concerns に置いた
+norms/alerting/symptom-based-alerts.md	concerns/alerting/symptom-based-alerts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 alerting として concerns に置いた
+norms/apis/README.md	concerns/apis/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/apis/actionable-errors.md	concerns/apis/actionable-errors.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/apis/bounded-operations.md	concerns/apis/bounded-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/apis/declared-operation-semantics.md	concerns/apis/declared-operation-semantics.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/apis/partial-failure-results.md	concerns/apis/partial-failure-results.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/apis/polite-automated-access.md	concerns/apis/polite-automated-access.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/apis/public-error-shape.md	concerns/apis/public-error-shape.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/apis/stable-pagination.md	concerns/apis/stable-pagination.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 apis として concerns に置いた
+norms/architecture/README.md	principles/architecture/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/architecture/context-boundaries.md	principles/architecture/context-boundaries.md	移動	置き場を役割で分け、どのシステムにもある主題 architecture として principles に置いた
+norms/architecture/context-relationships.md	principles/architecture/context-relationships.md	移動	置き場を役割で分け、どのシステムにもある主題 architecture として principles に置いた
+norms/architecture/deployment-units.md	principles/architecture/deployment-units.md	移動	置き場を役割で分け、どのシステムにもある主題 architecture として principles に置いた
+norms/audit-trail/README.md	concerns/audit-trail/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/audit-trail/append-accountable-operations.md	concerns/audit-trail/append-accountable-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 audit-trail として concerns に置いた
+norms/audit-trail/commit-with-operation.md	concerns/audit-trail/commit-with-operation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 audit-trail として concerns に置いた
+norms/audit-trail/personal-data-access-records.md	concerns/audit-trail/personal-data-access-records.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 audit-trail として concerns に置いた
+norms/audit-trail/security-event-trail.md	concerns/audit-trail/security-event-trail.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 audit-trail として concerns に置いた
+norms/authentication/README.md	concerns/authentication/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/authentication/account-recovery.md	concerns/authentication/account-recovery.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/authenticated-webhooks.md	concerns/authentication/authenticated-webhooks.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/browser-session.md	concerns/authentication/browser-session.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/credential-to-subject.md	concerns/authentication/credential-to-subject.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/delegate-authentication.md	concerns/authentication/delegate-authentication.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/guessing-limits.md	concerns/authentication/guessing-limits.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/idp-logout-bounds-session.md	concerns/authentication/idp-logout-bounds-session.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/multi-factor.md	concerns/authentication/multi-factor.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/no-shared-initial-credentials.md	concerns/authentication/no-shared-initial-credentials.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/oidc-client.md	concerns/authentication/oidc-client.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/password-rules.md	concerns/authentication/password-rules.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/reconfirm-high-impact-operations.md	concerns/authentication/reconfirm-high-impact-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/session-lifetime.md	concerns/authentication/session-lifetime.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/subject-as-business-input.md	concerns/authentication/subject-as-business-input.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authentication/workload-identity.md	concerns/authentication/workload-identity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authentication として concerns に置いた
+norms/authorization/README.md	concerns/authorization/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/authorization/access-review.md	concerns/authorization/access-review.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/business-rule-separation.md	concerns/authorization/business-rule-separation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/declarative-access-guards.md	concerns/authorization/declarative-access-guards.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/default-deny.md	concerns/authorization/default-deny.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/delegated-operations.md	concerns/authorization/delegated-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/evaluate-at-entry.md	concerns/authorization/evaluate-at-entry.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/filter-collections.md	concerns/authorization/filter-collections.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/least-privilege.md	concerns/authorization/least-privilege.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/multi-party-approval.md	concerns/authorization/multi-party-approval.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/opaque-denial.md	concerns/authorization/opaque-denial.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/authorization/private-temporary-files.md	concerns/authorization/private-temporary-files.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 authorization として concerns に置いた
+norms/caching/README.md	concerns/caching/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/caching/bounded-staleness.md	concerns/caching/bounded-staleness.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 caching として concerns に置いた
+norms/caching/deterministic-memo.md	concerns/caching/deterministic-memo.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 caching として concerns に置いた
+norms/caching/replica-read-guarantees.md	concerns/caching/replica-read-guarantees.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 caching として concerns に置いた
+norms/change/README.md	principles/change/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/change/consistent-propagation.md	principles/change/consistent-propagation.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/defer-decisions.md	principles/change/defer-decisions.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/frequent-trunk-integration.md	principles/change/frequent-trunk-integration.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/improve-touched-scope.md	principles/change/improve-touched-scope.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/incremental-reversible-change.md	principles/change/incremental-reversible-change.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/legacy-replacement.md	principles/change/legacy-replacement.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/progressive-exposure.md	principles/change/progressive-exposure.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/runtime-config-rollout.md	principles/change/runtime-config-rollout.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/throwaway-experiments.md	principles/change/throwaway-experiments.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/change/verify-before-no-return.md	principles/change/verify-before-no-return.md	移動	置き場を役割で分け、どのシステムにもある主題 change として principles に置いた
+norms/code/README.md	principles/code/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/code/code-as-documentation.md	principles/code/code-as-documentation.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/composition-over-inheritance.md	principles/code/composition-over-inheritance.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/consistent-patterns.md	principles/code/consistent-patterns.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/declaration-contracts.md	principles/code/declaration-contracts.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/generate-only-repetition.md	principles/code/generate-only-repetition.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/no-history-in-source.md	principles/code/no-history-in-source.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/rejected-alternatives.md	principles/code/rejected-alternatives.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/code/split-by-cohesion.md	principles/code/split-by-cohesion.md	移動	置き場を役割で分け、どのシステムにもある主題 code として principles に置いた
+norms/compatibility/README.md	concerns/compatibility/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/compatibility/announced-retirement.md	concerns/compatibility/announced-retirement.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/compatibility/check-contract-changes.md	concerns/compatibility/check-contract-changes.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/compatibility/compatibility-isolation.md	concerns/compatibility/compatibility-isolation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/compatibility/compatibility-only-for-real-consumers.md	concerns/compatibility/compatibility-only-for-real-consumers.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/compatibility/event-contract-versioning.md	concerns/compatibility/event-contract-versioning.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/compatibility/keep-contracts-for-real-consumers.md	concerns/compatibility/keep-contracts-for-real-consumers.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/compatibility/unknown-fields-ignored-and-recorded.md	concerns/compatibility/unknown-fields-ignored-and-recorded.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 compatibility として concerns に置いた
+norms/concurrency/README.md	concerns/concurrency/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/concurrency/child-process-reaping.md	concerns/concurrency/child-process-reaping.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/cooperative-cancellation.md	concerns/concurrency/cooperative-cancellation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/deadline-propagation.md	concerns/concurrency/deadline-propagation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/delegate-to-language-async.md	concerns/concurrency/delegate-to-language-async.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/isolate-blocking-work.md	concerns/concurrency/isolate-blocking-work.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/lock-ordering.md	concerns/concurrency/lock-ordering.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/no-shared-mutable-state.md	concerns/concurrency/no-shared-mutable-state.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/non-abandonable-effects.md	concerns/concurrency/non-abandonable-effects.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/resource-release.md	concerns/concurrency/resource-release.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/single-termination.md	concerns/concurrency/single-termination.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/concurrency/structured-concurrency.md	concerns/concurrency/structured-concurrency.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 concurrency として concerns に置いた
+norms/configuration/README.md	concerns/configuration/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/configuration/config-vs-flags.md	concerns/configuration/config-vs-flags.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/configuration/environment-as-values.md	concerns/configuration/environment-as-values.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/configuration/environment-purpose.md	concerns/configuration/environment-purpose.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/configuration/instance-knowledge-in-declarations.md	concerns/configuration/instance-knowledge-in-declarations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/configuration/per-customer-settings.md	concerns/configuration/per-customer-settings.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/configuration/single-config-source.md	concerns/configuration/single-config-source.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/configuration/typed-config.md	concerns/configuration/typed-config.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 configuration として concerns に置いた
+norms/consistency/README.md	concerns/consistency/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/consistency/aggregate-integrity.md	concerns/consistency/aggregate-integrity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/application-owned-transactions.md	concerns/consistency/application-owned-transactions.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/commit-outcome.md	concerns/consistency/commit-outcome.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/fenced-exclusive-writes.md	concerns/consistency/fenced-exclusive-writes.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/multi-site-write-conflicts.md	concerns/consistency/multi-site-write-conflicts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/observation-validity.md	concerns/consistency/observation-validity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/replicated-failover.md	concerns/consistency/replicated-failover.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/single-write-path.md	concerns/consistency/single-write-path.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/state-event-atomicity.md	concerns/consistency/state-event-atomicity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/versioned-state-copy.md	concerns/consistency/versioned-state-copy.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/consistency/write-decisions-on-current-facts.md	concerns/consistency/write-decisions-on-current-facts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 consistency として concerns に置いた
+norms/contracts/README.md	concerns/contracts/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/contracts/contract-model-separation.md	concerns/contracts/contract-model-separation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 contracts として concerns に置いた
+norms/contracts/logical-physical-separation.md	principles/data/logical-physical-separation.md	移動	問いの対象が情報の論理と物理の分け方で、保存に依らないので主題 data に置いた
+norms/contracts/single-contract-source.md	concerns/contracts/single-contract-source.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 contracts として concerns に置いた
+norms/contracts/unambiguous-values.md	principles/types/unambiguous-values.md	移動	問いの対象が値の意味の表し方で、どのシステムにもあるので主題 types に置いた
+norms/cryptography/README.md	concerns/cryptography/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/cryptography/encrypted-transport.md	concerns/cryptography/encrypted-transport.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 cryptography として concerns に置いた
+norms/cryptography/encryption-at-rest.md	concerns/cryptography/encryption-at-rest.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 cryptography として concerns に置いた
+norms/cryptography/standard-cryptography.md	concerns/cryptography/standard-cryptography.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 cryptography として concerns に置いた
+norms/documentation/README.md	principles/documentation/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/documentation/decision-records.md	principles/documentation/decision-records.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/information-owners.md	principles/documentation/information-owners.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/information-scope.md	principles/documentation/information-scope.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/minimal-high-signal.md	principles/documentation/minimal-high-signal.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/published-docs-in-english.md	principles/documentation/published-docs-in-english.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/sentence-endings.md	principles/documentation/sentence-endings.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/separate-document-types.md	principles/documentation/separate-document-types.md	移動	置き場を役割で分け、どのシステムにもある主題 documentation として principles に置いた
+norms/documentation/user-procedure-docs.md	concerns/interaction/user-procedure-docs.md	移動	UI の操作手順の文書は UI の関心なので interaction に置いた
+norms/effects/README.md	principles/effects/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/effects/effect-system.md	principles/effects/effect-system.md	移動	置き場を役割で分け、どのシステムにもある主題 effects として principles に置いた
+norms/effects/effects-at-boundaries.md	principles/effects/effects-at-boundaries.md	移動	置き場を役割で分け、どのシステムにもある主題 effects として principles に置いた
+norms/effects/immutable-transformations.md	principles/effects/immutable-transformations.md	移動	置き場を役割で分け、どのシステムにもある主題 effects として principles に置いた
+norms/effects/transitive-effect-classification.md	principles/effects/transitive-effect-classification.md	移動	置き場を役割で分け、どのシステムにもある主題 effects として principles に置いた
+norms/facts/append-only-facts.md	concerns/retention/append-only-facts.md	移動	グループ facts を分け、残す事実の保持と訂正と消去は作り直せないデータの関心なので retention に置いた
+norms/facts/closed-period-corrections.md	concerns/retention/closed-period-corrections.md	移動	グループ facts を分け、残す事実の保持と訂正と消去は作り直せないデータの関心なので retention に置いた
+norms/facts/data-optimization-order.md	concerns/persistence/data-optimization-order.md	移動	グループ facts を分け、保存するデータの形と作り直しは永続化の関心なので persistence に置いた
+norms/facts/derive-state-from-facts.md	principles/data/derive-state-from-facts.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
+norms/facts/deterministic-rebuild.md	concerns/persistence/deterministic-rebuild.md	移動	グループ facts を分け、保存するデータの形と作り直しは永続化の関心なので persistence に置いた
+norms/facts/fact-state-time-relations.md	principles/data/fact-state-time-relations.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
+norms/facts/one-source-per-fact.md	principles/data/one-source-per-fact.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
+norms/facts/period-state-views.md	principles/data/period-state-views.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
+norms/facts/received-originals.md	concerns/persistence/received-originals.md	移動	グループ facts を分け、保存するデータの形と作り直しは永続化の関心なので persistence に置いた
+norms/facts/retained-facts-unchanged.md	concerns/retention/retained-facts-unchanged.md	移動	グループ facts を分け、残す事実の保持と訂正と消去は作り直せないデータの関心なので retention に置いた
+norms/facts/retention-deletion.md	concerns/retention/retention-deletion.md	移動	グループ facts を分け、残す事実の保持と訂正と消去は作り直せないデータの関心なので retention に置いた
+norms/facts/source-stays-in-place.md	principles/data/source-stays-in-place.md	移動	グループ facts を分け、情報の分け方と正本は保存に依らずどのシステムにもあるので主題 data に置いた
+norms/failures/README.md	principles/failures/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/failures/failure-defect-cancellation.md	principles/failures/failure-defect-cancellation.md	移動	置き場を役割で分け、どのシステムにもある主題 failures として principles に置いた
+norms/failures/failure-translation.md	principles/failures/failure-translation.md	移動	置き場を役割で分け、どのシステムにもある主題 failures として principles に置いた
+norms/failures/runtime-invariant-checks.md	principles/failures/runtime-invariant-checks.md	移動	置き場を役割で分け、どのシステムにもある主題 failures として principles に置いた
+norms/failures/typed-expected-failures.md	principles/failures/typed-expected-failures.md	移動	置き場を役割で分け、どのシステムにもある主題 failures として principles に置いた
+norms/failures/validation-accumulation.md	principles/failures/validation-accumulation.md	移動	置き場を役割で分け、どのシステムにもある主題 failures として principles に置いた
+norms/failures/value-origin-classification.md	principles/failures/value-origin-classification.md	移動	置き場を役割で分け、どのシステムにもある主題 failures として principles に置いた
+norms/idempotency/README.md	concerns/idempotency/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/idempotency/applied-record-lifetime.md	concerns/idempotency/applied-record-lifetime.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 idempotency として concerns に置いた
+norms/idempotency/durable-inbox.md	concerns/idempotency/durable-inbox.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 idempotency として concerns に置いた
+norms/idempotency/idempotency-key-scope.md	concerns/idempotency/idempotency-key-scope.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 idempotency として concerns に置いた
+norms/idempotency/idempotent-operations.md	concerns/idempotency/idempotent-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 idempotency として concerns に置いた
+norms/idempotency/unverifiable-effect-outcome.md	concerns/idempotency/unverifiable-effect-outcome.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 idempotency として concerns に置いた
+norms/interaction/README.md	concerns/interaction/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/interaction/consistent-components.md	concerns/interaction/consistent-components.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/constrained-input.md	concerns/interaction/constrained-input.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/error-prevention-recovery.md	concerns/interaction/error-prevention-recovery.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/final-confirmation-display.md	concerns/interaction/final-confirmation-display.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/forgiving-free-input.md	concerns/interaction/forgiving-free-input.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/honest-capability-display.md	concerns/interaction/honest-capability-display.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/immediate-feedback.md	concerns/interaction/immediate-feedback.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/non-deceptive-design.md	concerns/interaction/non-deceptive-design.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/non-interactive-callers.md	concerns/interaction/non-interactive-callers.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/predictable-defaults.md	concerns/interaction/predictable-defaults.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/primary-action-defaults.md	concerns/interaction/primary-action-defaults.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/interaction/visible-modes.md	concerns/interaction/visible-modes.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 interaction として concerns に置いた
+norms/ledgers/README.md	concerns/ledgers/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/ledgers/accounting-handoff.md	concerns/ledgers/accounting-handoff.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/allocation-preserves-total.md	concerns/ledgers/allocation-preserves-total.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/balanced-entries.md	concerns/ledgers/balanced-entries.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/foreign-currency-amounts.md	concerns/ledgers/foreign-currency-amounts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/inventory-from-movements.md	concerns/ledgers/inventory-from-movements.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/lot-traceability.md	concerns/ledgers/lot-traceability.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/reconciliation.md	concerns/ledgers/reconciliation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/returns-against-original.md	concerns/ledgers/returns-against-original.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/ledgers/rounding-points.md	concerns/ledgers/rounding-points.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 ledgers として concerns に置いた
+norms/lifecycle/README.md	concerns/lifecycle/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/lifecycle/crash-tolerance.md	concerns/lifecycle/crash-tolerance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 lifecycle として concerns に置いた
+norms/lifecycle/fast-validated-startup.md	concerns/lifecycle/fast-validated-startup.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 lifecycle として concerns に置いた
+norms/lifecycle/graceful-shutdown.md	concerns/lifecycle/graceful-shutdown.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 lifecycle として concerns に置いた
+norms/lifecycle/liveness-vs-readiness.md	concerns/lifecycle/liveness-vs-readiness.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 lifecycle として concerns に置いた
+norms/localization/README.md	concerns/localization/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/localization/direction-isolation.md	concerns/localization/direction-isolation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/font-glyph-supply.md	concerns/localization/font-glyph-supply.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/locale-formatting.md	concerns/localization/locale-formatting.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/locale-selection.md	concerns/localization/locale-selection.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/message-resources.md	concerns/localization/message-resources.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/personal-name-address-forms.md	concerns/localization/personal-name-address-forms.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/string-language-direction.md	concerns/localization/string-language-direction.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/localization/translatable-messages.md	concerns/localization/translatable-messages.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 localization として concerns に置いた
+norms/messaging/README.md	concerns/messaging/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/messaging/async-only-events.md	concerns/messaging/async-only-events.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/dead-letter-exit.md	concerns/messaging/dead-letter-exit.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/domain-integration-events.md	concerns/messaging/domain-integration-events.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/durable-receipt.md	concerns/messaging/durable-receipt.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/long-running-operations.md	concerns/messaging/long-running-operations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/outbound-webhook-delivery.md	concerns/messaging/outbound-webhook-delivery.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/per-aggregate-ordering.md	concerns/messaging/per-aggregate-ordering.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/post-commit-effects.md	concerns/messaging/post-commit-effects.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/messaging/transactional-outbox.md	concerns/messaging/transactional-outbox.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 messaging として concerns に置いた
+norms/migration/README.md	concerns/migration/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/migration/datastore-cutover.md	concerns/migration/datastore-cutover.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/migration/fact-preserving-migrations.md	concerns/migration/fact-preserving-migrations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/migration/migration-applier.md	concerns/migration/migration-applier.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/migration/migration-reconciliation.md	concerns/migration/migration-reconciliation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/migration/schema-change-cutover.md	concerns/migration/schema-change-cutover.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/migration/self-describing-versions.md	concerns/migration/self-describing-versions.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 migration として concerns に置いた
+norms/modularity/README.md	principles/modularity/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/modularity/classification-granularity.md	principles/modularity/classification-granularity.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/composition-root.md	principles/modularity/composition-root.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/coupling-by-distance.md	principles/modularity/coupling-by-distance.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/information-hiding.md	principles/modularity/information-hiding.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/memory-safety-boundary.md	principles/modularity/memory-safety-boundary.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/purpose-driven-ports.md	principles/modularity/purpose-driven-ports.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/split-by-change-reason.md	principles/modularity/split-by-change-reason.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/modularity/stable-abstract-dependencies.md	principles/modularity/stable-abstract-dependencies.md	移動	置き場を役割で分け、どのシステムにもある主題 modularity として principles に置いた
+norms/naming/README.md	principles/naming/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/naming/english-identifiers.md	principles/naming/english-identifiers.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/names-reveal-effects.md	principles/naming/names-reveal-effects.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/rename-cost-by-scope.md	principles/naming/rename-cost-by-scope.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/representation-suffixes.md	principles/naming/representation-suffixes.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/restrict-generic-names.md	principles/naming/restrict-generic-names.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/role-and-concreteness.md	principles/naming/role-and-concreteness.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/test-names-as-specs.md	principles/naming/test-names-as-specs.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/naming/unified-vocabulary.md	principles/naming/unified-vocabulary.md	移動	置き場を役割で分け、どのシステムにもある主題 naming として principles に置いた
+norms/notifications/README.md	concerns/notifications/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/notifications/delivery-feedback.md	concerns/notifications/delivery-feedback.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/notifications/email-sender-authentication.md	concerns/notifications/email-sender-authentication.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/notifications/notification-channels.md	concerns/notifications/notification-channels.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/notifications/notification-content.md	concerns/notifications/notification-content.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/notifications/notification-purpose.md	concerns/notifications/notification-purpose.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/notifications/notification-volume.md	concerns/notifications/notification-volume.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/notifications/promotional-consent.md	concerns/notifications/promotional-consent.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 notifications として concerns に置いた
+norms/observability/README.md	concerns/observability/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/observability/carrier-contents.md	concerns/observability/carrier-contents.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 observability として concerns に置いた
+norms/observability/non-invasive-observation.md	concerns/observability/non-invasive-observation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 observability として concerns に置いた
+norms/observability/structured-events.md	concerns/observability/structured-events.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 observability として concerns に置いた
+norms/observability/unified-request-context.md	concerns/observability/unified-request-context.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 observability として concerns に置いた
+norms/persistence/README.md	concerns/persistence/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/persistence/atomic-file-replacement.md	concerns/persistence/atomic-file-replacement.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/bounded-query-count.md	concerns/persistence/bounded-query-count.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/definitions-by-migration.md	concerns/persistence/definitions-by-migration.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/measured-physical-optimization.md	concerns/persistence/measured-physical-optimization.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/no-datastore-procedures.md	concerns/persistence/no-datastore-procedures.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/normalization.md	principles/data/normalization.md	移動	問いの対象が情報を事実ごとに分ける型で、保存に依らないので主題 data に置いた
+norms/persistence/null-meaning.md	concerns/persistence/null-meaning.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/one-datastore-per-role.md	concerns/persistence/one-datastore-per-role.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/partition-key-choice.md	concerns/persistence/partition-key-choice.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/relational-constraints.md	concerns/persistence/relational-constraints.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/resource-identity.md	principles/data/resource-identity.md	移動	問いの対象が同一性（キー）の持ち方で、保存に依らないので主題 data に置いた
+norms/persistence/shared-file-locking.md	concerns/persistence/shared-file-locking.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/persistence/string-equality.md	concerns/persistence/string-equality.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 persistence として concerns に置いた
+norms/pipelines/README.md	concerns/pipelines/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/pipelines/audit-before-publish.md	concerns/pipelines/audit-before-publish.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/batch-by-default.md	concerns/pipelines/batch-by-default.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/change-capturing-ingestion.md	concerns/pipelines/change-capturing-ingestion.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/complete-inputs.md	concerns/pipelines/complete-inputs.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/data-contracts.md	concerns/pipelines/data-contracts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/event-time-windows.md	concerns/pipelines/event-time-windows.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/range-replacing-runs.md	concerns/pipelines/range-replacing-runs.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/pipelines/reproducible-outputs.md	concerns/pipelines/reproducible-outputs.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 pipelines として concerns に置いた
+norms/presentation/README.md	concerns/presentation/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/presentation/decision-context-colocation.md	concerns/presentation/decision-context-colocation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/item-ordering.md	concerns/presentation/item-ordering.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/presentation-priority.md	concerns/presentation/presentation-priority.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/quantitative-charts.md	concerns/presentation/quantitative-charts.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/searchable-collections.md	concerns/presentation/searchable-collections.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/stable-layout.md	concerns/presentation/stable-layout.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/uncertain-output-display.md	concerns/presentation/uncertain-output-display.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/user-vocabulary-affordance.md	concerns/presentation/user-vocabulary-affordance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/presentation/workflow-aligned-navigation.md	concerns/presentation/workflow-aligned-navigation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 presentation として concerns に置いた
+norms/privacy/README.md	concerns/privacy/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/privacy/anonymity-before-release.md	concerns/privacy/anonymity-before-release.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/breach-response.md	concerns/privacy/breach-response.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/data-subject-requests.md	concerns/privacy/data-subject-requests.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/device-transmission-choice.md	concerns/privacy/device-transmission-choice.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/erasable-values-apart.md	concerns/privacy/erasable-values-apart.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/minimize-personal-data.md	concerns/privacy/minimize-personal-data.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/privacy-impact-assessment.md	concerns/privacy/privacy-impact-assessment.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/processing-register.md	concerns/privacy/processing-register.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/retention-and-erasure.md	concerns/privacy/retention-and-erasure.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/statutory-impact-assessment.md	concerns/privacy/statutory-impact-assessment.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/privacy/third-party-processing.md	concerns/privacy/third-party-processing.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 privacy として concerns に置いた
+norms/recovery/README.md	concerns/recovery/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/recovery/domain-registration-continuity.md	concerns/recovery/domain-registration-continuity.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 recovery として concerns に置いた
+norms/recovery/rebuild-from-loss.md	concerns/recovery/rebuild-from-loss.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 recovery として concerns に置いた
+norms/recovery/restorable-backups.md	concerns/recovery/restorable-backups.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 recovery として concerns に置いた
+norms/requirements/README.md	principles/requirements/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/requirements/outcome-hypotheses.md	principles/requirements/outcome-hypotheses.md	移動	置き場を役割で分け、どのシステムにもある主題 requirements として principles に置いた
+norms/requirements/purpose-driven-requirements.md	principles/requirements/purpose-driven-requirements.md	移動	置き場を役割で分け、どのシステムにもある主題 requirements として principles に置いた
+norms/requirements/specification-quality.md	principles/requirements/specification-quality.md	移動	置き場を役割で分け、どのシステムにもある主題 requirements として principles に置いた
+norms/requirements/statutory-change-tracking.md	principles/requirements/statutory-change-tracking.md	移動	置き場を役割で分け、どのシステムにもある主題 requirements として principles に置いた
+norms/requirements/verifiable-requirements.md	principles/requirements/verifiable-requirements.md	移動	置き場を役割で分け、どのシステムにもある主題 requirements として principles に置いた
+norms/resilience/README.md	concerns/resilience/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/resilience/admission-control.md	concerns/resilience/admission-control.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/bounded-concurrency-backpressure.md	concerns/resilience/bounded-concurrency-backpressure.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/client-quotas.md	concerns/resilience/client-quotas.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/dependency-call-control.md	concerns/resilience/dependency-call-control.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/failover-automation.md	concerns/resilience/failover-automation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/failure-containment.md	concerns/resilience/failure-containment.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/no-untested-fallback.md	concerns/resilience/no-untested-fallback.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/resilience/retry-budget.md	concerns/resilience/retry-budget.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 resilience として concerns に置いた
+norms/scope/README.md	principles/scope/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/scope/dependency-adoption.md	principles/dependencies/dependency-adoption.md	移動	依存の採否は取り込む依存の主題なので dependencies に置いた
+norms/scope/no-speculation.md	principles/scope/no-speculation.md	移動	置き場を役割で分け、どのシステムにもある主題 scope として principles に置いた
+norms/scope/optimize-after-measurement.md	principles/scope/optimize-after-measurement.md	移動	置き場を役割で分け、どのシステムにもある主題 scope として principles に置いた
+norms/scope/proportional-mechanisms.md	principles/scope/proportional-mechanisms.md	移動	置き場を役割で分け、どのシステムにもある主題 scope として principles に置いた
+norms/scope/reuse-before-new.md	principles/scope/reuse-before-new.md	移動	置き場を役割で分け、どのシステムにもある主題 scope として principles に置いた
+norms/scope/simplicity-by-default.md	principles/scope/simplicity-by-default.md	移動	置き場を役割で分け、どのシステムにもある主題 scope として principles に置いた
+norms/secrets/README.md	concerns/secrets/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/secrets/credential-issuance.md	concerns/secrets/credential-issuance.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 secrets として concerns に置いた
+norms/secrets/sealed-secret-type.md	concerns/secrets/sealed-secret-type.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 secrets として concerns に置いた
+norms/secrets/secret-lifecycle.md	concerns/secrets/secret-lifecycle.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 secrets として concerns に置いた
+norms/secrets/secret-storage.md	concerns/secrets/secret-storage.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 secrets として concerns に置いた
+norms/secrets/short-lived-credentials.md	concerns/secrets/short-lived-credentials.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 secrets として concerns に置いた
+norms/service-levels/README.md	concerns/service-levels/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/service-levels/availability-agreements.md	concerns/service-levels/availability-agreements.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 service-levels として concerns に置いた
+norms/service-levels/capacity-headroom.md	concerns/service-levels/capacity-headroom.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 service-levels として concerns に置いた
+norms/service-levels/performance-measurement.md	concerns/service-levels/performance-measurement.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 service-levels として concerns に置いた
+norms/service-levels/performance-regression-detection.md	concerns/service-levels/performance-regression-detection.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 service-levels として concerns に置いた
+norms/service-levels/service-level-objectives.md	concerns/service-levels/service-level-objectives.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 service-levels として concerns に置いた
+norms/supply-chain/build-cache-integrity.md	principles/dependencies/build-cache-integrity.md	移動	グループ supply-chain を分け、取り込む依存とビルドの入力はどのシステムにもあるので主題 dependencies に置いた
+norms/supply-chain/dependency-admission.md	principles/dependencies/dependency-admission.md	移動	グループ supply-chain を分け、取り込む依存とビルドの入力はどのシステムにもあるので主題 dependencies に置いた
+norms/supply-chain/distributed-artifact-provenance.md	concerns/distribution/distributed-artifact-provenance.md	移動	グループ supply-chain を分け、配布する成果物は配布するシステムにしか無いので関心 distribution に置いた
+norms/supply-chain/immutable-published-versions.md	concerns/distribution/immutable-published-versions.md	移動	グループ supply-chain を分け、配布する成果物は配布するシステムにしか無いので関心 distribution に置いた
+norms/supply-chain/pinned-dependencies.md	principles/dependencies/pinned-dependencies.md	移動	グループ supply-chain を分け、取り込む依存とビルドの入力はどのシステムにもあるので主題 dependencies に置いた
+norms/supply-chain/supply-chain-assurance.md	concerns/distribution/supply-chain-assurance.md	移動	グループ supply-chain を分け、配布する成果物は配布するシステムにしか無いので関心 distribution に置いた
+norms/supply-chain/untrusted-ci-input.md	principles/dependencies/untrusted-ci-input.md	移動	グループ supply-chain を分け、取り込む依存とビルドの入力はどのシステムにもあるので主題 dependencies に置いた
+norms/tenancy/README.md	concerns/tenancy/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/tenancy/tenancy-model.md	concerns/tenancy/tenancy-model.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
+norms/tenancy/tenant-isolation.md	concerns/tenancy/tenant-isolation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
+norms/tenancy/tenant-lifecycle.md	concerns/tenancy/tenant-lifecycle.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
+norms/tenancy/tenant-scoped-rows.md	concerns/tenancy/tenant-scoped-rows.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 tenancy として concerns に置いた
+norms/test-code/README.md	principles/test-code/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/test-code/characterize-before-change.md	principles/test-code/characterize-before-change.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/deterministic-tests.md	principles/test-code/deterministic-tests.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/environment-bound-baselines.md	principles/test-code/environment-bound-baselines.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/public-behavior-tests.md	principles/test-code/public-behavior-tests.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/self-explaining-tests.md	principles/test-code/self-explaining-tests.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/test-doubles-at-external-edges.md	principles/test-code/test-doubles-at-external-edges.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/test-scope-by-failure-causes.md	principles/test-code/test-scope-by-failure-causes.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/test-code/tests-before-implementation.md	principles/test-code/tests-before-implementation.md	移動	置き場を役割で分け、どのシステムにもある主題 test-code として principles に置いた
+norms/threats/README.md	concerns/threats/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/threats/defense-in-depth.md	concerns/threats/defense-in-depth.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 threats として concerns に置いた
+norms/threats/minimal-attack-surface.md	concerns/threats/minimal-attack-surface.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 threats として concerns に置いた
+norms/threats/threat-model.md	concerns/threats/threat-model.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 threats として concerns に置いた
+norms/time/README.md	concerns/time/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/time/calendar-arithmetic.md	concerns/time/calendar-arithmetic.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/calendar-dates.md	concerns/time/calendar-dates.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/future-local-times.md	concerns/time/future-local-times.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/past-instants.md	concerns/time/past-instants.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/record-time-source.md	concerns/time/record-time-source.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/statutory-time-records.md	concerns/time/statutory-time-records.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/time-axes.md	concerns/time/time-axes.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/time/tz-rules-updates.md	concerns/time/tz-rules-updates.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 time として concerns に置いた
+norms/types/README.md	principles/types/README.md	移動	置き場を役割で分け、どのシステムにもある主題の README として principles に置いた
+norms/types/decisions-as-types.md	principles/types/decisions-as-types.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/types/illegal-states-unrepresentable.md	principles/types/illegal-states-unrepresentable.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/types/knowledge-in-types.md	principles/types/knowledge-in-types.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/types/meaning-in-types.md	principles/types/meaning-in-types.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/types/named-collection-operations.md	principles/types/named-collection-operations.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/types/parse-at-boundary.md	principles/types/parse-at-boundary.md	移動	置き場を役割で分け、どのシステムにもある主題 types として principles に置いた
+norms/untrusted-input/README.md	concerns/untrusted-input/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/untrusted-input/automated-access-defense.md	concerns/untrusted-input/automated-access-defense.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/bounded-input-cost.md	concerns/untrusted-input/bounded-input-cost.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/cross-origin-sharing.md	concerns/untrusted-input/cross-origin-sharing.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/fail-closed-security-checks.md	concerns/untrusted-input/fail-closed-security-checks.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/outbound-request-destinations.md	concerns/untrusted-input/outbound-request-destinations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/page-script-sources.md	concerns/untrusted-input/page-script-sources.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/redirect-destinations.md	concerns/untrusted-input/redirect-destinations.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/structured-interpreter-input.md	concerns/untrusted-input/structured-interpreter-input.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/untrusted-file-intake.md	concerns/untrusted-input/untrusted-file-intake.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/untrusted-input/visible-identifier-spoofing.md	concerns/untrusted-input/visible-identifier-spoofing.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 untrusted-input として concerns に置いた
+norms/verification-strategy/README.md	principles/verification/README.md	移動	置き場を役割で分け、どのシステムにもある主題（verification と名付けた）の README として principles に置いた
+norms/verification-strategy/choose-technique-by-property.md	principles/verification/choose-technique-by-property.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/coverage-and-mutation-as-leads.md	principles/verification/coverage-and-mutation-as-leads.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/enumerate-required-elements.md	principles/verification/enumerate-required-elements.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/executable-specification.md	principles/verification/executable-specification.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/exploratory-testing.md	principles/verification/exploratory-testing.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/formal-model-scope.md	principles/verification/formal-model-scope.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/generate-input-domains.md	principles/verification/generate-input-domains.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/independent-oracle.md	principles/verification/independent-oracle.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/judges-fail-on-violation.md	principles/verification/judges-fail-on-violation.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/machine-enforced-constraints.md	principles/verification/machine-enforced-constraints.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/model-based-state-testing.md	principles/verification/model-based-state-testing.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/proportional-verification.md	principles/verification/proportional-verification.md	移動	置き場を役割で分け、どのシステムにもある主題 verification として principles に置いた
+norms/verification-strategy/usability-evaluation.md	concerns/interaction/usability-evaluation.md	移動	UI の使いやすさの評価は UI の関心なので interaction に置いた
+norms/vulnerabilities/README.md	concerns/vulnerabilities/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/vulnerabilities/dynamic-security-testing.md	concerns/vulnerabilities/dynamic-security-testing.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 vulnerabilities として concerns に置いた
+norms/vulnerabilities/fix-delivery-for-distributed.md	concerns/distribution/fix-delivery-for-distributed.md	移動	配布物への修正の届け方は配布の関心なので distribution に置いた
+norms/vulnerabilities/known-vulnerabilities.md	principles/dependencies/known-vulnerabilities.md	移動	依存の既知の脆弱性は取り込む依存の主題なので dependencies に置いた
+norms/vulnerabilities/statutory-vulnerability-reporting.md	concerns/vulnerabilities/statutory-vulnerability-reporting.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 vulnerabilities として concerns に置いた
+norms/vulnerabilities/vulnerability-intake.md	concerns/vulnerabilities/vulnerability-intake.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 vulnerabilities として concerns に置いた
+norms/workflow/README.md	concerns/workflow/README.md	移動	置き場を役割で分け、一部のシステムにしか無い関心の README として concerns に置いた
+norms/workflow/compensation.md	concerns/workflow/compensation.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 workflow として concerns に置いた
+norms/workflow/intermediate-state-exposure.md	concerns/workflow/intermediate-state-exposure.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 workflow として concerns に置いた
+norms/workflow/missed-schedule-recovery.md	concerns/workflow/missed-schedule-recovery.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 workflow として concerns に置いた
+norms/workflow/orchestration-choreography.md	concerns/workflow/orchestration-choreography.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 workflow として concerns に置いた
+norms/workflow/resumable-progress.md	concerns/workflow/resumable-progress.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 workflow として concerns に置いた
+norms/workflow/scheduled-run-overlap.md	concerns/workflow/scheduled-run-overlap.md	移動	置き場を役割で分け、一部のシステムにしか無い関心 workflow として concerns に置いた
+structure/contracts/adapters.md	means/skeleton/contracts/adapters.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/contracts/canonical.md	means/skeleton/contracts/canonical.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/contracts/generated.md	means/skeleton/contracts/generated.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/contracts/http.md	means/skeleton/contracts/http.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/contracts/layout.md	means/skeleton/contracts/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/contracts/protocol.md	means/skeleton/contracts/protocol.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/core/application.md	means/skeleton/core/application.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/core/composition.md	means/skeleton/core/composition.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/core/domain.md	means/skeleton/core/domain.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/core/infrastructure.md	means/skeleton/core/infrastructure.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/core/layout.md	means/skeleton/core/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/deploy/layout.md	means/skeleton/deploy/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/libs/layout.md	means/skeleton/libs/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/runtimes/README.md	means/skeleton/runtimes/README.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/runtimes/browser-extension/layout.md	means/skeleton/runtimes/browser-extension/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/runtimes/desktop/layout.md	means/skeleton/runtimes/desktop/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/runtimes/mobile/layout.md	means/skeleton/runtimes/mobile/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/skeleton.md	means/skeleton/README.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/README.md	means/skeleton/surfaces/README.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/console/layout.md	means/skeleton/surfaces/console/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/embedded/layout.md	means/skeleton/surfaces/embedded/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/extension/layout.md	means/skeleton/surfaces/extension/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/server/layout.md	means/skeleton/surfaces/server/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/viewer/layout.md	means/skeleton/surfaces/viewer/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/surfaces/worker/layout.md	means/skeleton/surfaces/worker/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+structure/tests/layout.md	means/skeleton/tests/layout.md	移動	置き場を役割で分け、このプロジェクトの配置の規約の手段を means/skeleton に置いた
+tools/build/cosign.md	means/cosign.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/devenv.md	means/devenv.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/git.md	means/git.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/nx.md	means/nx.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/osv-scanner.md	means/osv-scanner.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/schemathesis.md	means/schemathesis.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/syft.md	means/syft.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/typespec.md	means/typespec.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/build/vendoring.md	means/vendoring.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/platforms/nixos.md	means/nixos.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/platforms/openfga.md	means/openfga.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/platforms/opentelemetry.md	means/opentelemetry.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/platforms/postgresql.md	means/postgresql.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/platforms/sops.md	means/sops.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+tools/platforms/valkey.md	means/valkey.md	移動	置き場を役割で分け、製品の手段と採用を分類のフォルダを無くして means の直下に置いた
+norms/README.md	principles/README.md、concerns/README.md	分割	置き場を役割で分け、規範の索引を主題の索引 principles/README.md と関心の索引 concerns/README.md に分けた。グループどうしの関係は concerns/README.md に置いた
+norms/facts/README.md	principles/data/README.md、concerns/persistence/README.md、concerns/retention/README.md	分割	グループ facts を主題 data と関心 persistence、retention に分けた。正本と導出の原理とデータを分ける語は data に、最適化の優先は persistence に、保持の原理は retention に移した
+norms/supply-chain/README.md	principles/dependencies/README.md、concerns/distribution/README.md	分割	グループ supply-chain を主題 dependencies と関心 distribution に分け、取り込む依存の原理と配布する成果物の原理をそれぞれへ移した
+structure/README.md	means/README.md、means/skeleton/README.md	分割	置き場を役割で分け、手段の置き場の説明を means/README.md に、地図と部に固有の語を means/skeleton/README.md に移した
+tools/README.md	means/README.md	統合	置き場を役割で分け、製品の採用の一覧と読み方を means/README.md に一つにした
+languages/README.md	means/README.md	統合	置き場を役割で分け、言語の手段の読み方を means/README.md に一つにした

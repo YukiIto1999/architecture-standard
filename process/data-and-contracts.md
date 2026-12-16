@@ -7,31 +7,31 @@
 
 ### 守る契約と、意図して変える結果を分けてから変える
 
-切り替えで守る契約と、意図して変える結果を分け、移行の後に何と照合するかを、変える前に決める（[characterize-before-change](../norms/test-code/characterize-before-change.md)、[choose-technique-by-property](../norms/verification-strategy/choose-technique-by-property.md)）。
+切り替えで守る契約と、意図して変える結果を分け、移行の後に何と照合するかを、変える前に決める（[characterize-before-change](../principles/test-code/characterize-before-change.md)、[choose-technique-by-property](../principles/verification/choose-technique-by-property.md)）。
 文書に無い暗黙の制約があれば、合理的な小さい変更を一つ仮定し、それで破れる不変条件、利用者が観測する失敗、それを検出する手段までを辿る。辿れない制約は、守る契約として扱う。
 現行の意味、状態の正本、実行経路が分からなければ、先に [unknown-meaning](./unknown-meaning.md) の実践で読み解く。
 
 ### 切り替えの方式は、計画停止の性質と古い経路を止められるかで選び、停止を伴うなら選んだ時点で告知する
 
-システムの `計画停止` の性質と、古い構造を使う経路をすべて止められるかに基づいて、停止を伴う切り替えか段階的な切り替えかを決める（[schema-change-cutover](../norms/migration/schema-change-cutover.md)）。まだ稼働していないシステムのように段階を分ける前提が成り立たなければ（[incremental-reversible-change](../norms/change/incremental-reversible-change.md)）、一度で変える。
+システムの `計画停止` の性質と、古い構造を使う経路をすべて止められるかに基づいて、停止を伴う切り替えか段階的な切り替えかを決める（[schema-change-cutover](../concerns/migration/schema-change-cutover.md)）。まだ稼働していないシステムのように段階を分ける前提が成り立たなければ（[incremental-reversible-change](../principles/change/incremental-reversible-change.md)）、一度で変える。
 利用者に見える停止を伴う切り替えを選んだら、その時点でメンテナンスウィンドウを決めて前もって告知する（[release](./release.md#計画停止はメンテナンスウィンドウと事前の告知を揃えてから行う)）。告知の期限はメンテナンスウィンドウから逆算するので、データを移す段階で決めると間に合わない。
 
 ### 段階ごとに達成条件、撤退条件、後戻りできない時点を決め、違反で落ちると確かめたセーフティネットを先に置く
 
-移行の各段階に、達成条件、撤退条件、後戻りできない時点を決め、その段階で守る契約を判定するセーフティネットを、変更を適用する前に用意する。セーフティネットが違反を検出できることは、守る性質を破る変更を加えて判定が失敗することで確かめる（[judges-fail-on-violation](../norms/verification-strategy/judges-fail-on-violation.md)）。
+移行の各段階に、達成条件、撤退条件、後戻りできない時点を決め、その段階で守る契約を判定するセーフティネットを、変更を適用する前に用意する。セーフティネットが違反を検出できることは、守る性質を破る変更を加えて判定が失敗することで確かめる（[judges-fail-on-violation](../principles/verification/judges-fail-on-violation.md)）。
 各段階でセーフティネットが緑であることを確かめてから次へ進み、後戻りできない時点の手前では、守る契約の違反と意図しない差が出ないかを観測する期間を置く。
 
 ### データは、切り替えの方式ごとの順序で移す
 
-- 停止を伴う切り替え: 利用者に見える停止なら、告知したメンテナンスウィンドウに入ったことを確かめる → すべての経路の停止を確かめる → 適用履歴を含む復元ポイントを取る → 変更を適用する → 意味と値を照合する → 照合を通過した後に受付を再開する（[verify-before-no-return](../norms/change/verify-before-no-return.md)）。
-- 新旧が併存する、互換性の無い変更: 新しい構造を追加する → 新旧の両方へ反映して既存のデータを移す → 照合して読み出しを切り替える → 古い構造を削除する（[schema-change-cutover](../norms/migration/schema-change-cutover.md)）。
-- 別のデータストアへの切り替え: バックフィルと差分の追従 → 同じ時点での照合 → 読み書きを一度に移す（[datastore-cutover](../norms/migration/datastore-cutover.md)）。
+- 停止を伴う切り替え: 利用者に見える停止なら、告知したメンテナンスウィンドウに入ったことを確かめる → すべての経路の停止を確かめる → 適用履歴を含む復元ポイントを取る → 変更を適用する → 意味と値を照合する → 照合を通過した後に受付を再開する（[verify-before-no-return](../principles/change/verify-before-no-return.md)）。
+- 新旧が併存する、互換性の無い変更: 新しい構造を追加する → 新旧の両方へ反映して既存のデータを移す → 照合して読み出しを切り替える → 古い構造を削除する（[schema-change-cutover](../concerns/migration/schema-change-cutover.md)）。
+- 別のデータストアへの切り替え: バックフィルと差分の追従 → 同じ時点での照合 → 読み書きを一度に移す（[datastore-cutover](../concerns/migration/datastore-cutover.md)）。
 
-保存済みの事実と配送中の古いバージョンのイベントは、[fact-preserving-migrations](../norms/migration/fact-preserving-migrations.md) と [event-contract-versioning](../norms/compatibility/event-contract-versioning.md) の保証を保って移す。システム内の永続的なキューに古い形式の未処理メッセージが残るなら、デプロイの前に処理し切ってから形式を変えるか、古い形式を読み続ける（[keep-contracts-for-real-consumers](../norms/compatibility/keep-contracts-for-real-consumers.md)）。処理し切れるかを確かめられなければ、古い形式を読み続ける。
+保存済みの事実と配送中の古いバージョンのイベントは、[fact-preserving-migrations](../concerns/migration/fact-preserving-migrations.md) と [event-contract-versioning](../concerns/compatibility/event-contract-versioning.md) の保証を保って移す。システム内の永続的なキューに古い形式の未処理メッセージが残るなら、デプロイの前に処理し切ってから形式を変えるか、古い形式を読み続ける（[keep-contracts-for-real-consumers](../concerns/compatibility/keep-contracts-for-real-consumers.md)）。処理し切れるかを確かめられなければ、古い形式を読み続ける。
 
 ### スキーマの移行は適用者が適用し、適用履歴を移すときはバージョンとチェックサムを先に引き継ぐ
 
-スキーマの移行は、[migration-applier](../norms/migration/migration-applier.md) の適用者が、上の順序で適用する。
+スキーマの移行は、[migration-applier](../concerns/migration/migration-applier.md) の適用者が、上の順序で適用する。
 適用履歴のテーブルか、マイグレーションの集合の所属を移すときは、適用済みのバージョンとチェックサムを新しい履歴へ引き継いでから、新しい適用のエントリポイントへ切り替える。古いエントリポイントが止まり、新しい履歴と実際のスキーマの対応を確かめるまで、古い履歴を消さない。引き継がずに切り替えると、適用済みのマイグレーションが再び適用される。
 
 ### 新しい正本への昇格を確かめてから、古い正本と古い経路を消す
@@ -40,13 +40,13 @@
 
 ### 外部の利用者がいる契約は、利用を測り、移行先を公開し、人と機械の両方へ告げてから止める
 
-止める契約、バージョン、経路、機能を特定し、それを使う利用者を利用の記録で測る（[announced-retirement](../norms/compatibility/announced-retirement.md)、[observability](../norms/observability/README.md)）。利用を測れなければ、測る仕組みを先に足し、測れるまで止める日を決めない。
-利用者の移行先となる契約か機能は、[contracts](../norms/contracts/README.md) と [apis](../norms/apis/README.md) の規範を満たす形で先に公開し、古い契約と並べる間の互換の置き場を [compatibility](../norms/compatibility/README.md) で決める。止める日と移行先は、利用者が読む場所と機械が読むマーカーの両方で告げる（HTTP のマーカーは [http](../structure/contracts/http.md)）。
+止める契約、バージョン、経路、機能を特定し、それを使う利用者を利用の記録で測る（[announced-retirement](../concerns/compatibility/announced-retirement.md)、[observability](../concerns/observability/README.md)）。利用を測れなければ、測る仕組みを先に足し、測れるまで止める日を決めない。
+利用者の移行先となる契約か機能は、[contracts](../concerns/contracts/README.md) と [apis](../concerns/apis/README.md) の規範を満たす形で先に公開し、古い契約と並べる間の互換の置き場を [compatibility](../concerns/compatibility/README.md) で決める。止める日と移行先は、利用者が読む場所と機械が読むマーカーの両方で告げる（HTTP のマーカーは [http](../means/skeleton/contracts/http.md)）。
 測った利用が減るのを見ながら残る利用者へ働きかけ、止める日までに移行できない利用者がいれば、止める日を延ばすか、その利用者と止め方を合意する。
 
 ### 止めた後は、利用が無いことを確かめてから互換の仕組みと古い定義を消す
 
-告知した日に古い契約か機能を止め、利用が無いことを確かめてから、互換の仕組み、古い経路、古い契約の定義を消す（[compatibility-only-for-real-consumers](../norms/compatibility/compatibility-only-for-real-consumers.md)）。止めた後に利用者側で障害が出たら、古い契約を一時的に戻せるかを決めてから戻す。
+告知した日に古い契約か機能を止め、利用が無いことを確かめてから、互換の仕組み、古い経路、古い契約の定義を消す（[compatibility-only-for-real-consumers](../concerns/compatibility/compatibility-only-for-real-consumers.md)）。止めた後に利用者側で障害が出たら、古い契約を一時的に戻せるかを決めてから戻す。
 利用者のいない形を変えるだけなら、告知も移行の期間も置かずに、その場で変える。
 
 ## 止める条件
