@@ -97,7 +97,7 @@ let app = Router::new()
 core を host に組み込む経路では、特定した認証主体と検証済みの入力を adapter の保護を適用するエントリポイントへ渡す。別のプロセスやネイティブライブラリの core へ接続する経路では、受信側の認証境界で検証し、host が送る認証主体の値だけを信頼しない。
 フロントエンドの capability には、使うコマンドとプラグインの権限だけを与える。
 
-- 実現する: [credential-to-subject](../../norms/authentication/credential-to-subject.md)、[subject-as-business-input](../../norms/authentication/subject-as-business-input.md)、[minimal-attack-surface](../../norms/security/minimal-attack-surface.md)
+- 実現する: [credential-to-subject](../../norms/authentication/credential-to-subject.md)、[subject-as-business-input](../../norms/authentication/subject-as-business-input.md)、[minimal-attack-surface](../../norms/threats/minimal-attack-surface.md)
 - 前提: Tauri の desktop と mobile の host。
 - 判定:
   - コマンドの引数に、認証主体か資格情報の型がある。
@@ -108,7 +108,7 @@ core を host に組み込む経路では、特定した認証主体と検証済
 アプリストアや OS のパッケージ管理が更新を届けない desktop は、Tauri の Updater プラグインで更新を配る。署名鍵は Tauri CLI で作り、公開鍵を設定に置き、秘密鍵は [norms/secrets](../../norms/secrets/README.md) に従ってビルド環境へ渡す。更新のエンドポイントは HTTPS にする。
 サイドカーを同梱する場合はシェルと一緒に更新し、サイドカーに独立した更新の仕組みを置かない。リリース成果物の署名と来歴（provenance、[cosign](../../tools/build/cosign.md)）は、アップデーターの署名の代わりにならない。
 
-- 実現する: [fix-delivery-for-distributed](../../norms/supply-chain/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../norms/supply-chain/supply-chain-assurance.md)
+- 実現する: [fix-delivery-for-distributed](../../norms/vulnerabilities/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../norms/supply-chain/supply-chain-assurance.md)
 - 前提: `配布: する`、`寿命: 継続する`。配布の経路に更新の仕組みが無い Tauri の desktop。
 - 判定:
   - 配った desktop に、Updater プラグインも受け取る側へ知らせる経路も無い。

@@ -5,7 +5,7 @@ resilience は、リモートの依存先の障害と過負荷にどう耐える
 制御できない流入、同時実行、滞留には上限を置き、上限に達したら明示的に拒む。共有するエンドポイントの量は呼び出しの主体ごとに数える。
 代替手段は平常時から使われる経路で用意し、障害時の切り替えを自動にするかどうかと、元のシステムへ戻す条件を決める。
 
-期限の意味と伝播は [concurrency](../concurrency/README.md)、再試行で重なる副作用が一度だけ起きるようにすることは [idempotency](../idempotency/README.md)、可用性、遅延、容量の目標は [reliability](../reliability/README.md) が扱う。
+期限の意味と伝播は [concurrency](../concurrency/README.md)、再試行で重なる副作用が一度だけ起きるようにすることは [idempotency](../idempotency/README.md)、可用性、遅延、容量の目標は [service-levels](../service-levels/README.md)、データとデプロイ先を失ったときの復旧は [recovery](../recovery/README.md) が扱う。
 
 ## 規範
 

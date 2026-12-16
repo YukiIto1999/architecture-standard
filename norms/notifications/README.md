@@ -3,8 +3,8 @@
 notifications は、利用者の作業の外から利用者へ知らせを送るときに、何を、どの経路で、どれだけ、どの形で送るかを決める規範のグループである。
 送るイベントを、利用者の行動を要するものと利用者が求めたものに絞り、種類ごとに停止できるようにし、広告は同意を得た相手にだけ送り、配信の失敗と苦情を受けて宛先への送信を抑制する。
 
-システムの障害を運用担当者へ知らせるアラートは [reliability](../reliability/README.md) が扱い、このグループは利用者への通知だけを扱う。
-画面内の操作に対する反応は [immediate-feedback](../experience/immediate-feedback.md)、送信を業務の確定後の副作用として扱うことは [post-commit-effects](../messaging/post-commit-effects.md) と [transactional-outbox](../messaging/transactional-outbox.md)、宛先と通知記録に含まれる個人情報は [privacy](../privacy/README.md) が扱う。
+システムの障害を運用担当者へ知らせるアラートは [alerting](../alerting/README.md) が扱い、このグループは利用者への通知だけを扱う。
+画面内の操作に対する反応は [immediate-feedback](../interaction/immediate-feedback.md)、送信を業務の確定後の副作用として扱うことは [post-commit-effects](../messaging/post-commit-effects.md) と [transactional-outbox](../messaging/transactional-outbox.md)、宛先と通知記録に含まれる個人情報は [privacy](../privacy/README.md) が扱う。
 
 ## 規範
 

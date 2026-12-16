@@ -2,7 +2,7 @@
 
 モデルの呼び出しは、応答時間のテールが長く、プロバイダーの過負荷による拒否が多い。期限、再試行、サーキットブレーカーは [dependency-call-control](../resilience/dependency-call-control.md) に従い、出力をストリーミングする呼び出しには、最初の出力までの期限と全体の期限を分けて置く。
 呼び出しごとに、組み合わせのバージョン（[versioned-model-changes](./versioned-model-changes.md)）、入力と出力のトークン数、コストを記録し、利用者、テナント、機能ごとに集計できるようにする。
-コストの上限は、呼び出しの数でなくトークン数かコストで重み付けして数え、利用者ごと（[client-quotas](../resilience/client-quotas.md)）とエージェントの一回の実行ごと（[workflow-before-autonomy](./workflow-before-autonomy.md)）に置き、全体の予算にはアラートを置く。エージェントは一つの要求で何倍もの呼び出しをするので、外部から無制限に消費を起こせるエンドポイントは、コストを増やす攻撃の標的になる（[bounded-input-cost](../security/bounded-input-cost.md)）。
+コストの上限は、呼び出しの数でなくトークン数かコストで重み付けして数え、利用者ごと（[client-quotas](../resilience/client-quotas.md)）とエージェントの一回の実行ごと（[workflow-before-autonomy](./workflow-before-autonomy.md)）に置き、全体の予算にはアラートを置く。エージェントは一つの要求で何倍もの呼び出しをするので、外部から無制限に消費を起こせるエンドポイントは、コストを増やす攻撃の標的になる（[bounded-input-cost](../untrusted-input/bounded-input-cost.md)）。
 コストと遅延を下げる手段（小さいモデルへの振り分け、プロンプトキャッシュ、バッチ処理、蒸留、量子化）は、同じ評価で質が基準を満たすことを確かめてから入れる。バッチ処理は単価が安いが遅延が伸びるので、待てる処理だけに使う。
 モデルの応答の再利用はメモ化ではない（[deterministic-memo](../caching/deterministic-memo.md)）。同じ入力に対する応答を固定して使い回すなら、組み合わせのバージョンをキーに含める。意味の近さで引く応答キャッシュは、ある問いに別の問いの答えを返しうるので、誤りを許容できる用途に限り、取り違えの率を評価で測ってから入れる。
 障害のときだけ別のプロバイダーのモデルへ切り替える経路は置かない。プロンプトに互換性が無く、質が変わる。別のモデルを使うなら、評価で基準を満たした組み合わせとして平常時からトラフィックの一部を流す（[no-untested-fallback](../resilience/no-untested-fallback.md)）。

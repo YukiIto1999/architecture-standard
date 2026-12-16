@@ -11,8 +11,8 @@ skill の本文と標準の本文は独自に記述し、外部パッケージ�
 
 確認日は 2026-10-06 である。
 取得した方法は採否の材料として扱い、フレームワークの具体的な仕様や経験的な改善量は採用していない。
-契約から入力空間とテストオラクル、操作列、縮小、分類へ進む方法の規範は `norms/verification/` の各規律（choose-technique-by-property、generate-input-domains、model-based-state-testing、independent-oracle、exploratory-testing）に置き、Skill は実作業への適用を所有する。
-強制的なアサーションの赤と検証対象の保証の違反を検出した赤を区別する規範は、`norms/verification/judges-fail-on-violation.md` に置いた。
+契約から入力空間とテストオラクル、操作列、縮小、分類へ進む方法の規範は `norms/verification-strategy/` の各規律（choose-technique-by-property、generate-input-domains、model-based-state-testing、independent-oracle、exploratory-testing）に置き、Skill は実作業への適用を所有する。
+強制的なアサーションの赤と検証対象の保証の違反を検出した赤を区別する規範は、`norms/verification-strategy/judges-fail-on-violation.md` に置いた。
 検証の反復と判定の再利用は `process/README.md` の契約と `process/checks.md` の実践を使い、検出の証拠は特定の性質と故障の対応に置き、変更全体や全量のミューテーション分析の完了は求めない。
 
 往復する二つの変換に同じずれがある場合、定数 0 でも成り立つ比例関係、後続の `clear` が途中の欠落を消す操作列、全入力を棄却するジェネレーターは、方法の限界を示す論理的な反例である。

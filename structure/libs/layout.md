@@ -37,7 +37,7 @@ libs/
 別の機構へは公開 domain と application にだけ依存する。一方が他方の内部実装でしか意味を持たないなら、一つの機構にまとめる。
 ルートのアーキテクチャテストは `libs/` 直下のディレクトリを機構として列挙し、機構のあいだの参照先と循環を検査する。
 
-- 実現する: [information-hiding](../../norms/modularity/information-hiding.md)、[stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [information-hiding](../../norms/modularity/information-hiding.md)、[stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)、[machine-enforced-constraints](../../norms/verification-strategy/machine-enforced-constraints.md)
 - 判定:
   - 使う側か別の機構が、機構の infrastructure、testing、非公開の型を参照している。
   - 本番のパッケージが `testing/` を参照している。
@@ -55,7 +55,7 @@ libs/
 ツールはビルドの時だけ参照し、実行時の依存と出荷物に現れない。公開契約で共有するジェネレーターも libs の機構として取り込み、生成のタスクから実行する（[contracts](../contracts/layout.md)）。
 取り込みは、使う側のすべてのコンパイル単位を覆う共通のエントリポイントで行う。ツールの欠落、検査の停止、診断を弱める設定は、そのコンパイル単位のビルドの失敗にする。取り込みと診断の具体は [languages](../../languages/) の採用ファイルにある。
 
-- 実現する: [machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [machine-enforced-constraints](../../norms/verification-strategy/machine-enforced-constraints.md)
 - 判定:
   - 検査のツールがコンパイル単位ごとの設定で個別に取り込まれ、届かないコンパイル単位がある。
   - コンパイル時のツールが、実行時の依存か出荷物に現れる。

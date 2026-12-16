@@ -1,12 +1,15 @@
 # change
 
-change は、既にあるものを変えるとき、変更をどの順でどの大きさに刻み、決定をいつ下すかを決める規範のグループである。
+change は、コードと設定の変更を、どの大きさに刻み、いつ確定させ、利用者へどう段階的に届けて戻せるようにするかを決める規範のグループである。
 変更の各ステップは戻せる大きさにし、戻れなくなるステップの前には戻す先と新旧の照合を用意する。
 方針を変えたら、同じ知識を表す箇所へ波及させる。触れた範囲は改善し、目的と因果関係のない改善は別の変更に分ける。
 変更は短命のブランチからメインブランチへ頻繁に統合し、メインブランチをいつでもリリースできる状態に保つ。稼働中のシステムの置き換えは、旧システムの振る舞いを照合の基準にして機能ごとに移す。
 使い捨ての実験は根拠を得るためだけに使い、判定の基準と期限を先に決める。
+稼働するシステムへは、成果物のデプロイと振る舞いの公開を分け、影響の範囲をステージごとに広げ、目標の指標で進めるか戻すかを決める。実行中に配る設定とデータも、コードと同じ検証と段階的な公開に載せる。
 
-利用者が依存する形を変えるときに何を保つかは [compatibility](../compatibility/README.md) が、スキーマとデータの置き場の移し方は [migration](../migration/README.md) が決める。
+利用者が依存する形を変えるときに何を保つかは [compatibility](../compatibility/README.md) が、保存したデータのスキーマと置き場の移し方は [migration](../migration/README.md) が決める。
+成果物の出所と改ざんの防止は [supply-chain](../supply-chain/README.md)、配った成果物へ修正を届けることは [vulnerabilities](../vulnerabilities/README.md)、フラグと設定の分け方は [configuration](../configuration/README.md)、進退の判断に使う目標は [service-levels](../service-levels/README.md) が扱う。
+デプロイ先へ反映する構成は [structure/deploy](../../structure/deploy/layout.md)、リリースの順序は [process/release](../../process/release.md) にある。
 
 ## 規範
 
@@ -22,6 +25,8 @@ change は、既にあるものを変えるとき、変更をどの順でどの�
 | [触れた範囲は来たときより良くし、目的と因果のない改善は別の変更に分ける](./improve-touched-scope.md) | 既定 | コードに触れる変更。 |
 | [変更の各ステップは、セーフティネットの検査が通る状態を保ったまま、そのまま戻せる大きさにする](./incremental-reversible-change.md) | 既定 | 稼働中のシステムか、`永続データ: 作り直せない` のシステムか、`外部の利用者: いる` のシステムに触れる変更。 |
 | [稼働中のシステムの置き換えは、旧システムの振る舞いを洗い出して照合の基準にし、忠実さの線を決めてから、機能ごとに経路を切り替えて移す](./legacy-replacement.md) | 既定 | `寿命: 継続する` の稼働中のシステムを、別の実装か基盤で置き換える場面。 |
+| [変更はデプロイと公開を分け、影響を受ける範囲を段階的に広げ、各ステージで目標の指標を見て進めるか戻すかを決める](./progressive-exposure.md) | 既定 | `寿命: 継続する` で、`利用者: 特定の人 / 不特定多数` が使うシステムへ変更を反映する場合。 |
+| [実行中のシステムへ配る設定とデータは、コードと同じ検証と段階的な公開に載せ、読む側は不正なバージョンを拒んで前のバージョンで動き続ける](./runtime-config-rollout.md) | 既定 | 実行中のシステムへ、成果物とは別の経路で設定かデータを配るシステム。 |
 
 ### 手段
 
@@ -32,12 +37,12 @@ change は、既にあるものを変えるとき、変更をどの順でどの�
 - [improve-touched-scope](./improve-touched-scope.md)
   - [一つのコミットは一つの目的と一つの取り消し理由にし、単独で検証を通す](../../tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す)（tools/build/git.md）
 - [incremental-reversible-change](./incremental-reversible-change.md)
-  - [セーフティネットの無い既存のコードは、変える場所の近くの継ぎ目でテストに入れ、現行の振る舞いを観測して固定してから変える](../verification/characterize-before-change.md)（norms/verification/characterize-before-change.md）
-  - [テストは公開のエントリポイントから外部で観測できる結果を単位にし、一つのテストで一つの結果を確かめる](../verification/public-behavior-tests.md)（norms/verification/public-behavior-tests.md）
-  - [テストは結果を左右する入力を本文に明示し、失敗したときに期待、実際、入力を出力する](../verification/self-explaining-tests.md)（norms/verification/self-explaining-tests.md）
-  - [テストダブルは自分の語彙で定義した外部の境界に限って置き、振る舞いを持つ代替の上で得た結果は代替の忠実さに依存する主張として扱う](../verification/test-doubles-at-external-edges.md)（norms/verification/test-doubles-at-external-edges.md）
-  - [テストが含む範囲は、確かめる性質を壊しうる原因をすべて含む最も小さい範囲にする](../verification/test-scope-by-failure-causes.md)（norms/verification/test-scope-by-failure-causes.md）
-  - [振る舞いを足すか変えるときは、確かめる場合の一覧を先に作り、一件ずつ使う側から落ちるテストを書いて通し、実装の判断は通った後の整理に分ける](../verification/tests-before-implementation.md)（norms/verification/tests-before-implementation.md）
+  - [セーフティネットの無い既存のコードは、変える場所の近くの継ぎ目でテストに入れ、現行の振る舞いを観測して固定してから変える](../test-code/characterize-before-change.md)（norms/test-code/characterize-before-change.md）
+  - [テストは公開のエントリポイントから外部で観測できる結果を単位にし、一つのテストで一つの結果を確かめる](../test-code/public-behavior-tests.md)（norms/test-code/public-behavior-tests.md）
+  - [テストは結果を左右する入力を本文に明示し、失敗したときに期待、実際、入力を出力する](../test-code/self-explaining-tests.md)（norms/test-code/self-explaining-tests.md）
+  - [テストダブルは自分の語彙で定義した外部の境界に限って置き、振る舞いを持つ代替の上で得た結果は代替の忠実さに依存する主張として扱う](../test-code/test-doubles-at-external-edges.md)（norms/test-code/test-doubles-at-external-edges.md）
+  - [テストが含む範囲は、確かめる性質を壊しうる原因をすべて含む最も小さい範囲にする](../test-code/test-scope-by-failure-causes.md)（norms/test-code/test-scope-by-failure-causes.md）
+  - [振る舞いを足すか変えるときは、確かめる場合の一覧を先に作り、一件ずつ使う側から落ちるテストを書いて通し、実装の判断は通った後の整理に分ける](../test-code/tests-before-implementation.md)（norms/test-code/tests-before-implementation.md）
   - [delivery はバージョンを付けた不変の成果物を望ましい状態として反映し、戻すときは前のバージョンの宣言へ戻す](../../structure/deploy/layout.md#delivery-はバージョンを付けた不変の成果物を望ましい状態として反映し戻すときは前のバージョンの宣言へ戻す)（structure/deploy/layout.md）
   - [一つのコミットは一つの目的と一つの取り消し理由にし、単独で検証を通す](../../tools/build/git.md#一つのコミットは一つの目的と一つの取り消し理由にし単独で検証を通す)（tools/build/git.md）
 

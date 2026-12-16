@@ -6,7 +6,7 @@ scope は、何を作り何を作らないかと、作るものをどの形と�
 単純な形を崩す最適化は、計測が根拠を示した箇所に限る。
 
 型に何を持たせるかは [types](../types/README.md)、副作用の置き場は [effects](../effects/README.md)、置き場と名前と書き方の規約は [consistent-patterns](../code/consistent-patterns.md) が定める。
-性能、容量、可用性の目標は [reliability](../reliability/README.md) が決める。
+性能、容量、可用性の目標は [service-levels](../service-levels/README.md) が決める。
 
 ## 規範
 

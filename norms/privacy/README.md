@@ -2,7 +2,6 @@
 
 privacy は、本人以外の個人情報を何の目的と根拠で扱い、どこまで持ち、誰へ渡し、いつ消し、漏れたらどうするかを決める規範のグループである。
 目的と根拠を先に決め、目的に必要な範囲だけを保持し、期限が来たときか請求を受けたときに、すべてのコピーから消せるようにする。
-[security](../security/README.md) の下位にある。
 
 法令の個々の条文はプロジェクトが適用する法令に照らして解釈する。ただし、どの法令がどの処理に適用されるかを決めて記録すること（[processing-register](./processing-register.md)）、法令が求める影響評価（[statutory-impact-assessment](./statutory-impact-assessment.md)）、本人の請求に応えられる仕組み（[data-subject-requests](./data-subject-requests.md)）、端末からの送信の選択（[device-transmission-choice](./device-transmission-choice.md)）、外部へ渡す先の確認（[third-party-processing](./third-party-processing.md)）、公開前の匿名性の確認（[anonymity-before-release](./anonymity-before-release.md)）、漏えい時の報告の準備（[breach-response](./breach-response.md)）は、このグループの規範として求める。
 保持期限を過ぎた事実の消し方は [retention-deletion](../facts/retention-deletion.md) が定める。
@@ -23,13 +22,12 @@ privacy は、本人以外の個人情報を何の目的と根拠で扱い、ど
 | [法令が影響評価を求める処理は評価を終えてから始め、対策の後も高いリスクが残るなら当局との事前協議を経て始める](./statutory-impact-assessment.md) | 必須 | `個人情報: 含む`、`法令や契約の要求: あり` のシステムで、適用する法令が処理の前に影響評価を求める処理（GDPR が適用される処理のうち高いリスクを生じうるもの）を持つもの。 |
 | [個人情報を外部へ渡す先ごとに、委託か提供か、所在の国、保持と二次利用の条件を確かめてから送る](./third-party-processing.md) | 必須 | `個人情報: 含む` のシステムで、個人情報を外部の事業者へ渡すか、利用者の端末から第三者へ情報を送らせるもの。 |
 | [消去の義務がある値は、残す行に置かず、それを主キーで指す別のテーブルに置く](./erasable-values-apart.md) | 既定 | `個人情報: 含む`、`永続データ: 作り直せない`、`保存義務: あり`。 |
-| [本人以外の個人情報を読む経路は、誰がどの本人のどの項目をいつ読んだかを、漏えいの調査に使える形で前もって記録する](./personal-data-access-records.md) | 既定 | `個人情報: 含む`、`権限の差: あり` のシステムで、利用者か運用者が本人以外の個人情報を読む経路を持つもの。 |
 | [本人へのリスクが高い処理は、作る前に影響を評価し、リスクと対策を記録する](./privacy-impact-assessment.md) | 既定 | `個人情報: 含む` のシステムで、本文に挙げるような本人へのリスクが高い処理を持つもの。 |
 
 ### 手段
 
 - [breach-response](./breach-response.md)
-  - [本人以外の個人情報を読む経路は、誰がどの本人のどの項目をいつ読んだかを、漏えいの調査に使える形で前もって記録する](./personal-data-access-records.md)（norms/privacy/personal-data-access-records.md）
+  - [本人以外の個人情報を読む経路は、誰がどの本人のどの項目をいつ読んだかを、漏えいの調査に使える形で前もって記録する](../audit-trail/personal-data-access-records.md)（norms/audit-trail/personal-data-access-records.md）
 - [minimize-personal-data](./minimize-personal-data.md)
   - [操作の入力は本文を既定にし、GET の結果を変える読み取りの条件はクエリに置く](../../structure/contracts/http.md#操作の入力は本文を既定にしget-の結果を変える読み取りの条件はクエリに置く)（structure/contracts/http.md）
   - [開発用の依存サービスは、本番のデータと本番の資格情報なしに起動と初期化ができる形にする](../../tools/build/devenv.md#開発用の依存サービスは本番のデータと本番の資格情報なしに起動と初期化ができる形にする)（tools/build/devenv.md）

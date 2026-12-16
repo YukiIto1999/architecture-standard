@@ -12,7 +12,7 @@
 安定版に達していないバージョン（pre-release、0.x）は、必要な機能が安定版に無く、保守が続き、壊れたときの影響を引き受けられるときだけ採用する。影響が守るものに及ぶ用途では採用しないか、安定版で足りる範囲に限る。採用するならバージョンを完全に固定し、更新のたびに変更履歴を読み、受入の検証を通してから上げ、安定版の公開を見直しの契機にする。
 
 - 強さ: 既定
-- 前提: 新しい依存、製品、ツールを採用するか、採用した依存のバージョンの系列を決める場面。バージョンを固定して取り込むこと（[pinned-dependencies](../supply-chain/pinned-dependencies.md)）と既知の脆弱性の検査（[known-vulnerabilities](../supply-chain/known-vulnerabilities.md)）は、それぞれの規範が扱う。
+- 前提: 新しい依存、製品、ツールを採用するか、採用した依存のバージョンの系列を決める場面。バージョンを固定して取り込むこと（[pinned-dependencies](../supply-chain/pinned-dependencies.md)）、出所の確認と公開から待つ期間と取り込んだ後の追跡（[dependency-admission](../supply-chain/dependency-admission.md)）、既知の脆弱性の検査（[known-vulnerabilities](../vulnerabilities/known-vulnerabilities.md)）は、それぞれの規範が扱う。
 - トレードオフ: 候補を調べて比べる手間がかかり、独立した検証の無い製品を退けることで選べる候補が減る。
 - 詳細化する: [reuse-before-new](./reuse-before-new.md)
 - 判定:

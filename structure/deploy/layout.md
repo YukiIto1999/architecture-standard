@@ -43,7 +43,7 @@ infrastructure はデプロイ先を自分たちで運用するとき、delivery
 
 デプロイごとに、ネットワーク、永続ストレージ、書き込み権限、リソースの上限を分ける。反映では自分のデプロイの項目だけを追加・削除し、他のデプロイの宣言と永続ストレージを変えない。隔離の機構と確かめ方は [tools/platforms/nixos](../../tools/platforms/nixos.md) にある。
 
-- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[defense-in-depth](../../norms/security/defense-in-depth.md)
+- 実現する: [least-privilege](../../norms/authorization/least-privilege.md)、[defense-in-depth](../../norms/threats/defense-in-depth.md)
 - 前提: 一つのデプロイ先に二つ以上のデプロイを載せる。
 - 判定:
   - あるデプロイのサービスの権限で、別のデプロイの永続ストレージへ書き込めるか、管理操作ができる。
@@ -52,7 +52,7 @@ infrastructure はデプロイ先を自分たちで運用するとき、delivery
 ## 顧客ごとにデプロイを分けてテナントを分けるなら、一つのデプロイに一つの顧客のシステムとデータストアを立てる
 
 - 実現する: [tenant-isolation](../../norms/tenancy/tenant-isolation.md)
-- 前提: `テナント: 複数` で、顧客ごとに専有のデプロイを提供する業務モデル。複数の顧客が一つのデプロイを共有するシステムは、[tenant-isolation](../../norms/tenancy/tenant-isolation.md) と [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md) を行で実現する。
+- 前提: `テナント: 複数` で、顧客ごとに専有のデプロイを提供する業務モデル。複数の顧客が一つのデプロイを共有するシステムは、[tenant-isolation](../../norms/tenancy/tenant-isolation.md) と [tenant-scoped-rows](../../norms/tenancy/tenant-scoped-rows.md) を行で実現する。
 - 判定: 顧客ごとに専有としたデプロイのデータストアに、別の顧客の行がある。
 
 ## サービスの起動、監督、再起動、リソースの制限、定時の起動は実行基盤の宣言に置き、アプリケーションに再実装しない
@@ -61,10 +61,10 @@ infrastructure はデプロイ先を自分たちで運用するとき、delivery
 プログラムはフォアグラウンドのプロセスとして動き、自分をデーモン化しない（フォークによる端末からの切り離し、PID ファイル、自前のログローテーションを持たない）。ログは標準出力と標準エラー出力へ出し、収集と保存は実行基盤に任せる。実行基盤の採用は [tools/platforms/nixos](../../tools/platforms/nixos.md) が、worker の定時のエントリポイントは [worker](../surfaces/worker/layout.md) が扱う。
 再起動の繰り返しには回数の上限とバックオフを設け、上限に達したら再起動をやめ、停止したことを観測できるように出力する。
 リソースの上限と要求の値は、計測した使用量の分布と余裕から決め、決めた根拠を宣言のそばに書く。マネージドランタイム（JVM、.NET、Node.js など）はヒープとスレッドの数を実行基盤のリソースの上限から決めるので、ランタイムがその上限を読み取ることを確かめるか、上限に合わせた値を起動の設定で渡す。
-台数を自動でスケールするなら、発動の条件は [capacity-headroom](../../norms/performance/capacity-headroom.md) に従い、処理が詰まる場所の測定値（要求を同期で処理するなら CPU の使用率か同時リクエスト数、キューから取って処理するなら滞留の量か最も古いジョブの待ち時間）で宣言する。スケールの上限と下限、増えた台数が処理を始めるまでの時間も同じ宣言に書く。スケールで増える台数が依存先（データストアの接続など）の上限を超えないようにする。
+台数を自動でスケールするなら、発動の条件は [capacity-headroom](../../norms/service-levels/capacity-headroom.md) に従い、処理が詰まる場所の測定値（要求を同期で処理するなら CPU の使用率か同時リクエスト数、キューから取って処理するなら滞留の量か最も古いジョブの待ち時間）で宣言する。スケールの上限と下限、増えた台数が処理を始めるまでの時間も同じ宣言に書く。スケールで増える台数が依存先（データストアの接続など）の上限を超えないようにする。
 停止の期限は、プログラムの停止の猶予時間に後始末の時間を足した値にする。
 
-- 実現する: [reuse-before-new](../../norms/scope/reuse-before-new.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)、[capacity-headroom](../../norms/performance/capacity-headroom.md)
+- 実現する: [reuse-before-new](../../norms/scope/reuse-before-new.md)、[graceful-shutdown](../../norms/lifecycle/graceful-shutdown.md)、[capacity-headroom](../../norms/service-levels/capacity-headroom.md)
 - 前提: 所有者が運用するデプロイ先で、サービスを宣言で管理できる実行基盤を使う。
 - 判定:
   - アプリケーションが、自前の再起動のループ、リソースの上限の強制、固定時刻のスケジューラを持つ。
@@ -79,13 +79,13 @@ infrastructure はデプロイ先を自分たちで運用するとき、delivery
 ## 入口の横断的な処理はリバースプロキシかゲートウェイの宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで導入しない
 
 外から届く要求の TLS 終端、レート制限、要求サイズの上限、入口での観測は、実行基盤のリバースプロキシか API ゲートウェイの宣言に置く。
-ゲートウェイの終端は、外部の利用者からゲートウェイまでの区間を守るだけで、暗号化の範囲を決めない。ゲートウェイから受けるサービスまでの区間がマシンの外へ出るか、受け手以外の第三者が読める経路を通るなら、その区間も受けるサービスを認証する暗号化経路で結ぶ（[encrypted-transport](../../norms/security/encrypted-transport.md)）。サービスは、その経路で来た要求だけを受け付ける。
+ゲートウェイの終端は、外部の利用者からゲートウェイまでの区間を守るだけで、暗号化の範囲を決めない。ゲートウェイから受けるサービスまでの区間がマシンの外へ出るか、受け手以外の第三者が読める経路を通るなら、その区間も受けるサービスを認証する暗号化経路で結ぶ（[encrypted-transport](../../norms/cryptography/encrypted-transport.md)）。サービスは、その経路で来た要求だけを受け付ける。
 ゲートウェイのレート制限は入口全体の上限である。明示的に拒否する規律は [admission-control](../../norms/resilience/admission-control.md) に従い、本文と集合のサイズの上限値は契約の上限（[bounded-operations](../../norms/apis/bounded-operations.md)）から決める。呼び出し元の主体ごとの上限は認証の後でないと数えられないので、[server](../surfaces/server/layout.md#レート制限のカウンターは-bffthrottle-の-adapter-から一時データのストアに置き超えた要求は-429-で拒む) の `bff/throttle` に置き、ゲートウェイにコピーしない。
 ゲートウェイに置くのは、要求の業務上の意味に依存しない処理だけにする。業務の値の検証と変換、業務の状態による振り分け、複数のサービスの応答の合成を置くと、業務を変更するたびにゲートウェイの宣言も変わり、どこで決まったかがコードから見えない結合になる。
 ゲートウェイの認証は前段の絞り込みであり、操作と個々の対象の認可はサービスが自分で評価する。
 サービスメッシュ（サービス間通信の暗号化、再試行、観測を、各サービスのそばのプロキシへ移す基盤）は、サービス間の経路が増え、各サービスのライブラリと実行基盤の宣言ではそれらを揃えきれなくなってから導入する。導入するなら、一回の実行の中の再試行はメッシュかアプリケーションのどちらか一方に置く。
 
-- 実現する: [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)、[evaluate-at-entry](../../norms/authorization/evaluate-at-entry.md)、[encrypted-transport](../../norms/security/encrypted-transport.md)、[admission-control](../../norms/resilience/admission-control.md)、[retry-budget](../../norms/resilience/retry-budget.md)、[no-speculation](../../norms/scope/no-speculation.md)
+- 実現する: [effects-at-boundaries](../../norms/effects/effects-at-boundaries.md)、[evaluate-at-entry](../../norms/authorization/evaluate-at-entry.md)、[encrypted-transport](../../norms/cryptography/encrypted-transport.md)、[admission-control](../../norms/resilience/admission-control.md)、[retry-budget](../../norms/resilience/retry-budget.md)、[no-speculation](../../norms/scope/no-speculation.md)
 - 前提: 外部へ公開するエンドポイントがあるか、所有者が運用する複数のサービスが互いに呼び出す。
 - 判定:
   - ゲートウェイが受けるサービスと別のマシンにあるか、二つの間の経路を第三者が読めるのに、その区間が平文か、サービスを認証しない経路である。
@@ -101,7 +101,7 @@ infrastructure はデプロイ先を自分たちで運用するとき、delivery
 配布の経路（ストア、マーケットプレイス、パッケージレジストリ、自前の配布先）が求めるメタデータ、識別子、署名の設定、接続先は、同じ実装をビルドするときの経路ごとの入力として組み立てる。登録、審査、チャネルの運用は、配布すると決めてから始める。
 配布しないことを、host の読み込み条件、権限、接続先の認証を緩める理由にしない。
 
-- 実現する: [no-speculation](../../norms/scope/no-speculation.md)、[least-privilege](../../norms/security/least-privilege.md)
+- 実現する: [no-speculation](../../norms/scope/no-speculation.md)、[least-privilege](../../norms/authorization/least-privilege.md)
 - 判定:
   - 手元用と配布用で、別のソースか経路で分岐した実装がある。
   - 手元で読み込むために、配布するバージョンより広い権限か緩い認証を宣言している。
@@ -128,7 +128,7 @@ infrastructure はデプロイ先を自分たちで運用するとき、delivery
 静的にリンクするか同梱した依存の脆弱性は、配布先の更新では直らない。依存を SBOM に残し、依存が修正されるたびに再ビルドしたバージョンを修正の配信経路で届ける。
 OS のパッケージとして配布先のパッケージ管理に載せるなら、その配布の規則に従って共有ライブラリへ動的にリンクし、依存の修正は配布先の更新に任せる。
 
-- 実現する: [fix-delivery-for-distributed](../../norms/supply-chain/fix-delivery-for-distributed.md)、[known-vulnerabilities](../../norms/supply-chain/known-vulnerabilities.md)
+- 実現する: [fix-delivery-for-distributed](../../norms/vulnerabilities/fix-delivery-for-distributed.md)、[known-vulnerabilities](../../norms/vulnerabilities/known-vulnerabilities.md)
 - 前提: `配布: する` の実行ファイル。
 - 判定:
   - 配る実行ファイルが、配布先にあるとは限らない共有ライブラリへ動的にリンクされている。
@@ -142,7 +142,7 @@ OS のパッケージとして配布先のパッケージ管理に載せるな�
 イメージは `root` 以外の固定のユーザーを既定の実行ユーザーにし、実行基盤の宣言で、ルートファイルシステムの読み取り専用化、権限昇格の禁止、不要なケーパビリティの除去を指定する。書き込みが必要な場所は、永続ストレージか一時ストレージとして宣言で与える。
 ダイジェストによる指定は中身を固定するだけで、中身に余分なツールと権限が無いことは示さない。SBOM は、この最終イメージから作る。
 
-- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[known-vulnerabilities](../../norms/supply-chain/known-vulnerabilities.md)
+- 実現する: [least-privilege](../../norms/authorization/least-privilege.md)、[known-vulnerabilities](../../norms/vulnerabilities/known-vulnerabilities.md)
 - 前提: 成果物をコンテナイメージとしてデプロイするか配る。[tools/platforms/nixos](../../tools/platforms/nixos.md) を採用し systemd のユニットから直接起動するシステムは非適用。
 - 判定:
   - 最終イメージに、ビルドツールかソースが残っている。
@@ -160,7 +160,7 @@ OS のパッケージとして配布先のパッケージ管理に載せるな�
 ストア、マーケットプレイス、OS のパッケージの仕組みのように、配布経路が更新の配信と検証を備えるなら、独自の更新機構を作らない。
 配布経路が更新を届けない desktop や拡張に自動更新を付けるなら、更新の配布先を `deploy/infrastructure/` に宣言し、更新機構が署名を検証してから適用する。desktop の更新機構は言語ごとの採用（[rust の publication](../../languages/rust/publication.md)）による。
 
-- 実現する: [fix-delivery-for-distributed](../../norms/supply-chain/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../norms/supply-chain/supply-chain-assurance.md)
+- 実現する: [fix-delivery-for-distributed](../../norms/vulnerabilities/fix-delivery-for-distributed.md)、[supply-chain-assurance](../../norms/supply-chain/supply-chain-assurance.md)
 - 判定:
   - 更新を届ける経路で配る成果物が、独自に更新を確認または取得する機構を持つ。
   - 独自の更新の配布先が宣言に無く、手作業で用意されている。
@@ -169,7 +169,7 @@ OS のパッケージとして配布先のパッケージ管理に載せるな�
 
 署名と来歴は、配布する成果物ではないので求めない。SBOM はデプロイする最終成果物から作る。
 
-- 実現する: [known-vulnerabilities](../../norms/supply-chain/known-vulnerabilities.md)、[pinned-dependencies](../../norms/supply-chain/pinned-dependencies.md)
+- 実現する: [known-vulnerabilities](../../norms/vulnerabilities/known-vulnerabilities.md)、[pinned-dependencies](../../norms/supply-chain/pinned-dependencies.md)
 - 前提: `配布: しない` で、作ったマシンの外のデプロイ先で動かす。
 - 判定:
   - デプロイの宣言が、成果物を可変のタグで指定している。
@@ -190,7 +190,7 @@ deploy は core の業務の型や操作を参照しない。スキーマの移�
 宣言を変更したら、反映の前に実際のデプロイ先との差分（作るもの、変えるもの、消すもの）を出して読み、削除や再作成されるものがあれば使い捨ての環境へ適用して確かめる。権限、公開するエンドポイント、暗号化の設定のように守るべき規則は、宣言に対する自動の検査にする。
 宣言にできない本番への手作業（データの修正、緊急の操作）は、リポジトリに置いたスクリプトとして書き、二人目の確認か自動の検査を通して実行し、実行した記録を残す。
 
-- 実現する: [one-source-per-fact](../../norms/facts/one-source-per-fact.md)、[rebuild-from-loss](../../norms/reliability/rebuild-from-loss.md)、[split-by-change-reason](../../norms/modularity/split-by-change-reason.md)
+- 実現する: [one-source-per-fact](../../norms/facts/one-source-per-fact.md)、[rebuild-from-loss](../../norms/recovery/rebuild-from-loss.md)、[split-by-change-reason](../../norms/modularity/split-by-change-reason.md)
 - 前提: 所有者が運用するデプロイ先がある。
 - 判定:
   - サービスの設定を変えるたびの計画に、共有のエンドポイントかデータストアのリソースが入る。

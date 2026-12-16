@@ -126,7 +126,7 @@ application がスコープの port を宣言し、infrastructure が `NpgsqlCon
 
 ## SQL の値を Dapper のパラメーターで渡す
 
-- 実現する: [structured-interpreter-input](../../norms/security/structured-interpreter-input.md)
+- 実現する: [structured-interpreter-input](../../norms/untrusted-input/structured-interpreter-input.md)
 - 前提: Dapper や Npgsql で値を含む SQL を実行する箇所。
 - 判定: SQL の文字列に `$"..."` の補間や `+` の連結で値が入っている。
 
@@ -155,7 +155,7 @@ var user = connection.QueryFirstOrDefault<UserRecord>(
 
 `unsafe` とネイティブライブラリの呼び出しは、`AllowUnsafeBlocks` を有効にした一つの相互運用のプロジェクト（か infrastructure の一つのファイル）に閉じる。宣言は `LibraryImport` で書き、ネイティブのリソースは `SafeHandle` の派生で保持し、バッファは `Span<T>` と長さを受けて範囲を確かめてから渡す。外へは、どんな入力でも前提を守る安全な API だけを公開する。ネイティブコードから呼ばれるコールバックは本体で例外をすべて捕まえ、エラーコードに変える。
 
-- 実現する: [memory-safety-boundary](../../norms/security/memory-safety-boundary.md)
+- 実現する: [memory-safety-boundary](../../norms/modularity/memory-safety-boundary.md)
 - 判定:
   - `AllowUnsafeBlocks` が相互運用の外のプロジェクトで有効になっている、または `unsafe` か `DllImport`、`LibraryImport` が業務のコードに散っている。
   - ネイティブのリソースを `IntPtr` や `nint` のまま公開 API で受け渡し、`SafeHandle` で寿命を管理していない。

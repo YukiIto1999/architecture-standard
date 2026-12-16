@@ -4,7 +4,7 @@ observability は、何をどの形で観測し、観測を業務とどう切り
 観測（ログ、計測、トレース、エラー報告）は運用のための技術的なイベントで、業務事実（[messaging](../messaging/README.md)）とも、説明責任の証跡（[audit-trail](../audit-trail/README.md)）とも別である。
 一つの実行に付随してレイヤーとプロセスを越えるメタデータ（トレース、相関 ID、期限、キャンセルのシグナル）の作り方、伝え方、載せる内容もこのグループで扱う。
 
-期限とキャンセルの意味と下流への伝播は [concurrency](../concurrency/README.md)、観測に載せる個人情報は [minimize-personal-data](../privacy/minimize-personal-data.md)、観測の指標で定める目標、人を呼び出すアラート、システム外部からの監視は [reliability](../reliability/README.md)、性能の計測は [performance](../performance/README.md) で扱う。
+期限とキャンセルの意味と下流への伝播は [concurrency](../concurrency/README.md)、観測に載せる個人情報は [minimize-personal-data](../privacy/minimize-personal-data.md)、観測の指標で定める目標と性能の計測は [service-levels](../service-levels/README.md)、人を呼び出すアラートとシステム外部からの監視は [alerting](../alerting/README.md) で扱う。
 
 ## 規範
 

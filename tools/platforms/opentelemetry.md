@@ -9,7 +9,7 @@
 OpenTelemetry と、収集の OpenTelemetry Collector を既定とする。
 前提は `寿命: 継続する` のシステムで、テレメトリを集めて観測すること。`実行形態: 常駐` のサーバーと worker が主で、利用者の環境で動く viewer のトレースも同じ Collector へ集める。viewer の計装は実験的な段階にあり、その採用と撤回の契機は [opentelemetry-js](../../languages/typescript/opentelemetry-js.md) で定める。
 人が読むための出力（CLI の出力、診断の文）と短命のスクリプトには非適用である。
-プロファイルのシグナルは仕様が Alpha なので採らず、本番のプロファイラーは Collector と別のツールで動かす（[performance-measurement](../../norms/performance/performance-measurement.md)）。
+プロファイルのシグナルは仕様が Alpha なので採らず、本番のプロファイラーは Collector と別のツールで動かす（[performance-measurement](../../norms/service-levels/performance-measurement.md)）。
 送り先（保存と検索の製品）は SaaS を既定とし、自前で保存するのは、総コストで SaaS を大きく超えるか、データを外部のサービスへ出せない場合に限る。比べる総コストは、SaaS なら取り込み、保存、検索の料金で、自前なら保存と検索の基盤のマシンと容量（保持期間の分）と、運用する人の時間を合わせたものである。
 Collector の送り先の設定で替わるのは、切り替えより後の送信だけである。古い送り先に保存したデータと、送り先の製品に固有のダッシュボード、検索、アラートの設定は移らないので、切り替えは、それらを作り直す手間か、古い送り先を保持期間だけ並行して残すコストを見積もってから行う。
 

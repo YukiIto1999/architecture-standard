@@ -7,7 +7,7 @@ ai は、LLM か学習したモデル（AI モデル）をシステムに組み�
 金銭、安全、権利に直結する判断では、上限と値を規則か人が決め、モデルは却下するか減らす方向にだけ作用させる。
 
 開発の作業に使うエージェント（コードを書くエージェント、レビューのエージェント）の判断は、このグループではなく [process](../../process/README.md) の契約と実践で扱う。
-期待値の独立とモデルによる判定の扱いは [verification](../verification/README.md)、外部依存の呼び出しの期限と再試行とレート制限は [resilience](../resilience/README.md)、出力によるインジェクションへの対策とエージェントの権限は [security](../security/README.md)、出力のパースは [types](../types/README.md) で扱い、このグループはそれらをモデルに当てはめる点だけを書く。
+期待値の独立とモデルによる判定の扱いは [verification-strategy](../verification-strategy/README.md)、外部依存の呼び出しの期限と再試行とレート制限は [resilience](../resilience/README.md)、出力によるインジェクションへの対策は [untrusted-input](../untrusted-input/README.md)、エージェントの権限は [authorization](../authorization/README.md)、出力のパースは [types](../types/README.md) で扱い、このグループはそれらをモデルに当てはめる点だけを書く。
 
 ## 規範
 

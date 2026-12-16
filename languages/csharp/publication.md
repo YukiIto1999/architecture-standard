@@ -139,7 +139,7 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
 
 core と契約の adapter を Native AOT の共有ライブラリとして発行し、公開するアセンブリに `UnmanagedCallersOnly` と `EntryPoint` を指定したエクスポートを置く。エクスポートは protocol の binding から生成した C ABI に従い、blittable な型でバッファのポインターと長さ、要求の識別子と完了通知を受け渡す。
 
-- 実現する: [memory-safety-boundary](../../norms/security/memory-safety-boundary.md)、[information-hiding](../../norms/modularity/information-hiding.md)、[failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)、[resource-release](../../norms/concurrency/resource-release.md)
+- 実現する: [memory-safety-boundary](../../norms/modularity/memory-safety-boundary.md)、[information-hiding](../../norms/modularity/information-hiding.md)、[failure-defect-cancellation](../../norms/failures/failure-defect-cancellation.md)、[resource-release](../../norms/concurrency/resource-release.md)
 - 前提: mobile のシェルに C# の core を同梱する場合。
 - 判定:
   - マネージドオブジェクト、業務の DTO、`Task`、`CancellationToken` が ABI のシグネチャに出ている。

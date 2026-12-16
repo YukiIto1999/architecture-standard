@@ -22,5 +22,5 @@ desktop を持つプロジェクトは対象の OS を決める。対象の OS �
 
 オフラインで動かすなら、core をプロセス内で組み立てるか、埋め込みの surface を同梱する（[runtimes](../README.md)）。配布する場合の署名と更新は [deploy](../../deploy/layout.md) の配布の節による。
 
-- 実現する: [keep-contracts-for-real-consumers](../../../norms/compatibility/keep-contracts-for-real-consumers.md)、[fix-delivery-for-distributed](../../../norms/supply-chain/fix-delivery-for-distributed.md)
+- 実現する: [keep-contracts-for-real-consumers](../../../norms/compatibility/keep-contracts-for-real-consumers.md)、[fix-delivery-for-distributed](../../../norms/vulnerabilities/fix-delivery-for-distributed.md)
 - 判定: シェルと同梱したバックエンドを、片方だけ更新できる。

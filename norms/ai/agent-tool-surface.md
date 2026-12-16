@@ -9,7 +9,7 @@ AI エージェントにシステムを使わせるとき、別のツールの�
 作るインターフェースは既存の API をラップするだけにし、業務の規則と権限の判定をツール側に複製しない。API に無い操作が必要なら、API 側に追加してからラップする。
 ツールは API のエンドポイントごとに一つ作るのではなく、利用者のタスク単位（注文の状況を調べる、など）でまとめ、名前と説明と引数の型を、モデルが選び間違えない語で書く。ツールの数が多いほど、選び間違いと文脈のコストが増える。
 ツールの結果はモデルの文脈に入るので、必要な項目に絞り、大きな一覧はページに分け（[stable-pagination](../apis/stable-pagination.md)）、エラーは次に取れる操作が分かる形で返す（[actionable-errors](../apis/actionable-errors.md)）。
-ツールは委任元の利用者の権限で動かし（[least-privilege](../security/least-privilege.md)）、読み取りのツールと書き込みのツールを分けて、書き込みに承認を求められるようにする（[workflow-before-autonomy](./workflow-before-autonomy.md)）。
+ツールは委任元の利用者の権限で動かし（[least-privilege](../authorization/least-privilege.md)）、読み取りのツールと書き込みのツールを分けて、書き込みに承認を求められるようにする（[workflow-before-autonomy](./workflow-before-autonomy.md)）。
 
 - 強さ: 既定
 - 前提: システムの操作を AI エージェントに使わせるとき。

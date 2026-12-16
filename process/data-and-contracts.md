@@ -7,7 +7,7 @@
 
 ### 守る契約と、意図して変える結果を分けてから変える
 
-切り替えで守る契約と、意図して変える結果を分け、移行の後に何と照合するかを、変える前に決める（[characterize-before-change](../norms/verification/characterize-before-change.md)、[choose-technique-by-property](../norms/verification/choose-technique-by-property.md)）。
+切り替えで守る契約と、意図して変える結果を分け、移行の後に何と照合するかを、変える前に決める（[characterize-before-change](../norms/test-code/characterize-before-change.md)、[choose-technique-by-property](../norms/verification-strategy/choose-technique-by-property.md)）。
 文書に無い暗黙の制約があれば、合理的な小さい変更を一つ仮定し、それで破れる不変条件、利用者が観測する失敗、それを検出する手段までを辿る。辿れない制約は、守る契約として扱う。
 現行の意味、状態の正本、実行経路が分からなければ、先に [unknown-meaning](./unknown-meaning.md) の実践で読み解く。
 
@@ -18,7 +18,7 @@
 
 ### 段階ごとに達成条件、撤退条件、後戻りできない時点を決め、違反で落ちると確かめたセーフティネットを先に置く
 
-移行の各段階に、達成条件、撤退条件、後戻りできない時点を決め、その段階で守る契約を判定するセーフティネットを、変更を適用する前に用意する。セーフティネットが違反を検出できることは、守る性質を破る変更を加えて判定が失敗することで確かめる（[judges-fail-on-violation](../norms/verification/judges-fail-on-violation.md)）。
+移行の各段階に、達成条件、撤退条件、後戻りできない時点を決め、その段階で守る契約を判定するセーフティネットを、変更を適用する前に用意する。セーフティネットが違反を検出できることは、守る性質を破る変更を加えて判定が失敗することで確かめる（[judges-fail-on-violation](../norms/verification-strategy/judges-fail-on-violation.md)）。
 各段階でセーフティネットが緑であることを確かめてから次へ進み、後戻りできない時点の手前では、守る契約の違反と意図しない差が出ないかを観測する期間を置く。
 
 ### データは、切り替えの方式ごとの順序で移す

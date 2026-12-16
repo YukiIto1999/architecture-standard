@@ -7,7 +7,7 @@
 
 ### 急ぎは契機で決める
 
-脆弱性の修正は、[known-vulnerabilities](../norms/supply-chain/known-vulnerabilities.md) が深刻さと悪用の事実ごとに決めた期限で取り込む。それ以外の新しいバージョンは、公開から待つ期間（[dependency-admission](../norms/supply-chain/dependency-admission.md)）を過ぎてから取り込む。修正の期限が待つ期間より短いバージョンだけを待たずに取り込み、そのときも、公開した主体が前のバージョンと同じで、変更がその修正に限ることを確かめる。
+脆弱性の修正は、[known-vulnerabilities](../norms/vulnerabilities/known-vulnerabilities.md) が深刻さと悪用の事実ごとに決めた期限で取り込む。それ以外の新しいバージョンは、公開から待つ期間（[dependency-admission](../norms/supply-chain/dependency-admission.md)）を過ぎてから取り込む。修正の期限が待つ期間より短いバージョンだけを待たずに取り込み、そのときも、公開した主体が前のバージョンと同じで、変更がその修正に限ることを確かめる。
 固定したバージョンが取り下げられたら、取り込みを止めて理由を確かめる。レジストリを経由しない依存では、公開の時刻を配布元の記録で、取り下げを配布元の告知で確かめる。
 
 ### 出所と変更を確かめる

@@ -1,10 +1,10 @@
 # migration
 
-migration は、スキーマとデータストアをどう移行するかを決める規範のグループである。
+migration は、保存したデータのスキーマと置き場をどう移すかを決める規範のグループである。
 移行の途中で動いているプログラムを壊さず、新旧の正本に同時に別々の書き込みを受けさせず、保存済みの事実の意味と値を保つ。
 移した後の新旧を何で比べるかは [migration-reconciliation](./migration-reconciliation.md) だけが定め、バージョンの混在する保存データの読み方は [self-describing-versions](./self-describing-versions.md) が定める。
 
-[change](../change/README.md) の段階的で戻せる変更と、戻れなくなるステップの前の照合（[verify-before-no-return](../change/verify-before-no-return.md)）を、スキーマとデータストアの切り替えとして詳細化する。
+コードと設定の変更は [change](../change/README.md) が扱い、このグループの規範は、change の段階的で戻せる変更と、戻れなくなるステップの前の照合（[verify-before-no-return](../change/verify-before-no-return.md)）を、スキーマとデータストアの切り替えとして詳細化する。
 移す作業の実践と止める条件は [process/data-and-contracts](../../process/data-and-contracts.md) が定める。
 無停止での移行は `計画停止: 許さない` のシステムの条件であり、このグループの前提ではない。
 

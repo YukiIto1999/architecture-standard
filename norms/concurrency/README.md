@@ -1,6 +1,6 @@
 # concurrency
 
-concurrency は、非同期と並行の実行について、所有、終了、キャンセル、共有をどう決めるかを定める規範のグループである。
+concurrency は、並行に動く実行を、誰が所有し、どう終わらせ、何を共有させるかを決める規範のグループである。
 始めた処理には所有者がいる。キャンセルと期限は下流へ届き、途中で中断できない副作用は中断されず、終了は一つに決まり、リソースはすべての終了経路で解放される。
 キャンセル、期限、待ち合わせ（join）、終了の分類、リソースの解放の語はこのグループが定め、[effects](../effects/README.md)、[failures](../failures/README.md)、[observability](../observability/README.md)、[lifecycle](../lifecycle/README.md) はここを参照する。
 

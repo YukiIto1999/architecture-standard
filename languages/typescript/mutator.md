@@ -6,7 +6,7 @@
 
 ## 採用
 
-@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。ミューテーション分析を使うかは [proportional-verification](../../norms/verification/proportional-verification.md) が決める。レポートの読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) にある。採用する @mizchi/mutator と `vite-plus` のバージョンの組は、既知の欠陥を埋め込んだ確認でそのミュータントが検出されることを確かめてから固定する。
+@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。ミューテーション分析を使うかは [proportional-verification](../../norms/verification-strategy/proportional-verification.md) が決める。レポートの読み方は [inspection](./inspection.md)、分析の時点と範囲は [process/checks](../../process/checks.md#分析は受入から切り離しリソースの上限の中で実行する) にある。採用する @mizchi/mutator と `vite-plus` のバージョンの組は、既知の欠陥を埋め込んだ確認でそのミュータントが検出されることを確かめてから固定する。
 
 現行の設定（2026-12-02 確認、@mizchi/mutator 0.5.5）:
 
@@ -14,7 +14,7 @@
 - 弱いミューテーション（weak mutation）は、到達するテストが値を変えないミュータントを、実行せずに `Survived` と判定する。
 - テストが子プロセスで実行するソースのミュータントは観測されず、`possibly reached in a child process` として別に報告される。
 - `--since` は差分に触れるミュータントだけを選ぶので、テストの編集によって検出されなくなったミュータントに気付かない。`--include-test-changes` を付けると、変更したテストがカバーするミュータントも選ぶ。
-- `thresholds.break`、`--fail-on-survived`、クリティカルリージョンは終了ステータス 2 で品質ゲートを作るので、設定しない（[coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)）。
+- `thresholds.break`、`--fail-on-survived`、クリティカルリージョンは終了ステータス 2 で品質ゲートを作るので、設定しない（[coverage-and-mutation-as-leads](../../norms/verification-strategy/coverage-and-mutation-as-leads.md)）。
 
 ## 判断基準
 

@@ -9,13 +9,13 @@
 
 いまの遅さが目標の範囲内にあることは、劣化と容量の調査を打ち切る理由にならない。
 
-- 症状（報告かアラートで分かった遅さ）: 目標の指標（[service-level-objectives](../norms/reliability/service-level-objectives.md)）で、どの経路のどのパーセンタイルがどれだけ外れたかを確かめる。
-- 比較で見つけた劣化: どの変更で変わったかを時系列から絞り込み、目標を外れるかで直すかを決める（[performance-regression-detection](../norms/performance/performance-regression-detection.md)）。直さなくても、原因の変更と変化量を記録に残す。
-- 容量の警告: 増加の傾向から上限に達する時期を見積もり、移す、分ける、増やす、上限の引き上げを申請するのにかかる時間と比べる（[capacity-headroom](../norms/performance/capacity-headroom.md)）。
+- 症状（報告かアラートで分かった遅さ）: 目標の指標（[service-level-objectives](../norms/service-levels/service-level-objectives.md)）で、どの経路のどのパーセンタイルがどれだけ外れたかを確かめる。
+- 比較で見つけた劣化: どの変更で変わったかを時系列から絞り込み、目標を外れるかで直すかを決める（[performance-regression-detection](../norms/service-levels/performance-regression-detection.md)）。直さなくても、原因の変更と変化量を記録に残す。
+- 容量の警告: 増加の傾向から上限に達する時期を見積もり、移す、分ける、増やす、上限の引き上げを申請するのにかかる時間と比べる（[capacity-headroom](../norms/service-levels/capacity-headroom.md)）。
 
 ### 本番の形を再現する条件で、修正の前の値を測る
 
-本番の負荷の形、データ量、キャッシュの状態を再現する条件を決め、修正の前の値をその条件で測る（[performance-measurement](../norms/performance/performance-measurement.md)）。
+本番の負荷の形、データ量、キャッシュの状態を再現する条件を決め、修正の前の値をその条件で測る（[performance-measurement](../norms/service-levels/performance-measurement.md)）。
 
 ### 原因は測って絞り、推測で箇所を決めない
 

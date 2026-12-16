@@ -17,7 +17,7 @@ TypeScript の検査の手段を置く。個々の規範の破れを見つける
 
 検証のコマンドは TypeScript の `tsc --noEmit` を実行する。`vp check` の型検査は TypeScript の移植（[tsrs](./tsrs.md)）が行うので、型検査の正本にはしない。
 
-- 実現する: [machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [machine-enforced-constraints](../../norms/verification-strategy/machine-enforced-constraints.md)
 - 判定:
   - `tsconfig.json` で `strict`、`noUncheckedIndexedAccess`、`exactOptionalPropertyTypes` のどれかが無効になっている。
   - `vp check` の診断だけで型検査を済ませているか、`tsc` でファイルを出力している。
@@ -84,8 +84,8 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [cucumber-js](./cucumber-js.md) を使う。フィーチャーファイルのステップ、ステップバインディング、ステップバインディングが呼ぶ公開 API の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証のコマンドに置く。公開 API を他の言語（core の Rust など）が所有するなら、Vitest を使っていても Cucumber.js は要らない。
 
-- 実現する: [executable-specification](../../norms/verification/executable-specification.md)、[enumerate-required-elements](../../norms/verification/enumerate-required-elements.md)
-- 前提: TypeScript の実装単位が、業務語彙のシナリオで検証される公開 API を所有し、[executable-specification](../../norms/verification/executable-specification.md) が Gherkin を選ぶシステムである。
+- 実現する: [executable-specification](../../norms/verification-strategy/executable-specification.md)、[enumerate-required-elements](../../norms/verification-strategy/enumerate-required-elements.md)
+- 前提: TypeScript の実装単位が、業務語彙のシナリオで検証される公開 API を所有し、[executable-specification](../../norms/verification-strategy/executable-specification.md) が Gherkin を選ぶシステムである。
 - 判定:
   - 他の言語のランタイムで実行するシナリオを、Cucumber.js でも実行している。
   - フィーチャーファイル、ステップバインディング、公開 API の対応の欠落か余剰を、突き合わせの検査が失敗にしない。
@@ -94,7 +94,7 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [vitest](./vitest.md) のカバレッジを使う。
 
-- 実現する: [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)
+- 実現する: [coverage-and-mutation-as-leads](../../norms/verification-strategy/coverage-and-mutation-as-leads.md)
 - 判定:
   - カバレッジの下限で検証のコマンドかリリースを止めている。
   - 行だけを数えていて、実行した行の中にある未実行の分岐が見えない。
@@ -103,7 +103,7 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [mutator](./mutator.md) のレポートの `Survived` と `NoCoverage` には、テストの不足のほか、分析が成り立たなかったミュータント、型として成立しないミュータント、等価ミュータントが混ざりうる。カバーするテストが実行されたことと、ミュータントが型として成立することを確かめたものだけを未検出として扱う。レポート、要約、ログ、終了ステータスは生のまま残す。
 
-- 実現する: [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)
+- 実現する: [coverage-and-mutation-as-leads](../../norms/verification-strategy/coverage-and-mutation-as-leads.md)
 - 判定:
   - ミュータントの型検査を無効にした実行の結果を使っているか、`Survived` と `NoCoverage` の件数をそのまま未検出として数えている。
   - ツールの承認機能でステータスを書き換えているか、品質ゲート（スコアや生存数のしきい値）で終了ステータスを失敗にしている。
@@ -112,7 +112,7 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 [playwright](./playwright.md) の Playwright Test に操作とアサーションを直接書き、Gherkin から変換するレイヤーを置かない。ロケーターはロール、ラベル、テキストで一意に決める。
 
-- 実現する: [deterministic-tests](../../norms/verification/deterministic-tests.md)
+- 実現する: [deterministic-tests](../../norms/test-code/deterministic-tests.md)
 - 前提: 継続して守る UI の経路がある viewer。
 - 判定: 固定の待機（`waitForTimeout` など）で結果を待っているか、CSS の構造に依存したロケーターで要素を選んでいる。
 
@@ -120,7 +120,7 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 Playwright でブラウザに入力し、状態やフィードバックが表示された時刻を測る。
 
-- 実現する: [immediate-feedback](../../norms/experience/immediate-feedback.md)
+- 実現する: [immediate-feedback](../../norms/interaction/immediate-feedback.md)
 - 判定:
   - ハンドラーの起動やサーバーの完了の時刻を、表示の時刻として扱っている。
   - 表示時刻の計測を、e2e のスモークテストに加えている。
@@ -129,7 +129,7 @@ Playwright でブラウザに入力し、状態やフィードバックが表示
 
 ベースライン画像（または同じ環境を使う画像の集合）は、実行イメージのダイジェスト、OS、アーキテクチャ、ハードウェアレンダリングの分類、Playwright とブラウザのバージョン、ヘッドレスモード、フォントマニフェストのダイジェスト、ビューポートのメタデータと組でバージョン管理する。メタデータと現在の環境を同じ正規のシリアライズ形式からフィンガープリントにし、`toHaveScreenshot` の前に照合する。フィンガープリントが無いと、ベースラインとの差が環境の差かリグレッションかを判別できない。
 
-- 実現する: [environment-bound-baselines](../../norms/verification/environment-bound-baselines.md)
+- 実現する: [environment-bound-baselines](../../norms/test-code/environment-bound-baselines.md)
 - 前提: ビジュアルの差分を継続して検査する場合。
 - 判定:
   - メタデータの無いベースライン画像があるか、メタデータが上の項目のどれかを欠く。
@@ -139,7 +139,7 @@ Playwright でブラウザに入力し、状態やフィードバックが表示
 
 ## アクセシビリティは、axe の自動検査と Playwright の実測を描画の状態ごとに行う
 
-実ブラウザの描画で、操作後の各状態に [axe-core-playwright](./axe-core-playwright.md) を適用する。axe が判定し切れないもの（キーボードでの到達性、ポインターターゲットの大きさ、例外を含むコントラスト）は、Playwright での操作と表示後の値の実測で確かめる。コンポーネントとページの描画は結合テスト、ルートと実際の応答を通す性質は e2e に置く（[test-scope-by-failure-causes](../../norms/verification/test-scope-by-failure-causes.md)）。
+実ブラウザの描画で、操作後の各状態に [axe-core-playwright](./axe-core-playwright.md) を適用する。axe が判定し切れないもの（キーボードでの到達性、ポインターターゲットの大きさ、例外を含むコントラスト）は、Playwright での操作と表示後の値の実測で確かめる。コンポーネントとページの描画は結合テスト、ルートと実際の応答を通す性質は e2e に置く（[test-scope-by-failure-causes](../../norms/test-code/test-scope-by-failure-causes.md)）。
 
 - 実現する: [wcag-conformance](../../norms/accessibility/wcag-conformance.md)、[keyboard-operation](../../norms/accessibility/keyboard-operation.md)
 - 判定:

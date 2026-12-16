@@ -8,7 +8,7 @@ Rust の検査ツールの設定を置く。各規範の検査の兆候は、そ
 skeleton の境界をワークスペースのクレートに分け、Cargo の依存で向きを強制する。クレートの依存で表せない規則（レイヤー間の参照の禁止、公開 API、配置）は、ルートの `tests/` に置く [syn](./syn.md) の構造検査で確かめる。
 `cargo metadata` の `dep_kinds` にある `normal`、`dev`、`build` は Cargo における参照の種類であって、成果物の段階ではない。`normal` の参照先が手続き的マクロのクレートなら、コンパイル時のビルドの依存として数える。
 
-- 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)、[machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [stable-abstract-dependencies](../../norms/modularity/stable-abstract-dependencies.md)、[machine-enforced-constraints](../../norms/verification-strategy/machine-enforced-constraints.md)
 - 前提: 複数のクレートを持つワークスペース。一つのクレートで足りる対象は、モジュールの可視性と構造検査だけでよい。
 - 判定:
   - 本番の成果物におけるランタイムの推移的な依存の全体に、ビルド用かテスト用のクレートが入っても構造検査が通る。
@@ -19,7 +19,7 @@ skeleton の境界をワークスペースのクレートに分け、Cargo の�
 lint は `[workspace.lints]` に一か所で置き、すべてのメンバーの `Cargo.toml` に `[lints] workspace = true` を書く。この行が無いメンバーはワークスペースの lint を継承しない。
 `Cargo.toml` の `[lints]` はターゲットごとに上書きできないので、テストだけの緩和は `clippy.toml` の `allow-*-in-tests` で行う。しきい値を既定から緩めるときは逸脱として記録する。
 
-- 実現する: [machine-enforced-constraints](../../norms/verification/machine-enforced-constraints.md)
+- 実現する: [machine-enforced-constraints](../../norms/verification-strategy/machine-enforced-constraints.md)
 - 判定:
   - `[lints] workspace = true` の無いメンバーがあり、構造検査が拒否しない。
   - rustc か Clippy の警告が出ても、検証のコマンドが通る。
@@ -84,7 +84,7 @@ disallowed-names = ["data", "info", "temp", "tmp"]
 
 `cargo llvm-cov nextest --json` でリージョンと行のレポートを残し、未実行のリージョンを読んで検証の不足を探す。
 
-- 実現する: [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)
+- 実現する: [coverage-and-mutation-as-leads](../../norms/verification-strategy/coverage-and-mutation-as-leads.md)
 - 判定:
   - 検証のコマンドが `--fail-under-regions`、`--fail-under-lines` の終了値で、Git のコミット、プッシュ、リリースを止めている。
   - `nightly` を必要とする分岐の計測を、`stable` のツールチェーンで実行する検証のコマンドに組み込んでいる。
@@ -94,7 +94,7 @@ disallowed-names = ["data", "info", "temp", "tmp"]
 変更した箇所は、`git diff` をファイルに保存して `--in-diff` に渡して選ぶ。`--in-diff` は変更した行だけを選び、変更していない影響先を選ばない。テストだけを変えた差分では何も選ばないので、変えたテストがカバーするパッケージを `--package` で別に選ぶ。影響先のパッケージは `--package` を指定した別の実行で選び、ツールで選べない影響先は未分析として残す。
 終了コードは生の値のまま保存し、レポートで、検出されなかったミュータント、コンパイルできないミュータント、タイムアウト、ベースラインの失敗を分ける。ベースラインの失敗や、実行したテストが 0 件であることは、分析が成立していないことを示す。
 
-- 実現する: [coverage-and-mutation-as-leads](../../norms/verification/coverage-and-mutation-as-leads.md)
+- 実現する: [coverage-and-mutation-as-leads](../../norms/verification-strategy/coverage-and-mutation-as-leads.md)
 - 判定:
   - cargo-mutants の非ゼロの終了コードか未検出の件数で、Git のコミット、プッシュ、リリースを止めている。
   - ベースラインの失敗、コンパイルできないミュータント、タイムアウトを、検出されなかったミュータントとして数えている。

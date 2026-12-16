@@ -38,7 +38,7 @@ devenv を既定とする。
 
 開発用の依存サービスの初期化は、宣言したシードデータか生成したデータで行う。本番の資格情報は、開発環境の宣言と `.env` に置かない。
 
-- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[minimize-personal-data](../../norms/privacy/minimize-personal-data.md)
+- 実現する: [least-privilege](../../norms/authorization/least-privilege.md)、[minimize-personal-data](../../norms/privacy/minimize-personal-data.md)
 - 前提: 開発用の依存サービスを起動する。
 - 判定:
   - 開発環境の宣言か初期化の手順が、本番データのコピーか本番の資格情報を読む。

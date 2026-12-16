@@ -1,8 +1,8 @@
 ## 設定は起動時に全体を検証し、型付きの値として内側へ渡す
 
 設定は起動時に一度だけ読んで全体を検証し、不正なら項目と理由を示す。
-処理は型付きの設定だけを受け取り、既定値もその型の一箇所で宣言する。設定の誤りを、最初に使う要求まで隠さず起動の時点で見つける。
-どのソースから読むかは [single-config-source](./single-config-source.md) が扱う。検証に失敗したときに要求を受け付ける前に停止すること、および起動完了の示し方は [fast-validated-startup](../lifecycle/fast-validated-startup.md) が扱う。
+処理は型付きの設定だけを受け取り、既定値もその型の一箇所で宣言する。設定の誤りを、最初に使う箇所まで隠さず起動の時点で見つける。
+どのソースから読むかは [single-config-source](./single-config-source.md) が扱う。検証に失敗したら処理を受ける前に止まることと、起動の完了の示し方は [fast-validated-startup](../lifecycle/fast-validated-startup.md) が扱う。
 
 - 強さ: 既定
 - 前提: 設定を外から受け取るプロセス。

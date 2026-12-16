@@ -100,7 +100,7 @@ routes は操作ごとの手書きのデコード・ディスパッチ・エン�
 
 ## レート制限のカウンターは bff/throttle の adapter から一時データのストアに置き、超えた要求は 429 で拒む
 
-全体の上限の要否と値は、[service-level-objectives](../../../norms/reliability/service-level-objectives.md) の目標と測った容量から決める。主体ごとの値は [client-quotas](../../../norms/resilience/client-quotas.md) に従って決める。測った処理の限界から優先する処理と余裕を差し引いた容量を配分し、主体ごとに約束する量の和を配分する容量より大きくしない。値の根拠は client-quotas の配分の一つに置き、ここに別の算定を書かない。
+全体の上限の要否と値は、[service-level-objectives](../../../norms/service-levels/service-level-objectives.md) の目標と測った容量から決める。主体ごとの値は [client-quotas](../../../norms/resilience/client-quotas.md) に従って決める。測った処理の限界から優先する処理と余裕を差し引いた容量を配分し、主体ごとに約束する量の和を配分する容量より大きくしない。値の根拠は client-quotas の配分の一つに置き、ここに別の算定を書かない。
 超えた要求は受け付けた形にせず、429 と `Retry-After` で返す。
 カウンターのキーは、認証後のエンドポイントでは認証した主体か API キー（`テナント: 複数` ならテナントも）にし、IP アドレスは認証前のエンドポイントだけで使う。操作ごとの重みは throttle の adapter が持つ。
 

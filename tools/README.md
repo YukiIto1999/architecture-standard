@@ -22,7 +22,7 @@ tools は、言語に依存しない開発とリリースのツールと自運�
 | 独立したリポジトリの機構の取り込み | [vendoring](./build/vendoring.md) | 独立したリポジトリの機構をソースで共有する |
 | 公開契約の記述と生成 | [TypeSpec と contract-generator](./build/typespec.md) | [single-contract-source](../norms/contracts/single-contract-source.md) が適用され、契約の両端の言語が違う |
 | SBOM の生成 | [Syft](./build/syft.md) | [deploy](../structure/deploy/layout.md) が SBOM を作ると定める成果物 |
-| 依存の既知脆弱性の検査 | [OSV-Scanner](./build/osv-scanner.md) | [known-vulnerabilities](../norms/supply-chain/known-vulnerabilities.md) の前提 |
+| 依存の既知脆弱性の検査 | [OSV-Scanner](./build/osv-scanner.md) | [known-vulnerabilities](../norms/vulnerabilities/known-vulnerabilities.md) の前提 |
 | ソースと文書のバージョン管理 | [Git](./build/git.md) | ソースか文書をバージョン管理する |
 | 成果物の署名と来歴 | [Cosign](./build/cosign.md) | [deploy](../structure/deploy/layout.md) の配布形態の表で Cosign を使う形態 |
 | 契約駆動のファジング | [Schemathesis](./build/schemathesis.md) | OpenAPI を出力する HTTP API を持つ |

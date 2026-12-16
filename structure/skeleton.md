@@ -155,7 +155,7 @@ training は学習に使う言語の依存の固定と開発環境を自分で�
 training が製品のソースを参照しないことと、training の検査が何を読むかは別である。検査を選ぶ条件はディレクトリで決めず、そのタスクが読む入力をタスクの入力に宣言して決める。入力には `training/` のファイルに加え、検査を登録して引数を決めるルートのタスク定義、学習の言語のロックファイルとツールチェーンの固定を含める（[tools/build/nx](../tools/build/nx.md#受入のコマンドは-nx-affected-にしタスクが読む入力を-inputs-に宣言して選択とキャッシュキーの両方に使う)）。製品だけの変更では選ばれず、ルートの定義の変更では選ばれる。
 学習した重みと合成したデータはパッケージとして製品へ渡す。製品のテストが training の作ったファイルを使うなら、コピーして由来を添えて追跡し、テストから training を呼ばない。
 
-- 実現する: [split-by-change-reason](../norms/modularity/split-by-change-reason.md)、[versioned-model-changes](../norms/ai/versioned-model-changes.md)、[eval-data-separation](../norms/ai/eval-data-separation.md)、[proportional-verification](../norms/verification/proportional-verification.md)
+- 実現する: [split-by-change-reason](../norms/modularity/split-by-change-reason.md)、[versioned-model-changes](../norms/ai/versioned-model-changes.md)、[eval-data-separation](../norms/ai/eval-data-separation.md)、[proportional-verification](../norms/verification-strategy/proportional-verification.md)
 - 前提: `AI モデル: あり` のシステムで、製品が実行時に読むモデルを同じリポジトリで学習するか調整する。外部のモデルをそのまま使うシステムには当てはまらない。
 - 判定:
   - 製品のソース、ビルド、テスト、実行時のどれかが training を参照している。
@@ -175,7 +175,7 @@ training が製品のソースを参照しないことと、training の検査�
 単一の言語で単一のパッケージなら、言語ネイティブのタスク実行を使う。
 言語かパッケージが二つ以上ならルートをワークスペースにし、オーケストレーター（採用は [tools/build/nx](../tools/build/nx.md)）はタスクグラフの順序、`affected` による選択、キャッシュだけを担う。
 
-- 実現する: [machine-enforced-constraints](../norms/verification/machine-enforced-constraints.md)、[consistent-patterns](../norms/code/consistent-patterns.md)
+- 実現する: [machine-enforced-constraints](../norms/verification-strategy/machine-enforced-constraints.md)、[consistent-patterns](../norms/code/consistent-patterns.md)
 - 判定: 検証を実行するのに、パッケージごとに別のコマンドを順に打つ必要がある。
 
 ## デプロイと配布の定義は deploy に置く
@@ -257,7 +257,7 @@ training が製品のソースを参照しないことと、training の検査�
 検査の対象の単位（コンテキスト、機構、surface、runtime）は実際のフォルダから導き、単位を足しても検査から漏れないようにする。
 言語ごとの検査は [languages](../languages/) の各言語の `inspection.md` に従う。該当する `inspection.md` がなければ、同じ依存の表を検査する手段をプロジェクトが選ぶ。
 
-- 実現する: [machine-enforced-constraints](../norms/verification/machine-enforced-constraints.md)
+- 実現する: [machine-enforced-constraints](../norms/verification-strategy/machine-enforced-constraints.md)
 - 前提: ルートが二つ以上のパッケージに分かれている。
 - 判定:
   - 依存の表に無い辺が、検査に落ちずに入っている。

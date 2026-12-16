@@ -3,7 +3,7 @@
 modularity は、コードの単位をどう分け、依存をどの向きにするかを決める規範のグループである。
 何を同じモデルやモジュールに入れて何を分けるか、境界を越える結合をどこまで弱めるか、依存をどちらへ向けるかを決める。
 コンポジションルートと port は、依存の向きを実現する既定のやり方である。
-同じ階層の兄弟を同じ分類の問いに同じ粒度で答えさせることも、ここで決める。
+同じ階層の兄弟を同じ分類の問いに同じ粒度で答えさせることも、言語のメモリ安全性の外に出る操作を最小の単位に閉じ込めることも、ここで決める。
 
 業務のコンテキストとデプロイの単位の切り方は [architecture](../architecture/README.md)、副作用の置き場と表し方は [effects](../effects/README.md)、プロセスと core の組み立ての置き場は [structure/core/composition](../../structure/core/composition.md) で扱う。
 
@@ -13,6 +13,7 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
 
 | 規範 | 強さ | 前提 |
 |---|---|---|
+| [言語のメモリ安全性の外に出る操作は最小の範囲に限定し、安全な公開 API の裏に隠す](./memory-safety-boundary.md) | 必須 | メモリ安全な言語で書いたシステムのうち、上の操作を自分のコードで使うもの。 |
 | [同じ階層の兄弟は、同じ分類の問いに同じ粒度で答える](./classification-granularity.md) | 既定 | 兄弟が増え、読み手に分類の基準が要るようになった階層。 |
 | [具体の選択はコンポジションルートだけが行い、構成要素は依存を型に現れる形で受け取る](./composition-root.md) | 既定 | システムが差し替える詳細を持つアプリケーションである。 |
 | [結合の強さを、要素の距離と変わりやすさに見合わせる](./coupling-by-distance.md) | 既定 | モジュールの境界の外へ出る依存。 |
@@ -23,6 +24,11 @@ modularity は、コードの単位をどう分け、依存をどの向きにす
 
 ### 手段
 
+- [memory-safety-boundary](./memory-safety-boundary.md)
+  - [`unsafe` と P/Invoke は一つの相互運用のプロジェクトに閉じ、SafeHandle と範囲を検証する安全な API の裏に置く](../../languages/csharp/connection.md#unsafe-と-pinvoke-は一つの相互運用のプロジェクトに閉じsafehandle-と範囲を検証する安全な-api-の裏に置く)（languages/csharp/connection.md）
+  - [mobile へ埋め込む core は Native AOT の共有ライブラリにし、blittable な C ABI だけを公開する](../../languages/csharp/publication.md#mobile-へ埋め込む-core-は-native-aot-の共有ライブラリにしblittable-な-c-abi-だけを公開する)（languages/csharp/publication.md）
+  - [`unsafe` と FFI は専用モジュールの安全なラッパーに閉じ込め、各 `unsafe` ブロックに `// SAFETY:` で前提を書く](../../languages/rust/connection.md#unsafe-と-ffi-は専用モジュールの安全なラッパーに閉じ込め各-unsafe-ブロックに--safety-で前提を書く)（languages/rust/connection.md）
+  - [言語の違う単位は既定で別のプロセスと protocol でつなぎ、同じプロセスのネイティブの ABI は別のプロセスを置けない host か計測の根拠があるときに限る](../../languages/selection.md#言語の違う単位は既定で別のプロセスと-protocol-でつなぎ同じプロセスのネイティブの-abi-は別のプロセスを置けない-host-か計測の根拠があるときに限る)（languages/selection.md）
 - [classification-granularity](./classification-granularity.md)
   - [host の中で動く surface と host を、surfaces と runtimes に分けて置く](../../structure/skeleton.md#host-の中で動く-surface-と-host-をsurfaces-と-runtimes-に分けて置く)（structure/skeleton.md）
 - [composition-root](./composition-root.md)

@@ -1,7 +1,7 @@
 # accessibility
 
-accessibility は、誰もが使える UI にするために何を満たすかを決める規範のグループで、入力の手段（キーボード、ポインター、支援技術）や知覚の違いによらず、UI を操作し識別できることを保証する。
-[experience](../experience/README.md) の最低保証である。
+accessibility は、障害のある人を含む誰もが使えるよう、UI と配る文書がどの基準を満たすかを決める規範のグループで、入力の手段（キーボード、ポインター、支援技術）や知覚の違いによらず、UI を操作し識別できることを保証する。
+利用者の操作への応え方は [interaction](../interaction/README.md)、画面に見せるものは [presentation](../presentation/README.md) が扱う。
 
 画面の基準は WCAG 2.2 の適合レベル AA を参照によって採用し、基準の本文はここにコピーしない。
 

@@ -39,7 +39,7 @@ background のエントリポイントはリスナーをその同期の実行中
 
 利用者が選んだタブへの一時的な操作は `activeTab` と `scripting` で行い、ホストの権限は通信先に要るものだけにする。ホストの権限はブラウザの到達範囲で、サーバーの操作の認可を代替しない。コンテキスト間のメッセージは同じ契約から生成した codec で検証し、受信側は送信者の拡張 ID、origin、タブ、フレームのうち許可に要る属性を照合する。コンテンツスクリプトと外部ページからのメッセージは信頼境界の外からの入力として扱う。
 
-- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[minimal-attack-surface](../../norms/security/minimal-attack-surface.md)、[parse-at-boundary](../../norms/types/parse-at-boundary.md)、[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)
+- 実現する: [least-privilege](../../norms/authorization/least-privilege.md)、[minimal-attack-surface](../../norms/threats/minimal-attack-surface.md)、[parse-at-boundary](../../norms/types/parse-at-boundary.md)、[sealed-secret-type](../../norms/secrets/sealed-secret-type.md)
 - 前提: Chromium の extension。
 - 判定:
   - マニフェストの API 権限かホストの権限に、実装する操作と通信先に要らないもの（全サイトへの常時アクセスなど）がある。権限の拒否や撤回の後に、権限を足して黙って再実行している。

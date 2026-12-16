@@ -1,11 +1,11 @@
 # persistence
 
-persistence は、スキーマ（テーブルとファイル、キー、制約）と物理的な最適化、データストア製品の数をどう決めるかの規範のグループである。
+persistence は、データを、どのスキーマ（テーブルとファイル、キー、制約）とどのデータストアで永続化するかを決める規範のグループである。
 リレーショナルデータベースについてはキー、制約、欠損値、文字列の比較、クエリの数、物理的な最適化とパーティショニングを扱い、ファイルについては内容の置き換えと複数の書き手の排他制御を扱う。どのデータストアの製品をいくつ使うかもここで決める。
 [facts](../facts/README.md) での判断をスキーマに詳細化し、リレーションの意図はデータ層が不正な書き込みを拒否できる形で表し、消すべき値が残らないようにデータを分ける。
 データを分類する語（リソース、業務事実、可変属性、定義、期間、導出データ）は facts が定める。
 
-一つのコミットに何を含め、書き込みの経路をどう閉じるかは [consistency](../consistency/README.md)、稼働中の構造の切り替えは [migration](../migration/README.md)、短命な導出データは [caching](../caching/README.md)、個人情報の保持と消去の契約は [privacy](../privacy/README.md)、テナントの分離は [tenant-isolation](../tenancy/tenant-isolation.md) が扱う。
+一つのコミットに何を含め、書き込みの経路をどう閉じるかは [consistency](../consistency/README.md)、稼働中の構造の切り替えは [migration](../migration/README.md)、短命な導出データは [caching](../caching/README.md)、個人情報の保持と消去の契約は [privacy](../privacy/README.md)、テナントの分離とテナントを含むテーブルの制約は [tenancy](../tenancy/README.md) が扱う。
 データストアの採用と、その製品での実現方法は [tools/platforms/postgresql](../../tools/platforms/postgresql.md) と [tools/platforms/valkey](../../tools/platforms/valkey.md) が扱う。
 
 ## 規範
@@ -27,7 +27,6 @@ persistence は、スキーマ（テーブルとファイル、キー、制約�
 | [テーブル間の関係の意図は制約で表し、制約で表せない不変条件だけを書き込みの経路で守る](./relational-constraints.md) | 既定 | `永続データ: 作り直せる / 作り直せない`。 |
 | [リソースの単位と同一性を業務の言葉で決めてから、生成した後に変えないキーを置く](./resource-identity.md) | 既定 | `永続データ: 作り直せる / 作り直せない`。 |
 | [文字列の同一性と並び順の規則は、比べる目的ごとに決め、保存先と比べるコードで同じ規則にする](./string-equality.md) | 既定 | システムが、文字列を識別子の一意性、検索、並び順、ファイルの名前に使う。 |
-| [テナントの行を持つテーブルは、テナントを含む一意制約と複合外部キーで、他のテナントの行との衝突と参照を拒む](./tenant-scoped-rows.md) | 既定 | `テナント: 複数`。 |
 
 ### 手段
 
@@ -35,7 +34,5 @@ persistence は、スキーマ（テーブルとファイル、キー、制約�
   - [パーティション化したテーブルで一意性を守る値は、パーティションキーの列をすべて含める](../../tools/platforms/postgresql.md#パーティション化したテーブルで一意性を守る値はパーティションキーの列をすべて含める)（tools/platforms/postgresql.md）
 - [resource-identity](./resource-identity.md)
   - [代理キーは識別列で採番し、外部に公開するキーか外部で採番するキーは `uuidv7()` を既定値にし、作成時刻を隠す対象には別に乱数の公開識別子を置く](../../tools/platforms/postgresql.md#代理キーは識別列で採番し外部に公開するキーか外部で採番するキーは-uuidv7-を既定値にし作成時刻を隠す対象には別に乱数の公開識別子を置く)（tools/platforms/postgresql.md）
-- [tenant-scoped-rows](./tenant-scoped-rows.md)
-  - [テナントの行を持つテーブルは、一意制約と外部キーにテナントの列を含める](../../tools/platforms/postgresql.md#テナントの行を持つテーブルは一意制約と外部キーにテナントの列を含める)（tools/platforms/postgresql.md）
 
 <!-- generated:end -->

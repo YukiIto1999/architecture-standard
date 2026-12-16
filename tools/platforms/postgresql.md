@@ -196,7 +196,7 @@ CREATE TABLE applied_requests (
 
 一意制約は `UNIQUE (tenant_id, ...)`、外部キーは `FOREIGN KEY (tenant_id, parent_id) REFERENCES parent (tenant_id, id)` の形にし、参照先にも `(tenant_id, id)` の一意制約を置く。
 
-- 実現する: [tenant-scoped-rows](../../norms/persistence/tenant-scoped-rows.md)
+- 実現する: [tenant-scoped-rows](../../norms/tenancy/tenant-scoped-rows.md)
 - 判定:
   - テナントの行を持つテーブルの一意制約か外部キーに、テナントの列が無い。
 

@@ -60,7 +60,7 @@ CLI の入出力（引数、標準入出力、終了ステータス、ターミ�
 標準入力で業務データを受ける場合は、確認の入力に同じチャネルを使わない。
 装飾は描画先のターミナルの能力と利用者の明示の指定で選び、非 TTY では線形の結果と診断を返す。
 
-- 実現する: [non-interactive-callers](../../../norms/experience/non-interactive-callers.md)、[error-prevention-recovery](../../../norms/experience/error-prevention-recovery.md)
+- 実現する: [non-interactive-callers](../../../norms/interaction/non-interactive-callers.md)、[error-prevention-recovery](../../../norms/interaction/error-prevention-recovery.md)
 - 判定:
   - 非対話の実行で、プロンプトを待って止まる。
   - 標準入力を業務データと確認の両方に使う。
@@ -91,7 +91,7 @@ CLI の入出力（引数、標準入出力、終了ステータス、ターミ�
 確認では、対象の範囲と件数を示す。非対話では、対象を特定したフラグ（`--yes` だけでなく対象の名前か件数を含む指定）を承認として受ける。
 プレビューかドライランを持つ場合は、実行と同じ入力の解決と計画を使い、業務の書き込みを行わない。プレビューの後に対象が変わりうるなら、実行の時に照合し直す。
 
-- 実現する: [error-prevention-recovery](../../../norms/experience/error-prevention-recovery.md)
+- 実現する: [error-prevention-recovery](../../../norms/interaction/error-prevention-recovery.md)
 - 判定:
   - 非対話の実行で、承認の指定なしに消去か上書きか外への送信が起きる。
   - プレビューと実行が、別の入力の解決か別の計画を使っている。
@@ -102,7 +102,7 @@ CLI の入出力（引数、標準入出力、終了ステータス、ターミ�
 元から冪等でない（同じ引数で二度実行すると副作用が二度起きる）コマンドは、同じ要求を識別するキーを受けるか作り、二度目の実行の結果と、途中で終わった後の再開を説明に書く。同じ値の設定や読み取りのような元から冪等なコマンドにはキーを足さない。
 キャンセルの伝え方は [cooperative-cancellation](../../../norms/concurrency/cooperative-cancellation.md) で扱う。
 
-- 実現する: [immediate-feedback](../../../norms/experience/immediate-feedback.md)、[idempotent-operations](../../../norms/idempotency/idempotent-operations.md)
+- 実現する: [immediate-feedback](../../../norms/interaction/immediate-feedback.md)、[idempotent-operations](../../../norms/idempotency/idempotent-operations.md)
 - 前提: 状態を変えるコマンド。
 - 判定:
   - 業務の確定の後にキャンセルされたか失敗した実行が、何も変わっていないと表示される。
@@ -127,7 +127,7 @@ raw モード、スクリーンバッファー、カーソル、入力モード�
 代表的な呼び出し（正常、入力の拒否、空の結果、競合、再実行、キャンセルのうち、そのコマンドにある経路）について、標準出力、標準エラー出力、終了ステータス、状態の変化を別々に観測するテストを置く。
 ターミナルの所有は、実際の PTY とプロセスで確かめる。
 
-- 実現する: [public-behavior-tests](../../../norms/verification/public-behavior-tests.md)
+- 実現する: [public-behavior-tests](../../../norms/test-code/public-behavior-tests.md)
 - 判定:
   - CLI のテストが標準出力だけを照合し、終了ステータスか標準エラー出力を見ていない。
   - ターミナルの復元を、状態遷移のテストか描画のスナップショットだけで確かめている。

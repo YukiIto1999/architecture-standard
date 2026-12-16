@@ -1,10 +1,10 @@
 # localization
 
-localization は、UI の文言の言語と、日付、数、通貨、名前、住所の書式の地域をどう持ち、どう選ぶかを決める規範のグループである。
+localization は、文言の言語と字形、日付、数、通貨、名前、住所の書式の地域をどう持ち、どう選ぶかを決める規範のグループである。
 文言をコンポーネントのコードから分けて持ち、変数を含む文言は一文の書式で書き、値は表示の時点で利用者の地域の規則に従って書式化する。言語と地域を複数持つのは、`ロケール: 複数` の要求が現れてからにする。
-利用者の入力を文言に埋め込むときの書字方向の隔離は、利用者の言語が一つのシステムにも当てはまる。
+利用者の入力を文言に埋め込むときの書字方向の隔離と、表示する文字の字形が対象の端末で出るかの確認は、利用者の言語が一つのシステムにも当てはまる。
 
-文言に使う語の選び方は [user-vocabulary-affordance](../experience/user-vocabulary-affordance.md)、システム間で渡す値の表現は [unambiguous-values](../contracts/unambiguous-values.md)、暦の日付と時刻の持ち方は [time](../time/README.md)、利用者の入力の表記揺れの正規化は [forgiving-free-input](../experience/forgiving-free-input.md) が扱う。
+文言に使う語の選び方は [user-vocabulary-affordance](../presentation/user-vocabulary-affordance.md)、システム間で渡す値の表現は [unambiguous-values](../contracts/unambiguous-values.md)、暦の日付と時刻の持ち方は [time](../time/README.md)、利用者の入力の表記揺れの正規化は [forgiving-free-input](../interaction/forgiving-free-input.md) が扱う。
 
 ## 規範
 
@@ -13,6 +13,7 @@ localization は、UI の文言の言語と、日付、数、通貨、名前、�
 | 規範 | 強さ | 前提 |
 |---|---|---|
 | [利用者や外部のシステムから来た文字列を文言に埋め込むときは、周りの文から書字方向を隔離し、方向は付与された情報か最初の強い文字で決める](./direction-isolation.md) | 既定 | `UI: GUI` で、利用者か外部のシステムから来た文字列を文言の中に埋め込んで表示する。 |
+| [表示する文字の字形が対象の端末で出るかを実機で確かめ、出ないときのフォントの供給を言語の宣言とは別に決める](./font-glyph-supply.md) | 既定 | `UI: GUI` で、対象の端末か OS の組を所有者が選べず、表示する文字に端末の既定のフォントが持たない字形が入りうるシステム。 |
 | [日付、時刻、数値、通貨は値のまま保持し、表示の時点で利用者のロケールの規則で書式化し、手で書式を組み立てない](./locale-formatting.md) | 既定 | `UI: ターミナル / GUI` で、日付、時刻、数値、通貨を利用者に見せる。 |
 | [表示言語と書式の地域は利用者が明示的に選べるようにし、ブラウザや端末の設定は初期値にだけ使う](./locale-selection.md) | 既定 | `ロケール: 複数`、`UI: ターミナル / GUI`。 |
 | [UI の文言はコンポーネントのコードから分けて一つのリソースに集め、文言の変更をコンポーネントの変更とは別に修正して確認できるようにする](./message-resources.md) | 既定 | `UI: ターミナル / GUI` で、`寿命: 継続する`。 |

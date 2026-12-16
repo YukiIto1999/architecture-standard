@@ -2,7 +2,7 @@
 
 契約、命名、構造、規約、基盤の方針を変えたら、同じ知識を表す箇所（設定、基盤コード、テスト、文書）へ同じ方針で波及させ、同じ責務に二つの方式を残さない。
 移行は、拡張と移行の後の収縮まで進め、置き換えた方式と移行専用の処理を撤去する。
-一つの変更で移し切れない移行では、古い方式が残る箇所をコードから機械的に数える検査を用意し、数が増えたら失敗させ、0 になったら検査ごと消す（[machine-enforced-constraints](../verification/machine-enforced-constraints.md)）。残りの数は、人が手で書き並べた一覧で数えない。
+一つの変更で移し切れない移行では、古い方式が残る箇所をコードから機械的に数える検査を用意し、数が増えたら失敗させ、0 になったら検査ごと消す（[machine-enforced-constraints](../verification-strategy/machine-enforced-constraints.md)）。残りの数は、人が手で書き並べた一覧で数えない。
 [実在する利用者](../compatibility/keep-contracts-for-real-consumers.md) のために残す互換の置き場は [compatibility-isolation](../compatibility/compatibility-isolation.md) が決める。
 
 - 強さ: 既定

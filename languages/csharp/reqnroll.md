@@ -6,7 +6,7 @@ C# の実装単位が所有する公開インターフェースを、業務語�
 
 ## 採用
 
-Reqnroll を、実行基盤に Reqnroll.TUnit を使って既定にする。前提は、[executable-specification](../../norms/verification/executable-specification.md) が Gherkin を選ぶシステム（コードを読まない利害関係者が例を実際に読み書きしている）で、業務語彙の仕様を C# の公開インターフェースに対して実行することである。フィーチャーファイルの各ステップは、一つのステップバインディングと、それが呼ぶ公開インターフェースの操作に対応させる。
+Reqnroll を、実行基盤に Reqnroll.TUnit を使って既定にする。前提は、[executable-specification](../../norms/verification-strategy/executable-specification.md) が Gherkin を選ぶシステム（コードを読まない利害関係者が例を実際に読み書きしている）で、業務語彙の仕様を C# の公開インターフェースに対して実行することである。フィーチャーファイルの各ステップは、一つのステップバインディングと、それが呼ぶ公開インターフェースの操作に対応させる。
 
 ## 判断基準
 

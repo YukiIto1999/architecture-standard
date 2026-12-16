@@ -5,7 +5,7 @@ Webhook は受け手の停止やエラーで届かないことがあり、送り
 送り手は通知をコミットの後に送り（[post-commit-effects](./post-commit-effects.md)）、受け手の成功の応答（HTTP の 2xx）だけを配信済みとする。それ以外は同じ識別子のまま、ジッターを加えたバックオフで再送する（[retry-budget](../resilience/retry-budget.md)）。
 長く失敗し続ける宛先には送信を止め、宛先の所有者へ別の経路（メール、管理画面）で知らせる。受け手が受け取りをやめると応答した宛先も止める。
 再送の上限を越えた分と止めていた間の分を受け手が取り戻せるように、変化を位置か時刻から読める一覧の操作を併せて提供する。
-署名と受け手の検証方法は [authenticated-webhooks](../security/authenticated-webhooks.md)、ペイロードの形の変え方は [event-contract-versioning](../compatibility/event-contract-versioning.md) が扱う。
+署名と受け手の検証方法は [authenticated-webhooks](../authentication/authenticated-webhooks.md)、ペイロードの形の変え方は [event-contract-versioning](../compatibility/event-contract-versioning.md) が扱う。
 
 - 強さ: 既定
 - 前提: `外部の利用者: いる` で、システムが自分の変化を外の受け手へ Webhook（受け手が登録した宛先への HTTP の送信）で知らせる。受け手が一覧の操作を読みに来るだけのシステムは非適用。

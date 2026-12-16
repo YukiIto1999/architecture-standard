@@ -13,7 +13,7 @@
 
 ### 変える前に、現在の振る舞いを固定するセーフティネットを置き、それが違反で落ちることを確かめる
 
-セーフティネット（[characterize-before-change](../norms/verification/characterize-before-change.md)）は現在の振る舞いを固定し、意図された仕様を固定しない。守る性質を破る変更を加えて判定が失敗することを確かめてから使う（[judges-fail-on-violation](../norms/verification/judges-fail-on-violation.md)）。落ちないセーフティネットの合格は、振る舞いを保った証拠にならない。
+セーフティネット（[characterize-before-change](../norms/test-code/characterize-before-change.md)）は現在の振る舞いを固定し、意図された仕様を固定しない。守る性質を破る変更を加えて判定が失敗することを確かめてから使う（[judges-fail-on-violation](../norms/verification-strategy/judges-fail-on-violation.md)）。落ちないセーフティネットの合格は、振る舞いを保った証拠にならない。
 現在の振る舞いが誤りだと分かっても、この変更の中では直さない。振る舞いの変更として分け、所有者に示す。
 
 ### 閉じた意味の単位で分けて進め、段階ごとにセーフティネットを通す

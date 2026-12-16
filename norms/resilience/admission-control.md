@@ -9,7 +9,7 @@
 - 強さ: 必須
 - 前提: 上限を持つエンドポイントと内部のキュー。上限を置くかどうかとその条件は [bounded-concurrency-backpressure](./bounded-concurrency-backpressure.md) が扱い、受領した後のジョブの扱いは [dead-letter-exit](../messaging/dead-letter-exit.md) が扱う。
 - 守るもの: 正しさ。保存できなかったジョブを呼び出し側が受領済みと信じ、再送されずに失われる。
-- トレードオフ: 拒否は失敗として利用者に見え、呼び出し側に再試行を求める。上限の値は [service-level-objectives](../reliability/service-level-objectives.md) の目標と容量から決める。
+- トレードオフ: 拒否は失敗として利用者に見え、呼び出し側に再試行を求める。上限の値は [service-level-objectives](../service-levels/service-level-objectives.md) の目標と容量から決める。
 - 判定:
   - 上限に達した後も受領を返し、ジョブを黙って落としている。
   - 拒否を、成功や他の失敗と区別できない形で返している。

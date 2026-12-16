@@ -1,7 +1,7 @@
 ## 上流の再配送に頼れない受信は、ペイロードをコンシューマーのデータストアにコミットしてから受領を返す
 
 上流が再配送しないか、上流の保持が処理より先に切れるなら、受領を返した後の停止でジョブが失われる。
-受信したペイロードをコンシューマーのデータストア（インボックス）にコミットしてから上流へ受領（ack）を返し、処理は保存した項目から行う。署名付きの受信（Webhook）は、インボックスへコミットする前に署名を検証する（[authenticated-webhooks](../security/authenticated-webhooks.md)）。
+受信したペイロードをコンシューマーのデータストア（インボックス）にコミットしてから上流へ受領（ack）を返し、処理は保存した項目から行う。署名付きの受信（Webhook）は、インボックスへコミットする前に署名を検証する（[authenticated-webhooks](../authentication/authenticated-webhooks.md)）。
 項目を完了にするのは、処理の結果と処理済みの記録（[durable-inbox](../idempotency/durable-inbox.md)）のコミットの後に限る。
 インボックスが満杯のときの拒否は [admission-control](../resilience/admission-control.md) に従う。
 

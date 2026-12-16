@@ -6,7 +6,7 @@
 - 任せた側から当局への報告。報告の対象となる条件と期限で判定する。
 - 本人への通知。当局への報告とは別の条件（本人へのリスクの大きさ）と例外（暗号化などで読めない、通知が困難で代わりに公表する）で判定する。当局へ報告しない事故でも、本人への通知の要否は別に判定する。
 
-判定には、漏れた項目、本人の数、要配慮個人情報や財産的な被害を生む情報を含むか、不正の目的によるかを使う。これらを判定できるよう、どの置き場に誰の何があるかの記録（[processing-register](./processing-register.md)）と、誰がいつどの本人の何を読んだかの記録（[personal-data-access-records](./personal-data-access-records.md)）を保持する。
+判定には、漏れた項目、本人の数、要配慮個人情報や財産的な被害を生む情報を含むか、不正の目的によるかを使う。これらを判定できるよう、どの置き場に誰の何があるかの記録（[processing-register](./processing-register.md)）と、誰がいつどの本人の何を読んだかの記録（[personal-data-access-records](../audit-trail/personal-data-access-records.md)）を保持する。
 事故の対応そのもの（封じ込め、証拠の保全、復旧）は [incident](../../process/incident.md) の手順に従う。この規範は報告と通知の期限と判定を定める。
 
 - 強さ: 必須

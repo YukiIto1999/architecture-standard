@@ -6,7 +6,7 @@
 
 一意性を求める識別子の文字列は、受け取るときに決めた正規形（Unicode の正規化形式と、大文字と小文字の変換）へ揃え、正規形に一意制約を置く。
 入力した表記を表示に残すなら、表示の列と比べる列を分ける。
-利用者が他の利用者に見せる名前の見た目の取り違えは、[visible-identifier-spoofing](../security/visible-identifier-spoofing.md) が扱う。
+利用者が他の利用者に見せる名前の見た目の取り違えは、[visible-identifier-spoofing](../untrusted-input/visible-identifier-spoofing.md) が扱う。
 
 並び順は照合順序に依存し、照合順序は言語の設定と、照合順序を提供するライブラリのバージョンで変わる。
 並びをページの続きや範囲の判定に使うなら、並べる場所と比べる場所で同じ照合順序を使う（[stable-pagination](../apis/stable-pagination.md)）。

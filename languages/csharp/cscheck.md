@@ -2,7 +2,7 @@
 
 ## 用途
 
-入出力の不変量を性質として多くの入力で検査するプロパティベーステスト。技法の選択は [verification](../../norms/verification/README.md) が持つ。
+入出力の不変量を性質として多くの入力で検査するプロパティベーステスト。技法の選択は [verification-strategy](../../norms/verification-strategy/README.md) が持つ。
 
 ## 採用
 

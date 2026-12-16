@@ -24,7 +24,7 @@ port は、host の API の名前や実行コンテキストの種類ではな�
 
 メッセージは host の adapters が所有する wire のトランスポートである。surface の port に wire の型や host の通信 API を出さない。送信元は host が提供するコンテキストの識別情報で判定し、ペイロード内の自己申告で代えない。操作から入力と宛先へのマッピングは adapter が管理し、要求側がその制限を上書きできる形にしない。
 
-- 実現する: [parse-at-boundary](../../../norms/types/parse-at-boundary.md)、[minimal-attack-surface](../../../norms/security/minimal-attack-surface.md)
+- 実現する: [parse-at-boundary](../../../norms/types/parse-at-boundary.md)、[minimal-attack-surface](../../../norms/threats/minimal-attack-surface.md)
 - 判定:
   - 送信元を、ペイロードの中の自己申告で判定している。
   - 任意の URL、ヘッダー、ボディを受け取り、資格情報を付けて転送する汎用のプロキシがある。
@@ -33,7 +33,7 @@ port は、host の API の名前や実行コンテキストの種類ではな�
 
 必要な操作だけを公開し、一般の状態の保存と資格情報の保持を同じ汎用の API にまとめない。ブラウザに保存用の API があるというだけで、安全な保管とみなさない。
 
-- 実現する: [sealed-secret-type](../../../norms/secrets/sealed-secret-type.md)、[secret-storage](../../../norms/secrets/secret-storage.md)、[least-privilege](../../../norms/security/least-privilege.md)
+- 実現する: [sealed-secret-type](../../../norms/secrets/sealed-secret-type.md)、[secret-storage](../../../norms/secrets/secret-storage.md)、[least-privilege](../../../norms/authorization/least-privilege.md)
 - 判定:
   - コンテンツスクリプトかページのコンテキストに、資格情報が届く。
   - 一般の状態と資格情報が、同じ保存用の API で読み書きされている。

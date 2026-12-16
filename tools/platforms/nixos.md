@@ -15,7 +15,7 @@ desktop、mobile、利用者の端末の OS は対象外である。
 - 電源: ホストのマシンが休止とスリープに入らず、停電や更新の再起動の後に自動で起動する設定にする。
 - ホストからゲストの起動: WSL は利用者がそれを呼ぶまで起動せず、ゲストの systemd のサービスは WSL のインスタンスを存続させない。`/etc/wsl.conf` の `[boot]` の `command` もインスタンスが起動したときに動くだけで、Windows の起動でゲストを起こさない。ホストの起動時にゲストを起こす仕組み（Windows のタスク スケジューラで、ログインを待たずに起動時に `wsl.exe -d <distro>` を実行するなど）を置き、使われていないゲストの自動の停止を止める。
 - ゲストのユニット: ゲストで systemd を有効にし、常駐のユニットを起動時に有効にする。
-これらを置いたら、ホストを再起動してログインしない状態で常駐が起動し応答することを、マシンの外から観測して確かめる（[outside-in-monitoring](../../norms/reliability/outside-in-monitoring.md)）。この観測が通らないなら、そのマシンを常駐のデプロイ先にせず、所有者が運用する別のマシンかマネージドな基盤を使う。
+これらを置いたら、ホストを再起動してログインしない状態で常駐が起動し応答することを、マシンの外から観測して確かめる（[outside-in-monitoring](../../norms/alerting/outside-in-monitoring.md)）。この観測が通らないなら、そのマシンを常駐のデプロイ先にせず、所有者が運用する別のマシンかマネージドな基盤を使う。
 
 現行の設定（2026-12-15 確認、systemd 254 以降、WSL の文書 2026-10-16 版）: 再起動の間隔を伸ばす `RestartSteps=` と `RestartMaxDelaySec=` は systemd 254 で加わり、`RestartSec=` が 0 でないときだけ適用される。起動回数の上限は `StartLimitIntervalSec=` と `StartLimitBurst=` で設定し、上限を超えたユニットは起動されなくなる。WSL の文書は、systemd のサービスが WSL のインスタンスを存続させないと明記している。WSL 2 で systemd を init システムにするのはゲストの `/etc/wsl.conf` の `[boot]` の `systemd=true` である（既定は `false`）。ホストの `.wslconfig` の `[general]` の `instanceIdleTimeout`（既定 15000 ミリ秒）が過ぎると使われていないディストリビューションは止まり、-1 にすると止まらなくなる。`[wsl2]` の `vmIdleTimeout`（既定 60000 ミリ秒）は VM が停止するまでの時間で、負の値にすると `wsl.exe --shutdown` まで動き続ける。
 
@@ -53,7 +53,7 @@ server と worker のエントリポイントはユニットの `ExecStart=` か
 永続ストレージの寿命はコンテナの再生成と分ける。
 NixOS コンテナはマシンとカーネルを共有するので、信頼しない管理者や利用者から分けるときはマシンか VM を分ける。
 
-- 実現する: [least-privilege](../../norms/security/least-privilege.md)、[minimal-attack-surface](../../norms/security/minimal-attack-surface.md)
+- 実現する: [least-privilege](../../norms/authorization/least-privilege.md)、[minimal-attack-surface](../../norms/threats/minimal-attack-surface.md)
 - 前提: 一台のマシンに複数のデプロイを載せる。
 - 判定:
   - デプロイのサービスの権限で、他のデプロイの永続ストレージへの書き込みか管理操作ができる。

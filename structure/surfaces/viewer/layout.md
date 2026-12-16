@@ -68,9 +68,9 @@ remote の状態（正本が surface の外のシステムにあり、viewer は
 
 ルートを分ける組み方では、一覧のページと詳細のページを分け、検索の条件、絞り込み、選択を一覧の URL の状態に置いて、詳細から戻ったときに復元する。
 並置する組み方では、一つのページを一覧と詳細のウィジェットで構成し、選択を URL の状態に置く。
-どちらを選ぶかの判断基準は [workflow-aligned-navigation](../../../norms/experience/workflow-aligned-navigation.md) が定める。
+どちらを選ぶかの判断基準は [workflow-aligned-navigation](../../../norms/presentation/workflow-aligned-navigation.md) が定める。
 
-- 実現する: [workflow-aligned-navigation](../../../norms/experience/workflow-aligned-navigation.md)
+- 実現する: [workflow-aligned-navigation](../../../norms/presentation/workflow-aligned-navigation.md)
 - 判定:
   - 一覧の検索の条件か選択が、コンポーネントの一時的な状態にだけあり、詳細から戻ると消える。
   - 並置の組み方で、一覧と詳細が別のページの状態を読み合っている。
@@ -81,7 +81,7 @@ remote の状態（正本が surface の外のシステムにあり、viewer は
 選択肢は、入力先の操作が公開する選択可能な集合から ui port を通して受け取り、認可、現在の状態、廃止による制限を viewer で別に定めない。
 同じ値の選択は、どの画面でも entities か shared の同じコンポーネントで受ける。
 
-- 実現する: [constrained-input](../../../norms/experience/constrained-input.md)、[consistent-components](../../../norms/experience/consistent-components.md)
+- 実現する: [constrained-input](../../../norms/interaction/constrained-input.md)、[consistent-components](../../../norms/interaction/consistent-components.md)
 - 判定:
   - viewer が独自の一覧で選択肢を絞り、操作が受け付けない値を送れる。
   - 同じ値の選択が、画面ごとに別のコンポーネントか別の候補のソースで受けられている。
@@ -92,7 +92,7 @@ remote の状態（正本が surface の外のシステムにあり、viewer は
 配置は host に依存しないレイアウトプリミティブで組む。
 振る舞いとアクセシビリティ（フォーカス、キーボード、ARIA）は、見た目を持たないヘッドレスのコンポーネントが受け持つ。テーマで外観を変えても、状態の条件と可能な操作は変えない。
 
-- 実現する: [consistent-components](../../../norms/experience/consistent-components.md)、[keyboard-operation](../../../norms/accessibility/keyboard-operation.md)
+- 実現する: [consistent-components](../../../norms/interaction/consistent-components.md)、[keyboard-operation](../../../norms/accessibility/keyboard-operation.md)
 - 判定:
   - コンポーネントに、色や間隔の値が直接書かれている。
   - 同じ目的の操作を担うコンポーネントが、画面ごとに異なるキーボード操作の振る舞いをする。

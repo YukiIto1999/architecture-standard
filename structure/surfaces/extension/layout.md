@@ -59,7 +59,7 @@ host が開発者に認める読み込み（展開したフォルダの読み込
 ローカルの読み込みのために、マニフェストの権限、host が求める検証、接続先の認証を、公開するときより緩めない。
 配布へ移るときは、同じ実装に経路ごとの入力を足す（[deploy](../../deploy/layout.md) の「手元で使う成果物と配る成果物は一つの実装にし、配布の経路ごとの違いはビルドの入力で組み立てる」）。配布する extension の署名と更新は deploy の手段が持つ。
 
-- 実現する: [proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)、[least-privilege](../../../norms/security/least-privilege.md)
+- 実現する: [proportional-mechanisms](../../../norms/scope/proportional-mechanisms.md)、[least-privilege](../../../norms/authorization/least-privilege.md)
 - 前提: `利用者: 所有者だけ`、`配布: しない`。
 - 判定:
   - 所有者だけが使う extension に、マーケットプレイスの登録、審査への対応、配布の署名の運用がある。

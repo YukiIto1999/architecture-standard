@@ -90,6 +90,112 @@ process/incident.md#復旧を確かめる	process/incident.md#復旧は利用者
 process/incident.md#振り返る	process/incident.md#振り返りには障害を許した仕組みの欠けを書き対策は終わるまで追う	移動	手順の見出しを、確かめることと判断の基準を書く実践の見出しにした
 norms/premises.md		削除	前提ごとに規範を並べた生成の索引。規範はシステムの性質でなく判断の題目から引くので、norms/README.md のグループの一覧に一つにした
 README.md#規律の型	CONTRIBUTING.md#規律の型	移動	規律の書き方と索引の作り方は書き手の規則なので、標準を適用する読み手の入口から改訂の規約へ移した
+norms/authentication/redirect-destinations.md	norms/untrusted-input/redirect-destinations.md	移動	要求から受け取る値で宛先を決める扱いで、主体を確かめる問いではない（outbound-request-destinations と同じ問い）
+norms/business/accounting-handoff.md	norms/ledgers/accounting-handoff.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/allocation-preserves-total.md	norms/ledgers/allocation-preserves-total.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/balanced-entries.md	norms/ledgers/balanced-entries.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/foreign-currency-amounts.md	norms/ledgers/foreign-currency-amounts.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/inventory-from-movements.md	norms/ledgers/inventory-from-movements.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/lot-traceability.md	norms/ledgers/lot-traceability.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/reconciliation.md	norms/ledgers/reconciliation.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/returns-against-original.md	norms/ledgers/returns-against-original.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/rounding-points.md	norms/ledgers/rounding-points.md	移動	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って改名する
+norms/business/statutory-change-tracking.md	norms/requirements/statutory-change-tracking.md	移動	法令から要件を導いて変更の計画に入れる判断は requirements の問い
+norms/business/statutory-time-records.md	norms/time/statutory-time-records.md	移動	時間の記録と上限ごとの集計は時刻と期間の計算の問い
+norms/consistency/replica-read-guarantees.md	norms/caching/replica-read-guarantees.md	移動	consistency の問いは書き込みの判断で、遅れて更新されるコピーから読む古さは caching の問い
+norms/delivery/progressive-exposure.md	norms/change/progressive-exposure.md	移動	delivery（2 本）は変更を刻んで戻せるように届ける問いで、change の問いに統合する
+norms/delivery/runtime-config-rollout.md	norms/change/runtime-config-rollout.md	移動	delivery（2 本）は変更を刻んで戻せるように届ける問いで、change の問いに統合する
+norms/experience/consistent-components.md	norms/interaction/consistent-components.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/constrained-input.md	norms/interaction/constrained-input.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/decision-context-colocation.md	norms/presentation/decision-context-colocation.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/error-prevention-recovery.md	norms/interaction/error-prevention-recovery.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/final-confirmation-display.md	norms/interaction/final-confirmation-display.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/font-glyph-supply.md	norms/localization/font-glyph-supply.md	移動	言語ごとの字形とフォントの供給は localization の問い
+norms/experience/forgiving-free-input.md	norms/interaction/forgiving-free-input.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/honest-capability-display.md	norms/interaction/honest-capability-display.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/immediate-feedback.md	norms/interaction/immediate-feedback.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/item-ordering.md	norms/presentation/item-ordering.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/non-deceptive-design.md	norms/interaction/non-deceptive-design.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/non-interactive-callers.md	norms/interaction/non-interactive-callers.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/predictable-defaults.md	norms/interaction/predictable-defaults.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/presentation-priority.md	norms/presentation/presentation-priority.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/primary-action-defaults.md	norms/interaction/primary-action-defaults.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/quantitative-charts.md	norms/presentation/quantitative-charts.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/searchable-collections.md	norms/presentation/searchable-collections.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/stable-layout.md	norms/presentation/stable-layout.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/uncertain-output-display.md	norms/presentation/uncertain-output-display.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/usability-evaluation.md	norms/verification-strategy/usability-evaluation.md	移動	使い勝手を確かめる技法の選択は verification-strategy の問い
+norms/experience/user-procedure-docs.md	norms/documentation/user-procedure-docs.md	移動	利用者向けの文書の書き方は documentation の問い
+norms/experience/user-vocabulary-affordance.md	norms/presentation/user-vocabulary-affordance.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/experience/visible-modes.md	norms/interaction/visible-modes.md	移動	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、利用者の操作への応答の問いへ移す
+norms/experience/workflow-aligned-navigation.md	norms/presentation/workflow-aligned-navigation.md	移動	experience の解体。画面に何をどこにどの順と形で見せるかの問いへ移す
+norms/performance/capacity-headroom.md	norms/service-levels/capacity-headroom.md	移動	performance（3 本）は性能の目標を測って満たす問いで、可用性の目標と同じ問いに統合する
+norms/performance/performance-measurement.md	norms/service-levels/performance-measurement.md	移動	performance（3 本）は性能の目標を測って満たす問いで、可用性の目標と同じ問いに統合する
+norms/performance/performance-regression-detection.md	norms/service-levels/performance-regression-detection.md	移動	performance（3 本）は性能の目標を測って満たす問いで、可用性の目標と同じ問いに統合する
+norms/persistence/tenant-scoped-rows.md	norms/tenancy/tenant-scoped-rows.md	移動	テナントをどの層でどう分けるかは tenancy の問い（tenant-isolation と同じ判断の層の一つ）
+norms/privacy/personal-data-access-records.md	norms/audit-trail/personal-data-access-records.md	移動	誰がいつ何を読んだかの証跡の残し方は audit-trail の問い。個人情報の範囲は前提で絞る
+norms/reliability/alert-lifecycle.md	norms/alerting/alert-lifecycle.md	移動	reliability の分割。異常に人が何でいつ気づくかの問いへ移す
+norms/reliability/availability-agreements.md	norms/service-levels/availability-agreements.md	移動	reliability は目標、気づき、取り戻しの三つの問いの列挙だったので分ける。目標の問いへ移す
+norms/reliability/domain-registration-continuity.md	norms/recovery/domain-registration-continuity.md	移動	reliability の分割。失ったものを取り戻せるように備える問いへ移す
+norms/reliability/outside-in-monitoring.md	norms/alerting/outside-in-monitoring.md	移動	reliability の分割。異常に人が何でいつ気づくかの問いへ移す
+norms/reliability/rebuild-from-loss.md	norms/recovery/rebuild-from-loss.md	移動	reliability の分割。失ったものを取り戻せるように備える問いへ移す
+norms/reliability/restorable-backups.md	norms/recovery/restorable-backups.md	移動	reliability の分割。失ったものを取り戻せるように備える問いへ移す
+norms/reliability/service-level-objectives.md	norms/service-levels/service-level-objectives.md	移動	reliability は目標、気づき、取り戻しの三つの問いの列挙だったので分ける。目標の問いへ移す
+norms/reliability/symptom-based-alerts.md	norms/alerting/symptom-based-alerts.md	移動	reliability の分割。異常に人が何でいつ気づくかの問いへ移す
+norms/security/authenticated-webhooks.md	norms/authentication/authenticated-webhooks.md	移動	security の解体。送信元を確かめることは authentication の問い
+norms/security/automated-access-defense.md	norms/untrusted-input/automated-access-defense.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/bounded-input-cost.md	norms/untrusted-input/bounded-input-cost.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/cross-origin-sharing.md	norms/untrusted-input/cross-origin-sharing.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/defense-in-depth.md	norms/threats/defense-in-depth.md	移動	security は authentication ほかを包む上位の名と問いだったので解体し、脅威モデルと対策の重さと攻撃対象領域の問いへ移す
+norms/security/dynamic-security-testing.md	norms/vulnerabilities/dynamic-security-testing.md	移動	稼働中のシステムの脆弱性をデプロイ前に見つける規範で、守る性質は脆弱性を見つけて直すことなので、脆弱性の問いへ移す（threats の問いには答えない）
+norms/security/encrypted-transport.md	norms/cryptography/encrypted-transport.md	移動	security の解体。暗号をどこでどの実装で使うかの問いへ移す
+norms/security/encryption-at-rest.md	norms/cryptography/encryption-at-rest.md	移動	security の解体。暗号をどこでどの実装で使うかの問いへ移す
+norms/security/fail-closed-security-checks.md	norms/untrusted-input/fail-closed-security-checks.md	移動	信頼境界の外からの入力にかける検査（入力、署名、CSRF、量、ファイル、宛先）が結論を出せないときの扱いで、入力に意図しない動作をさせない問いへ移す（認可の失敗は authorization/default-deny が扱う）
+norms/security/least-privilege.md	norms/authorization/least-privilege.md	移動	security の解体。実行主体と所有者に何を許すかは authorization の問い
+norms/security/memory-safety-boundary.md	norms/modularity/memory-safety-boundary.md	移動	メモリ安全性の外に出る操作を最小の範囲に閉じ込め、安全な公開 API の裏に隠す規範で、守る性質はコードの単位の境界と公開するものなので、コードの単位の問いへ移す
+norms/security/minimal-attack-surface.md	norms/threats/minimal-attack-surface.md	移動	security は authentication ほかを包む上位の名と問いだったので解体し、脅威モデルと対策の重さと攻撃対象領域の問いへ移す
+norms/security/outbound-request-destinations.md	norms/untrusted-input/outbound-request-destinations.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/page-script-sources.md	norms/untrusted-input/page-script-sources.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/private-temporary-files.md	norms/authorization/private-temporary-files.md	移動	security の解体。実行主体と所有者に何を許すかは authorization の問い
+norms/security/security-event-trail.md	norms/audit-trail/security-event-trail.md	移動	security の解体。消せない証跡を残す判断は audit-trail の問いと同じ
+norms/security/standard-cryptography.md	norms/cryptography/standard-cryptography.md	移動	security の解体。暗号をどこでどの実装で使うかの問いへ移す
+norms/security/structured-interpreter-input.md	norms/untrusted-input/structured-interpreter-input.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/threat-model.md	norms/threats/threat-model.md	移動	security は authentication ほかを包む上位の名と問いだったので解体し、脅威モデルと対策の重さと攻撃対象領域の問いへ移す
+norms/security/untrusted-file-intake.md	norms/untrusted-input/untrusted-file-intake.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/security/visible-identifier-spoofing.md	norms/untrusted-input/visible-identifier-spoofing.md	移動	security の解体。信頼境界の外から来る入力と要求の扱いの問いへ移す
+norms/supply-chain/fix-delivery-for-distributed.md	norms/vulnerabilities/fix-delivery-for-distributed.md	移動	supply-chain の問い（出所と改ざん）に入らない脆弱性の扱いを一つの問いに分ける
+norms/supply-chain/known-vulnerabilities.md	norms/vulnerabilities/known-vulnerabilities.md	移動	supply-chain の問い（出所と改ざん）に入らない脆弱性の扱いを一つの問いに分ける
+norms/supply-chain/statutory-vulnerability-reporting.md	norms/vulnerabilities/statutory-vulnerability-reporting.md	移動	supply-chain の問い（出所と改ざん）に入らない脆弱性の扱いを一つの問いに分ける
+norms/supply-chain/vulnerability-intake.md	norms/vulnerabilities/vulnerability-intake.md	移動	supply-chain の問い（出所と改ざん）に入らない脆弱性の扱いを一つの問いに分ける
+norms/verification/characterize-before-change.md	norms/test-code/characterize-before-change.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/choose-technique-by-property.md	norms/verification-strategy/choose-technique-by-property.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/coverage-and-mutation-as-leads.md	norms/verification-strategy/coverage-and-mutation-as-leads.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/deterministic-tests.md	norms/test-code/deterministic-tests.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/enumerate-required-elements.md	norms/verification-strategy/enumerate-required-elements.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/environment-bound-baselines.md	norms/test-code/environment-bound-baselines.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/executable-specification.md	norms/verification-strategy/executable-specification.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/exploratory-testing.md	norms/verification-strategy/exploratory-testing.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/formal-model-scope.md	norms/verification-strategy/formal-model-scope.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/generate-input-domains.md	norms/verification-strategy/generate-input-domains.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/independent-oracle.md	norms/verification-strategy/independent-oracle.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/judges-fail-on-violation.md	norms/verification-strategy/judges-fail-on-violation.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/machine-enforced-constraints.md	norms/verification-strategy/machine-enforced-constraints.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/model-based-state-testing.md	norms/verification-strategy/model-based-state-testing.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/proportional-verification.md	norms/verification-strategy/proportional-verification.md	移動	グループ名 verification は兄弟 test-code の対象（テストのコード）を意味に含むので、確かめ方の方針を表す verification-strategy へ改名する
+norms/verification/public-behavior-tests.md	norms/test-code/public-behavior-tests.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/self-explaining-tests.md	norms/test-code/self-explaining-tests.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/test-doubles-at-external-edges.md	norms/test-code/test-doubles-at-external-edges.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/test-scope-by-failure-causes.md	norms/test-code/test-scope-by-failure-causes.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/verification/tests-before-implementation.md	norms/test-code/tests-before-implementation.md	移動	verification（20 本）を分け、テストのコードをどう書くかの問いへ移す
+norms/security/README.md	norms/threats/README.md、norms/cryptography/README.md、norms/untrusted-input/README.md、norms/vulnerabilities/README.md、norms/authentication/README.md、norms/authorization/README.md、norms/modularity/README.md、norms/audit-trail/README.md	分割	security は authentication ほかを包む上位の名と問いだったので解体し、規範を守る性質の問いごとのグループへ分けた
+norms/experience/README.md	norms/interaction/README.md、norms/presentation/README.md、norms/localization/README.md、norms/verification-strategy/README.md、norms/documentation/README.md	分割	experience は UI 全体を問い accessibility ほかを包んでいたので解体し、操作への応答と画面に見せるものの問いに分けた
+norms/reliability/README.md	norms/service-levels/README.md、norms/alerting/README.md、norms/recovery/README.md	分割	reliability は目標、気づき、取り戻しの三つの問いの列挙だったので、問いごとのグループに分けた
+norms/business/README.md	norms/ledgers/README.md、norms/requirements/README.md、norms/time/README.md	分割	business は業務の型の列挙で問いが一つでないので、お金と物の量の問いに絞って ledgers に改名し、法令の追跡と時間の記録をそれぞれの問いのグループへ移した
+norms/supply-chain/README.md	norms/supply-chain/README.md、norms/vulnerabilities/README.md	分割	supply-chain の問い（出所と改ざん）に入らない脆弱性の扱いを vulnerabilities に分けた
+norms/verification/README.md	norms/verification-strategy/README.md、norms/test-code/README.md	分割	verification は兄弟 test-code の対象を意味に含むので verification-strategy に改名し、テストのコードの書き方を test-code に分けた
+norms/performance/README.md	norms/service-levels/README.md	統合	performance は性能の目標を測って満たす問いで、可用性の目標と同じ問いの service-levels に統合した
+norms/delivery/README.md	norms/change/README.md	統合	delivery は変更を刻んで戻せるように届ける問いで、change の問いに統合した
+process/checks.md#標準の本文を読む機械検査はベースライン台帳のバージョンを読む	process/checks.md#標準の本文を読む機械検査は標準の現在のコミットを読みそのコミットを結果に含める	移動	検査が読む標準のバージョンの固定をやめ、標準の現在のコミットを読んで結果に含めるようにした
 CONTRIBUTING.md#標準を保守するツールと本文の検査は依頼の範囲で作り読み手の判断を誤らせる壊れ方を防ぐものに限る	CONTRIBUTING.md#標準の本文の検査は読み手の判断を誤らせる壊れ方を防ぐものに限る	移動	保守のツールを作る前の承認をやめ、本文の検査に足すものの範囲だけを残した
 CONTRIBUTING.md#指摘から改訂するときは変わる判断を復元し変えない削除統合一般化の順に試してから規律を足す	CONTRIBUTING.md#指摘から改訂するときは変わる判断を特定し変えない削除統合一般化の順に試してから規律を足す	移動	見出しの造語を一般の語に直し、「復元し」を「特定し」にした
 CONTRIBUTING.md#実例も実測も無い大きな提案と新しい必須は根拠と所有者の承認を得るまで本文に入れない	CONTRIBUTING.md#実例も実測も無い大きな提案と必須の規範を足すか強める改訂は根拠と所有者の承認を得るまで本文に入れない	移動	「新しい必須」が指すものを、必須の規範を足すか強める改訂と書いた

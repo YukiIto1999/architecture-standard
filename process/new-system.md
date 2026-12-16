@@ -23,7 +23,7 @@
 
 ### 法令と契約が求める記録と期間は、最初の受入条件に入れる
 
-`法令や契約の要求: あり` のシステムでは、従う法令と契約を一覧にして改正の追い方を決め（[statutory-change-tracking](../norms/business/statutory-change-tracking.md)）、法令が求める時間の記録（[statutory-time-records](../norms/business/statutory-time-records.md)）と、記録を保存してよい期間（[retention-deletion](../norms/facts/retention-deletion.md)）を受入条件に入れる。品目の出所と行き先を辿る義務があれば、辿る粒度と、記録を作る時点でつなぐ投入と産出を要件にする（[lot-traceability](../norms/business/lot-traceability.md)）。
+`法令や契約の要求: あり` のシステムでは、従う法令と契約を一覧にして改正の追い方を決め（[statutory-change-tracking](../norms/requirements/statutory-change-tracking.md)）、法令が求める時間の記録（[statutory-time-records](../norms/time/statutory-time-records.md)）と、記録を保存してよい期間（[retention-deletion](../norms/facts/retention-deletion.md)）を受入条件に入れる。品目の出所と行き先を辿る義務があれば、辿る粒度と、記録を作る時点でつなぐ投入と産出を要件にする（[lot-traceability](../norms/ledgers/lot-traceability.md)）。
 これらはデータの持ち方を決めるので、後から足すと、既に保存したデータを移すことになる。
 
 ### 案は採否を分けるものだけを、結果、失敗の影響、運用と移行のコストで比べる

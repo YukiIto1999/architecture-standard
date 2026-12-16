@@ -2,10 +2,10 @@
 
 シークレットは、取得した値だけで認証や権限の行使ができる値（パスワード、API キー、トークン、秘密鍵、暗号鍵）である。secrets は、シークレットの保存、受け渡し、差し替えと無効化のやり方を決める規範のグループである。
 シークレットは使うコンポーネントの外へ出さず、使う場所を把握して差し替えられるようにする。期限、失効、ローテーションは所有者が決める。
-[security](../security/README.md) の下位にあり、鍵の保管とローテーションはここで扱う。
+鍵の保管とローテーションはここで扱う。
 
 公開の識別子や接続先、公開のクライアント ID のように、それだけでは権限を行使できない値はシークレットではない。
-暗号方式の選択は [standard-cryptography](../security/standard-cryptography.md)、設定の読み込みは [configuration](../configuration/README.md) で扱う。
+暗号方式の選択は [standard-cryptography](../cryptography/standard-cryptography.md)、設定の読み込みは [configuration](../configuration/README.md) で扱う。
 
 ## 規範
 

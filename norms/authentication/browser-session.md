@@ -2,7 +2,7 @@
 
 サーバーが配信するページの利用者は、サーバー側に状態を持つセッションで認証し、ブラウザへはそれを指す推測できない Cookie だけを渡す。アクセストークンとリフレッシュトークンはブラウザへ渡さない（既定のやり方は、サーバーがトークンを持つ BFF の構成）。ページのスクリプトから読めるトークンは、そのページに注入されたスクリプトからも読める。
 Cookie の属性、識別子の再生成、CSRF の照合は、盗まれたか推測されたセッションと、他のサイトから偽造された要求を拒むために、下の判定のとおりそろえる。
-セッションの期限は [session-lifetime](./session-lifetime.md)、ページで動くスクリプトの制限（CSP）は [page-script-sources](../security/page-script-sources.md)、資格情報つきの他のオリジンからの読み取りの許可（CORS）は [cross-origin-sharing](../security/cross-origin-sharing.md) が扱う。Cookie のセッションは、どれか一つが欠けても、他のオリジンや注入されたスクリプトから使われる。
+セッションの期限は [session-lifetime](./session-lifetime.md)、ページで動くスクリプトの制限（CSP）は [page-script-sources](../untrusted-input/page-script-sources.md)、資格情報つきの他のオリジンからの読み取りの許可（CORS）は [cross-origin-sharing](../untrusted-input/cross-origin-sharing.md) が扱う。Cookie のセッションは、どれか一つが欠けても、他のオリジンや注入されたスクリプトから使われる。
 
 - 強さ: 必須
 - 前提: サーバーが配信するページ（Web のフロントエンド）の利用者を、サーバーが認証するシステム。ブラウザ拡張やデスクトップアプリのようなパブリッククライアントは、自分でトークンを持つ形を [oidc-client](./oidc-client.md) が扱うので非適用。

@@ -49,7 +49,7 @@ const user = createMemo(() => {
 
 値の種類（顧客、商品、区分、金額、日付など）ごとに、Kobalte のコンポーネントをラップした入力コンポーネントを一つ置き、どの画面もそれを使う。候補は、入力先の操作が公開する集合を ui port から受けて読む一つの remote の `createMemo` から取る。保存や取り消しの後の遷移先は、操作の種類ごとに一つの関数で決める。
 
-- 実現する: [consistent-components](../../norms/experience/consistent-components.md)
+- 実現する: [consistent-components](../../norms/interaction/consistent-components.md)
 - 判定:
   - 同じ種類の値の入力を、画面ごとに別のコンポーネントで受けているか、別の `fetch` や固定の配列から候補を取っている。
   - 同じ操作の後の `navigate` の先が、画面ごとに別の値で書かれている。
@@ -58,7 +58,7 @@ const user = createMemo(() => {
 
 候補が決まる値は `Select` か `Combobox`、数は `NumberField`、日付は `DateField` か `DatePicker`、真偽は `Checkbox` か `Switch`、ファイルは `FileField` で受ける。前の選択で候補が変わる項目は、候補を前の選択から `createMemo` で導き、選んだ値を関数形式の `createSignal`（前の選択が変わると元へ戻る書き込める派生）で持って、成り立たなくなった値を残さない。
 
-- 実現する: [constrained-input](../../norms/experience/constrained-input.md)
+- 実現する: [constrained-input](../../norms/interaction/constrained-input.md)
 - 判定:
   - システムが保持する実体か固定の区分を、`TextField` や `<input type="text">` で受けている。
   - 連動する項目の候補を前の選択から導かず、全件から選ばせている。前の選択を変えた後も、後ろの項目に前の値が残る。
@@ -67,7 +67,7 @@ const user = createMemo(() => {
 
 `Select`、`Combobox`、`RadioGroup` には、多くの利用者がそのまま受け入れる値がある項目だけ `defaultValue` を与え、それ以外は `placeholder` で未選択を示し、未選択のままの送信を検証で拒む。
 
-- 実現する: [predictable-defaults](../../norms/experience/predictable-defaults.md)
+- 実現する: [predictable-defaults](../../norms/interaction/predictable-defaults.md)
 - 判定:
   - 利用者ごとに答えが分かれる項目に、`defaultValue` か候補の先頭の値が入った状態で送れる。
 
@@ -75,7 +75,7 @@ const user = createMemo(() => {
 
 デザイントークンはエントリの CSS の `@theme` に置き、エントリの CSS には `@theme` と `@import` だけを書く。レイアウトプリミティブはコンテナクエリで組み立て、振る舞いを持つコンポーネントは Kobalte のヘッドレスのコンポーネントに見た目のトークンを与えて作る。
 
-- 実現する: [consistent-components](../../norms/experience/consistent-components.md)
+- 実現する: [consistent-components](../../norms/interaction/consistent-components.md)
 - 前提: Tailwind CSS を採る viewer。
 - 判定:
   - 色、間隔、タイポグラフィの値が `@theme` のトークンでなく、コンポーネントごとの任意値（`bg-[#…]` など）で書かれている。

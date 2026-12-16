@@ -207,7 +207,7 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 各 `unsafe` ブロックには、成り立つ前提（境界、ライフタイム、アラインメント、エイリアス、スレッド）を `// SAFETY:` で書く。ワークスペースの lint は `unsafe_code = "deny"` にし、`#[allow(unsafe_code)]` は FFI モジュールの中の最小のアイテムにだけ付ける。Clippy の `undocumented_unsafe_blocks` と `multiple_unsafe_ops_per_block`、rustc の `unsafe_op_in_unsafe_fn` で、注記の欠落と広すぎる `unsafe` ブロックを検出して止める。
 Rust から C ABI へ公開する関数とコールバックは、本体を `std::panic::catch_unwind` で包み、パニックをエラーコードに変えて返す。`extern "C"` を越えるパニックはプロセスをアボートさせ、同じプロセスの host ごと止める。`extern "C-unwind"` は、呼び出し側が Rust のパニックの巻き戻し（unwind）を受けられる場合にだけ使う。
 
-- 実現する: [memory-safety-boundary](../../norms/security/memory-safety-boundary.md)
+- 実現する: [memory-safety-boundary](../../norms/modularity/memory-safety-boundary.md)
 - 前提: `unsafe` か FFI を自分のコードで使うクレート。
 - 判定:
   - `#[allow(unsafe_code)]` が、FFI モジュールの外か、`unsafe` を含む最小のアイテムより広い範囲（モジュール、クレートルート）に付いている。

@@ -73,7 +73,7 @@ const loadStatus = (url: URL): Effect<HasHttp, RequestError, number> =>
 
 viewer のメインスレッドと extension の host のイベントループは単一で、同期の計算が続く間は描画、入力、エディターの応答が止まる。`async` で包んだだけの同期の計算も、実行の間はスレッドをブロックする。入力から描画までをブロックすると計測で分かった計算は Worker へ移し、受け渡しは値のメッセージで行う。
 
-- 実現する: [immediate-feedback](../../norms/experience/immediate-feedback.md)、[isolate-blocking-work](../../norms/concurrency/isolate-blocking-work.md)
+- 実現する: [immediate-feedback](../../norms/interaction/immediate-feedback.md)、[isolate-blocking-work](../../norms/concurrency/isolate-blocking-work.md)
 - 判定: 入力から描画までをブロックすると計測で分かった計算がメインスレッドかイベントループで動いているか、`async` で包んだだけで退避したとみなしている。
 
 ## 購読とリソースの解除は `onCleanup` か `Disposable` に登録する

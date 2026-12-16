@@ -30,10 +30,10 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 
 | 扱わない分野 | 例 | システムの側を扱う置き場 |
 |---|---|---|
-| 組織とチームの運営 | 体制、オンコールの交代、人事と評価、見積もり、費用の配分、生産性の指標 | アラートは [reliability](./norms/reliability/README.md)、障害への対応は [incident](./process/incident.md) |
+| 組織とチームの運営 | 体制、オンコールの交代、人事と評価、見積もり、費用の配分、生産性の指標 | アラートは [alerting](./norms/alerting/README.md)、障害への対応は [incident](./process/incident.md) |
 | 事業と製品の企画 | 主な利用者の絞り方、集客、ブランドの口調、市場への参入 | 利用者の範囲は前提の語彙 `利用者`、仮説と実験は [requirements](./norms/requirements/README.md) と [change](./norms/change/README.md) |
-| 業種ごとの業務の方式 | 補充の発注、部品表と所要量、原価の計算の方式、取引の条件 | 業種をまたぐ型は [business](./norms/business/README.md)、指図と実績の消し込みは [reconciliation](./norms/business/reconciliation.md)、原価を集める単位の受け渡しは [accounting-handoff](./norms/business/accounting-handoff.md) |
-| 法令と会計の方針そのもの | 収益を計上する時点、請求書の記載事項、帳簿の保存年数 | 前提の語彙 `法令や契約の要求` で受け、記録と保持は [facts](./norms/facts/README.md)、法令の一覧と改正の追跡は [statutory-change-tracking](./norms/business/statutory-change-tracking.md) |
+| 業種ごとの業務の方式 | 補充の発注、部品表と所要量、原価の計算の方式、取引の条件 | 業種をまたぐ型は [ledgers](./norms/ledgers/README.md)、指図と実績の消し込みは [reconciliation](./norms/ledgers/reconciliation.md)、原価を集める単位の受け渡しは [accounting-handoff](./norms/ledgers/accounting-handoff.md) |
+| 法令と会計の方針そのもの | 収益を計上する時点、請求書の記載事項、帳簿の保存年数 | 前提の語彙 `法令や契約の要求` で受け、記録と保持は [facts](./norms/facts/README.md)、法令の一覧と改正の追跡は [statutory-change-tracking](./norms/requirements/statutory-change-tracking.md) |
 | 選択肢にない言語の手段と採用 | Go、C++ | 規範は言語に依存せず適用される。言語の選択は [languages](./languages/README.md) |
 
 ## 規律の読み方
@@ -217,7 +217,7 @@ architecture-standard は、ソフトウェアの設計、実装、運用で繰�
 | 期待値の出所 | 検査の期待値を決める、検証対象と別の根拠（要求、合意した例、外部の契約、独立したモデル、既知の欠陥） |
 | 判定 | 一つの検査を、決まった内容と入力に対して終わりまで実行して得た合格か不合格。時間切れ、未起動、途中の打ち切りは判定に至らない未確認で、受入にも再利用にも使わない |
 | テストオラクル | 合否を決めるもの。テストのアサーションと期待値、スナップショットとベースライン、性質と生成の範囲、形式モデル、判定のスクリプトと設定、モデルによる判定を含む |
-| 受入 | 送る候補が、変更の触れる性質をすべて満たすかを、同じ候補と前提（環境、依存と外部のバージョン、設定）に対する成立した判定で決めること。業務の受入条件（[executable-specification](./norms/verification/executable-specification.md)）と区別するときは「変更の受入」と書く |
+| 受入 | 送る候補が、変更の触れる性質をすべて満たすかを、同じ候補と前提（環境、依存と外部のバージョン、設定）に対する成立した判定で決めること。業務の受入条件（[executable-specification](./norms/verification-strategy/executable-specification.md)）と区別するときは「変更の受入」と書く |
 | 分析 | 検査全体の弱点、選択の漏れ、自動の検証が覆わない欠陥を調べる、受入を待たせない実行 |
 | 証跡 | 法令、契約、業務の説明責任のために残す、操作と主体と時刻の記録（[audit-trail](./norms/audit-trail/README.md)）。検証の結果には使わない |
 

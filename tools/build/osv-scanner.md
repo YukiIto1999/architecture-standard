@@ -28,7 +28,7 @@ OSV-Scanner を既定とする。
 
 止める検出と許容してよい検出の区別は実現する規範に従い、許容は `[[IgnoredVulns]]` に理由と期限を付けて書き、期限が来たら判定し直す。
 
-- 実現する: [known-vulnerabilities](../../norms/supply-chain/known-vulnerabilities.md)
+- 実現する: [known-vulnerabilities](../../norms/vulnerabilities/known-vulnerabilities.md)
 - 判定:
   - 理由か期限の無い許容がある。
   - リリースの判定に、言語別のセキュリティアドバイザリの検査の結果を使っている。
@@ -38,7 +38,7 @@ OSV-Scanner を既定とする。
 ロックファイルを変える変更ごとと、リリースの前に実行する。
 新しいセキュリティアドバイザリはコードを変えなくても公開されるので、デプロイ中か配布中のバージョンの依存の一覧も、定期の CI で照合する。定期の検査は変更を止めず、検出を修正の作業へ返す。
 
-- 実現する: [known-vulnerabilities](../../norms/supply-chain/known-vulnerabilities.md)、[proportional-verification](../../norms/verification/proportional-verification.md)
+- 実現する: [known-vulnerabilities](../../norms/vulnerabilities/known-vulnerabilities.md)、[proportional-verification](../../norms/verification-strategy/proportional-verification.md)
 - 判定:
   - 検査がリリースの時にしか実行されず、デプロイ中のバージョンに後から公開された脆弱性を照合していない。
   - 依存を変えない変更ごとにも全量の検査を待たせている。

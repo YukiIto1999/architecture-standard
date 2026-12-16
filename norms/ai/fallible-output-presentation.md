@@ -2,14 +2,14 @@
 
 モデルの出力はもっともらしく誤るという前提で UI を組む。利用者がモデルと対話するか、その生成物を受け取るときは、AI の出力であることを最初の接点で示す。
 事実を述べる出力は、根拠にした出典を示し、出典に無い主張は検出して出さないかマーカーを付ける。確かさを数値で示すなら、評価で実際の当たり率と合わせた値だけを示す。
-出力を利用者の判断や操作に使わせるときは、採用する前に確かめて直せる形（下書き、提案、差分）で出し、訂正と取り消しの手段を置く（[error-prevention-recovery](../experience/error-prevention-recovery.md)）。モデルができないことを、できるように見せない。
-応答に時間がかかるときは、出力をストリーミングするか途中のステップを示す（[immediate-feedback](../experience/immediate-feedback.md)）。
+出力を利用者の判断や操作に使わせるときは、採用する前に確かめて直せる形（下書き、提案、差分）で出し、訂正と取り消しの手段を置く（[error-prevention-recovery](../interaction/error-prevention-recovery.md)）。モデルができないことを、できるように見せない。
+応答に時間がかかるときは、出力をストリーミングするか途中のステップを示す（[immediate-feedback](../interaction/immediate-feedback.md)）。
 生成した画像、音声、動画、文章を外へ出すシステムは、生成物であることを機械が読める形で示す義務に当たるかを確かめる（[model-terms-and-obligations](./model-terms-and-obligations.md)）。
 
 - 強さ: 既定
 - 前提: `AI モデル: あり` のシステムで、モデルの出力を人の利用者に見せるとき。
 - トレードオフ: 出典とマーカーを出す画面の手間と、出典に無い主張を検出するコスト。
-- 詳細化する: [honest-capability-display](../experience/honest-capability-display.md)
+- 詳細化する: [honest-capability-display](../interaction/honest-capability-display.md)
 - 判定:
   - モデルの出力かモデルとの対話であることを、利用者が最初の接点で知ることができない。
   - 事実を述べる出力に出典が無いか、出典に無い主張を区別していない。

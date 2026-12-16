@@ -82,7 +82,7 @@
 - 強さ: 既定
 - 前提: 本文の検査か改訂の評価を足すか変えるとき。
 - トレードオフ: 検査しない形式は、意味の監査で見るか、揃わないまま残る。
-- 詳細化する: [machine-enforced-constraints](./norms/verification/machine-enforced-constraints.md)、[no-speculation](./norms/scope/no-speculation.md)
+- 詳細化する: [machine-enforced-constraints](./norms/verification-strategy/machine-enforced-constraints.md)、[no-speculation](./norms/scope/no-speculation.md)
 - 判定:
   - 読み手の判断に影響しない形式（文末、逐語の一致、件数）を検査している。
   - 違反を拒むテストか、正しい入力を受け入れるテストの無い検査がある。

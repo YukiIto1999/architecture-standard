@@ -4,7 +4,7 @@
 配布の経路が署名と検証を備えるなら（パッケージレジストリの Trusted Publishing、OS やストアの署名、アップデーターの署名）、それで満たしてよい。
 
 - 強さ: 必須
-- 前提: `配布: する`。依存の固定（[pinned-dependencies](./pinned-dependencies.md)）と既知の脆弱性（[known-vulnerabilities](./known-vulnerabilities.md)）は、配布の有無によらずそれぞれの前提で適用される。
+- 前提: `配布: する`。依存の固定（[pinned-dependencies](./pinned-dependencies.md)）と既知の脆弱性（[known-vulnerabilities](../vulnerabilities/known-vulnerabilities.md)）は、配布の有無によらずそれぞれの前提で適用される。
 - 守るもの: 安全とセキュリティ。配布経路の途中で差し替えられた成果物が、所有者が運用しないマシンで、受け取る側の権限で実行される。
 - 判定:
   - 配布するバイナリ、イメージ、パッケージか、自動更新で届く成果物に、受け取る側が検証できる署名がない。
