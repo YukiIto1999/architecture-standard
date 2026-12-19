@@ -282,3 +282,4 @@ languages/typescript/inspection.md#識別子と呼び出しの形で判定でき
 CONTRIBUTING.md#従うプロジェクトの多くを違反にする改訂は改訂する側が変えた判定影響移し方を示しプロジェクトに版の照合を負わせない	CONTRIBUTING.md#従うプロジェクトの多くを違反にする改訂は改訂する側が変えた判定影響移し方を示しプロジェクトにバージョンの照合を課さない	移動	見出しの語を一般の技術用語に直し、「版」を「バージョン」に、「負わせない」を「課さない」にした
 CONTRIBUTING.md#標準を保守する道具と本文の検査は依頼の範囲で作り読み手の判断に効く壊れ方を防ぐものに限る	CONTRIBUTING.md#標準を保守するツールと本文の検査は依頼の範囲で作り読み手の判断を誤らせる壊れ方を防ぐものに限る	移動	見出しの独自の訳語と言い回しを直し、「道具」を「ツール」に、「判断に効く」を「判断を誤らせる」にした
 CONTRIBUTING.md#所有者の自作の道具とライブラリは採用と利用側が守る契約だけを標準に置く	CONTRIBUTING.md#所有者が自作したツールとライブラリは採用と利用者が守る契約だけを標準に置く	移動	見出しの独自の訳語と言い回しを直し、「道具」を「ツール」に、「利用側」を「利用者」にした
+norms/verification/machine-enforced-constraints.md	norms/verification/machine-enforced-constraints.md、norms/verification/self-explaining-tests.md	分割	機械検査に固定する判断は machine-enforced-constraints に残し、プロジェクトが自ら書く検査の違反の出力に示すものを、テストの失敗の出力とまとめて self-explaining-tests に分けた

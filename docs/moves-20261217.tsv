@@ -707,3 +707,4 @@ process/incident.md#運用の訓練は手順を知る人を除いて行い復元
 process/new-system.md#作る前に既製のものと既にあるもので目的を満たせるかを目的の具体例で試す	process/README.md#作る前に既製のものと既にあるもので目的を満たせるかを目的の具体例で試す	移動	新しいシステムに限らず新しく作る前に当たるので、候補を目的の具体例で試す作業の順序を再利用の規範から移してまとめ、どの作業にも当たる規律にした
 process/ui.md#受入条件が確かめない性質は目的を定めた探索で探す	process/README.md#自動の検証も受入条件も確かめない性質は目的を定めた探索で探し探索の結果を合否に使わない	統合	UI に限らず当たるので、探索的テストの規範から移した探索の扱いとまとめ、どの作業にも当たる規律にした
 process/unknown-cause.md#直す前にその欠陥で落ちる再現を作る	process/README.md#見つけた欠陥は直す前にその欠陥で落ちる検査を足し直していないバージョンで落ちることを確かめる	統合	原因が分からない変更に限らず、見つけた欠陥を直すときに当たるので、どの作業にも当たる規律にまとめた
+principles/code/rejected-alternatives.md	principles/code/rejected-alternatives.md、principles/code/code-as-documentation.md	分割	コメントに書く選択の理由と前提は rejected-alternatives に残し、現在の意味をコードで表す判断を code-as-documentation に移した

@@ -84,3 +84,5 @@ skills/standard-update/references/tools.md	skills/standard-update/SKILL.md、REA
 skills/standard-update/references/process.md	skills/standard-update/SKILL.md、README.md	統合	領域ごとの置き場と書式の説明は root README の主張の種類、領域、規律の書式と重なる。standard-update の「4. 書く」の表に置き場と欄だけを残した
 concerns/messaging/durable-inbox.md	concerns/messaging/durable-receipt.md	分割	処理済みの記録で重複を見分けること（実現する: idempotent-operations）は durable-inbox に残し、payload をコミットしてから ack を返すこと（実現する: dead-letter-exit）を前提が違うので分けた
 concerns/resilience/post-commit-effects.md	concerns/resilience/transactional-outbox.md	分割	コミットの後に少なくとも一度起こす保証（必須）は post-commit-effects に残し、既定の仕組みの outbox を既定の規範に分けた
+concerns/security/standard-cryptography.md	concerns/security/standard-cryptography.md、concerns/security/encrypted-transport.md	分割	暗号を検証済みの標準の実装に任せる判断は standard-cryptography に残し、信頼境界を越える通信を相手を認証した暗号化経路で行う判断を encrypted-transport に分けた
+principles/documentation/decision-records.md	principles/documentation/decision-records.md、principles/documentation/separate-document-types.md	分割	判断の理由と逸脱の置き場は decision-records に残し、継続する読み手の文書と作業の記録を分ける判断を separate-document-types に分けた
