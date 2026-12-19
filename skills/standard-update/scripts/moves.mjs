@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// 移動表の連鎖を辿る。古いパス（ベースラインや古い報告が指す規範）ごとに、docs/moves-*.tsv の行を、現存する途中の移動先の分割の行と、
-// 分割で元のパスに残った部分まで辿り、行き先の葉を、規範、手段、それ以外に分けて示す。
-// 分割の葉が二つ以上なら、どれに当たるかは古い判定と該当箇所で選ぶ。
-// 照合の単位は規範（principles/<主題>/<規範>.md、concerns/<関心>/<規範>.md）だけで、ほかの種類の葉は規範の違反として比べない。
+// 移動表の連鎖を辿る。古いパス（ベースラインの項目の規則や古い報告が指す規範）ごとに、docs/moves-*.tsv の行を、現存する途中の移動先の分割の行と、
+// 分割で元のパスに残った部分まで辿り、行き先の葉を、規範、手段、削除、それ以外に分けて示す。
+// 引数は、パス、`<パス>#<アンカーか見出し>`、項目の規則の形 `<パス>「<見出し>」: 「<判定>」` のどれかで、見出しはアンカーにして節から辿る。
+// 手段の葉には、節ごとに実現する規範（REALIZES）を示す。葉が削除を含めて二つ以上なら、どれに当たるかは古い判定と該当箇所で選ぶ。
+// 照合の単位は規範（principles/<主題>/<規範>.md、concerns/<関心>/<規範>.md）で、手段の葉は実現する規範の違反として比べ、ほかの葉は比べない。
+// --norms は、規範の葉と手段の葉が実現する規範だけを、重複なく一行ずつ出す（照合の範囲に使う）。
 // 今の標準に無い葉が一つでもあれば exit 1、引数の誤りは exit 2。
-// usage: moves.mjs [--standard-root ROOT] PATH...
+// usage: moves.mjs [--standard-root ROOT] [--norms] PATH...
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MEANS_DIR, NORM_AREAS, isDirectory, isNormFile, makeReader, movePathExists, readMoveTables } from "./standard-model.mjs";
+import { MEANS_DIR, NORM_AREAS, decodeAnchor, headingAnchors, headingSlug, isDirectory, isNormFile, makeReader, movePathExists, readMoveTables, resolveFrom, sectionFields } from "./standard-model.mjs";
 
 /** 移動表のパスの種類。規範だけが照合の単位になる。 */
 export function pathKind(target) {
@@ -15,6 +17,46 @@ export function pathKind(target) {
   if (isNormFile(file)) return "規範";
   if (file.startsWith(`${MEANS_DIR}/`)) return "手段";
   return "それ以外";
+}
+
+/**
+ * 引数を移動表のパスにする。`<パス>「<見出し>」`（後ろに `: 「<判定>」` が続いてよい）は見出しのアンカーの節にする。
+ * ほかは `: ` から後ろを落とし、`#` の後ろはアンカーの形（小文字の文字、数字、`_`、`-`）ならそのまま、違えば見出しとしてアンカーにする。
+ */
+export function normalizeStart(input) {
+  const text = input.trim().replace(/^\.\//, "");
+  const quoted = text.match(/^([^「#\s]+?)「([^」]+)」/);
+  if (quoted) return `${quoted[1]}#${headingSlug(quoted[2])}`;
+  const plain = text.replace(/:\s.*$/s, "");
+  const hash = plain.indexOf("#");
+  if (hash < 0) return plain;
+  const anchor = decodeAnchor(plain.slice(hash + 1));
+  const slugShaped = /^[\p{L}\p{M}\p{N}\p{Pc}-]*$/u.test(anchor) && anchor === anchor.toLowerCase();
+  return `${plain.slice(0, hash)}#${slugShaped ? anchor : headingSlug(anchor)}`;
+}
+
+/**
+ * 手段の葉（`file` か `file#anchor`）の節ごとの、実現する規範のパス。返り値は [{ means: `file#anchor`, norms }] で、規範を持たない節は含めない。
+ * アンカーならその節と下位の節、ファイルなら全ての節を見る。Markdown でないパス、フォルダ、無い節は空。
+ */
+export function realizedNorms(root, read, leaf) {
+  const hash = leaf.indexOf("#");
+  const file = hash < 0 ? leaf : leaf.slice(0, hash);
+  if (!file.endsWith(".md") || !movePathExists(root, read, file) || isDirectory(path.join(root, file))) return [];
+  const doc = read(file);
+  const anchors = headingAnchors(doc);
+  let sections = doc.headings.map((heading, index) => ({ heading, anchor: anchors[index] }));
+  if (hash >= 0) {
+    const start = sections.findIndex((section) => section.anchor === leaf.slice(hash + 1));
+    if (start < 0) return [];
+    const end = sections.findIndex((section, index) => index > start && section.heading.level <= sections[start].heading.level);
+    sections = sections.slice(start, end < 0 ? sections.length : end);
+  }
+  return sections.flatMap(({ heading, anchor }) => {
+    const links = (sectionFields(doc, heading).get("実現する") ?? []).flatMap((field) => field.links);
+    const norms = [...new Set(links.map((link) => resolveFrom(file, link.target)).filter(isNormFile))];
+    return norms.length > 0 ? [{ means: `${file}#${anchor}`, norms }] : [];
+  });
 }
 
 /** `target` 自体か、それを含むファイル全体を指すパスか。節の移動は別の節やファイル全体の移動を意味しない。 */
@@ -37,6 +79,7 @@ export function introducesPath(row, target) {
  * 同じ行は一つの経路で二度辿らないので、分割で元のパスが自分に残る行でも終わる。別の枝が同じ行に合流したら、その行の先も枝ごとに辿る。
  * 後の表で同じパスが再使用されても、以前の表へ戻らない。別のパスからの統合は元の内容の移動とはみなさない。
  * 辿った行と葉は初めに現れた順に一度だけ返し、元に残った部分の印は、どれかの枝で付けば付ける。
+ * 照合の単位は規範のファイルなので、規範のファイルの節で終わる葉は、そのファイルが今あればファイルの葉にする。
  */
 export function traceMoves(root, start, { tables = readMoveTables(root), read = makeReader(root) } = {}) {
   const steps = new Map();
@@ -84,13 +127,14 @@ export function traceMoves(root, start, { tables = readMoveTables(root), read = 
       if (keptUnlisted) walk(row.oldPath, index, true, branch);
       return;
     }
-    addLeaf({ path: current, kind: pathKind(current), exists: movePathExists(root, read, current), deleted: false, keptBySplit });
+    const leaf = file !== current && isNormFile(file) && movePathExists(root, read, file) ? file : current;
+    addLeaf({ path: leaf, kind: pathKind(leaf), exists: movePathExists(root, read, leaf), deleted: false, keptBySplit });
   };
   walk(start, 0, false, new Set());
   return { steps: [...steps.values()], leaves: [...leaves.values()] };
 }
 
-const USAGE = "usage: moves.mjs [--standard-root ROOT] PATH...";
+const USAGE = "usage: moves.mjs [--standard-root ROOT] [--norms] PATH...";
 
 function usageError(message) {
   process.stderr.write(`FAIL: ${message}\n${USAGE}\n`);
@@ -99,7 +143,8 @@ function usageError(message) {
 
 function main(argv) {
   let rootArg = null;
-  const starts = [];
+  let normsOnly = false;
+  const inputs = [];
   for (let index = 0; index < argv.length; index++) {
     const arg = argv[index];
     if (arg === "--standard-root") {
@@ -107,39 +152,59 @@ function main(argv) {
       if (!value || rootArg !== null) usageError(`${arg} には空でない値を一度だけ指定する`);
       rootArg = value;
       index++;
+    } else if (arg === "--norms") {
+      normsOnly = true;
     } else if (arg === "--help" || arg === "-h") {
       process.stdout.write(`${USAGE}\n`);
       process.exit(0);
     } else if (arg.startsWith("-")) {
       usageError(`不明な引数: ${arg}`);
     } else {
-      starts.push(arg.replace(/^\.\//, ""));
+      inputs.push(arg);
     }
   }
-  if (starts.length === 0) usageError("辿る古いパスを一つ以上指定する");
+  if (inputs.length === 0) usageError("辿る古いパスを一つ以上指定する");
   const root = path.resolve(rootArg ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "../../.."));
   for (const dir of NORM_AREAS) {
     if (!isDirectory(path.join(root, dir))) usageError(`標準の root に ${dir} がない: ${root}`);
   }
   const tables = readMoveTables(root);
   const read = makeReader(root);
+  const norms = new Set();
   let missing = false;
-  for (const start of starts) {
+  for (const input of inputs) {
+    const start = normalizeStart(input);
     const { steps, leaves } = traceMoves(root, start, { tables, read });
-    process.stdout.write(`TRACE ${start}\n`);
+    const live = leaves.filter((leaf) => !leaf.deleted);
+    const deleted = leaves.filter((leaf) => leaf.deleted);
+    const absent = live.filter((leaf) => !leaf.exists);
+    const realized = new Map(live.filter((leaf) => leaf.exists && leaf.kind === "手段").map((leaf) => [leaf.path, realizedNorms(root, read, leaf.path)]));
+    const means = live.filter((leaf) => realized.get(leaf.path)?.length > 0);
+    const outside = live.filter((leaf) => leaf.exists && leaf.kind !== "規範" && !means.includes(leaf));
+    if (absent.length > 0) missing = true;
+    if (normsOnly) {
+      for (const leaf of live) if (leaf.exists && leaf.kind === "規範") norms.add(leaf.path);
+      for (const sections of realized.values()) for (const section of sections) for (const norm of section.norms) norms.add(norm);
+      for (const leaf of absent) process.stderr.write(`MISSING ${leaf.path}（${input} から）: 今の標準に無く、移動表にも行き先が無い\n`);
+      continue;
+    }
+    process.stdout.write(`TRACE ${start}${start === input ? "" : `（入力: ${input}）`}\n`);
     for (const step of steps) process.stdout.write(`  ${step.table}:${step.line} ${step.state}: ${step.from} → ${step.to.join("、") || "（なし）"}\n`);
     for (const leaf of leaves) {
-      const state = leaf.deleted ? "削除" : leaf.exists ? "ある" : "無い";
-      process.stdout.write(`  LEAF ${leaf.kind} ${state} ${leaf.path}${leaf.keptBySplit ? "（分割の元に残る部分）" : ""}\n`);
-      if (!leaf.deleted && !leaf.exists) missing = true;
+      if (leaf.deleted) {
+        process.stdout.write(`  LEAF 削除 ${leaf.path}\n`);
+        continue;
+      }
+      process.stdout.write(`  LEAF ${leaf.kind} ${leaf.exists ? "ある" : "無い"} ${leaf.path}${leaf.keptBySplit ? "（分割の元に残る部分）" : ""}\n`);
+      for (const section of realized.get(leaf.path) ?? []) process.stdout.write(`    REALIZES ${section.means} → ${section.norms.join("、")}\n`);
     }
-    const live = leaves.filter((leaf) => !leaf.deleted);
-    if (live.length > 1) process.stdout.write(`  SPLIT 行き先が ${live.length} つある。古い判定と該当箇所で一つを選び、選べなければ照合できない項目にする\n`);
-    const absent = live.filter((leaf) => !leaf.exists);
-    if (absent.length > 0) process.stdout.write(`  MISSING 今の標準に無く、移動表にも行き先が無い行き先が ${absent.length} つある。Git 履歴で確かめ、確かめられなければ照合できない項目にする\n`);
-    const outside = live.filter((leaf) => leaf.exists && leaf.kind !== "規範");
-    if (outside.length > 0) process.stdout.write(`  OUTSIDE 規範でない行き先が ${outside.length} つある（${outside.map((leaf) => leaf.kind).join("、")}）。規範の違反としては比べない\n`);
+    if (leaves.length > 1) process.stdout.write(`  SPLIT 行き先が ${leaves.length} つある。古い判定と該当箇所で一つを選び、選べなければ確かめられない項目（unverified）にする\n`);
+    if (deleted.length > 0) process.stdout.write(`  RETIRED 削除した行き先が ${deleted.length} つある。項目がそこに当たれば、判定が消えた項目（retired）にし、削除の行を根拠にする\n`);
+    if (absent.length > 0) process.stdout.write(`  MISSING 今の標準に無く、移動表にも行き先が無い行き先が ${absent.length} つある。Git 履歴で確かめ、確かめられなければ確かめられない項目（unverified）にする\n`);
+    if (means.length > 0) process.stdout.write(`  MEANS 規範を実現する手段の行き先が ${means.length} つある。REALIZES の規範の違反のうち、その手段の節を means に持つものと比べる\n`);
+    if (outside.length > 0) process.stdout.write(`  OUTSIDE 規範でも、規範を実現する手段でもない行き先が ${outside.length} つある（${outside.map((leaf) => leaf.kind).join("、")}）。規範の違反としては比べない\n`);
   }
+  if (normsOnly) for (const norm of norms) process.stdout.write(`${norm}\n`);
   process.exit(missing ? 1 : 0);
 }
 

@@ -26,7 +26,7 @@ architecture-standard の本文（ルートの README、CONTRIBUTING.md、princi
 | `verify.sh` | `bash "<skill>/scripts/verify.sh" --standard-root "<root>"`。`--only` で検査を絞る（下の表の名前をカンマで並べる）。本体は `verify.mjs` |
 | `index.mjs` | `node "<skill>/scripts/index.mjs" --standard-root "<root>" --write`。主題・関心の README の `## 問い`、層の README の `## 主題`・`## 関心`、`means/README.md` の `## 手段`、`process/README.md` の `## 変更の性質`、`skills/standard-apply/SKILL.md` の `## 入口` と `## どの作業にも当たる規律の要点` の各節の、コードフェンスの外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間（問いの表と手段、主題・関心の表、技術ごとの手段、変更の性質の表、規律の要点）を、規範、手段、process の文書から書き直す。`--write` なしなら書かずに、生成と違うファイルを `STALE` で示して終了コード 1 で終わる |
 | `skill-package-check.sh` | `bash "<skill>/scripts/skill-package-check.sh" --standard-root "<root>"`。skill のフロントマターと、`skills/` のスクリプトの構文 |
-| `moves.mjs` | `node "<skill>/scripts/moves.mjs" --standard-root "<root>" <古いパス>...`。移動表を、現存する途中の移動先の分割の行と節を外へ移した行まで辿り、分割で元のパスに残った部分も辿り、行き先を規範、手段、それ以外に分ける。行き先が無ければ終了コード 1 で終わる。standard-conformance がベースラインの項目を辿るのに使う |
+| `moves.mjs` | `node "<skill>/scripts/moves.mjs" --standard-root "<root>" [--norms] <古いパスか規則>...`。引数はパス、`<パス>#<見出し>`、ベースラインの項目の規則の形 `<パス>「<見出し>」: 「<判定>」` のどれかで、見出しは節のアンカーにする。移動表を、現存する途中の移動先の分割の行と節を外へ移した行まで辿り、分割で元のパスに残った部分も辿り、行き先を規範、手段、削除、それ以外に分け、手段の行き先には節ごとに実現する規範を添える。`--norms` なら、規範の行き先と手段が実現する規範だけを一行ずつ出す。行き先が無ければ終了コード 1 で終わる。standard-conformance がベースラインの項目を辿り、照合の範囲を作るのに使う |
 | `verify-test.sh` | 引数なし（ルートの `npm test`）。検査ツールの回帰テスト |
 
 | 検査 | 見るもの |

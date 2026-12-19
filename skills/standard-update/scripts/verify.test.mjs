@@ -827,12 +827,36 @@ test("moves.mjs は同じ表の分割、節だけの移動、削除を辿り、�
     assert.match(traced.output, /docs\/moves-20261202\.tsv:2 統合: norms\/c\/older\.md → norms\/c\/old\.md\n.*docs\/moves-20261215\.tsv:2 移動: norms\/c\/old\.md → concerns\/c\/d\.md\n.*docs\/moves-20261215\.tsv:3 分割: concerns\/c\/d\.md → concerns\/c\/d\.md、principles\/g\/a\.md/);
     assert.match(traced.output, /LEAF 規範 ある concerns\/c\/d\.md（分割の元に残る部分）\n {2}LEAF 規範 ある principles\/g\/a\.md\n {2}SPLIT 行き先が 2 つある/);
     assert.match(trace(D).output, /SPLIT 行き先が 2 つある/);
-    assert.match(trace("means/x.md").output, /LEAF それ以外 ある process\/review\.md\n {2}LEAF 手段 ある means\/x\.md（分割の元に残る部分）[\s\S]+OUTSIDE 規範でない行き先が 2 つある/);
-    assert.match(trace("norms/c/gone.md").output, /LEAF それ以外 削除 norms\/c\/gone\.md/);
+    assert.match(trace("means/x.md").output, /LEAF それ以外 ある process\/review\.md\n {2}LEAF 手段 ある means\/x\.md（分割の元に残る部分）[\s\S]+OUTSIDE 規範でも、規範を実現する手段でもない行き先が 2 つある/);
+    assert.match(trace("norms/c/gone.md").output, /LEAF 削除 norms\/c\/gone\.md\n {2}RETIRED/);
     const missing = trace("norms/c/missing.md");
     assert.equal(missing.status, 1, missing.output);
     assert.match(missing.output, /MISSING 今の標準に無く、移動表にも行き先が無い行き先が 1 つある/);
     assert.equal(trace().status, 2);
+  });
+});
+
+test("moves.mjs は規則の形と見出しを節として辿り、手段の葉には実現する規範を、--norms には照合の範囲の規範を示す", () => {
+  withStandard({
+    [NEXT_MOVES]: HISTORY([
+      `norms/c/x.md#旧い見出し\t${FORM}#型で封じる\t移動\t手段にした`,
+      `norms/c/y.md#旧い-見出し\t${FORM}\t移動\t手段にした`,
+      `norms/c/z.md\t${B}、norms/c/z2.md\t分割\t判断を分けた`,
+      "norms/c/z2.md\t\t削除\t規範の外",
+    ]),
+  }, (root) => {
+    const trace = (...paths) => run("moves.mjs", root, ...paths);
+    const rule = "norms/c/x.md「旧い見出し」: 「判定の文。」";
+    assert.match(trace(rule).output, /^TRACE norms\/c\/x\.md#旧い見出し（入力: norms\/c\/x\.md「旧い見出し」: 「判定の文。」）\n.*\n {2}LEAF 手段 ある means\/rust\/formation\.md#型で封じる\n {4}REALIZES means\/rust\/formation\.md#型で封じる → principles\/g\/a\.md\n {2}MEANS 規範を実現する手段の行き先が 1 つある/);
+    assert.match(trace("norms/c/y.md#旧い 見出し").output, /LEAF 手段 ある means\/rust\/formation\.md\n {4}REALIZES means\/rust\/formation\.md#型で封じる → principles\/g\/a\.md\n {4}REALIZES means\/rust\/formation\.md#所有を分ける → principles\/g\/a\.md、concerns\/c\/d\.md\n/);
+    assert.match(trace("./concerns/c/split.md").output, /^TRACE concerns\/c\/split\.md（入力: \.\/concerns\/c\/split\.md）\n.*\n {2}LEAF 規範 ある concerns\/c\/b\.md\n {2}LEAF 規範 ある concerns\/c\/d\.md\n {2}SPLIT 行き先が 2 つある/);
+    assert.match(trace("norms/c/z.md").output, /LEAF 規範 ある concerns\/c\/b\.md\n {2}LEAF 削除 norms\/c\/z2\.md\n {2}SPLIT 行き先が 2 つある[^\n]*\n {2}RETIRED 削除した行き先が 1 つある/);
+    const norms = trace("--norms", "concerns/c/split.md", rule, "norms/c/y.md#旧い-見出し", "means/x.md", "norms/c/z.md");
+    assert.equal(norms.status, 0, norms.output);
+    assert.equal(norms.output, "concerns/c/b.md\nconcerns/c/d.md\nprinciples/g/a.md\n");
+    const missing = trace("--norms", D, "norms/c/missing.md");
+    assert.equal(missing.status, 1, missing.output);
+    assert.match(missing.output, /^MISSING norms\/c\/missing\.md（norms\/c\/missing\.md から）/m);
   });
 });
 
