@@ -8,10 +8,13 @@ export const PRINCIPLES_DIR = "principles";
 export const CONCERNS_DIR = "concerns";
 export const NORM_AREAS = [PRINCIPLES_DIR, CONCERNS_DIR];
 export const PROCESS_DIR = "process";
+export const PROCESS_README = `${PROCESS_DIR}/README.md`;
+// process/README.md の、どの作業にも当たる規律を H3 で並べる節。`- 要点:` を持てるのはこの節の規律だけで、節の規律はどれも H3 に置く。
+export const COMMON_RULES = "どの作業にも当たる規律";
 export const MEANS_DIR = "means";
 export const TECHNOLOGY_README = `${MEANS_DIR}/README.md`;
 export const TECHNOLOGY_TABLE_ERROR = "見出し `## 技術` の節に `| 技術 | 置き場 | 語 |` の表がない";
-export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "対立する", "判定", "問い", "範囲の注", "根拠", "対象"];
+export const FIELDS = ["強さ", "前提", "守るもの", "トレードオフ", "実現する", "対立する", "判定", "問い", "範囲の注", "根拠", "対象", "要点"];
 // 強さの値。規範と作業の規律では、前提ごとの行の強さが両方あれば要約を混在とする。
 export const STRENGTHS = ["必須", "既定"];
 export const MIXED_STRENGTH = "混在";
@@ -53,11 +56,35 @@ export function parseMarkdown(text) {
 
 const LINK = /!?\[(?:[^\]\\]|\\.)*\]\(\s*(<[^>\n]*>|[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g;
 const REFERENCE_DEFINITION = /^ {0,3}\[(?!\^)[^\]]+\]:\s*(<[^>]*>|\S+)/;
+const FOOTNOTE_DEFINITION = /^ {0,3}\[\^[^\]]+\]:/;
 
 /**
- * code fence と inline code の外にある、scheme も絶対パスも持たないリンクを返す。
- * target は query と anchor を除いて decodeURI したパス（同じファイルの `#x` では空）、anchor は `#` の後（無ければ null）。
+ * code fence の外にある、参照形式のリンクか脚注の定義の最初の行番号。無ければ 0。
+ * 本文を別の文書へ写すとき、定義は写らないので、写した文の `[文][名]` と `[^名]` はリンクにならない。
  */
+export function firstDefinitionLine(doc) {
+  return doc.body.findIndex((line) => REFERENCE_DEFINITION.test(line) || FOOTNOTE_DEFINITION.test(line)) + 1;
+}
+
+/**
+ * リンクの先の文字を { target, anchor } に読む。target は query と anchor を除いて decodeURI したパス（同じファイルの `#x` では空）、
+ * anchor は `#` の後（無ければ null）。空、絶対パス、scheme を持つ先と、target も anchor も空の先は null。
+ */
+function parseDestination(raw) {
+  const destination = raw.startsWith("<") ? raw.slice(1, -1) : raw;
+  if (destination === "" || destination.startsWith("/") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(destination)) return null;
+  const hash = destination.indexOf("#");
+  const anchor = hash < 0 ? null : destination.slice(hash + 1);
+  let target = (hash < 0 ? destination : destination.slice(0, hash)).replace(/\?.*$/, "");
+  try {
+    target = decodeURI(target);
+  } catch {
+    // 不正な percent-encoding は書かれたまま照合する。
+  }
+  return target === "" && !anchor ? null : { target, anchor };
+}
+
+/** code fence と inline code の外にある、scheme も絶対パスも持たないリンク（parseDestination の { target, anchor } と行番号）を返す。 */
 export function markdownLinks(body, firstLine = 1) {
   const links = [];
   body.forEach((line, index) => {
@@ -65,22 +92,36 @@ export function markdownLinks(body, firstLine = 1) {
     const targets = [...text.matchAll(LINK)].map((match) => match[1]);
     const definition = text.match(REFERENCE_DEFINITION);
     if (definition) targets.push(definition[1]);
-    for (let raw of targets) {
-      if (raw.startsWith("<")) raw = raw.slice(1, -1);
-      if (raw === "" || raw.startsWith("/") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) continue;
-      const hash = raw.indexOf("#");
-      const anchor = hash < 0 ? null : raw.slice(hash + 1);
-      let target = (hash < 0 ? raw : raw.slice(0, hash)).replace(/\?.*$/, "");
-      try {
-        target = decodeURI(target);
-      } catch {
-        // 不正な percent-encoding は書かれたまま照合する。
-      }
-      if (target === "" && !anchor) continue;
-      links.push({ target, anchor, line: firstLine + index });
+    for (const raw of targets) {
+      const destination = parseDestination(raw);
+      if (destination) links.push({ ...destination, line: firstLine + index });
     }
   });
   return links;
+}
+
+/** code span を同じ長さの空白に替える。位置を保ったまま、code span の中の `[x](y)` をリンクとして読まないために使う。 */
+function maskCodeSpans(text) {
+  let masked = text;
+  for (const span of codeSpans(text)) masked = `${masked.slice(0, span.start)}${" ".repeat(span.end - span.start)}${masked.slice(span.end)}`;
+  return masked;
+}
+
+/**
+ * `file` の中の文のリンクを、標準のルートからのパスの code span（`<パス>#<アンカー>`）に置き換える。リンクの文字は落とす。
+ * 標準の外へ配る文書（skill）に本文を写すときに使う。code span の中と、parseDestination が null を返す先のリンクは残す。
+ */
+export function rootPathLinks(text, file) {
+  let result = "";
+  let cursor = 0;
+  for (const match of maskCodeSpans(text).matchAll(LINK)) {
+    const destination = parseDestination(match[1]);
+    if (!destination) continue;
+    const anchor = destination.anchor ? `#${destination.anchor}` : "";
+    result += `${text.slice(cursor, match.index)}\`${resolveFrom(file, destination.target)}${anchor}\``;
+    cursor = match.index + match[0].length;
+  }
+  return result + text.slice(cursor);
 }
 
 /** code fence と inline code の外にある、他のファイルかフォルダへの相対リンク（target が空でないもの）。 */
@@ -93,8 +134,7 @@ export function relativeLinks(body, firstLine = 1) {
  * code span の中の `[x](y)` はリンクでないので替えない。
  */
 export function blankLinkDestinations(text) {
-  let masked = text;
-  for (const span of codeSpans(text)) masked = `${masked.slice(0, span.start)}${" ".repeat(span.end - span.start)}${masked.slice(span.end)}`;
+  const masked = maskCodeSpans(text);
   const chars = text.split("");
   const blank = (start, end) => {
     for (let index = start; index < end; index++) chars[index] = " ";
@@ -412,6 +452,19 @@ export function applicationLine(doc) {
     return { text, line: index + 1 };
   }
   return null;
+}
+
+/** process/README.md の `## どの作業にも当たる規律` の見出しと、その節の中の深さを問わない見出し。節が無ければ null。 */
+export function commonSectionHeadings(doc) {
+  const section = doc.headings.findIndex((heading) => heading.level === 2 && heading.text === COMMON_RULES);
+  if (section < 0) return null;
+  const end = doc.headings.findIndex((heading, index) => index > section && heading.level <= 2);
+  return doc.headings.slice(section, end < 0 ? doc.headings.length : end);
+}
+
+/** process/README.md の `## どの作業にも当たる規律` の節の直下の H3 の見出し。節が無ければ null。 */
+export function commonRuleHeadings(doc) {
+  return commonSectionHeadings(doc)?.filter((heading) => heading.level === 3) ?? null;
 }
 
 /** 見出しの直下（次の見出しより前）の行。 */

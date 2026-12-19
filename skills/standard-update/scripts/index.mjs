@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// 主題・関心の `## 問い`、層の README の `## 主題`・`## 関心`、means/README.md の `## 手段`、process/README.md の `## 変更の性質` を生成する。
+// 主題・関心の `## 問い`、層の README の `## 主題`・`## 関心`、means/README.md の `## 手段`、process/README.md の `## 変更の性質`、
+// standard-apply の SKILL.md の `## 入口`（変更の性質の表）と `## どの作業にも当たる規律の要点` を生成する。
 // code fence の外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間だけを書き換える。
 // verify.mjs の indexes は同じ関数で照合する。
 // usage: index.mjs [--standard-root ROOT] [--write]
@@ -7,30 +8,41 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  COMMON_RULES,
   CONCERNS_DIR,
   MEANS_DIR,
   NORM_AREAS,
   PROCESS_DIR,
+  PROCESS_README,
   TECHNOLOGY_README,
   TECHNOLOGY_TABLE_ERROR,
   applicationLine,
   collectMeans,
   collectNormDirectories,
   collectNorms,
+  commonRuleHeadings,
   decodeAnchor,
+  firstDefinitionLine,
   firstFieldText,
   headingAnchors,
   isDirectory,
   makeReader,
   memberFiles,
+  parsePremise,
   parseMarkdown,
+  readStrength,
   readTechnologies,
   resolveFrom,
+  rootPathLinks,
+  sectionFields,
+  strengthSummary,
 } from "./standard-model.mjs";
 
 export const BEGIN = "<!-- generated:begin -->";
 export const END = "<!-- generated:end -->";
 export const REWRITE = "node skills/standard-update/scripts/index.mjs --write";
+// 標準の外へ配る skill。本文のリンクは標準のルートからのパスにして載せる（rootPathLinks）。
+const SKILL = "skills/standard-apply/SKILL.md";
 
 // 強さの要約の並び。
 const STRENGTH_ORDER = ["必須", "混在", "既定"];
@@ -168,33 +180,80 @@ function meansBlock(root, norms, means, technologies, read, anchorOf) {
   return ["", ...blocks.flatMap((lines, index) => (index === 0 ? lines : ["", ...lines])), ""];
 }
 
+/** 文を写す元の文書に参照形式のリンクか脚注の定義があれば { error }、無ければ null。定義は写らず、写した先でリンクが切れる。 */
+function definitionError(file, doc) {
+  const line = firstDefinitionLine(doc);
+  return line ? { error: `${file}:${line} に参照形式のリンクか脚注の定義がある（生成部分へ写す文書は、リンクを \`[文](先)\` の形で書く。定義は写らない）` } : null;
+}
+
 /**
- * process/README.md の `## 変更の性質`。性質のファイルを slug 順に並べ、H1 の題、H1 の直後の適用の行、ファイルへのリンクを載せる。
- * 適用の行の無いファイルは verify.mjs の processes が拒む。表には空のセルで載せる。
+ * 変更の性質の表。性質のファイルを slug 順に並べ、H1 の題、H1 の直後の適用の行、ファイルを載せる。
+ * cell(scope, file) は当たる作業とファイルの欄を返す。適用の行の無いファイルは verify.mjs の processes が拒む。表には空のセルで載せる。
  */
-function processBlock(root, read) {
+function processBlock(root, read, cell) {
   const lines = ["| 性質 | 当たる作業 | ファイル |", "|---|---|---|"];
   for (const file of memberFiles(root, PROCESS_DIR)) {
     const doc = read(file);
+    const definition = definitionError(file, doc);
+    if (definition) return definition;
     const title = doc.headings.find((heading) => heading.level === 1)?.text ?? slugOf(file);
-    const scope = applicationLine(doc)?.text ?? "";
-    lines.push(`| ${escapeCell(title)} | ${escapeCell(scope)} | [${slugOf(file)}](./${path.posix.basename(file)}) |`);
+    const [scope, target] = cell(applicationLine(doc)?.text ?? "", file);
+    lines.push(`| ${escapeCell(title)} | ${escapeCell(scope)} | ${target} |`);
   }
   return ["", ...lines, ""];
 }
 
 /**
- * marker の行の位置を探す。marker は `## <section>` の節の、code fence の外の行だけを数える（fence の中の例は生成に使わない）。
- * 誤りがあれば error を返す。
+ * standard-apply の `## どの作業にも当たる規律の要点`。process/README.md の `## どの作業にも当たる規律` の規律を順に番号で並べる。
+ * 項は、強さの要約が必須なら「（必須）」、見出し、`- 要点:` の文。副項は、`常に` でない前提、範囲の注、前提ごとの行の強さ。
  */
-function locateMarkers(text, section) {
-  const doc = parseMarkdown(text);
+function commonRulesBlock(root, read) {
+  if (!fs.existsSync(path.join(root, PROCESS_README))) return { error: `${PROCESS_README} がない（規律の要点はその \`## ${COMMON_RULES}\` から生成する）` };
+  const doc = read(PROCESS_README);
+  const headings = commonRuleHeadings(doc);
+  if (!headings) return { error: `${PROCESS_README} に見出し \`## ${COMMON_RULES}\` がない（規律の要点はその節から生成する）` };
+  const definition = definitionError(PROCESS_README, doc);
+  if (definition) return definition;
+  const copy = (text) => rootPathLinks(text, PROCESS_README);
+  const lines = [""];
+  headings.forEach((heading, index) => {
+    const fields = sectionFields(doc, heading);
+    const marker = `${index + 1}. `;
+    const indent = " ".repeat(marker.length);
+    const strengthField = fields.get("強さ")?.[0];
+    const strength = strengthField ? readStrength(strengthField) : null;
+    const required = strength && strengthSummary(strength) === "必須" ? "（必須）" : "";
+    const point = firstFieldText(fields, "要点");
+    lines.push(`${marker}${required}${copy(`${heading.text}。${point}`)}`);
+    const premise = firstFieldText(fields, "前提");
+    if (premise !== "" && !parsePremise(premise).always) lines.push(`${indent}- 前提: ${copy(premise)}`);
+    const scope = firstFieldText(fields, "範囲の注");
+    if (scope !== "") lines.push(`${indent}- 範囲の注: ${copy(scope)}`);
+    if (strength && strength.value === null) lines.push(`${indent}- 強さ:`, ...strength.rows.map((row) => `${indent}  ${copy(row.text.trim())}`));
+  });
+  return [...lines, ""];
+}
+
+/** `## <section>` の節の body の添字の範囲 [start, stop)（見出しの次の行から、次の同じか浅い見出しの前まで）。見出しが無ければ null。 */
+function sectionRange(doc, section) {
   const heading = doc.headings.findIndex((candidate) => candidate.level === 2 && candidate.text === section);
-  if (heading < 0) return { error: `見出し \`## ${section}\` がない（生成部分はその節に置く）`, line: 0 };
-  const start = doc.headings[heading].line;
+  if (heading < 0) return null;
   const next = doc.headings.slice(heading + 1).find((candidate) => candidate.level <= 2);
-  const stop = next ? next.line - 1 : doc.body.length;
-  const find = (marker) => doc.body.flatMap((line, index) => (line.trim() === marker ? [index] : []));
+  return { start: doc.headings[heading].line, stop: next ? next.line - 1 : doc.body.length };
+}
+
+/**
+ * marker の行の位置を探す。marker は `## <section>` の節の、code fence の外の行だけを数える（fence の中の例は生成に使わない）。
+ * 同じファイルのほかの生成する節（others）の中の marker は数えない。誤りがあれば error を返す。
+ */
+function locateMarkers(text, section, others = []) {
+  const doc = parseMarkdown(text);
+  const range = sectionRange(doc, section);
+  if (!range) return { error: `見出し \`## ${section}\` がない（生成部分はその節に置く）`, line: 0 };
+  const { start, stop } = range;
+  const excluded = others.map((other) => sectionRange(doc, other)).filter(Boolean);
+  const counted = (index) => !excluded.some((other) => index >= other.start && index < other.stop);
+  const find = (marker) => doc.body.flatMap((line, index) => (line.trim() === marker && counted(index) ? [index] : []));
   const begins = find(BEGIN);
   const ends = find(END);
   const missing = [begins.length === 0 && BEGIN, ends.length === 0 && END].filter(Boolean);
@@ -214,8 +273,8 @@ function locateMarkers(text, section) {
 const readText = (root, file) => (fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), "utf8") : null);
 
 /**
- * 主題・関心、両層、means と process の README の生成を計画する。返り値の要素は { file, line, current, next, error }。
- * error があれば next は null で、そのファイルは生成できない。
+ * 主題・関心、両層、means と process の README、standard-apply の SKILL.md の生成を計画する。返り値の要素は { file, line, current, next, error }。
+ * error があれば next は null で、そのファイルは生成できない。line は最初に生成と違う節の marker の行（どの節も同じなら最初の節の行）。
  */
 export function planIndexes(root, read = makeReader(root), model = {}) {
   const directories = model.directories ?? collectNormDirectories(root, read);
@@ -224,36 +283,48 @@ export function planIndexes(root, read = makeReader(root), model = {}) {
   const anchorOf = anchorLookup(read);
   const realizers = realizersByNorm(norms, means, anchorOf);
   const plan = [];
-  // block は生成する行を返すか、生成の元が無ければ { error } を返す。
-  const generate = (file, section, block) => {
+  // sections は [節の見出し, block] の並び。block は生成する行を返すか、生成の元が無ければ { error } を返す。
+  // marker はどの節も current の上で探し、書き換えは後ろの節から行う（前の節の行の位置を動かさない）。
+  const generate = (file, sections) => {
     const current = readText(root, file);
     if (current === null) {
-      plan.push({ file, line: 0, current, next: null, error: "README.md がない" });
+      plan.push({ file, line: 0, current, next: null, error: `${path.posix.basename(file)} がない` });
       return;
     }
-    const markers = locateMarkers(current, section);
-    if (markers.error) {
-      plan.push({ file, line: markers.line, current, next: null, error: markers.error });
-      return;
+    const names = sections.map(([section]) => section);
+    const located = [];
+    for (const [section, block] of sections) {
+      const markers = locateMarkers(current, section, names.filter((other) => other !== section));
+      if (markers.error) {
+        plan.push({ file, line: markers.line, current, next: null, error: markers.error });
+        return;
+      }
+      const lines = block();
+      if (lines.error) {
+        plan.push({ file, line: 0, current, next: null, error: lines.error });
+        return;
+      }
+      located.push({ ...markers, lines });
     }
-    const lines = block();
-    if (lines.error) {
-      plan.push({ file, line: 0, current, next: null, error: lines.error });
-      return;
-    }
+    located.sort((a, b) => a.begin - b.begin);
     const text = current.split("\n");
-    const next = [...text.slice(0, markers.begin + 1), ...lines, ...text.slice(markers.end)].join("\n");
-    plan.push({ file, line: markers.begin + 1, current, next, error: null });
+    const changed = located.find(({ begin, end, lines }) => text.slice(begin + 1, end).join("\n") !== lines.join("\n"));
+    const next = located.reduceRight((rows, { begin, end, lines }) => [...rows.slice(0, begin + 1), ...lines, ...rows.slice(end)], text).join("\n");
+    plan.push({ file, line: (changed ?? located[0]).begin + 1, current, next, error: null });
   };
   for (const [area, groups] of directories) {
-    for (const group of groups) generate(group.file, "問い", () => normBlock(group, realizers));
-    generate(`${area}/README.md`, area === CONCERNS_DIR ? "関心" : "主題", () => layerBlock(area, groups));
+    for (const group of groups) generate(group.file, [["問い", () => normBlock(group, realizers)]]);
+    generate(`${area}/README.md`, [[area === CONCERNS_DIR ? "関心" : "主題", () => layerBlock(area, groups)]]);
   }
-  generate(TECHNOLOGY_README, "手段", () => {
+  generate(TECHNOLOGY_README, [["手段", () => {
     const technologies = model.technologies ?? readTechnologies(root, read);
     return technologies ? meansBlock(root, norms, means, technologies, read, anchorOf) : { error: TECHNOLOGY_TABLE_ERROR };
-  });
-  generate(`${PROCESS_DIR}/README.md`, "変更の性質", () => processBlock(root, read));
+  }]]);
+  generate(PROCESS_README, [["変更の性質", () => processBlock(root, read, (scope, file) => [scope, `[${slugOf(file)}](./${path.posix.basename(file)})`])]]);
+  generate(SKILL, [
+    ["入口", () => processBlock(root, read, (scope, file) => [rootPathLinks(scope, file), `\`${file}\``])],
+    ["どの作業にも当たる規律の要点", () => commonRulesBlock(root, read)],
+  ]);
   return plan;
 }
 
@@ -300,7 +371,7 @@ function main(argv) {
     const { errors, written } = writeIndexes(root);
     if (errors.length > 0) {
       for (const entry of errors) process.stderr.write(`FAIL ${entry.file}${entry.line ? `:${entry.line}` : ""}: ${entry.error}\n`);
-      process.stderr.write("何も書いていない。marker を直してから再実行する。\n");
+      process.stderr.write("何も書いていない。上の誤りを直してから再実行する。\n");
       process.exit(2);
     }
     for (const file of written) process.stdout.write(`WROTE ${file}\n`);

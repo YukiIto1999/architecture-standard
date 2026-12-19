@@ -24,7 +24,7 @@ architecture-standard の本文（ルートの README、CONTRIBUTING.md、princi
 | スクリプト | 使い方 |
 |---|---|
 | `verify.sh` | `bash "<skill>/scripts/verify.sh" --standard-root "<root>"`。`--only` で検査を絞る（下の表の名前をカンマで並べる）。本体は `verify.mjs` |
-| `index.mjs` | `node "<skill>/scripts/index.mjs" --standard-root "<root>" --write`。主題・関心の README の `## 問い`、層の README の `## 主題`・`## 関心`、`means/README.md` の `## 手段` の各節の、コードフェンスの外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間（問いの表と手段、主題・関心の表、技術ごとの手段）を、規範と手段から書き直す。`--write` なしなら書かずに、生成と違うファイルを `STALE` で示して終了コード 1 で終わる |
+| `index.mjs` | `node "<skill>/scripts/index.mjs" --standard-root "<root>" --write`。主題・関心の README の `## 問い`、層の README の `## 主題`・`## 関心`、`means/README.md` の `## 手段`、`process/README.md` の `## 変更の性質`、`skills/standard-apply/SKILL.md` の `## 入口` と `## どの作業にも当たる規律の要点` の各節の、コードフェンスの外の `<!-- generated:begin -->` と `<!-- generated:end -->` の間（問いの表と手段、主題・関心の表、技術ごとの手段、変更の性質の表、規律の要点）を、規範、手段、process の文書から書き直す。`--write` なしなら書かずに、生成と違うファイルを `STALE` で示して終了コード 1 で終わる |
 | `skill-package-check.sh` | `bash "<skill>/scripts/skill-package-check.sh" --standard-root "<root>"`。skill のフロントマターと、`skills/` のスクリプトの構文 |
 | `moves.mjs` | `node "<skill>/scripts/moves.mjs" --standard-root "<root>" <古いパス>...`。移動表を、現存する途中の移動先の分割の行と節を外へ移した行まで辿り、分割で元のパスに残った部分も辿り、行き先を規範、手段、それ以外に分ける。行き先が無ければ終了コード 1 で終わる。standard-conformance がベースラインの項目を辿るのに使う |
 | `verify-test.sh` | 引数なし（ルートの `npm test`）。検査ツールの回帰テスト |
@@ -38,9 +38,9 @@ architecture-standard の本文（ルートの README、CONTRIBUTING.md、princi
 | `means` | 手段の欄（実現する、判定。任意で前提。ほかの欄を持たない）、手段の見出しの slug のファイルの中での一意（手段の識別子は `<ファイル>#<見出しのアンカー>`）、根拠となる事実の各項の `（<出典>、YYYY-MM-DD 確認）` |
 | `relations` | 規範の根拠・対立する、作業の規律の根拠、手段の実現するの先が規範であること（手段の実現するは作業の規律の節へのアンカー付きリンクでもよい）、主題の規範が関心の規範を根拠にしないこと、根拠の循環、対立の両側と必須を対立の先にしないこと |
 | `placement` | 規範と README のリンクの向き、process の本文と CONTRIBUTING.md の作業の規律の節が means/ を指さないこと、principles の本文が関心を名指さないこと、規範・README・process・CONTRIBUTING.md・means の置き場の文（標準の中の置き場の名かリンクに続けて、そこが扱う・定める、そこにある、と述べる文と、そこに従う・よる、とだけ述べて中身を預ける文。外部の URL へのリンクは作らない）、ルートの README の中身を預けるだけの文、規範と作業の規律が自分を語る文と手段が自分の範囲を語る文（「ここで」「この手段」など）、規範と作業の規律の範囲の注がリンクと置き場の名を置かないこと、主題・関心と層の README の型、対象の名、語の定義の一意、主題・関心ごとの規範の数 |
-| `indexes` | `index.mjs` が書き直す各節の、コードフェンスの外のマーカーの間が `index.mjs` の生成と一致すること |
+| `indexes` | `index.mjs` が書き直す各節の、コードフェンスの外のマーカーの間が `index.mjs` の生成と一致すること、生成部分へ写す process の文書に参照形式のリンクと脚注の定義が無いこと |
 | `adoptions` | 採用ファイルの四つの見出しと、現行の設定の日付とバージョン |
-| `processes` | process の README と性質のファイルがどれも作業の規律の節（`- 強さ:` を持つ節）を持つこと、性質のファイルが H1 の直後に「…に当たる。」を含む適用の行を持つこと、作業の規律（process と CONTRIBUTING.md の `- 強さ:` を持つ節）の欄（前提、強さ、判定と、強さに応じた守るもの・トレードオフ。ほかに持てるのは範囲の注と根拠だけ） |
+| `processes` | process の README と性質のファイルがどれも作業の規律の節（`- 強さ:` を持つ節）を持つこと、性質のファイルが H1 の直後に「…に当たる。」を含む適用の行を持つこと、作業の規律（process と CONTRIBUTING.md の `- 強さ:` を持つ節）の欄（前提、強さ、判定と、強さに応じた守るもの・トレードオフ。ほかに持てるのは範囲の注、根拠、要点だけ）、要点を持つのが `process/README.md` の `## どの作業にも当たる規律` の規律だけであること、要点が「。」で終わる文で、その文を本文で繰り返さないこと、その節の H3 がどれも作業の規律で、ほかの深さに作業の規律を置かないこと |
 | `moves` | `docs/moves-*.tsv` の四列と、古いパス（`#…` の節なら見出し）が無く新しいパス（節なら見出し）があること |
 | `skills` | skill のフロントマター（`name`、100 字以内の `description`） |
 
@@ -74,7 +74,7 @@ architecture-standard の本文（ルートの README、CONTRIBUTING.md、princi
 | 規範 | principles の主題か concerns の関心の一ファイル | CONTRIBUTING.md の「規範」。必須の守るものを目的の語で書けなければ既定にする。主題・関心の README の問いの表は手で直さず `index.mjs --write` で書き直す |
 | 手段 | means の技術のファイルの節 | CONTRIBUTING.md の「手段」。実現するは最も具体的な規範か作業の規律の節を指す。合う規範が無ければ手段に判断を足さず、規範の欠落として扱う |
 | 採用 | means の採用ファイル | CONTRIBUTING.md の「手段」の採用ファイルの見出しと現行の設定 |
-| 作業の規律 | `process/README.md` の `## どの作業にも当たる規律`、性質のファイルの `## 作業の規律`、CONTRIBUTING.md の `## 作業の規律` | CONTRIBUTING.md の「作業の規律の節」。性質のファイルを足すか適用を変えるなら、H1 の直後の適用の行を書き、`process/README.md` の `## 変更の性質` の表は手で直さず `index.mjs --write` で書き直す |
+| 作業の規律 | `process/README.md` の `## どの作業にも当たる規律`、性質のファイルの `## 作業の規律`、CONTRIBUTING.md の `## 作業の規律` | CONTRIBUTING.md の「作業の規律の節」。性質のファイルを足すか適用を変えるなら、H1 の直後の適用の行を書く。性質の適用の行か、どの作業にも当たる規律を変えたら、`process/README.md` の `## 変更の性質` の表と `skills/standard-apply/SKILL.md` の生成部分は手で直さず `index.mjs --write` で書き直す |
 
 - 規範を移す、統合する、分ける、消すときは、改訂の日付の表 `docs/moves-<日付>.tsv`（無ければ作る）に、旧パス、新パス、状態、理由の四列で一行を足す。節だけを移すなら、パスを `<file>#<見出しのアンカー>` で書く。分けて元のパスにも一部を残すなら、新パスに元のパスも並べる（2026-12-02 の表には並べていない行があり、`moves` は元のパスが今あるか後の行で移るなら、元に残った部分として辿る）。移動元が以前の行の行き先なら、その行より後に書く（同じ表なら後の行、別の表ならそれより後の日付の表。`moves` は行き先を同じ表の後の行と後の表へだけ辿る）。古い識別子を指すリンクを `rg` で探し、すべて直してから古いファイルを消す。
 - 例は `### 例` に短い断片で置き、その言語の `means/<言語>/conventions.md` を満たす。

@@ -9,11 +9,13 @@ import { fileURLToPath } from "node:url";
 import { BEGIN, END, REWRITE, planIndexes } from "./index.mjs";
 import { coversPath, introducesPath } from "./moves.mjs";
 import {
+  COMMON_RULES,
   CONCERNS_DIR,
   MEANS_DIR,
   NORM_AREAS,
   PRINCIPLES_DIR,
   PROCESS_DIR,
+  PROCESS_README,
   STRENGTHS,
   TECHNOLOGY_README,
   TECHNOLOGY_TABLE_ERROR,
@@ -23,6 +25,8 @@ import {
   collectMeans,
   collectNormDirectories,
   collectNorms,
+  commonRuleHeadings,
+  commonSectionHeadings,
   decodeAnchor,
   fieldText,
   firstFieldText,
@@ -61,8 +65,8 @@ const VOCABULARY_SCOPE = [CONTRIBUTING, ...VOCABULARY_DIRS];
 const QUESTION_FIELDS = ["問い", "前提", "範囲の注", "強さ", "守るもの", "トレードオフ", "判定", "根拠", "対立する"];
 const QUESTION_REQUIRED = ["問い", "前提", "強さ", "判定"];
 const QUESTION_FORM = /か。$/;
-// 作業の規律（process と CONTRIBUTING の、強さを持つ節）が持てる欄と、必ず持つ欄。
-const RULE_FIELDS = ["前提", "範囲の注", "強さ", "守るもの", "トレードオフ", "判定", "根拠"];
+// 作業の規律（process と CONTRIBUTING の、強さを持つ節）が持てる欄と、必ず持つ欄。要点を持てるのは、そのうち COMMON_RULES の節の規律だけ。
+const RULE_FIELDS = ["要点", "前提", "範囲の注", "強さ", "守るもの", "トレードオフ", "判定", "根拠"];
 const RULE_REQUIRED = ["前提", "強さ", "判定"];
 const MEANS_FIELDS = ["実現する", "判定", "前提"];
 // 技術の語と置き場の文を照合しない節（その下の深い見出しを含む）。
@@ -1010,13 +1014,62 @@ function checkAdoptions(root, read, report) {
 }
 
 /**
+ * 要点は、process/README.md の COMMON_RULES の節の規律だけが持つ（standard-apply の SKILL.md の要点の一覧へ生成する）。
+ * 要点は「。」で終わる文で書き、その文を規律の本文（欄の外の行）で繰り返さない。本文は空白を除いてつないで探し、行の折り返しを跨いだ繰り返しも見つける。
+ */
+function checkPoint(rule, report) {
+  const { file, doc, heading, fields } = rule;
+  const field = fields.get("要点")?.[0];
+  if (!field) return;
+  if (file !== PROCESS_README || !commonRuleHeadings(doc)?.includes(heading)) {
+    report.fail("processes", file, field.line, `「${heading.text}」は \`- 要点:\` を持たない（要点を持てるのは ${PROCESS_README} の \`## ${COMMON_RULES}\` の規律だけ）`);
+    return;
+  }
+  const text = fieldText(field);
+  if (!text.endsWith("。")) report.fail("processes", file, field.line, `「${heading.text}」の \`- 要点:\` は「。」で終わる文で書く（書く文が無ければ欄を消す）`);
+  const fieldLines = new Set([...fields.values()].flat().flatMap((occurrence) => occurrence.lines.map((_, offset) => occurrence.line + offset)));
+  // starts は、つないだ本文の中で各行が始まる位置。繰り返しは文が始まる行で報告する。
+  const starts = [];
+  let body = "";
+  for (const { text: line, line: number } of sectionLines(doc, heading)) {
+    if (fieldLines.has(number)) continue;
+    starts.push({ offset: body.length, line: number });
+    body += line.replace(/\s+/g, "");
+  }
+  for (const sentence of text.split(/(?<=。)/)) {
+    const compact = sentence.replace(/\s+/g, "");
+    const index = compact === "" ? -1 : body.indexOf(compact);
+    if (index < 0) continue;
+    const line = starts.findLast((start) => start.offset <= index).line;
+    report.fail("processes", file, line, `「${heading.text}」の本文が要点の文を繰り返す（要点にだけ書く）: ${sentence.trim()}`);
+  }
+}
+
+/**
+ * process/README.md の COMMON_RULES の節は、H3 ごとに作業の規律を一つ置く。standard-apply の要点の一覧はその節の H3 から生成するので、
+ * 強さを持たない H3 は規律でない項として一覧に載り、H3 でない見出しに置いた規律は一覧から漏れる。節が無いことは indexes が報告する。
+ */
+function checkCommonRules(root, read, rules, report) {
+  if (!fs.existsSync(path.join(root, PROCESS_README))) return;
+  const headings = commonSectionHeadings(read(PROCESS_README));
+  if (!headings) return;
+  const ruleHeadings = new Set(rules.filter((rule) => rule.file === PROCESS_README).map((rule) => rule.heading));
+  for (const heading of headings) {
+    if (heading.level === 3 && !ruleHeadings.has(heading)) {
+      report.fail("processes", PROCESS_README, heading.line, `「${heading.text}」に \`- 強さ:\` がない（\`## ${COMMON_RULES}\` の H3 はどれも作業の規律として standard-apply の要点の一覧に載る）`);
+    } else if (heading.level !== 3 && ruleHeadings.has(heading)) {
+      report.fail("processes", PROCESS_README, heading.line, `「${heading.text}」は H${heading.level} に置いた作業の規律（\`## ${COMMON_RULES}\` の規律は H3 に置く。ほかの深さの規律は standard-apply の要点の一覧に載らない）`);
+    }
+  }
+}
+
+/**
  * process/README.md と性質のファイルはどれも作業の規律の節を持つ。性質のファイルは H1 の直後に「に当たる。」を含む適用の行を持つ。
- * 作業の規律の欄と強さを見る。
+ * 作業の規律の欄と強さ、要点の置き場と本文との重複、どの作業にも当たる規律の節の見出しの深さを見る。
  */
 function checkProcesses(root, read, rules, report) {
-  const readme = `${PROCESS_DIR}/README.md`;
   const withRules = new Set(rules.map((rule) => rule.file));
-  for (const file of [...(fs.existsSync(path.join(root, readme)) ? [readme] : []), ...memberFiles(root, PROCESS_DIR)]) {
+  for (const file of [...(fs.existsSync(path.join(root, PROCESS_README)) ? [PROCESS_README] : []), ...memberFiles(root, PROCESS_DIR)]) {
     if (!withRules.has(file)) report.fail("processes", file, 0, "作業の規律の節（`- 強さ:` を持つ節）がない");
   }
   for (const file of memberFiles(root, PROCESS_DIR)) {
@@ -1034,7 +1087,9 @@ function checkProcesses(root, read, rules, report) {
     }
     disallowedFields(rule, RULE_FIELDS, "processes", "作業の規律", report);
     checkStrength(rule, "processes", report);
+    checkPoint(rule, report);
   }
+  checkCommonRules(root, read, rules, report);
 }
 
 /** 問いの文字 bigram の集合。逆引用符、空白、`。`、`、`、`？` と末尾の `か` を除いてから作る。 */
@@ -1231,9 +1286,9 @@ const CHECK_TITLES = {
   means: "手段の節は実現する・判定を持ち、任意で前提を持つ。手段の見出しの slug のファイルの中での一意、根拠となる事実の出典",
   relations: "実現する・根拠・対立するの先、根拠の向きと循環、対立の両側と強さ",
   placement: "規範と README のリンクの向き、作業の規律が means を指さないこと、principles が関心を名指さないこと、規範・README・作業の規律・手段の置き場の文（そこに従うとだけ述べる文を含む）と自分を語る文、README の型（原理の段落、対象と前提、語、問い）、対象の名、語の一意、規範の数",
-  indexes: "主題・関心・手段・process の README の生成部分が index.mjs の生成と一致する",
+  indexes: "主題・関心・手段・process の README と standard-apply の SKILL.md の生成部分が index.mjs の生成と一致する。写す process の文書に参照形式のリンクと脚注の定義が無い",
   adoptions: "採用の台帳と採用ファイルの見出し、言語の README の二つの見出しと表だけの採用、現行の設定の確認日とバージョン",
-  processes: "process の README と性質のファイルの作業の規律の節、性質のファイルの H1 の直後の適用の行、作業の規律の欄と強さ",
+  processes: "process の README と性質のファイルの作業の規律の節、性質のファイルの H1 の直後の適用の行、作業の規律の欄と強さ、要点の置き場と本文との重複、どの作業にも当たる規律の見出しの深さ",
   moves: "移動表の四列・状態・理由、今のパスと時系列に沿った移動先",
   skills: "Skill の frontmatter（name とディレクトリ名、description の長さ）",
 };

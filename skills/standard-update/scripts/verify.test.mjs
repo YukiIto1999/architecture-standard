@@ -30,6 +30,7 @@ const RDB = "means/rdb.md";
 const MEANS = "means/README.md";
 const CONTRIBUTING = "CONTRIBUTING.md";
 const PROCESS = "process/README.md";
+const APPLY = "skills/standard-apply/SKILL.md";
 const MOVES = "docs/moves-20261202.tsv";
 const NEXT_MOVES = "docs/moves-20261215.tsv";
 const MARKERS = "<!-- generated:begin -->\n<!-- generated:end -->\n";
@@ -43,7 +44,7 @@ const mixed = (values) => question("記録の形は一つに決める", { 問い
 const rule = (title, values, body) => claim(title, { 前提: "`変更の性質: 調べる`", 強さ: "既定", トレードオフ: "並べて調べる速さを失う。", 判定: "兆候がある。", ...values }, body);
 const revision = (values, body) => `# 貢献\n\n${rule("委譲は四体までにする", values, body)}`;
 const fix = (values, body) => `# 直す\n\n欠陥を直すときに当たる。\n\n${rule("直す前に再現する", values, body)}`;
-const review = (body = "[g](../principles/g/README.md) と [c](../concerns/c/) を読む。") => `# 調べる\n\n性質を | 調べるときに当たる。監査を含む。\n\n${rule("性質を確かめる", {}, body)}`;
+const review = (body = "[g](../principles/g/README.md) と [c](../concerns/c/) を読む。") => `# 調べる\n\n性質を | 調べるときに当たる。[記録](../principles/records/q.md) の監査を含む。\n\n${rule("性質を確かめる", {}, body)}`;
 const means = (title, target, values) => claim(title, { 実現する: target, 判定: "兆候がある。", ...values });
 const formation = (values) => `# formation\n\n## 概要\n\n概要。\n\n${means("型で封じる", "[a](../../principles/g/a.md)", values)}`;
 const rdb = (values) => `# 関係データベース\n\n${means("行を一意にする", "[q](../principles/records/q.md)", values)}`;
@@ -81,11 +82,19 @@ const ADOPTION_TABLE = "| 用途 | 採用 | 前提 |\n|---|---|---|\n";
 const meansReadme = (rows = TECH_ROWS, adoptionRows = "| 版を残す | [x](./x.md) | [手段](./rdb.md) を使う |\n") => `# means\n\n## 技術\n\n| 技術 | 置き場 | 語 |\n|---|---|---|\n${rows.join("\n")}\n\n## 採用\n\n### 開発\n\n${ADOPTION_TABLE}${adoptionRows}\n## 手段\n\n${MARKERS}`;
 const rustReadme = (tail = "| HTTP | [axum](./axum.md) | サーバーがある |\n") => `# rust\n\n## 言語の採用\n\n- 前提: 言語を選んだとき。\n\n## 採用\n\n${ADOPTION_TABLE}${tail}`;
 const adoption = (omit, extra = "") => `# 製品\n\n${["用途", "採用", "判断基準", "撤回の契機"].filter((heading) => heading !== omit).map((heading) => `## ${heading}\n\n本文。${heading === "採用" ? extra : ""}\n`).join("\n")}`;
-const OBSERVE = rule("観測で主張を支える", { 前提: "常に" });
-const processReadme = (rules = OBSERVE) => `# process\n\n${rules}\n## 変更の性質\n\n当たる性質のファイルを読む。\n\n${MARKERS}`;
+// どの作業にも当たる規律（H3）。要点、`常に` でない前提、範囲の注、前提ごとの強さを持つ規律を含む。
+const OBSERVE = `#${rule("観測で主張を支える", { 前提: "常に" })}`;
+const COMMON = [
+  OBSERVE,
+  `#${claim("依頼の成果を類で書く", { 要点: "同じ原因で別の経路に出た欠陥は、[直す](./fix.md#直す前に再現する) の再現で見つけて類に入れる。", 前提: "`変更の性質: 直す`", 範囲の注: "一つの依頼の中に限る。", 強さ: "必須", 守るもの: "正しさ。同類の漏れが残る。", 判定: "兆候がある。" })}`,
+  `#${claim("戻せない手順は許可を得てから行う", { 前提: "常に", 強さ: MIXED_ROWS, 守るもの: "正しさ。戻せない変更が届く。", トレードオフ: "待つ時間を払う。", 判定: "兆候がある。" })}`,
+].join("\n");
+const processReadme = (rules = COMMON) => `# process\n\n## どの作業にも当たる規律\n\n${rules}\n## 変更の性質\n\n当たる性質のファイルを読む。\n\n${MARKERS}`;
 const HISTORY = (rows) => `旧パス\t新パス\t状態\t理由\n${rows.join("\n")}\n`;
 const FACTS = "### 誤りやすい点\n\n本文。\n\n### 根拠となる事実\n\n- RFC 9110 は冪等の方法を定める\n  （RFC 9110 section 9.2.2、2026-12-01 確認）。\n\n### 例\n\n```text\n- 強さ: 不正\n### 見出しでもない\n```\n";
 const skill = (name, description) => `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${name}\n`;
+// entry と points は二つの生成部分の中身（marker の間の文字）。
+const applySkill = (entry = "", points = "") => `${skill("standard-apply", "標準を適用する。")}\n## 入口\n\n<!-- generated:begin -->\n${entry}<!-- generated:end -->\n\n## どの作業にも当たる規律の要点\n\n<!-- generated:begin -->\n${points}<!-- generated:end -->\n`;
 
 function fixture() {
   return {
@@ -120,6 +129,7 @@ function fixture() {
     "skills/demo/SKILL.md": skill("demo", "あ".repeat(100)),
     "skills/demo/scripts/run.mjs": "export const ok = 1;\n",
     "skills/demo/scripts/run.sh": "#!/usr/bin/env bash\necho ok\n",
+    [APPLY]: applySkill(),
     "skills/standard-update/SKILL.md": skill("standard-update", "標準を改訂する。"),
     "skills/standard-update/scripts/index.mjs": "export {};\n",
   };
@@ -527,7 +537,7 @@ test("作業の規律の文書は means を指さず、置き場の文と自分�
   reject("placement", { [CONTRIBUTING]: revision({}, "版の扱いは `process` で定める。") }, /CONTRIBUTING\.md:5: 置き場の文「`process` で定め」がある/);
   reject("placement", { "process/review.md": review("直し方は [直す](./fix.md) が扱う。") }, /process\/review\.md:7: 置き場の文「\[直す\]\(\.\/fix\.md\) が扱」がある/);
   reject("placement", { "process/fix.md": fix({}, "この規律は直す変更に限る。") }, /process\/fix\.md:7: 作業の規律が自分を語る文（「この規律」）がある/);
-  reject("placement", { [PROCESS]: processReadme(rule("観測で主張を支える", { 前提: "常に" }, "この契約はどの変更でも守る。")) }, /process\/README\.md:5: 作業の規律が自分を語る文（「この契約」）がある/);
+  reject("placement", { [PROCESS]: processReadme(`#${rule("観測で主張を支える", { 前提: "常に" }, "この契約はどの変更でも守る。")}`) }, /process\/README\.md:7: 作業の規律が自分を語る文（「この契約」）がある/);
   reject("placement", { "process/fix.md": fix({ 範囲の注: "[q](../principles/records/q.md) の記録を除く。" }) }, /process\/fix\.md:\d+: `- 範囲の注:` にリンクを置かない/);
   reject("placement", { [CONTRIBUTING]: revision({ 範囲の注: "`records` の訂正を除く。" }) }, /CONTRIBUTING\.md:\d+: `- 範囲の注:` が records を名指す/);
   accept("placement", { "process/fix.md": fix({ 範囲の注: "利用者に届いた後の欠陥に限る。" }) });
@@ -589,7 +599,36 @@ test("作業の規律では欄・強さ・前提・根拠を照合する", () =>
   accept("processes", { "process/fix.md": fix({ 範囲の注: "利用者に届いた後の欠陥に限る。" }), [CONTRIBUTING]: revision({ 範囲の注: "一つのリポジトリの中の改訂に限る。" }) });
 });
 
-test("index.mjs --write は両層、問い、技術ごとの手段の索引を生成する", () => {
+test("要点はどの作業にも当たる規律だけが持ち、「。」で終わる文で書き、本文で繰り返さない", () => {
+  const observe = (values, body) => processReadme(`#${rule("観測で主張を支える", { 前提: "常に", ...values }, body)}`);
+  reject("processes", { "process/fix.md": fix({ 要点: "再現してから直す。" }) }, /process\/fix\.md:\d+: 「直す前に再現する」は `- 要点:` を持たない（要点を持てるのは process\/README\.md の `## どの作業にも当たる規律` の規律だけ）/);
+  reject("processes", { [PROCESS]: `${processReadme()}\n${rule("新しい規律", { 要点: "新しく決める。" })}` }, /process\/README\.md:\d+: 「新しい規律」は `- 要点:` を持たない/);
+  reject("processes", { [PROCESS]: observe({ 要点: "確かめなかったことは未確認と書く" }) }, /process\/README\.md:\d+: 「観測で主張を支える」の `- 要点:` は「。」で終わる文で書く/);
+  reject("processes", { [PROCESS]: observe({ 要点: "主張に観測を対応させる。確かめなかったことは未確認と書く。" }, "確かめなかったことは未確認と書く。報告に残す。") }, /^process\/README\.md:7: 「観測で主張を支える」の本文が要点の文を繰り返す（要点にだけ書く）: 確かめなかったことは未確認と書く。$/m);
+  reject("processes", { [PROCESS]: observe({ 要点: "CI が通ったことは合格の根拠にしない。" }, "主張には観測を対応させる。\n次に CI\nが通ったことは合格の根拠にしない。") }, /^process\/README\.md:8: 「観測で主張を支える」の本文が要点の文を繰り返す（要点にだけ書く）: CI が通ったことは合格の根拠にしない。$/m);
+  accept("processes", { [PROCESS]: observe({ 要点: "確かめなかったことは未確認と書く。" }, "主張には観測を対応させる。") });
+});
+
+test("どの作業にも当たる規律の節は、H3 ごとに強さを持つ規律を一つ置く", () => {
+  reject("processes", { [PROCESS]: processReadme(`${COMMON}\n### 規律でない項\n\n本文。\n`) }, /^process\/README\.md:\d+: 「規律でない項」に `- 強さ:` がない（`## どの作業にも当たる規律` の H3 はどれも作業の規律として standard-apply の要点の一覧に載る）$/m);
+  reject("processes", { [PROCESS]: processReadme(`${COMMON}\n##${rule("深い規律", { 前提: "常に" })}`) }, /^process\/README\.md:\d+: 「深い規律」は H4 に置いた作業の規律（`## どの作業にも当たる規律` の規律は H3 に置く/m);
+});
+
+test("生成部分へ写す process の文書に参照形式のリンクか脚注の定義があれば、生成しない", () => {
+  const message = (file) => new RegExp(`^${file.replaceAll(/[/.]/g, "\\$&")}: process/fix\\.md:14 に参照形式のリンクか脚注の定義がある（生成部分へ写す文書は、リンクを \`\\[文\\]\\(先\\)\` の形で書く。定義は写らない）$`, "m");
+  withStandard({ "process/fix.md": `${fix()}\n[再現]: ./README.md\n` }, (root) => {
+    const result = diagnostics(root, "indexes");
+    assert.match(result, message(PROCESS));
+    assert.match(result, message(APPLY));
+    const written = run("index.mjs", root, "--write");
+    assert.equal(written.status, 2, written.output);
+    assert.doesNotMatch(written.output, /WROTE/);
+  });
+  reject("indexes", { [PROCESS]: processReadme(`${COMMON}\n本文の注[^1]。\n\n[^1]: 注の本文。\n`) }, /^skills\/standard-apply\/SKILL\.md: process\/README\.md:\d+ に参照形式のリンクか脚注の定義がある/m);
+  withStandard({ "process/fix.md": `${fix()}\n\x60\x60\x60markdown\n[再現]: ./README.md\n\x60\x60\x60\n` }, (root) => assert.equal(diagnostics(root, "indexes"), ""), { generate: true });
+});
+
+test("index.mjs --write は両層、問い、技術ごとの手段、変更の性質、standard-apply の入口と規律の要点を生成する", () => {
   const generated = (root, file) => readFile(root, file).split("<!-- generated:begin -->\n")[1].split("<!-- generated:end -->")[0];
   const outside = `## 索引の外\n\n残す本文。\n\n\x60\x60\x60markdown\n${MARKERS}\x60\x60\x60\n`;
   withStandard({ [`${P}README.md`]: `${group("g")}\n${outside}` }, (root) => {
@@ -623,9 +662,24 @@ test("index.mjs --write は両層、問い、技術ごとの手段の索引を�
     assert.equal(generated(root, PROCESS), [
       "", "| 性質 | 当たる作業 | ファイル |", "|---|---|---|",
       "| 直す | 欠陥を直すときに当たる。 | [fix](./fix.md) |",
-      "| 調べる | 性質を \\| 調べるときに当たる。監査を含む。 | [review](./review.md) |", "", "",
+      "| 調べる | 性質を \\| 調べるときに当たる。[記録](../principles/records/q.md) の監査を含む。 | [review](./review.md) |", "", "",
     ].join("\n"));
-    assert.ok(readFile(root, PROCESS).startsWith(`# process\n\n${OBSERVE}\n## 変更の性質\n\n当たる性質のファイルを読む。\n\n<!-- generated:begin -->\n`));
+    assert.ok(readFile(root, PROCESS).startsWith(`# process\n\n## どの作業にも当たる規律\n\n${COMMON}\n## 変更の性質\n\n当たる性質のファイルを読む。\n\n<!-- generated:begin -->\n`));
+    assert.equal(readFile(root, APPLY), applySkill([
+      "", "| 性質 | 当たる作業 | ファイル |", "|---|---|---|",
+      "| 直す | 欠陥を直すときに当たる。 | `process/fix.md` |",
+      "| 調べる | 性質を \\| 調べるときに当たる。`principles/records/q.md` の監査を含む。 | `process/review.md` |", "", "",
+    ].join("\n"), [
+      "",
+      "1. 観測で主張を支える。",
+      "2. （必須）依頼の成果を類で書く。同じ原因で別の経路に出た欠陥は、`process/fix.md#直す前に再現する` の再現で見つけて類に入れる。",
+      "   - 前提: `変更の性質: 直す`",
+      "   - 範囲の注: 一つの依頼の中に限る。",
+      "3. 戻せない手順は許可を得てから行う。",
+      "   - 強さ:",
+      "     - `外部の利用者: いる`: 必須",
+      "     - `外部の利用者: いない`: 既定", "", "",
+    ].join("\n")));
     assert.ok(readFile(root, MEANS).includes("| 版を残す | [x](./x.md) | [手段](./rdb.md) を使う |"));
     assert.ok(readFile(root, `${P}README.md`).endsWith(outside));
     assert.equal(diagnostics(root, "indexes"), "");
@@ -635,7 +689,7 @@ test("index.mjs --write は両層、問い、技術ごとの手段の索引を�
 
 test("索引の欠落・不一致・marker の誤りを報告し、生成できないときと不正な引数では何も書かない", () => {
   withStandard({}, (root) => {
-    const files = ["principles/README.md", "concerns/README.md", `${P}README.md`, `${Q}README.md`, MEANS, PROCESS];
+    const files = ["principles/README.md", "concerns/README.md", `${P}README.md`, `${Q}README.md`, MEANS, PROCESS, APPLY];
     assert.equal(run("index.mjs", root, "--write", "--unknown").status, 2);
     const stale = run("index.mjs", root);
     assert.equal(stale.status, 1, stale.output);
@@ -643,6 +697,10 @@ test("索引の欠落・不一致・marker の誤りを報告し、生成でき�
     const written = run("index.mjs", root, "--write");
     assert.equal(written.status, 0, written.output);
     for (const file of files) assert.ok(written.output.includes(`WROTE ${file}\n`), written.output);
+    writeFiles(root, { [PROCESS]: readFile(root, PROCESS).replace("類に入れる。", "類に足す。") });
+    const points = readFile(root, APPLY).split("\n").lastIndexOf("<!-- generated:begin -->") + 1;
+    assert.equal(diagnostics(root, "indexes"), `${APPLY}:${points}: 生成部分が規範と合わない（node skills/standard-update/scripts/index.mjs --write で書き直す）`);
+    assert.equal(run("index.mjs", root, "--write").status, 0);
     writeFiles(root, { [F]: defaulted("規範 f の新しい題") });
     assert.match(diagnostics(root, "indexes"), /principles\/g\/README\.md:\d+: 生成部分が規範と合わない（node skills\/standard-update\/scripts\/index\.mjs --write で書き直す）/);
     writeFiles(root, { "process/fix.md": fix().replace("欠陥を直すときに当たる。", "欠陥を直すとき、検査が落ちたときに当たる。"), "process/added.md": `# 足す\n\n足すときに当たる。\n\n${rule("足す前に確かめる")}` });
@@ -659,6 +717,8 @@ test("索引の欠落・不一致・marker の誤りを報告し、生成でき�
     [`## 別の節\n\n${MARKERS}`, /`<!-- generated:begin -->` が `## 問い` の節の外にある/],
     [`\x60\x60\x60markdown\n${MARKERS}\x60\x60\x60\n`, /行がない（`## 問い` の節の、code fence の外に置く）/],
   ]) reject("indexes", { [`${P}README.md`]: readme.replace(MARKERS, replacement) }, message);
+  reject("indexes", { [APPLY]: null }, /^skills\/standard-apply\/SKILL\.md: SKILL\.md がない$/m);
+  reject("indexes", { [PROCESS]: processReadme().replace("## どの作業にも当たる規律\n", "## 共通の規律\n") }, /^skills\/standard-apply\/SKILL\.md: process\/README\.md に見出し `## どの作業にも当たる規律` がない/m);
   withStandard({ [`${P}README.md`]: readme.replace(MARKERS, "") }, (root) => {
     const failed = run("index.mjs", root, "--write");
     assert.equal(failed.status, 2, failed.output);
