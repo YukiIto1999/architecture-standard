@@ -10,7 +10,7 @@
 
 ライブラリの API と内部の振る舞いはライブラリの README が正本である。EffectSystem は独自のスケジューラを持たず .NET の Task の上で動き、`EffectRuntime.Run` が `CancellationToken` と `Deadline` を受け取るので、言語のキャンセルと期限との相互変換は Run の境界で成り立つ。
 
-現行の設定（2026-12-02 確認、EffectSystem v0.4.0）: net10.0 をターゲットにする。パッケージレジストリに公開されていないので、リリースタグを利用者の作業領域へチェックアウトし `ProjectReference` で参照する。隣に TypeModeling の対応するバージョンを置く。アナライザーは `EffectSystem.Analysis.props` を、ソリューションの検査は `EffectSystem.Solution.targets` を取り込む。
+現行の設定（2026-12-23 確認、EffectSystem v0.6.1）: 実行時と Testing の API は net10.0 を、アナライザーは netstandard2.0 をターゲットにする。パッケージレジストリに公開されていないので、リリースタグ `v0.6.1` を利用者の作業領域へチェックアウトし `ProjectReference` で参照する。TypeModeling は v0.5.0 を隣の `typemodeling-dotnet` か、MSBuild のプロパティ `TypeModelingCheckout` が指す場所に置く。EffectSystem を使う単位は、EffectSystem が対応するまで TypeModeling v0.6.0 へ上げない。アナライザーは `EffectSystem.Analysis.props` を、ソリューションの検査は `EffectSystem.Solution.targets` を取り込む。
 
 ## 判断基準
 
