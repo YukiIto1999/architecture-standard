@@ -1,0 +1,3 @@
+旧パス	新パス	状態	理由
+means/csharp/mutation-dotnet.md#設定他のファイル参照するアセンブリを変えた変更では--with-baseline-で継承した判定を使わない		削除	mutation-dotnet は v0.6.0 から、入力の閉包の同一性が前回と一致しない継承を自ら拒むので、手段が防いでいた食い違いが起きない。残る制約はツールの docs/limitations.md が正本である
+means/csharp/mutation-dotnet.md#手段		削除	唯一の手段の節を消し、採用ファイルに手段が残らない
