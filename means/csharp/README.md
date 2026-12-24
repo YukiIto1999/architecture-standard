@@ -5,7 +5,7 @@
 - 言語: .NET と C# の最新の GA リリースを既定にする。採用したライブラリとツールがそのバージョンをターゲットにできる限り、バージョンを上げる。
 - 前提: [実装言語の選択](../languages.md) で C# を選んだ単位。
 - 撤回の契機: 次の .NET の GA、使っているバージョンの保守の終了、採用したライブラリとツールが新しいバージョンをターゲットにしないこと。
-- 現行の設定（2026-12-23 確認、.NET 10.0.15）: .NET 10（LTS）と C# 14。.NET 11（C# 15）は 2026-11-10 に GA したが、[EffectSystem](./effectsystem.md) の v0.6.1 が net10.0 だけをターゲットにし、TypeModeling v0.5.0 を隣に置くことを求めているので、EffectSystem が net11.0 をターゲットにするまで上げない。[TypeModeling](./typemodeling.md) は v0.6.0 で net11.0 もターゲットにする。EffectSystem を使わない単位では、TypeModeling はこの判断を止めない。
+- 現行の設定（2026-12-24 確認、.NET 10.0.16）: .NET 10（LTS）と C# 14。.NET 11（C# 15）は 2026-11-10 に GA したが、[EffectSystem](./effectsystem.md) の v0.7.0 が net10.0 だけをターゲットにするので、EffectSystem が net11.0 をターゲットにするまで上げない。[TypeModeling](./typemodeling.md) は v0.6.0 で net11.0 もターゲットにする。EffectSystem を使わない単位では、TypeModeling はこの判断を止めない。
 
 ## 採用
 

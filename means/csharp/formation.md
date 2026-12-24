@@ -2,7 +2,7 @@
 
 ## 型を持たせると決めた値は、非公開のコンストラクターと、Result を返す Create で作る
 
-型を持たせる値（[meaning-in-types](../../principles/types/meaning-in-types.md) の前提に当たる値）は `sealed record`（参照型）にする。コンストラクターを非公開にし、検証して `Result` を返す静的な `Create` だけで作る。値を包む型は [TypeModeling](./typemodeling.md) で生成してよい。TypeModeling v0.6.0 では `[ValueObject]` の `sealed partial class` か `readonly partial struct` にし、`Create` の代わりに、`Result` を返す公開の静的な `Parse` だけで作る。EffectSystem を使い TypeModeling v0.5.0 に留まる単位では、`[ValueObject<T>]` の `sealed partial record` に下の値を検証する非公開の `Parse` を書き、ジェネレーターが加える `Create` で作る。どちらでも非公開のコンストラクターはジェネレーターが加える。
+型を持たせる値（[meaning-in-types](../../principles/types/meaning-in-types.md) の前提に当たる値）は `sealed record`（参照型）にする。コンストラクターを非公開にし、検証して `Result` を返す静的な `Create` だけで作る。値を包む型は [TypeModeling](./typemodeling.md) で生成してよい。TypeModeling v0.6.0 では `[ValueObject]` の `sealed partial class` か `readonly partial struct` にし、`Create` の代わりに、`Result` を返す公開の静的な `Parse` だけで作る。非公開のコンストラクターはジェネレーターが加える。
 
 - 実現する: [meaning-in-types](../../principles/types/meaning-in-types.md)、[illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
 - 前提: ジェネレーターが構築を所有する契約値には適用されない。

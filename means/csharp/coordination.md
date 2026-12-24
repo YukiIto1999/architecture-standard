@@ -27,7 +27,7 @@
 - 実現する: [deadline-propagation](../../concerns/concurrency/deadline-propagation.md)、[single-termination](../../concerns/concurrency/single-termination.md)
 - 前提: 期限が設定されたリクエスト、メッセージ、ジョブのエントリポイントと、その内側の非同期 API。
 - 判定:
-  - 内側で `Deadline.Remaining` や `At` から `CancelAfter`、`WaitAsync`、`Task.Delay`、タイマーの遅延を作っている、または受け取った `Deadline` を作り直している（EFFSYS014 と EFFSYS015 が検出する）。
+  - 内側で `Deadline.Remaining` や `Deadline.Budget` から `CancelAfter`、`WaitAsync`、`Task.Delay`、タイマーの遅延を作っている、または受け取った `Deadline` を作り直している（EFFSYS014 と EFFSYS015 が検出する）。
   - 連結したトークンがキャンセルされたことだけから、原因を期限の超過と判定している。
   - 処理が値を返した後に `IsCancellationRequested` を見て、その結果をキャンセルか期限の超過に書き換えている（.NET の協調的キャンセルでは、シグナルの後も処理が正常に完了して値を返すことがある）。
 
