@@ -29,6 +29,7 @@ means は、技術（製品、言語とエコシステム、規格・プロト�
 | IEEE 754 | [ieee-754.md](./ieee-754.md) | IEEE 754、binary64 |
 | JSON | [json.md](./json.md) | JSON |
 | 言語の選択 | [languages.md](./languages.md) |  |
+| Lean | [lean.md](./lean.md) | Lean |
 | Markdown | [markdown.md](./markdown.md) | Markdown |
 | ネイティブの実行ファイル | [native-executable.md](./native-executable.md) | static-pie、ASLR |
 | NixOS | [nixos.md](./nixos.md) | NixOS、systemd |
@@ -47,6 +48,7 @@ means は、技術（製品、言語とエコシステム、規格・プロト�
 | SOPS | [sops.md](./sops.md) | SOPS |
 | Syft | [syft.md](./syft.md) | Syft、SPDX |
 | Testcontainers | [testcontainers.md](./testcontainers.md) | Testcontainers |
+| TLA+ | [tla-plus.md](./tla-plus.md) | TLA+、TLC、PlusCal |
 | TypeScript | [typescript/](./typescript/README.md) | TypeScript |
 | TypeSpec | [typespec.md](./typespec.md) | TypeSpec、OpenAPI |
 | tz database | [tzdata.md](./tzdata.md) | tz database、tzdata |
@@ -320,6 +322,10 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 - [実装単位の役割と接続の要件で言語を選ぶ](./languages.md#実装単位の役割と接続の要件で言語を選ぶ): [要求を満たす形のうち、変更理由と処理の流れを追える最も単純な形を既定にする](../principles/scope/simplicity-by-default.md)、[置き場と書き方は、共有の規約と、同じ目的で既にある書き方に揃える](../principles/code/consistent-patterns.md)
 - [モデルの学習に Python が要っても、交換形式のランタイムで推論が足りるなら、推論は製品の言語で行う](./languages.md#モデルの学習に-python-が要っても交換形式のランタイムで推論が足りるなら推論は製品の言語で行う): [要求を満たす形のうち、変更理由と処理の流れを追える最も単純な形を既定にする](../principles/scope/simplicity-by-default.md)、[学習の工程と別のコードで推論するなら、モデルと前処理と後処理を一つのバージョン付きの成果物で受け渡し、同じ入力で両側の出力を比べる](../concerns/ai/training-serving-parity.md)
 - [言語の違う単位は別のプロセスと protocol でつなぎ、同じプロセスのネイティブの ABI は別のプロセスを置けない host か計測の根拠があるときに限る](./languages.md#言語の違う単位は別のプロセスと-protocol-でつなぎ同じプロセスのネイティブの-abi-は別のプロセスを置けない-host-か計測の根拠があるときに限る): [言語のメモリ安全性の外に出る操作は最小の範囲に限定し、安全な公開 API の裏に隠す](../principles/modularity/memory-safety-boundary.md)、[単純な形を崩す最適化は、計測が根拠を示した箇所にだけ入れる](../principles/scope/optimize-after-measurement.md)
+
+### Lean
+
+- [定理の合格は `#print axioms` の一覧で判定し、前提を満たす具体例も名前のある定理にして同じ判定に掛ける](./lean.md#定理の合格は-print-axioms-の一覧で判定し前提を満たす具体例も名前のある定理にして同じ判定に掛ける): [形式手法のモデルは、破れる条件を言える要求から、有限で環境を閉じた最小の抽象で書き、安全性と活性を分け、置いた仮定とモデルと実装の対応を別に示す](../principles/verification/formal-model-scope.md)
 
 ### Markdown
 
@@ -640,6 +646,10 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 ### Testcontainers
 
 - [結合テストのコンテナへは、起動時に割り当てられたホストとポートで接続し、コンテナをテストの終わりに破棄する](./testcontainers.md#結合テストのコンテナへは起動時に割り当てられたホストとポートで接続しコンテナをテストの終わりに破棄する): [テストは実行の順序と環境から独立して同じ結果を返すようにし、フレーキーなテストは期限と担当者を付けて隔離し、原因を取り除いてから戻す](../concerns/test-code/deterministic-tests.md)
+
+### TLA+
+
+- [要求が条件にする場面への到達は、場面を否定した性質を TLC に掛け、反例が出ることで確かめる](./tla-plus.md#要求が条件にする場面への到達は場面を否定した性質を-tlc-に掛け反例が出ることで確かめる): [形式手法のモデルは、破れる条件を言える要求から、有限で環境を閉じた最小の抽象で書き、安全性と活性を分け、置いた仮定とモデルと実装の対応を別に示す](../principles/verification/formal-model-scope.md)
 
 ### TypeScript
 

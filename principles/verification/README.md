@@ -42,6 +42,9 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
 - [executable-specification](./executable-specification.md)
   - [業務の受入の例は conformance に置き、公開エントリポイント越しに実行する](../../means/skeleton/tests/layout.md#業務の受入の例は-conformance-に置き公開エントリポイント越しに実行する)（means/skeleton/tests/layout.md）
   - [TypeScript が所有する公開 API の仕様は Cucumber.js で一度だけ実行し、ステップバインディングを突き合わせる](../../means/typescript/inspection.md#typescript-が所有する公開-api-の仕様は-cucumberjs-で一度だけ実行しステップバインディングを突き合わせる)（means/typescript/inspection.md）
+- [formal-model-scope](./formal-model-scope.md)
+  - [定理の合格は `#print axioms` の一覧で判定し、前提を満たす具体例も名前のある定理にして同じ判定に掛ける](../../means/lean.md#定理の合格は-print-axioms-の一覧で判定し前提を満たす具体例も名前のある定理にして同じ判定に掛ける)（means/lean.md）
+  - [要求が条件にする場面への到達は、場面を否定した性質を TLC に掛け、反例が出ることで確かめる](../../means/tla-plus.md#要求が条件にする場面への到達は場面を否定した性質を-tlc-に掛け反例が出ることで確かめる)（means/tla-plus.md）
 - [known-violation-baseline](./known-violation-baseline.md)
   - [受入の設定は `updateSnapshots: 'none'` にし、ベースラインの作成を `--update-snapshots=missing` を明示した別の操作にする](../../means/typescript/playwright.md#受入の設定は-updatesnapshots-none-にしベースラインの作成を---update-snapshotsmissing-を明示した別の操作にする)（means/typescript/playwright.md）
 - [machine-enforced-constraints](./machine-enforced-constraints.md)
