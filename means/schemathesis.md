@@ -32,12 +32,12 @@ Schemathesis の入力にする OpenAPI は、契約の正本から生成した�
   - Schemathesis の入力の OpenAPI が、契約の正本から生成されず、手で書かれているか正本と別に保守されている。
   - TypeSpec と contract-generator を採るプロジェクトで、Schemathesis の入力に TypeSpec の既定のエミッターの出力を使っている。
 
-### 公開する HTTP API は、Schemathesis を検証のコマンドで走らせ、宣言に無い応答を不合格にする
+### 公開する HTTP API は、Schemathesis を検証のコマンドで実行し、宣言に無い応答を不合格にする
 
 OpenAPI を出力する HTTP API は、Schemathesis を検証のコマンドで実行する。サーバーエラー、宣言に無いステータスコード、スキーマに合わない応答を不合格にし、失敗したリクエストを再現できる形で残す。
 提供側の実装が契約の正本から外れた応答を返すと、正本から生成した呼び出し側はその応答を読めない。この検査は、提供側の手書きの部分が正本と食い違っていないかを、実装に要求を送って確かめる。
 
 - 実現する: [single-contract-source](../concerns/contracts/single-contract-source.md)
 - 判定:
-  - OpenAPI を出力する HTTP API に、Schemathesis を走らせる検証のコマンドが無い。
+  - OpenAPI を出力する HTTP API に、Schemathesis を実行する検証のコマンドが無い。
   - サーバーエラー、宣言に無いステータスコード、スキーマに合わない応答のどれかを、不合格にしていない。

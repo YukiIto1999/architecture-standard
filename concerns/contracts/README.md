@@ -53,7 +53,7 @@ contracts が守るのは、契約、保存した形、残っているメッセ�
   - [公開契約の型、codec、接続は contract-generator が生成したクレートを使い、手書きで補わない](../../means/rust/translation.md#公開契約の型codec接続は-contract-generator-が生成したクレートを使い手書きで補わない)（means/rust/translation.md）
   - [契約の HTTP 表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で変換する](../../means/rust/translation.md#契約の-http-表現は生成した提供側の接続に任せsurface-固有の表現だけを-surface-の型への-from-で変換する)（means/rust/translation.md）
   - [Schemathesis の入力は、契約の正本から導いた OpenAPI にする](../../means/schemathesis.md#schemathesis-の入力は契約の正本から導いた-openapi-にする)（means/schemathesis.md）
-  - [公開する HTTP API は、Schemathesis を検証のコマンドで走らせ、宣言に無い応答を不合格にする](../../means/schemathesis.md#公開する-http-api-はschemathesis-を検証のコマンドで走らせ宣言に無い応答を不合格にする)（means/schemathesis.md）
+  - [公開する HTTP API は、Schemathesis を検証のコマンドで実行し、宣言に無い応答を不合格にする](../../means/schemathesis.md#公開する-http-api-はschemathesis-を検証のコマンドで実行し宣言に無い応答を不合格にする)（means/schemathesis.md）
   - [外部の利用者と交わす契約は contracts に置き、両端のコードが分かれるなら生成物も contracts に置く](../../means/skeleton/README.md#外部の利用者と交わす契約は-contracts-に置き両端のコードが分かれるなら生成物も-contracts-に置く)（means/skeleton/README.md）
   - [契約の両端のコードが分かれるときは契約から生成する](../../means/skeleton/contracts/generated.md#契約の両端のコードが分かれるときは契約から生成する)（means/skeleton/contracts/generated.md）
   - [契約の形は canonical と binding だけで保守し、generated は再生成だけで作る](../../means/skeleton/contracts/generated.md#契約の形は-canonical-と-binding-だけで保守しgenerated-は再生成だけで作る)（means/skeleton/contracts/generated.md）

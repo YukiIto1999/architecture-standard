@@ -474,7 +474,7 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 ### Schemathesis
 
 - [Schemathesis の入力は、契約の正本から導いた OpenAPI にする](./schemathesis.md#schemathesis-の入力は契約の正本から導いた-openapi-にする): [契約の両端のコードは一つの契約の正本から導き、導いた結果を手で補わない](../concerns/contracts/single-contract-source.md)
-- [公開する HTTP API は、Schemathesis を検証のコマンドで走らせ、宣言に無い応答を不合格にする](./schemathesis.md#公開する-http-api-はschemathesis-を検証のコマンドで走らせ宣言に無い応答を不合格にする): [契約の両端のコードは一つの契約の正本から導き、導いた結果を手で補わない](../concerns/contracts/single-contract-source.md)
+- [公開する HTTP API は、Schemathesis を検証のコマンドで実行し、宣言に無い応答を不合格にする](./schemathesis.md#公開する-http-api-はschemathesis-を検証のコマンドで実行し宣言に無い応答を不合格にする): [契約の両端のコードは一つの契約の正本から導き、導いた結果を手で補わない](../concerns/contracts/single-contract-source.md)
 
 ### skeleton
 

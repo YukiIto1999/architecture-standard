@@ -1,0 +1,2 @@
+旧パス	新パス	状態	理由
+means/schemathesis.md#公開する-http-api-はschemathesis-を検証のコマンドで走らせ宣言に無い応答を不合格にする	means/schemathesis.md#公開する-http-api-はschemathesis-を検証のコマンドで実行し宣言に無い応答を不合格にする	移動	見出しの語を用語表の「実行する」に合わせた。判定は変わっていない
