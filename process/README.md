@@ -12,7 +12,7 @@
 | 制約 | 交渉できない条件（法令、契約、数学的な性質、業務の不変条件） | 一次資料。守り方は型と検査 | 変えられない |
 | 決定 | 選択肢から選んだもの。理由と、戻せるかを持つ | コミット、コードの注釈、既定からの逸脱の一覧（[decision-records](../principles/documentation/decision-records.md)） | 決める権限を持つ人。エージェントは委ねられた範囲（実装の方式）だけを決める |
 | 仮説 | 決定が頼る、真偽がまだ分からない主張 | 作業の記録、決定の理由 | 確かめた証拠で更新する |
-| 仕様 | 合否を判定できる形にした、外から観測できる振る舞い（例、契約、不変条件、性質） | 型、テスト、実行可能な例（[executable-specification](../principles/verification/executable-specification.md)） | 決定を経て変わる |
+| 仕様 | 合否を判定できる形にした、外から観測できる振る舞い（例、契約、不変条件、性質） | 型、テスト、実行可能な例（[executable-specification](../principles/verification/executable-specification.md)）。形式モデルを正本にする仕様は、そのモデル（[formal-model-as-specification](../principles/requirements/formal-model-as-specification.md)） | 決定を経て変わる |
 | 受入条件 | 所有者が成果を受け取る条件 | 依頼、チケット、受入テスト | 所有者 |
 | 設計 | 仕様を満たし、後の変更を安くする構造（型、モジュールの境界、データ、単位） | コード | エージェント。外部の契約と戻せない構造は所有者 |
 | 実装 | 設計を実現するコード | コード | エージェント |
@@ -92,8 +92,8 @@
 |---|---|---|
 | 価値 | 作る価値があるか | 所有者の判断、利用者の評価、成果の指標（[outcome-hypotheses](../principles/requirements/outcome-hypotheses.md)） |
 | 利用者の行動 | 利用者がそう使うか | 試作を使ってもらった観測、操作の記録 |
-| 業務の正しさ | 業務として正しいか | 業務の一次資料、所有者が示した例 |
-| 相互作用 | 状態、順序、並行の組合せで壊れないか | 操作列を生成する検査、状態のモデル（[model-based-state-testing](../principles/verification/model-based-state-testing.md)、[formal-model-scope](../principles/verification/formal-model-scope.md)） |
+| 業務の正しさ | 業務として正しいか | 業務の一次資料、所有者が示した例、形式モデルから導いたシナリオへの要求の持ち主の判定（[formal-model-as-specification](../principles/requirements/formal-model-as-specification.md)） |
+| 相互作用 | 状態、順序、並行の組合せで壊れないか | 操作列を生成する検査、状態のモデル（[model-based-state-testing](../principles/verification/model-based-state-testing.md)、[formal-model-scope](../principles/requirements/formal-model-scope.md)） |
 | 実装の方式 | 作れるか、どう作るか | 使い捨ての試作、計測（[throwaway-experiments](./throwaway-experiments.md)） |
 
 実装とテストが通っても、価値、利用者の行動、業務の正しさは確かめられない。法令、契約、数学的な性質、業務の不変条件は仮説として扱わず、制約として守る。
@@ -164,14 +164,14 @@
 
 ### 検証の合格は、その検証が置いた範囲と仮定を添えて報告し、範囲を越えた主張にしない
 
-検証の合格は、その検証が覆った範囲と置いた仮定の中での主張である。深さ、状態の数、定数の大きさを限った探索の合格は、その範囲での反例の不在であって証明ではなく、ハッシュで訪れた状態を記録する近似の探索の合格は、網羅の探索の合格ではない。活性の合格は置いた公平性の仮定の下で、証明の合格は置いた前提（入力の大きさの上限、外部の振る舞いの仮定）の下で成り立ち、確かめる性質を保存すると分かっていない縮約を使った合格は根拠にならない（[formal-model-scope](../principles/verification/formal-model-scope.md)）。振る舞いを持つ代替の上での合格は代替の忠実さに依存し（[test-doubles-at-external-edges](../concerns/test-code/test-doubles-at-external-edges.md)）、モデルのテストオラクルで採点した成功率はテストオラクルの誤りを含む（[independent-oracle](../principles/verification/independent-oracle.md)）。ミューテーションの分析で未検出が無いことや検出の割合は、テストオラクルの弱さを探した結果であり、検証対象が仕様を満たす証拠ではない（[coverage-and-mutation-as-leads](../principles/verification/coverage-and-mutation-as-leads.md)）。
+検証の合格は、その検証が覆った範囲と置いた仮定の中での主張である。深さ、状態の数、定数の大きさを限った探索の合格は、その範囲での反例の不在であって証明ではなく、ハッシュで訪れた状態を記録する近似の探索の合格は、網羅の探索の合格ではない。活性の合格は置いた公平性の仮定の下で、証明の合格は置いた前提（入力の大きさの上限、外部の振る舞いの仮定）の下で成り立ち、確かめる性質を保存すると分かっていない縮約を使った合格は根拠にならない（[formal-model-scope](../principles/requirements/formal-model-scope.md)）。振る舞いを持つ代替の上での合格は代替の忠実さに依存し（[test-doubles-at-external-edges](../concerns/test-code/test-doubles-at-external-edges.md)）、モデルのテストオラクルで採点した成功率はテストオラクルの誤りを含む（[independent-oracle](../principles/verification/independent-oracle.md)）。ミューテーションの分析で未検出が無いことや検出の割合は、テストオラクルの弱さを探した結果であり、検証対象が仕様を満たす証拠ではない（[coverage-and-mutation-as-leads](../principles/verification/coverage-and-mutation-as-leads.md)）。
 基準の一部だけを判定する自動検査（アクセシビリティの自動検査、文書の構造の検査）の合格は、その一部での合格であり、基準への適合ではない。
 合格を報告するときは、範囲、置いた仮定、状態の減らし方、補正の有無を添え、代替の上でだけ確かめた条件は「代替の上で確認」と書き分ける。待ち、再試行、並行を含む対象を不変条件だけで検査したなら、活性を確かめていないことを書く。
 
 - 前提: 常に
 - 強さ: 既定
 - トレードオフ: 合格のたびに範囲と仮定を書き出す手間が掛かり、報告が長くなる。
-- 根拠: [formal-model-scope](../principles/verification/formal-model-scope.md)、[test-doubles-at-external-edges](../concerns/test-code/test-doubles-at-external-edges.md)、[independent-oracle](../principles/verification/independent-oracle.md)、[coverage-and-mutation-as-leads](../principles/verification/coverage-and-mutation-as-leads.md)
+- 根拠: [formal-model-scope](../principles/requirements/formal-model-scope.md)、[test-doubles-at-external-edges](../concerns/test-code/test-doubles-at-external-edges.md)、[independent-oracle](../principles/verification/independent-oracle.md)、[coverage-and-mutation-as-leads](../principles/verification/coverage-and-mutation-as-leads.md)
 - 判定:
   - 深さか範囲を限った探索の合格を証明として、ハッシュによる近似の探索の合格を網羅の探索の合格として報告している。
   - 証明か活性の合格を、置いた前提か公平性の仮定を示さずに報告している。

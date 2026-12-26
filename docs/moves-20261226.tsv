@@ -1,0 +1,2 @@
+旧パス	新パス	状態	理由
+principles/verification/formal-model-scope.md	principles/requirements/formal-model-scope.md、principles/requirements/formal-model-as-specification.md、principles/verification/choose-technique-by-property.md	分割	形式モデルは仕様を書いて詰める手段でもあるので主題 requirements に置き、モデルの書き方、仕様の正本としての使い方、実装のコードを対象にする技法に分けた

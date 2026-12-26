@@ -16,7 +16,6 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
 | テストの置き場の外にあるテストオラクルを、変更の差分からどう見分けられるようにするか。 | [テストの置き場の外にあるテストオラクルは、比較元のバージョンからも読める宣言でバージョン管理の中に置く](./declared-test-oracles.md) | 既定 | 常に |
 | 要件が存在を定める要素が揃っていることを、どう確かめるか。 | [要件が存在を定める要素は、正本から導いた一覧と実在を突き合わせ、一覧が空なら失敗させる](./enumerate-required-elements.md) | 既定 | 常に |
 | 業務の受入条件を、どの形の例に書き、修正でどう保つか。 | [業務の受入条件は、拒否と境界値を含めた実行可能な例に書き、修正では同じ例を更新する](./executable-specification.md) | 既定 | `利用者: 特定の人 / 不特定多数` |
-| 形式手法のモデルを何から書き、その合格が何の証拠になるかを示すために何を書き残すか。 | [形式手法のモデルは、破れる条件を言える要求から、有限で環境を閉じた最小の抽象で書き、安全性と活性を分け、置いた仮定とモデルと実装の対応を別に示す](./formal-model-scope.md) | 既定 | 常に |
 | 検査に使う入力を、どの領域からどう生成するか。 | [生成する入力は経路が運べる表現から領域を定め、有効な入力は制約を満たすように組み立て、拒否する入力は別の領域として生成する](./generate-input-domains.md) | 既定 | 常に |
 | 検査の期待値を、何から求めるか。 | [期待値は、検証対象と別の方法で求める](./independent-oracle.md) | 既定 | 常に |
 | 頼るテストオラクルは、何で落ち、何で落ちてはならないか。 | [頼るテストオラクルは、守る性質の違反で落ち、仕様が許す振る舞いでは落ちない](./judges-fail-on-violation.md) | 既定 | 常に |
@@ -42,9 +41,6 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
 - [executable-specification](./executable-specification.md)
   - [業務の受入の例は conformance に置き、公開エントリポイント越しに実行する](../../means/skeleton/tests/layout.md#業務の受入の例は-conformance-に置き公開エントリポイント越しに実行する)（means/skeleton/tests/layout.md）
   - [TypeScript が所有する公開 API の仕様は Cucumber.js で一度だけ実行し、ステップバインディングを突き合わせる](../../means/typescript/inspection.md#typescript-が所有する公開-api-の仕様は-cucumberjs-で一度だけ実行しステップバインディングを突き合わせる)（means/typescript/inspection.md）
-- [formal-model-scope](./formal-model-scope.md)
-  - [定理の合格は `#print axioms` の一覧で判定し、前提を満たす具体例も名前のある定理にして同じ判定に掛ける](../../means/lean.md#定理の合格は-print-axioms-の一覧で判定し前提を満たす具体例も名前のある定理にして同じ判定に掛ける)（means/lean.md）
-  - [要求が条件にする場面への到達は、場面を否定した性質を TLC に掛け、反例が出ることで確かめる](../../means/tla-plus.md#要求が条件にする場面への到達は場面を否定した性質を-tlc-に掛け反例が出ることで確かめる)（means/tla-plus.md）
 - [known-violation-baseline](./known-violation-baseline.md)
   - [受入の設定は `updateSnapshots: 'none'` にし、ベースラインの作成を `--update-snapshots=missing` を明示した別の操作にする](../../means/typescript/playwright.md#受入の設定は-updatesnapshots-none-にしベースラインの作成を---update-snapshotsmissing-を明示した別の操作にする)（means/typescript/playwright.md）
 - [machine-enforced-constraints](./machine-enforced-constraints.md)
@@ -63,6 +59,9 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
   - [コンパイル時の検査と生成のツールは libs の機構に置き、使う側のビルド設定の共通のエントリポイントで一度だけ取り込む](../../means/skeleton/libs/layout.md#コンパイル時の検査と生成のツールは-libs-の機構に置き使う側のビルド設定の共通のエントリポイントで一度だけ取り込む)（means/skeleton/libs/layout.md）
   - [性能の計測と構造の静的検査は、機能の合否を判定するテストと別の区分に置く](../../means/skeleton/tests/layout.md#性能の計測と構造の静的検査は機能の合否を判定するテストと別の区分に置く)（means/skeleton/tests/layout.md）
   - [型検査は TypeScript の `tsc` で行い、型検査と lint の警告を検証のコマンドでエラーにする](../../means/typescript/inspection.md#型検査は-typescript-の-tsc-で行い型検査と-lint-の警告を検証のコマンドでエラーにする)（means/typescript/inspection.md）
+- [model-based-state-testing](./model-based-state-testing.md)
+  - [証明したモデルは実行ファイルにし、実装へ流したのと同じ操作列の観測を比べるテストオラクルに使う](../../means/lean.md#証明したモデルは実行ファイルにし実装へ流したのと同じ操作列の観測を比べるテストオラクルに使う)（means/lean.md）
+  - [実装のテストの操作列と期待する観測は、TLC が書き出した状態のグラフの遷移から作る](../../means/tla-plus.md#実装のテストの操作列と期待する観測はtlc-が書き出した状態のグラフの遷移から作る)（means/tla-plus.md）
 - [proportional-verification](./proportional-verification.md)
   - [受入のコマンドは `nx affected` にし、タスクが読む入力を `inputs` に宣言して、選択とキャッシュキーの両方に使う](../../means/nx.md#受入のコマンドは-nx-affected-にしタスクが読む入力を-inputs-に宣言して選択とキャッシュキーの両方に使う)（means/nx.md）
   - [検査は依存を変えたとき、リリースの前、定期の三つの時点で実行する](../../means/osv-scanner.md#検査は依存を変えたときリリースの前定期の三つの時点で実行する)（means/osv-scanner.md）

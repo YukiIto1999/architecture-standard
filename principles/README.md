@@ -21,7 +21,7 @@ principles は、対象がどのシステムにもある主題の規範を、主
 | [failures](./failures/README.md) | 処理の結末（想定内の失敗、欠陥、キャンセル）の分け方と表し方 |
 | [modularity](./modularity/README.md) | コードの単位（関数、型、ファイル、モジュール、パッケージ）の分け方と、単位の間の依存の向き（業務のコンテキストとデプロイの単位は architecture、副作用の置き場は effects） |
 | [naming](./naming/README.md) | 識別子の名付け方（名前以外のコードの書き方と注釈は code） |
-| [requirements](./requirements/README.md) | 満たすべきことを何から導き、どう書くかと、要件どうしの矛盾や守るものどうしの衝突を含む仕様の欠陥（要件をどの技法で確かめるかは verification） |
+| [requirements](./requirements/README.md) | 満たすべきことを何から導き、どう書くかと、仕様を書く形式モデル、要件どうしの矛盾や守るものどうしの衝突を含む仕様の欠陥（実装が要件を満たすかをどの技法で確かめるかは verification） |
 | [scope](./scope/README.md) | 何を作り何を作らないかと、作るものの形と仕組みの重さ（依存の採否は dependencies、型に何を持たせるかは types、副作用の置き場は effects、コードの規約は code） |
 | [types](./types/README.md) | 業務の意味、規則、保証を値と型にどう持たせるか（情報をどの単位に分けて記録するかは data、処理の結末の型は failures） |
 | [verification](./verification/README.md) | 確かめる性質ごとの技法の選び方、期待値の出所、テストオラクルの宣言、既存の違反の追跡、検査が読む外部の入力の版、検査を頼る前の確かめ方、検証の重さ |
