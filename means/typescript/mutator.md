@@ -6,7 +6,7 @@
 
 ## 採用
 
-@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。@mizchi/mutator と `vite-plus` のバージョンは、既知の欠陥を埋め込んだミュータントが検出される組に固定する。
+@mizchi/mutator をプロジェクトの `devDependencies` に置き、[vite-plus](./vite-plus.md) が同梱する Vitest をランナーにする。@mizchi/mutator と `vite-plus` のバージョンは、既知の欠陥を埋め込んだミュータントが検出され、テストが見分けないミュータントが、別のテストファイルの読み込みを壊すミュータントの後に実行しても `Survived` と報告される組に固定する。
 
 現行の設定（2026-12-27 確認、@mizchi/mutator 0.5.10）:
 
