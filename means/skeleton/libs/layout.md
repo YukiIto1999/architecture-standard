@@ -19,8 +19,11 @@ libs/
    ├─ domain/
    ├─ application/
    ├─ infrastructure/
-   └─ testing/
+   ├─ testing/
+   └─ spec/         機構の進行の形式モデルがあるときだけ
 ```
+
+`spec/` は層ではなく、機構の成果物に入らない（[形式モデルの置き場](../core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する)）。
 
 純粋な型や演算だけで成り立つ機構に、port や infrastructure を作らない。一つのコンテキストの port を実装するだけの接続、業務の型を技術契約へマッピングする adapter、観測の配線は、利用する側の単位に置く。
 名前は提供する能力を表し、`effect`、`clock`、`common`、`util` のような一般名を付けない。

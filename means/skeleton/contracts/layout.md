@@ -15,8 +15,11 @@ contracts/
 ├─ rpc/          canonical を、内部の呼び出しのために選んだ別の RPC の媒体へ束ねる binding。
 ├─ toolchain/    共有のジェネレーターへ渡す、プロジェクト固有の生成入力。
 ├─ generated/    canonical と binding から生成した型、構築、codec、操作の両端。
-└─ adapters/     公開契約と core の公開 application のエントリポイントとの対応付け。
+├─ adapters/     公開契約と core の公開 application のエントリポイントとの対応付け。
+└─ spec/         両端が守る通信の手順の形式モデル。あるときだけ置く。
 ```
+
+`spec/` は層ではなく、生成の入力にも成果物にもしない（[形式モデルの置き場](../core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する)）。
 
 | 層 | 置く契機 | 変わる理由 |
 |---|---|---|

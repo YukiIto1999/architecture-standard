@@ -92,7 +92,7 @@ libs の機構が提供するテストダブルは、その機構の testing の
 conformance-baseline.json judge
 .dependency-cruiser.mjs judge
 tools/checks/** judge
-core/spec/** judge
+**/spec/** judge
 tests/**/raw-input/** -judge
 ```
 
