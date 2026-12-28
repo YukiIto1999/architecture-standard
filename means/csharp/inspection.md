@@ -74,6 +74,46 @@ Types().That().ResideInNamespace("App.Domain")
     .Check(Architecture);
 ```
 
+## C# で書いた形式モデルは spec/ の別プロジェクトに置き、製品の csproj から除いて、混入と参照を ArchUnitNET で落とす
+
+[`spec/`](../skeleton/core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する) に専用のプロジェクトを置き、`IsPackable` を `false` にする。製品のプロジェクトは参照に加えず、テストのプロジェクトだけが `ProjectReference` で参照する。
+SDK の既定の glob は `.csproj` より下のフォルダの `.cs` を全て取り込む。`spec/` より上にある製品の `.csproj` には `<Compile Remove="spec/**" />` を書く。書かないと、`ProjectReference` が無くてもモデルが製品のアセンブリに入る。
+アーキテクチャテストは、`spec/` のプロジェクトを実際のフォルダから見つけ、製品のアセンブリに `Spec` の名前空間の型が無いことと、製品とモデルがどちらの向きにも依存しないことを確かめる。
+
+- 実現する: [formal-model-as-specification](../../principles/requirements/formal-model-as-specification.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
+- 前提: 仕様の正本にした形式モデルを、C# の型と遷移の関数で書く。
+- 判定:
+  - 製品のアセンブリに、`spec/` の型が入っている。
+  - 製品のプロジェクトが `spec/` のプロジェクトを参照しているか、`spec/` のプロジェクトが製品のプロジェクトを参照している。
+  - 製品の `.csproj` から `<Compile Remove="spec/**" />` を消しても、検証のコマンドが合格する。
+
+### 例
+
+```xml
+<!-- core/Shop.Core.csproj -->
+<ItemGroup>
+  <Compile Remove="spec/**;tests/**" />
+</ItemGroup>
+```
+
+```csharp
+// tests/arch。Product は製品のアセンブリ、Spec は core/spec/Shop.Core.Spec.csproj のアセンブリ
+[Test]
+public void product_contains_no_spec() =>
+    Types().That().ResideInAssembly(Product)
+        .Should().NotResideInNamespaceMatching(@"\.Spec(\.|$)")
+        .Check(Loaded);
+
+[Test]
+public void product_and_spec_do_not_depend_on_each_other()
+{
+    Types().That().ResideInAssembly(Product)
+        .Should().NotDependOnAny(Types().That().ResideInAssembly(Spec)).Check(Loaded);
+    Types().That().ResideInAssembly(Spec)
+        .Should().NotDependOnAny(Types().That().ResideInAssembly(Product)).Check(Loaded);
+}
+```
+
 ## 依存の解決結果は packages.lock.json でコミットし、CI の復元をロックモードで行う
 
 `Directory.Build.props` で `RestorePackagesWithLockFile` を `true` にし、プロジェクトごとの `packages.lock.json` をリポジトリに含める。CI の復元は `dotnet restore --locked-mode`（か `RestoreLockedMode` を `true`）で行い、ロックファイルと解決結果が食い違えば失敗させる。

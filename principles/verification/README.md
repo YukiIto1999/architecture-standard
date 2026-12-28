@@ -48,9 +48,11 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
   - [共有のアナライザーは Directory.Build.props から一度だけ取り込み、出荷する構成ごとにソリューションをビルドして確かめる](../../means/csharp/inspection.md#共有のアナライザーは-directorybuildprops-から一度だけ取り込み出荷する構成ごとにソリューションをビルドして確かめる)（means/csharp/inspection.md）
   - [自作のアナライザーとジェネレーターは netstandard2.0 の別プロジェクトにし、Analyzer として参照する](../../means/csharp/inspection.md#自作のアナライザーとジェネレーターは-netstandard20-の別プロジェクトにしanalyzer-として参照する)（means/csharp/inspection.md）
   - [依存の向きと境界は ArchUnitNET の規則として検証のコマンドで実行する](../../means/csharp/inspection.md#依存の向きと境界は-archunitnet-の規則として検証のコマンドで実行する)（means/csharp/inspection.md）
+  - [C# で書いた形式モデルは spec/ の別プロジェクトに置き、製品の csproj から除いて、混入と参照を ArchUnitNET で落とす](../../means/csharp/inspection.md#c-で書いた形式モデルは-spec-の別プロジェクトに置き製品の-csproj-から除いて混入と参照を-archunitnet-で落とす)（means/csharp/inspection.md）
   - [クライアント側のフックは早く知らせる補助にとどめ、強制はサーバー側の検査かメインブランチへの統合の条件に置く](../../means/git.md#クライアント側のフックは早く知らせる補助にとどめ強制はサーバー側の検査かメインブランチへの統合の条件に置く)（means/git.md）
   - [メインブランチへの統合は、必須のステータスチェックを課すルールセットで強制し、迂回できる主体を置かない](../../means/github.md#メインブランチへの統合は必須のステータスチェックを課すルールセットで強制し迂回できる主体を置かない)（means/github.md）
   - [依存の向きはワークスペースのクレート依存で強制し、クレートに乗らない規則は syn で検査する](../../means/rust/inspection.md#依存の向きはワークスペースのクレート依存で強制しクレートに乗らない規則は-syn-で検査する)（means/rust/inspection.md）
+  - [Rust で書いた形式モデルは spec/ の別クレートに置き、dev-dependencies からだけ参照する](../../means/rust/inspection.md#rust-で書いた形式モデルは-spec-の別クレートに置きdev-dependencies-からだけ参照する)（means/rust/inspection.md）
   - [ワークスペースの lint をすべてのメンバーに継承させ、警告が出たら検証のコマンドを失敗にする](../../means/rust/inspection.md#ワークスペースの-lint-をすべてのメンバーに継承させ警告が出たら検証のコマンドを失敗にする)（means/rust/inspection.md）
   - [DB のスキーマとのずれは `cargo sqlx prepare --check` で確かめ、`SQLX_OFFLINE` に `force` を付けない](../../means/rust/sqlx.md#db-のスキーマとのずれは-cargo-sqlx-prepare---check-で確かめsqlx_offline-に-force-を付けない)（means/rust/sqlx.md）
   - [検証とリリースのタスクはルートのタスク定義だけに置き、CI、フック、開発シェルから同じタスク名の一つのコマンドで呼ぶ](../../means/skeleton/README.md#検証とリリースのタスクはルートのタスク定義だけに置きciフック開発シェルから同じタスク名の一つのコマンドで呼ぶ)（means/skeleton/README.md）

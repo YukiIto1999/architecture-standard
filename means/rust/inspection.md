@@ -3,13 +3,24 @@
 ## 依存の向きはワークスペースのクレート依存で強制し、クレートに乗らない規則は syn で検査する
 
 skeleton の境界をワークスペースのクレートに分け、Cargo の依存で向きを強制する。クレートの依存で表せない規則（レイヤー間の参照の禁止、公開 API、配置）は、ルートの `tests/` に置く [syn](./syn.md) の構造検査で確かめる。
-`cargo metadata` の `dep_kinds` にある `normal`、`dev`、`build` は Cargo における参照の種類であって、成果物の段階ではない。`normal` の参照先が手続き的マクロのクレートなら、コンパイル時のビルドの依存として数える。
+`cargo metadata` の `dep_kinds` にある `kind` は、通常の依存が `null`、ほかが `dev` と `build` で、Cargo における参照の種類であって、成果物の段階ではない。通常の依存の参照先が手続き的マクロのクレートなら、コンパイル時のビルドの依存として数える。
 
 - 実現する: [stable-abstract-dependencies](../../principles/modularity/stable-abstract-dependencies.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: 複数のクレートを持つワークスペース。一つのクレートで足りる対象は、モジュールの可視性と構造検査だけでよい。
 - 判定:
   - 本番の成果物におけるランタイムの推移的な依存の全体に、ビルド用かテスト用のクレートが入っても構造検査が通る。
   - 依存の向きの規則が、Cargo のクレート依存にも syn の構造検査にも無い。
+
+## Rust で書いた形式モデルは spec/ の別クレートに置き、dev-dependencies からだけ参照する
+
+[`spec/`](../skeleton/core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する) をワークスペースのメンバーのクレートにし、`publish = false` を書く。製品のクレートは `[dev-dependencies]` でだけ参照し、モデルのクレートは製品のクレートを参照しない。
+構造検査は、`cargo metadata` から `spec/` の下のクレートを見つけ、`dep_kinds` の `kind` が `null`（通常の依存）か `build` の辺でそこへ届く製品のクレートと、そこから製品のクレートへ出る辺を拒む。
+
+- 実現する: [formal-model-as-specification](../../principles/requirements/formal-model-as-specification.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
+- 前提: 仕様の正本にした形式モデルを、Rust の型と遷移の関数で書く。
+- 判定:
+  - `spec/` のクレートへ、通常の依存か `build` の依存で届く製品のクレートがある。
+  - `spec/` のクレートが、製品のクレートを参照している。
 
 ## ワークスペースの lint をすべてのメンバーに継承させ、警告が出たら検証のコマンドを失敗にする
 

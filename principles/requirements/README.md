@@ -22,8 +22,11 @@ requirements が守るのは、作るものが目的を満たすことと、満�
 ### 手段
 
 - [formal-model-as-specification](./formal-model-as-specification.md)
+  - [C# で書いた形式モデルは spec/ の別プロジェクトに置き、製品の csproj から除いて、混入と参照を ArchUnitNET で落とす](../../means/csharp/inspection.md#c-で書いた形式モデルは-spec-の別プロジェクトに置き製品の-csproj-から除いて混入と参照を-archunitnet-で落とす)（means/csharp/inspection.md）
   - [決定表、状態遷移図、シナリオは、定理が扱う遷移の関数を実行して出し、未決の組合せを拒否と分けて出す](../../means/lean.md#決定表状態遷移図シナリオは定理が扱う遷移の関数を実行して出し未決の組合せを拒否と分けて出す)（means/lean.md）
   - [証明したモデルは実行ファイルにし、実装へ流したのと同じ操作列の観測を比べるテストオラクルに使う](../../means/lean.md#証明したモデルは実行ファイルにし実装へ流したのと同じ操作列の観測を比べるテストオラクルに使う)（means/lean.md）
+  - [Rust で書いた形式モデルは spec/ の別クレートに置き、dev-dependencies からだけ参照する](../../means/rust/inspection.md#rust-で書いた形式モデルは-spec-の別クレートに置きdev-dependencies-からだけ参照する)（means/rust/inspection.md）
+  - [仕様の正本にした形式モデルは、規則を持つ単位の `spec/` に、導いた図、表、シナリオと並べて置き、テストからだけ参照する](../../means/skeleton/core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する)（means/skeleton/core/layout.md）
   - [状態遷移図、表、シナリオは、TLC が書き出した状態のグラフから出し、変数を省いた図の経路をシナリオにしない](../../means/tla-plus.md#状態遷移図表シナリオはtlc-が書き出した状態のグラフから出し変数を省いた図の経路をシナリオにしない)（means/tla-plus.md）
   - [実装のテストの操作列と期待する観測は、TLC が書き出した状態のグラフの遷移から作る](../../means/tla-plus.md#実装のテストの操作列と期待する観測はtlc-が書き出した状態のグラフの遷移から作る)（means/tla-plus.md）
 - [formal-model-scope](./formal-model-scope.md)

@@ -25,6 +25,7 @@ documentation が守るのは、読み手が現在の意味と判断の理由を
 - [decision-records](./decision-records.md)
   - [継続する読み手の文書はルートの docs に、作業の記録はチェックアウトの中のバージョン管理しない work に置く](../../means/skeleton/README.md#継続する読み手の文書はルートの-docs-に作業の記録はチェックアウトの中のバージョン管理しない-work-に置く)（means/skeleton/README.md）
 - [information-owners](./information-owners.md)
+  - [仕様の正本にした形式モデルは、規則を持つ単位の `spec/` に、導いた図、表、シナリオと並べて置き、テストからだけ参照する](../../means/skeleton/core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する)（means/skeleton/core/layout.md）
   - [routes は生成した接続を登録するだけにし、マッピングを重ねない](../../means/skeleton/surfaces/server/layout.md#routes-は生成した接続を登録するだけにしマッピングを重ねない)（means/skeleton/surfaces/server/layout.md）
   - [状態は正本の所在と寿命で分けて置く](../../means/skeleton/surfaces/viewer/layout.md#状態は正本の所在と寿命で分けて置く)（means/skeleton/surfaces/viewer/layout.md）
 - [information-scope](./information-scope.md)

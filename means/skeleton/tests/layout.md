@@ -92,6 +92,7 @@ libs の機構が提供するテストダブルは、その機構の testing の
 conformance-baseline.json judge
 .dependency-cruiser.mjs judge
 tools/checks/** judge
+core/spec/** judge
 tests/**/raw-input/** -judge
 ```
 
@@ -99,7 +100,7 @@ tests/**/raw-input/** -judge
 
 | 参照元 | 参照してよいもの |
 |---|---|
-| ルートの `tests/` | 検証する対象の公開 API、生成したコンシューマー、libs の testing のパッケージ、テスト専用の依存 |
+| ルートの `tests/` | 検証する対象の公開 API、生成したコンシューマー、libs の testing のパッケージ、[`spec/` の形式モデル](../core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する)、テスト専用の依存 |
 
 `arch/` の区分は、この向きと、ルートの単位の間と各単位の層の間の依存の向きを機械で検査する。
 
