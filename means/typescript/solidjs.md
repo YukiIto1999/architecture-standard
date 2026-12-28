@@ -8,7 +8,7 @@ GUI の surface（viewer）を組む骨格。
 
 SolidJS 2 系、`@solidjs/web`、`@solidjs/vite-plugin`。アプリをコンポジションルートにしてプロバイダーと ui port を配る。
 
-現行の設定（2026-12-02 確認、solid-js 2.0.4、@solidjs/web 2.0.4、@solidjs/vite-plugin 3.0.1）: SolidJS 2 系は安定版になった。`@solidjs/vite-plugin` 3.0.1 の `peerDependencies` は `solid-js` と `@solidjs/web` の `^2.0.0`、`vite` の `^8.0.0 || ^9.0.0` である。
+現行の設定（2026-12-28 確認、solid-js 2.0.6、@solidjs/web 2.0.6、@solidjs/router 2.0.1、@solidjs/vite-plugin 3.0.1）: SolidJS 2 系は安定版である。`@solidjs/web` 2.0.6 のピアは `solid-js` の `^2.0.6` なので、二つは同時に上げる。`@solidjs/vite-plugin` 3.0.1 の `peerDependencies` は `solid-js` と `@solidjs/web` の `^2.0.0`、`vite` の `^8.0.0 || ^9.0.0` である。
 
 ## 判断基準
 
