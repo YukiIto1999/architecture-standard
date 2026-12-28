@@ -1,15 +1,15 @@
 # inspection
 
-## Vite+ は組み込みのコマンドだけを Nx のターゲットから呼び、コンポーネントの設定を `vite.config.ts` に集める
+## Vite+ は組み込みのコマンドだけをルートのタスク定義から呼び、コンポーネントの設定を `vite.config.ts` に集める
 
-タスクの定義、依存の順序、キャッシュは [Nx](../nx.md) のターゲットに書き、[Vite+](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` ブロックはタスクの編成に使わない。使うとタスクの正本が二つになる。
+タスクの定義、依存の順序、キャッシュは、ルートのタスク定義（[Nx](../nx.md) を使うなら Nx のターゲット）に書き、[Vite+](./vite-plus.md) の `vp run` と `vite.config.ts` の `run` ブロックはタスクの編成に使わない。使うとタスクの正本が二つになる。
 コンポーネントの設定は `vite.config.ts` の `lint`、`fmt`、`test` のブロックに置き、コンポーネントごとの設定ファイルを置かない。プロジェクトの `devDependencies` に入れた `vp` を呼び、グローバルの `vp` CLI と `vp env` を前提にしない。
 
 - 実現する: [consistent-patterns](../../principles/code/consistent-patterns.md)
 - 判定:
   - `vp run` か `vite.config.ts` の `run` ブロックに、タスクの依存か順序が定義されている。
   - `.oxlintrc.json`、`.oxfmtrc.json`、`vitest.config.ts` などのコンポーネントごとの設定ファイルがある。
-  - 検証のコマンドか Nx のターゲットが、グローバルの `vp` か `vp env` に依存している。
+  - 検証のコマンドかルートのタスク定義が、グローバルの `vp` か `vp env` に依存している。
 
 ## 型検査は TypeScript の `tsc` で行い、型検査と lint の警告を検証のコマンドでエラーにする
 

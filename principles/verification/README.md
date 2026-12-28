@@ -66,6 +66,8 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
   - [実装のテストの操作列と期待する観測は、TLC が書き出した状態のグラフの遷移から作る](../../means/tla-plus.md#実装のテストの操作列と期待する観測はtlc-が書き出した状態のグラフの遷移から作る)（means/tla-plus.md）
 - [proportional-verification](./proportional-verification.md)
   - [受入のコマンドは `nx affected` にし、タスクが読む入力を `inputs` に宣言して、選択とキャッシュキーの両方に使う](../../means/nx.md#受入のコマンドは-nx-affected-にしタスクが読む入力を-inputs-に宣言して選択とキャッシュキーの両方に使う)（means/nx.md）
+  - [ビルドの単位ごとに Nx のプロジェクトを置き、テストの `inputs` に、そのテストに届かない単位のファイルを入れない](../../means/nx.md#ビルドの単位ごとに-nx-のプロジェクトを置きテストの-inputs-にそのテストに届かない単位のファイルを入れない)（means/nx.md）
+  - [.NET の依存と入力は `@nx/dotnet` の評価から取り、選ばれたプロジェクトは一つのビルドにまとめて実行する](../../means/nx.md#net-の依存と入力は-nxdotnet-の評価から取り選ばれたプロジェクトは一つのビルドにまとめて実行する)（means/nx.md）
   - [検査は依存を変えたとき、リリースの前、定期の三つの時点で実行する](../../means/osv-scanner.md#検査は依存を変えたときリリースの前定期の三つの時点で実行する)（means/osv-scanner.md）
   - [製品が読むモデルを同じリポジトリで学習するなら、学習の工程をルートの training に置き、製品との境界をバージョンの付いたパッケージだけにする](../../means/skeleton/README.md#製品が読むモデルを同じリポジトリで学習するなら学習の工程をルートの-training-に置き製品との境界をバージョンの付いたパッケージだけにする)（means/skeleton/README.md）
 - [resolved-check-inputs](./resolved-check-inputs.md)

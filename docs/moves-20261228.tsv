@@ -22,3 +22,4 @@ means/oidc.md#id-プロバイダーに求める認証の水準は-acr_values-で
 means/oidc.md#影響の大きい操作の前は-auth_time-を見て古ければ-max_age-か-promptlogin-で認証し直させる	means/oidc.md#影響の大きい操作の前は-auth_time-を見て古ければ-promptlogin-で認証し直させ戻った-auth_time-を確かめる	移動	`max_age` で再認証させない発行者があるので、`prompt=login` と戻った `auth_time` の確かめにした
 means/csharp/publication.md#影響の大きい操作はauth_time-を見る認可のポリシーで守り古ければ-maxage-か-prompt-で再認証させる	means/csharp/publication.md#影響の大きい操作はauth_time-を見る認可のポリシーで守り古ければ-prompt-で再認証させる	移動	`max_age` で再認証させない発行者があるので、`Prompt` に揃えた
 means/rust/inspection.md#常駐するサーバーと-worker-のクレートではprint-系のマクロを-lint-で止め観測は構造化したイベントで出す	means/rust/inspection.md#常駐するクレートではprint-系のマクロを-lint-で止め観測は構造化したイベントで出す	移動	サーバーと worker を Rust で書かなくなり、常駐するクレートを LSP を提供するツールなどにした
+means/typescript/inspection.md#vite-は組み込みのコマンドだけを-nx-のターゲットから呼びコンポーネントの設定を-viteconfigts-に集める	means/typescript/inspection.md#vite-は組み込みのコマンドだけをルートのタスク定義から呼びコンポーネントの設定を-viteconfigts-に集める	移動	Nx を使わないシステムにも当たるので、呼ぶ側をルートのタスク定義に替えた

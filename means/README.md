@@ -74,7 +74,7 @@ means は、技術（製品、言語とエコシステム、規格・プロト�
 | 用途 | 採用 | 前提 |
 |---|---|---|
 | 開発環境と開発用の依存サービスの再現 | [devenv](./devenv.md) | 言語をまたぐツールか、開発用の依存サービスを揃える |
-| タスクの編成と影響範囲に絞った実行 | [Nx](./nx.md) | 言語が二つ以上か、パッケージが二つ以上ある |
+| タスクの編成と影響範囲に絞った実行 | [Nx](./nx.md) | 別々に選べる検査を持つパッケージが二つ以上あり、変更が触れないパッケージの検査の実行が、待ち時間の問題になっている |
 | 独立したリポジトリの機構の取り込み | [vendoring](./vendoring.md) | 独立したリポジトリの機構をソースで共有する |
 | 公開契約の記述と生成 | [TypeSpec と contract-generator](./typespec.md) | [single-contract-source](../concerns/contracts/single-contract-source.md) の前提が成り立ち、契約の両端の言語が違う |
 | SBOM の生成 | [Syft](./syft.md) | 最終的な依存の集合がビルドで確定する成果物を、配布するか、所有者が運用するデプロイ先へデプロイする（利用者が依存を解決するパッケージは除く） |
@@ -351,6 +351,8 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 ### Nx
 
 - [受入のコマンドは `nx affected` にし、タスクが読む入力を `inputs` に宣言して、選択とキャッシュキーの両方に使う](./nx.md#受入のコマンドは-nx-affected-にしタスクが読む入力を-inputs-に宣言して選択とキャッシュキーの両方に使う): [検証の重さは、守る性質の影響、変更の取り返し、システムの利用者と寿命に合わせ、変更ごとに待つ検証はその変更が触れる性質に限る](../principles/verification/proportional-verification.md)
+- [ビルドの単位ごとに Nx のプロジェクトを置き、テストの `inputs` に、そのテストに届かない単位のファイルを入れない](./nx.md#ビルドの単位ごとに-nx-のプロジェクトを置きテストの-inputs-にそのテストに届かない単位のファイルを入れない): [検証の重さは、守る性質の影響、変更の取り返し、システムの利用者と寿命に合わせ、変更ごとに待つ検証はその変更が触れる性質に限る](../principles/verification/proportional-verification.md)
+- [.NET の依存と入力は `@nx/dotnet` の評価から取り、選ばれたプロジェクトは一つのビルドにまとめて実行する](./nx.md#net-の依存と入力は-nxdotnet-の評価から取り選ばれたプロジェクトは一つのビルドにまとめて実行する): [検証の重さは、守る性質の影響、変更の取り返し、システムの利用者と寿命に合わせ、変更ごとに待つ検証はその変更が触れる性質に限る](../principles/verification/proportional-verification.md)
 - [`inputs` の宣言は、その入力を変えた差分で選ばれることで確かめ、Nx 23 のタスクの単位の `--explain` の結果を根拠にしない](./nx.md#inputs-の宣言はその入力を変えた差分で選ばれることで確かめnx-23-のタスクの単位の---explain-の結果を根拠にしない): [検証の合格は、その検証が置いた範囲と仮定を添えて報告し、範囲を越えた主張にしない](../process/README.md#検証の合格はその検証が置いた範囲と仮定を添えて報告し範囲を越えた主張にしない)
 - [リモートキャッシュは、既存のキーに 409 を返すサーバーで、書き込みの資格情報を保護されたブランチの CI だけに渡す](./nx.md#リモートキャッシュは既存のキーに-409-を返すサーバーで書き込みの資格情報を保護されたブランチの-ci-だけに渡す): [共有のビルドキャッシュには信頼したビルド環境だけが書き込み、既存のキーを上書きさせない](../principles/dependencies/build-cache-integrity.md)
 
@@ -676,7 +678,7 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 - [取り違えうる同じ構造の値は、ラッパーのクラスでなくブランドで区別し、構築を検証つきのファクトリに閉じる](./typescript/formation.md#取り違えうる同じ構造の値はラッパーのクラスでなくブランドで区別し構築を検証つきのファクトリに閉じる): [意味と規則を持つ値と集合は、その規則を所有する型に閉じ、型の内部の形は保証で決めない](../principles/types/meaning-in-types.md)
 - [値の型は `readonly` で宣言し、外から受けた可変のオブジェクトはコピーしてから保持する](./typescript/formation.md#値の型は-readonly-で宣言し外から受けた可変のオブジェクトはコピーしてから保持する): [値は不変に扱い、処理を入力から出力を返す変換の合成で組む](../principles/effects/immutable-transformations.md)
 - [型アサーションは、種類を分けた許可リストの箇所に限る](./typescript/formation.md#型アサーションは種類を分けた許可リストの箇所に限る): [信頼境界を越える入力は、一箇所で検証済みの型へ変換してから使う](../principles/types/parse-at-boundary.md)
-- [Vite+ は組み込みのコマンドだけを Nx のターゲットから呼び、コンポーネントの設定を `vite.config.ts` に集める](./typescript/inspection.md#vite-は組み込みのコマンドだけを-nx-のターゲットから呼びコンポーネントの設定を-viteconfigts-に集める): [置き場と書き方は、共有の規約と、同じ目的で既にある書き方に揃える](../principles/code/consistent-patterns.md)
+- [Vite+ は組み込みのコマンドだけをルートのタスク定義から呼び、コンポーネントの設定を `vite.config.ts` に集める](./typescript/inspection.md#vite-は組み込みのコマンドだけをルートのタスク定義から呼びコンポーネントの設定を-viteconfigts-に集める): [置き場と書き方は、共有の規約と、同じ目的で既にある書き方に揃える](../principles/code/consistent-patterns.md)
 - [型検査は TypeScript の `tsc` で行い、型検査と lint の警告を検証のコマンドでエラーにする](./typescript/inspection.md#型検査は-typescript-の-tsc-で行い型検査と-lint-の警告を検証のコマンドでエラーにする): [繰り返し破られた制約と破れると守るものが壊れる制約は、判定できる最も内側の機械検査に固定し、迂回できない入口で強制する](../principles/verification/machine-enforced-constraints.md)
 - [テストファイルの集合を一つに定め、製品コードの検査から外す](./typescript/inspection.md#テストファイルの集合を一つに定め製品コードの検査から外す): [置き場と書き方は、共有の規約と、同じ目的で既にある書き方に揃える](../principles/code/consistent-patterns.md)
 - [依存の向きと公開 API は、解決したインポートのエッジに規則を適用して止める](./typescript/inspection.md#依存の向きと公開-api-は解決したインポートのエッジに規則を適用して止める): [依存は変わりにくい方針へ一方向に向け、循環を作らない](../principles/modularity/stable-abstract-dependencies.md)

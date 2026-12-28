@@ -54,7 +54,7 @@ code が守るのは、読み手がコードとその注釈から現在の意味
   - [worker の単位は jobs、queue、schedule、composition に分ける](../../means/skeleton/surfaces/worker/layout.md#worker-の単位は-jobsqueueschedulecomposition-に分ける)（means/skeleton/surfaces/worker/layout.md）
   - [ルートの tests は区分の下をサイズで分け、区分もサイズのフォルダもテストがあるときだけ作る](../../means/skeleton/tests/layout.md#ルートの-tests-は区分の下をサイズで分け区分もサイズのフォルダもテストがあるときだけ作る)（means/skeleton/tests/layout.md）
   - [型は PascalCase、値と関数は camelCase、ファイル名はケバブケースにし、整形は Oxfmt の既定に任せる](../../means/typescript/conventions.md#型は-pascalcase値と関数は-camelcaseファイル名はケバブケースにし整形は-oxfmt-の既定に任せる)（means/typescript/conventions.md）
-  - [Vite+ は組み込みのコマンドだけを Nx のターゲットから呼び、コンポーネントの設定を `vite.config.ts` に集める](../../means/typescript/inspection.md#vite-は組み込みのコマンドだけを-nx-のターゲットから呼びコンポーネントの設定を-viteconfigts-に集める)（means/typescript/inspection.md）
+  - [Vite+ は組み込みのコマンドだけをルートのタスク定義から呼び、コンポーネントの設定を `vite.config.ts` に集める](../../means/typescript/inspection.md#vite-は組み込みのコマンドだけをルートのタスク定義から呼びコンポーネントの設定を-viteconfigts-に集める)（means/typescript/inspection.md）
   - [テストファイルの集合を一つに定め、製品コードの検査から外す](../../means/typescript/inspection.md#テストファイルの集合を一つに定め製品コードの検査から外す)（means/typescript/inspection.md）
   - [任意の入力の既定値は TypeSpec の項目の既定値で書き、生成した提供側の受け付け処理で適用する](../../means/typespec.md#任意の入力の既定値は-typespec-の項目の既定値で書き生成した提供側の受け付け処理で適用する)（means/typespec.md）
 - [declaration-contracts](./declaration-contracts.md)
