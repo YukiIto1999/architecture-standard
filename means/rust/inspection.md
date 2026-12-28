@@ -88,9 +88,9 @@ disallowed-names = ["data", "info", "temp", "tmp"]
   - 設定を解決する一箇所以外で、`std::env::var`・`std::env::var_os` の診断が出ている。
   - 慣習的な環境変数をツールへ渡すためだけに、プロジェクトのコードが `std::env::var` で読み直している。
 
-## 常駐するサーバーと worker のクレートでは、`print!` 系のマクロを lint で止め、観測は構造化したイベントで出す
+## 常駐するクレートでは、`print!` 系のマクロを lint で止め、観測は構造化したイベントで出す
 
-常駐するサーバーと worker のクレートに `print_stdout`・`print_stderr` の `deny` を置き、観測はフィールドを持つイベントで出す。人が読む出力を持つ console のクレートには置かない。
+常駐するクレート（LSP を提供するツールなど）に `print_stdout`・`print_stderr` の `deny` を置き、観測はフィールドを持つイベントで出す。人が読む出力を持つ console のクレートには置かない。
 
 - 実現する: [structured-events](../../concerns/observability/structured-events.md)
 - 前提: `実行形態: 常駐`。

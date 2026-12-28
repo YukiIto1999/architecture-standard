@@ -25,7 +25,7 @@ observability が守るのは、障害の後から、事前に決めていない
   - [環境変数の直接の読み取りと、常駐するプロセスの自由文の出力を、BannedApiAnalyzers で設定の解決箇所と console の commands の外で禁止する](../../means/csharp/inspection.md#環境変数の直接の読み取りと常駐するプロセスの自由文の出力をbannedapianalyzers-で設定の解決箇所と-console-の-commands-の外で禁止する)（means/csharp/inspection.md）
   - [観測データは OpenTelemetry の SDK で、セマンティック規約の属性とトレースのコンテキストを付けて出す](../../means/opentelemetry.md#観測データは-opentelemetry-の-sdk-でセマンティック規約の属性とトレースのコンテキストを付けて出す)（means/opentelemetry.md）
   - [目標の指標はサンプリングしないメトリクスから数え、トレースのサンプルから数えるなら確率を `tracestate` で各ステージに運ぶ](../../means/opentelemetry.md#目標の指標はサンプリングしないメトリクスから数えトレースのサンプルから数えるなら確率を-tracestate-で各ステージに運ぶ)（means/opentelemetry.md）
-  - [常駐するサーバーと worker のクレートでは、`print!` 系のマクロを lint で止め、観測は構造化したイベントで出す](../../means/rust/inspection.md#常駐するサーバーと-worker-のクレートではprint-系のマクロを-lint-で止め観測は構造化したイベントで出す)（means/rust/inspection.md）
+  - [常駐するクレートでは、`print!` 系のマクロを lint で止め、観測は構造化したイベントで出す](../../means/rust/inspection.md#常駐するクレートではprint-系のマクロを-lint-で止め観測は構造化したイベントで出す)（means/rust/inspection.md）
   - [viewer と extension では、`console` への出力を Oxlint で止め、観測データをテレメトリの port から出す](../../means/typescript/inspection.md#viewer-と-extension-ではconsole-への出力を-oxlint-で止め観測データをテレメトリの-port-から出す)（means/typescript/inspection.md）
 - [unified-request-context](./unified-request-context.md)
   - [保護を宣言した操作は、宣言を適用するエントリポイントだけを surface と host へ渡す](../../means/skeleton/contracts/adapters.md#保護を宣言した操作は宣言を適用するエントリポイントだけを-surface-と-host-へ渡す)（means/skeleton/contracts/adapters.md）

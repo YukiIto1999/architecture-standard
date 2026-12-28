@@ -26,13 +26,11 @@ messaging が守るのは、配送が重複し、遅れ、順序が入れ替わ�
 
 - [dead-letter-exit](./dead-letter-exit.md)
   - [Wolverine の受信は durable inbox にコミットしてから受領を返し、デコードと検証をハンドラーの業務処理より前に置く](../../means/csharp/publication.md#wolverine-の受信は-durable-inbox-にコミットしてから受領を返しデコードと検証をハンドラーの業務処理より前に置く)（means/csharp/publication.md）
-  - [apalis の worker では、並行度を `concurrency` のレイヤーに、停止を `Monitor` に所有させる](../../means/rust/coordination.md#apalis-の-worker-では並行度を-concurrency-のレイヤーに停止を-monitor-に所有させる)（means/rust/coordination.md）
 - [domain-integration-events](./domain-integration-events.md)
   - [コンテキスト間の統合イベントは、送信側のアウトボックスから libs の配信の仕組みへ配線する](../../means/skeleton/core/composition.md#コンテキスト間の統合イベントは送信側のアウトボックスから-libs-の配信の仕組みへ配線する)（means/skeleton/core/composition.md）
   - [ドメインイベントは遷移の結果の値にとどめ、保持と配送は application と infrastructure に置く](../../means/skeleton/core/domain.md#ドメインイベントは遷移の結果の値にとどめ保持と配送は-application-と-infrastructure-に置く)（means/skeleton/core/domain.md）
 - [durable-receipt](./durable-receipt.md)
   - [Wolverine の受信は durable inbox にコミットしてから受領を返し、デコードと検証をハンドラーの業務処理より前に置く](../../means/csharp/publication.md#wolverine-の受信は-durable-inbox-にコミットしてから受領を返しデコードと検証をハンドラーの業務処理より前に置く)（means/csharp/publication.md）
-  - [上流の再配送に頼れない受信は、apalis-postgres へプッシュしてコミットしてから受領を返す](../../means/rust/publication.md#上流の再配送に頼れない受信はapalis-postgres-へプッシュしてコミットしてから受領を返す)（means/rust/publication.md）
 - [long-running-operations](./long-running-operations.md)
   - [長くかかる操作の受付は 202 と状態のリソースの場所で返し、進行中の状態には Retry-After を付ける](../../means/http.md#長くかかる操作の受付は-202-と状態のリソースの場所で返し進行中の状態には-retry-after-を付ける)（means/http.md）
 - [outbound-webhook-delivery](./outbound-webhook-delivery.md)

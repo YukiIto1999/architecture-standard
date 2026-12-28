@@ -31,7 +31,6 @@ resilience が守るのは、リモートの依存先が止まるか遅れるか
   - [並行の数に上限を置き、パーミットを取ってからジョブを開始する](../../means/csharp/coordination.md#並行の数に上限を置きパーミットを取ってからジョブを開始する)（means/csharp/coordination.md）
   - [`spawn_blocking` はパーミットを取る共通ラッパーからだけ呼ぶ](../../means/rust/coordination.md#spawn_blocking-はパーミットを取る共通ラッパーからだけ呼ぶ)（means/rust/coordination.md）
   - [外部からの要求を並行して処理するタスクは、起動の前に Semaphore のパーミットを取る](../../means/rust/coordination.md#外部からの要求を並行して処理するタスクは起動の前に-semaphore-のパーミットを取る)（means/rust/coordination.md）
-  - [apalis の worker では、並行度を `concurrency` のレイヤーに、停止を `Monitor` に所有させる](../../means/rust/coordination.md#apalis-の-worker-では並行度を-concurrency-のレイヤーに停止を-monitor-に所有させる)（means/rust/coordination.md）
   - [レート制限のキーと重みは throttle の adapter に置き、カウンターはプロセスの外の一時データのストアに置く](../../means/skeleton/surfaces/server/layout.md#レート制限のキーと重みは-throttle-の-adapter-に置きカウンターはプロセスの外の一時データのストアに置く)（means/skeleton/surfaces/server/layout.md）
   - [タスクグループは一つの `AbortController` に束ね、`Err` でも兄弟を止めて全ての子を待ち合わせる](../../means/typescript/coordination.md#タスクグループは一つの-abortcontroller-に束ねerr-でも兄弟を止めて全ての子を待ち合わせる)（means/typescript/coordination.md）
 - [client-quotas](./client-quotas.md)
@@ -41,7 +40,6 @@ resilience が守るのは、リモートの依存先が止まるか遅れるか
   - [呼び出しごとの上限は adapter が設け、呼び出し側のキャンセル、自分の上限、それ以外の順に原因を決める](../../means/csharp/coordination.md#呼び出しごとの上限は-adapter-が設け呼び出し側のキャンセル自分の上限それ以外の順に原因を決める)（means/csharp/coordination.md）
 - [retry-budget](./retry-budget.md)
   - [自動の再試行は 408、429、502、503、504 と接続の失敗とタイムアウトに限り、Retry-After より短い間隔で送らない](../../means/http.md#自動の再試行は-408429502503504-と接続の失敗とタイムアウトに限りretry-after-より短い間隔で送らない)（means/http.md）
-  - [apalis のハンドラーは、業務の結果と処理済みの記録を同じ Transaction に書き、キーはジョブの識別子でなく意図の識別子にする](../../means/rust/connection.md#apalis-のハンドラーは業務の結果と処理済みの記録を同じ-transaction-に書きキーはジョブの識別子でなく意図の識別子にする)（means/rust/connection.md）
   - [外部の副作用は port を通し、停止をまたぐ再試行の状態は進行の状態として port から永続化する](../../means/skeleton/core/application.md#外部の副作用は-port-を通し停止をまたぐ再試行の状態は進行の状態として-port-から永続化する)（means/skeleton/core/application.md）
   - [入口の横断的な処理はリバースプロキシかゲートウェイの宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで導入しない](../../means/skeleton/deploy/layout.md#入口の横断的な処理はリバースプロキシかゲートウェイの宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで導入しない)（means/skeleton/deploy/layout.md）
 

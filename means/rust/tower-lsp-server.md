@@ -2,11 +2,11 @@
 
 ## 用途
 
-エディターの extension が接続する core のプロセスで、LSP の言語機能と小さな JSON-RPC の契約を公開するための骨格。
+エディターの extension が接続する Rust のツールのプロセスで、LSP の言語機能と小さな JSON-RPC の契約を公開するための骨格。
 
 ## 採用
 
-tower-lsp-server を既定にする。前提は、エディターの extension が Rust の core のプロセスに接続すること。
+tower-lsp-server を既定にする。前提は、Rust のツールがエディターの extension に LSP を提供すること。
 標準の言語機能は `LanguageServer` の実装で提供し、extension 固有の契約はカスタムメソッドとして同じトランスポートに載せる。
 LSP のフレーミングとプロトコルを再実装せず、別の JSON-RPC のフレーミングを重ねない。
 

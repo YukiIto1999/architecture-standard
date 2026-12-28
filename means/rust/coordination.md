@@ -66,7 +66,7 @@ let exit = match timeout(deadline.remaining(clock.now()), &mut work).await {
 
 ## 期限はエントリポイントで一度作る絶対時刻で渡し、超過はタイムアウトを作った所有者だけが判定する
 
-期限はリクエスト、メッセージ、ジョブを受け取るエントリポイントで一度だけ絶対時刻（`Deadline` など）として作り、Tokio の `timeout` を作るのはその所有者だけにする。
+期限は要求（IPC のコマンド、LSP の要求など）かメッセージを受け取るエントリポイントで一度だけ絶対時刻（`Deadline` など）として作り、Tokio の `timeout` を作るのはその所有者だけにする。
 `CancellationToken` はキャンセルの原因を保持しない。そのため中断の原因は、上限を設けた側が自身の状態（親のトークンの `is_cancelled()` と、自身のタイムアウトが成立したか）で判定する。完了とキャンセルの順序が意味を持つ `select!` には `biased;` を書く。
 reqwest や OS のタイムアウトが返す `Err` は通信の失敗であり、自身の時間上限の超過として扱わない。
 
@@ -91,20 +91,8 @@ reqwest や OS のタイムアウトが返す `Err` は通信の失敗であり�
 パーミットは `tokio::sync::Semaphore` で取る。パーミット待ちはトークンのキャンセルと `biased` の `select!` で競わせ、キャンセルを先に選ぶ。共有状態を単独で所有するタスクは外部からの要求を処理しないので、パーミットの対象にしない。
 
 - 実現する: [bounded-concurrency-backpressure](../../concerns/resilience/bounded-concurrency-backpressure.md)
-- 前提: 外部からの要求に応じてタスクを起動する。apalis の worker のハンドラーは次の節に従う。
+- 前提: 外部からの要求に応じてタスクを起動する。
 - 判定: 要求ごとに `spawn` する経路が、パーミットを取らずにタスクを起動している。
-
-## apalis の worker では、並行度を `concurrency` のレイヤーに、停止を `Monitor` に所有させる
-
-[apalis](./apalis.md) の worker はハンドラーの `Future` を自身で保持してポーリングする。そのため、ハンドラーの寿命と待ち合わせは worker と `Monitor` が担い、ハンドラーごとにプロジェクトの `JoinSet` へ登録しない。上限のための `JoinSet` と `Semaphore` をハンドラーの外側に重ねない。
-並行度の上限は worker の `concurrency` のレイヤーで設け、バックエンドが一度に取り出す件数をその上限以下にする。ハンドラーの本体でパニックが起きたら、再試行しない終了（デッドレターキュー）へ送る。
-`Monitor::run` が返す `Future` は host の長寿命の所有者が保持し、停止経路でシャットダウンを要求してから完了まで `await` する。ハンドラーが自身の中で始める子については、ハンドラーを所有者として前の節に従う。
-
-- 実現する: [structured-concurrency](../../concerns/concurrency/structured-concurrency.md)、[bounded-concurrency-backpressure](../../concerns/resilience/bounded-concurrency-backpressure.md)、[dead-letter-exit](../../concerns/messaging/dead-letter-exit.md)
-- 判定:
-  - worker に `concurrency` のレイヤーが無く、ハンドラーの同時実行数に上限が無い。
-  - パニックしたジョブが再試行されるか、実行中のフラグが立ったまま残る。
-  - `Monitor` の `shutdown_timeout` の成立を、停止の完了として扱っている。
 
 ## 可変の共有状態は、容量に上限のある `mpsc` で更新を受ける単一のタスクに閉じ込める
 

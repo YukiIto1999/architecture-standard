@@ -1,0 +1,20 @@
+旧パス	新パス	状態	理由
+means/rust/axum.md		削除	サーバーを Rust で書かなくなり、前提（Rust で HTTP サーバーを実装する）が成り立たない
+means/rust/tower.md		削除	サーバーを Rust で書かなくなり、前提（axum のサーバーがある）が成り立たない
+means/rust/tower-sessions.md		削除	BFF とサーバーを Rust で書かなくなり、前提（Rust でブラウザのセッションを管理する）が成り立たない
+means/rust/openidconnect.md		削除	BFF とサーバーを Rust で書かなくなり、前提（Rust で OIDC の RP になる）が成り立たない
+means/rust/jsonwebtoken.md		削除	BFF とサーバーを Rust で書かなくなり、前提（バックチャネルログアウトを受ける BFF がある）が成り立たない
+means/rust/redis.md		削除	BFF とサーバーを Rust で書かなくなり、前提（Rust から Valkey にセッションや一時データを置く）が成り立たない
+means/rust/apalis.md		削除	worker を Rust で書かなくなり、前提（Rust で永続化したジョブを処理する）が成り立たない
+means/rust/testcontainers.md		削除	サーバーと worker を Rust で書かなくなった。Rust のツールの実依存はプロセスの中のローカルの SQLite で、結合テストにコンテナを起動する前提が成り立たない
+means/rust/cucumber.md		削除	業務の core を Rust で書かなくなり、前提（Rust の公開 API を業務語彙のシナリオで検証する）が成り立たない
+means/rust/connection.md#apalis-のハンドラーは業務の結果と処理済みの記録を同じ-transaction-に書きキーはジョブの識別子でなく意図の識別子にする		削除	worker を Rust で書かなくなった。durable-inbox と idempotent-operations の C# の手段は means/csharp/connection.md にある。retry-budget に C# の手段は無い
+means/rust/connection.md#テナントはリポジトリの引数で受けすべての-query-の条件に含める		削除	テナントを持つサーバーを Rust で書かなくなり、Rust のツールのローカルの SQLite はテナントを持たない。tenant-isolation の C# の手段は means/csharp/connection.md にある
+means/rust/coordination.md#apalis-の-worker-では並行度を-concurrency-のレイヤーに停止を-monitor-に所有させる		削除	worker を Rust で書かなくなった。structured-concurrency と bounded-concurrency-backpressure の C# の手段は means/csharp/coordination.md に、dead-letter-exit の C# の手段は means/csharp/publication.md にある
+means/rust/publication.md#axum-は認証のミドルウェアで主体を特定しハンドラーは認証主体と生成-dto-を保護を適用するエントリポイントへ渡す		削除	サーバーを Rust で書かなくなった。credential-to-subject、subject-as-business-input、public-error-shape の C# の手段は means/csharp/publication.md にある。declarative-access-guards に C# の手段は無い
+means/rust/publication.md#tower-sessions-は-cookie-の属性をビルダーで明示し絶対期限と失効を自前で補う		削除	BFF とサーバーを Rust で書かなくなった。browser-session の C# の手段は means/csharp/publication.md にある。session-lifetime の C# の手段も同じファイルに足した
+means/rust/publication.md#再確認が必要な操作は保護の宣言にマーカーを付けセッションに保存した認証時刻をミドルウェアで照合する		削除	BFF とサーバーを Rust で書かなくなった。reconfirm-high-impact-operations の C# の手段は means/csharp/publication.md にある
+means/rust/publication.md#バックチャネルログアウトトークンは-jsonwebtoken-で検証しvalidation-が見ないクレームはクレームの型で要求する		削除	BFF とサーバーを Rust で書かなくなった。idp-logout-bounds-session の C# の手段は means/csharp/publication.md に足した
+means/rust/publication.md#上流の再配送に頼れない受信はapalis-postgres-へプッシュしてコミットしてから受領を返す		削除	メッセージを受信するサーバーと worker を Rust で書かなくなった。durable-receipt の C# の手段は means/csharp/publication.md にある
+means/rust/translation.md#契約の-http-表現は生成した提供側の接続に任せsurface-固有の表現だけを-surface-の型への-from-で変換する	means/rust/translation.md#契約の表現は生成した提供側の接続に任せsurface-固有の表現だけを-surface-の型への-from-で変換する	移動	Rust で HTTP の API を提供しなくなり、対象を console と protocol の surface に絞った
+means/rust/inspection.md#常駐するサーバーと-worker-のクレートではprint-系のマクロを-lint-で止め観測は構造化したイベントで出す	means/rust/inspection.md#常駐するクレートではprint-系のマクロを-lint-で止め観測は構造化したイベントで出す	移動	サーバーと worker を Rust で書かなくなり、常駐するクレートを LSP を提供するツールなどにした

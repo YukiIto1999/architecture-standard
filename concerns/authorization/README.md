@@ -53,7 +53,6 @@ authorization が守るのは、保護する操作と対象に、許された主
 - [opaque-denial](./opaque-denial.md)
   - [認証の失敗は 401 で返し、読めない対象は 404 で返し、見えるが操作を許されない対象だけを 403 で返す](../../means/http.md#認証の失敗は-401-で返し読めない対象は-404-で返し見えるが操作を許されない対象だけを-403-で返す)（means/http.md）
 - [declarative-access-guards](./declarative-access-guards.md)
-  - [axum は認証のミドルウェアで主体を特定し、ハンドラーは認証主体と生成 DTO を保護を適用するエントリポイントへ渡す](../../means/rust/publication.md#axum-は認証のミドルウェアで主体を特定しハンドラーは認証主体と生成-dto-を保護を適用するエントリポイントへ渡す)（means/rust/publication.md）
   - [保護を宣言した操作は、宣言を適用するエントリポイントだけを surface と host へ渡す](../../means/skeleton/contracts/adapters.md#保護を宣言した操作は宣言を適用するエントリポイントだけを-surface-と-host-へ渡す)（means/skeleton/contracts/adapters.md）
   - [公開する入力の型を構築するときは受け取った項目を domain の検証付きコンストラクターに通し、保護を適用する位置を公開エントリポイントに設ける](../../means/skeleton/core/application.md#公開する入力の型を構築するときは受け取った項目を-domain-の検証付きコンストラクターに通し保護を適用する位置を公開エントリポイントに設ける)（means/skeleton/core/application.md）
 

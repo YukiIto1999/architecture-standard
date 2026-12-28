@@ -141,13 +141,13 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 - 判定:
   - application、domain、composition の型かシグネチャに SQLx の型が出ている。
   - ストアの実装が `begin`、`commit`、`rollback` のどれかを呼んでいる。
-  - 業務の書き込みと、それに伴う記録かアウトボックスの要求を、別の `Transaction` か `&PgPool` で書いている。
+  - 業務の書き込みと、それに伴う記録かアウトボックスの要求を、別の `Transaction` か `&SqlitePool` で書いている。
   - use-case の本体が `Connection::transaction` などのクロージャの API に渡されている。
 
 ## SQLx のコミットの失敗と制約違反を、エラーの種類だけでコミットの結果や競合に変換しない
 
 - `commit` の `Err` は、`sqlx::Error::Database` であることだけでは未コミットと言えない。未コミットと確かめられる場合だけ未コミットへ、それ以外は結果不明へ変換する。
-- 競合は、条件付きの更新の `rows_affected()` が 0 であるか、`DatabaseError::is_unique_violation()` が真で、かつ `DatabaseError::constraint()` が競合の検出のために名付けた制約であることで識別する。
+- 競合は、条件付きの更新の `rows_affected()` が 0 であるか、競合の検出のための一意制約の列を `ON CONFLICT (<列>) DO NOTHING` の対象に書いた `INSERT` の `rows_affected()` が 0 であることで識別する。SQLite のドライバーは違反した制約の名前を返さない（`DatabaseError::constraint()` が `None`）ので、`is_unique_violation()` が真であることだけでは、どの一意制約の違反かが分からない。
 - コミットもロールバックもされずにドロップされた `Transaction` は SQLx がロールバックするが、ドロップでは完了を `await` できない。キャンセルで中止するときは、`abort` をキャンセルの外で `await` する。
 
 - 実現する: [commit-outcome](../../concerns/consistency/commit-outcome.md)、[concurrent-write-conflicts](../../concerns/consistency/concurrent-write-conflicts.md)、[non-abandonable-effects](../../concerns/concurrency/non-abandonable-effects.md)
@@ -155,38 +155,21 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 - 判定:
   - `commit().await` の `Err` を、`sqlx::Error` の種類だけで未コミットの失敗に変換している。
   - 条件付きの `UPDATE` の結果の `rows_affected()` を見ずに成功を返している。
-  - `is_unique_violation()` だけで競合と判定し、`constraint()` の名前を見ていない。
+  - `is_unique_violation()` か `kind()` の一意違反だけで競合と判定している。
   - キャンセルの経路で、`Transaction` をドロップするだけで中止を済ませている。
 
-## apalis のハンドラーは、業務の結果と処理済みの記録を同じ Transaction に書き、キーはジョブの識別子でなく意図の識別子にする
-
-ハンドラーは、意図の識別子（イベントの識別子と消費の契約の範囲、業務の同一性）をキーにした処理済みの記録を、業務の結果と同じ SQLx の `Transaction` に挿入する。プッシュで指定しないタスクの識別子はプッシュごとに振られ、上流が同じ意図を再びプッシュすると別の値になるので、キーにしない。
-業務事実から導く予約とプッシュには、意図の識別子を `idempotency_key` に付ける。
-実行をまたぐ再実行の回数は apalis の再試行のレイヤーとジョブのテーブルで数え、port の中の再試行の回数をその上限に数え入れる。
-
-- 実現する: [durable-inbox](../../concerns/idempotency/durable-inbox.md)、[idempotent-operations](../../concerns/idempotency/idempotent-operations.md)、[retry-budget](../../concerns/resilience/retry-budget.md)
-- 判定:
-  - 処理済みの記録のキーが、プッシュごとに振られる apalis のタスクの識別子になっている。
-  - 同じ業務事実から導く予約を、`idempotency_key` を付けずにプッシュしている。
-  - 処理済みの記録を、業務の結果と別の `Transaction` か、結果の後に書いている。
-  - apalis の再試行のレイヤーの回数と port の中の再試行の回数を、それぞれ独立の上限で数えている。
 ## 重複の判定は、一意制約への INSERT ... ON CONFLICT DO NOTHING の `rows_affected` で行う
 
-適用済みの記録の `INSERT ... ON CONFLICT DO NOTHING`（[postgresql](../postgresql.md)）は、業務の書き込みと同じ SQLx の `Transaction` で `execute` し、`rows_affected()` が 0 なら重複として初回の結果を返す。
+適用済みの記録は、冪等キーの一意制約の列を対象に書いた `INSERT ... ON CONFLICT (<列>) DO NOTHING` で挿入する。この文は業務の書き込みと同じ SQLx の `Transaction` で `execute` し、`rows_affected()` が 0 なら重複として初回の結果を返す。
 
 - 実現する: [idempotent-operations](../../concerns/idempotency/idempotent-operations.md)
 - 判定:
   - `SELECT` で記録の有無を確かめてから `INSERT` するという、二つの文で重複を判定している。
   - 重複を一意違反の `Err` として、呼び出し側へ失敗として返している。
 
-## テナントはリポジトリの引数で受け、すべての `query!` の条件に含める
+### 根拠となる事実
 
-リポジトリの関数は、検証した資格情報から作ったテナントの型を引数に取り、`query!`・`query_as!` の `WHERE` と一意制約に含める。テナントを省ける関数を作らない。
-
-- 実現する: [tenant-isolation](../../concerns/tenancy/tenant-isolation.md)
-- 判定:
-  - テナントを持つテーブルへの `query!` に、テナントの条件が無い。
-  - リポジトリの関数のシグネチャにテナントの型が無い。
+- SQLite は UPSERT（`ON CONFLICT ... DO NOTHING`）を 3.24.0 から受け付け、`DO NOTHING` で挿入しなかった行は変更した行の数に入らない（[SQLite "UPSERT"](https://www.sqlite.org/lang_upsert.html)、[SQLite "Count The Number Of Rows Modified"](https://www.sqlite.org/c3ref/changes.html)、2026-12-28 確認）
 
 ## SQL の値を SQLx のバインドのパラメーターで渡す
 
@@ -198,14 +181,16 @@ port の `commit` と `abort` は、SQLx の `commit(self)`・`rollback(self)` �
 
 ## 同じ DB に適用するマイグレーションの集合ごとに、適用履歴のテーブルを分ける
 
-アプリの集合と、[apalis](./apalis.md) などの依存が公開する集合を同じ DB に適用するときは、集合ごとに適用履歴のテーブルを分ける。SQLx のマイグレーターは、自分のソースに無い適用済みのバージョン（`VersionMissing`）と、同じバージョンでチェックサムの違う SQL を拒否する。そのため、集合を一つのテーブルに混ぜると片方の適用が止まる。
-同じ集合に CLI とライブラリ（`migrate!`）の両方を使うときは、ソース、履歴のテーブル、設定を揃える。CLI で適用するときは、マイグレーションのソースと `sqlx.toml` をデプロイの成果物に含める。
+ツールは自分のマイグレーションの集合を `migrate!` で実行ファイルに埋め込み、起動したとき、要求を受ける前に自分の DB へ適用し、適用に失敗したら要求を受けずに止まる。
+アプリの集合と、依存のクレートが公開する集合を同じ DB に適用するときは、集合ごとに適用履歴のテーブルを分ける。SQLx のマイグレーターは、自分のソースに無い適用済みのバージョン（`VersionMissing`）と、同じバージョンでチェックサムの違う SQL を拒否する。そのため、集合を一つのテーブルに混ぜると片方の適用が止まる。
+開発用の DB へ [sqlx-cli](./sqlx-cli.md) で同じ集合を適用するときは、`migrate!` と同じソース、履歴のテーブル、`sqlx.toml` を使う。
 
 - 実現する: [migration-applier](../../concerns/migration/migration-applier.md)、[process/data-and-contracts](../../process/data-and-contracts.md#スキーマの移行は適用者が適用し適用履歴を移すときはバージョンとチェックサムを先に引き継ぐ)
 - 判定:
   - 依存が公開する集合とアプリの集合が、同じ `_sqlx_migrations` のテーブルに記録されている。
   - 衝突を消すために、`ignore_missing` を有効にしているか、依存のマイグレーションを改番して自分の集合へ混ぜているか、適用済みのバージョンかチェックサムを書き換えている。
   - 履歴を移すために、空の履歴テーブルへ切り替えている（適用済みの SQL が再実行される）。
+  - 起動時のマイグレーションの適用が失敗しても、ツールが要求を受け始める。
 
 ## `unsafe` と FFI は専用モジュールの安全なラッパーに閉じ込め、各 `unsafe` ブロックに `// SAFETY:` で前提を書く
 

@@ -70,7 +70,6 @@ concurrency が守るのは、並行に動くどの実行にも所有者がい�
 - [structured-concurrency](./structured-concurrency.md)
   - [開始した Task を所有者が保持し、Task.WhenAll ですべてを待ち合わせてからリソースを解放する](../../means/csharp/coordination.md#開始した-task-を所有者が保持しtaskwhenall-ですべてを待ち合わせてからリソースを解放する)（means/csharp/coordination.md）
   - [`spawn` した子は所有者の JoinSet に入れ、`join_next` ですべて待ち合わせる](../../means/rust/coordination.md#spawn-した子は所有者の-joinset-に入れjoin_next-ですべて待ち合わせる)（means/rust/coordination.md）
-  - [apalis の worker では、並行度を `concurrency` のレイヤーに、停止を `Monitor` に所有させる](../../means/rust/coordination.md#apalis-の-worker-では並行度を-concurrency-のレイヤーに停止を-monitor-に所有させる)（means/rust/coordination.md）
   - [同梱した埋め込みの surface は composition が起動から終了後の後始末までを受け持ち、readiness が整う前と停止の後は要求を渡さない](../../means/skeleton/runtimes/README.md#同梱した埋め込みの-surface-は-composition-が起動から終了後の後始末までを受け持ちreadiness-が整う前と停止の後は要求を渡さない)（means/skeleton/runtimes/README.md）
   - [core は remote で使い、実行コンテキストごとのエントリポイントを composition に置く](../../means/skeleton/runtimes/browser-extension/layout.md#core-は-remote-で使い実行コンテキストごとのエントリポイントを-composition-に置く)（means/skeleton/runtimes/browser-extension/layout.md）
   - [タスクグループは一つの `AbortController` に束ね、`Err` でも兄弟を止めて全ての子を待ち合わせる](../../means/typescript/coordination.md#タスクグループは一つの-abortcontroller-に束ねerr-でも兄弟を止めて全ての子を待ち合わせる)（means/typescript/coordination.md）

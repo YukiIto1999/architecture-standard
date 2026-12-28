@@ -23,71 +23,10 @@
   - ターゲットかフィーチャーで公開 API が変わるクレートを、一つの組だけで検査している。
   - lint のレベルを、理由を残さずに下げているか、パッケージごとに散らして下げている。
 
-## axum は認証のミドルウェアで主体を特定し、ハンドラーは認証主体と生成 DTO を保護を適用するエントリポイントへ渡す
-
-[axum](./axum.md) のサーバーは、依存を `State` でハンドラーへ渡す。認証のミドルウェアが検証済みの資格情報から認証主体を特定し、ハンドラーは認証主体と生成 DTO を [means/skeleton/contracts/adapters](../skeleton/contracts/adapters.md) の保護を適用するエントリポイントへ渡す。プリンシパル、トークン、クレームを core の公開 API へ渡さない。
-匿名で公開するルートは、匿名公開として宣言する。未処理のパニックは tower-http の `CatchPanicLayer::custom` で、内部の詳細を含まない problem+json へ変換する。
-
-- 実現する: [credential-to-subject](../../concerns/authentication/credential-to-subject.md)、[declarative-access-guards](../../concerns/authorization/declarative-access-guards.md)、[subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)、[public-error-shape](../../concerns/apis/public-error-shape.md)
-- 前提: axum で組むサーバー。
-- 判定:
-  - 保護を適用するエントリポイントも匿名公開の宣言も無いルートがある。
-  - ハンドラーが、認証のミドルウェアとは別に資格情報を読んで主体を決めているか、core の公開 API を直接呼んでいる。
-  - core の公開 API の引数に、プリンシパル、トークン、クレームの型が現れる。
-  - パニックの応答に、パニックの文言かバックトレースが含まれる。
-
-### 例
-
-```rust
-let app = Router::new()
-    .merge(generated::orders::routes())
-    .route_layer(middleware::from_fn_with_state(state.clone(), authenticate))
-    .layer(ServiceBuilder::new()
-        .layer(CatchPanicLayer::custom(problem_without_internal_detail))
-        .layer(TraceLayer::new_for_http()))
-    .with_state(state);
-```
-
-## tower-sessions は Cookie の属性をビルダーで明示し、絶対期限と失効を自前で補う
-
-[tower-sessions](./tower-sessions.md) の `SessionManagerLayer` と、[redis](./redis.md) で Valkey に保持する `SessionStore` の実装で、BFF のセッションを管理する。
-
-1. Cookie の属性はビルダーで明示する（`with_name("__Host-…")`、`with_secure(true)`、`with_http_only(true)`、`with_same_site(SameSite::Strict)`、`with_path("/")`）。`with_domain` は呼ばない。
-2. `Expiry` は一つの方式しか設定できないので、アイドル期限を `Expiry::OnInactivity` で設定し、絶対期限は認証時刻をセッションに保存してミドルウェアで判定する。
-3. 認証の成功時と権限の変更時に `Session::cycle_id` を呼び、ログアウトでは `Session::flush` でストアから消す。
-
-- 実現する: [browser-session](../../concerns/authentication/browser-session.md)、[session-lifetime](../../concerns/authentication/session-lifetime.md)
-- 判定:
-  - `SessionManagerLayer` のビルダーに、`with_secure(true)`、`with_http_only(true)`、`with_same_site`、`__Host-` で始まる `with_name` のどれかが無いか、`with_domain` がある。
-  - 絶対期限を判定するミドルウェアが無い。
-  - 認証の成功後に `cycle_id` を呼ばないか、ログアウトで `flush` を呼ばずに Cookie だけを消している。
-
-## 再確認が必要な操作は保護の宣言にマーカーを付け、セッションに保存した認証時刻をミドルウェアで照合する
-
-再確認が必要な操作は、[means/skeleton/contracts/adapters](../skeleton/contracts/adapters.md) の保護の宣言にマーカーを付ける。コールバックで ID Token の `auth_time` をセッションに保存し、マーカーのあるエンドポイントでは、認証時刻が許容する経過時間を超えていれば `max_age` か `prompt=login` を付けた認可要求へ誘導する。
-
-- 実現する: [reconfirm-high-impact-operations](../../concerns/authentication/reconfirm-high-impact-operations.md)
-- 前提: tower-sessions でセッションを管理する BFF かサーバー。
-- 判定:
-  - マーカーのある操作が、セッションの認証時刻を照合せずに通る。
-  - コールバックで `auth_time` を保存していない。
-
-## バックチャネルログアウトトークンは jsonwebtoken で検証し、Validation が見ないクレームはクレームの型で要求する
-
-ログアウトトークンは ID Token と別の JWT なので、[openidconnect](./openidconnect.md) の ID Token の検証器に通さず、[jsonwebtoken](./jsonwebtoken.md) で検証する。
-許可するアルゴリズムはプロバイダーメタデータの非対称鍵のアルゴリズムに限って `Validation::algorithms` に与え、鍵はメタデータの `jwks_uri` の JWKS から `kid` で選んで `DecodingKey::from_jwk` で作る。未知の `kid` では JWKS を取り直し、それでも無ければ拒む。
-`Validation` が必須にできないクレーム（`events` など）と、`nonce` の不在、`sid` か `sub` の存在はクレームを受ける型で要求し、`typ` は `decode_header` で読んで `logout+jwt` か確かめる。
-
-- 実現する: [idp-logout-bounds-session](../../concerns/authentication/idp-logout-bounds-session.md)
-- 判定:
-  - ログアウトトークンを ID Token の検証器か、ヘッダーの `alg` をそのまま使う `Validation` で検証している。
-  - クレームを受ける型で、`events` を `Option` にしているか、`nonce` を受け入れている。
-  - `decode_header` で `typ` を確かめずに受理している。
-
 ## Tauri の IPC のコマンドは、認証主体と資格情報を引数に取らない
 
 [tauri](./tauri.md) の host は、フロントエンドの WebView を信頼境界の外として扱う。`#[tauri::command]` の引数に認証主体と資格情報の型を置かず、host の認証 adapter が保持する資格情報を IPC のエントリポイントで検証して認証主体を特定する。
-core を host に組み込む経路では、特定した認証主体と検証済みの入力を adapter の保護を適用するエントリポイントへ渡す。別のプロセスやネイティブライブラリの core へ接続する経路では、受信側の認証境界で検証し、host が送る認証主体の値だけを信頼しない。
+host が接続する別のプロセスかネイティブライブラリの core は、受信側の認証境界で検証し、host が送る認証主体の値だけを信頼しない。
 フロントエンドの capability には、使うコマンドとプラグインの権限だけを与える。
 
 - 実現する: [credential-to-subject](../../concerns/authentication/credential-to-subject.md)、[subject-as-business-input](../../concerns/authentication/subject-as-business-input.md)、[minimal-attack-surface](../../concerns/threats/minimal-attack-surface.md)
@@ -107,10 +46,3 @@ core を host に組み込む経路では、特定した認証主体と検証済
   - 配った desktop に、Updater プラグインも受け取る側へ知らせる経路も無い。
   - 更新のエンドポイントが HTTPS でないか、非 HTTPS を許す設定がある。
   - 配布の経路が更新を届けるのに、Updater プラグインを重ねて使っている。
-
-## 上流の再配送に頼れない受信は、apalis-postgres へプッシュしてコミットしてから受領を返す
-
-- 実現する: [durable-receipt](../../concerns/messaging/durable-receipt.md)
-- 判定:
-  - プッシュの完了を待たずに、上流へ 2xx か ACK を返している。
-  - 受領を返したジョブを `MemoryStorage` に置いている。

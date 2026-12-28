@@ -2,7 +2,7 @@
 
 ## 公開契約の型、codec、接続は contract-generator が生成したクレートを使い、手書きで補わない
 
-公開契約（HTTP、protocol、キューのペイロード）の型、codec、提供側の接続、呼び出し側のクライアントは、[typespec](../typespec.md) から contract-generator で生成したクレートを使う。型と codec のクレートは、通信のクレート（reqwest、Tokio）に依存させない。
+公開契約の型、codec、接続は、[typespec](../typespec.md) から contract-generator で生成したクレートを使う。HTTP では呼び出し側のクライアントを、protocol では呼び出し側のクライアントと提供側の接続を、生成したものにする。型と codec のクレートは、通信のクレート（reqwest、Tokio）に依存させない。
 
 - 実現する: [single-contract-source](../../concerns/contracts/single-contract-source.md)
 - 前提: contract-generator が対象とする公開契約がある。
@@ -21,7 +21,6 @@
 ## 入力は生成 DTO か検証付きの構築を通して受け、Serde の設定で必須、`null`、重複、文字の検査を緩めない
 
 外から受ける JSON は、生成 DTO へデコードしてから contracts/adapters のマッパーが検証付きの構築へ渡す。ドメイン型に `#[derive(Deserialize)]` を付けない。検証付きの `Deserialize` を手で実装しても同じ保証になる。
-永続化したキューから取り出すジョブのペイロードも、worker が取り出す経路で同じデコードを通す。
 生成 DTO と application の入力がともに別のクレートの型なら、孤児ルールで `TryFrom` を実装できないので、contracts/adapters に `Result` を返すマッパー関数を置き、そのために domain を公開しない。
 
 - 実現する: [parse-at-boundary](../../principles/types/parse-at-boundary.md)
@@ -47,22 +46,22 @@ fn create_user_mapper(input: generated::CreateUserCommand) -> Result<users::Crea
 
 ## 契約に無い項目は `deny_unknown_fields` で拒まず、受けて記録する
 
-生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉してエントリポイントで記録する。契約に未知の項目を拒むと書いたエントリポイントの型だけは、`deny_unknown_fields` を付けてよい。イベントと永続化したキューのジョブのペイロードの型は、契約に書いてもこの例外に入れない。旧バージョンの構造はエントリポイントの互換の型に閉じ、内側へは現在の型だけを渡す。
+生成 DTO にも手書きの互換の型にも `#[serde(deny_unknown_fields)]` を付けず、未知の項目は位置とキーを捕捉してエントリポイントで記録する。契約に未知の項目を拒むと書いたエントリポイントの型だけは、`deny_unknown_fields` を付けてよい。イベントのペイロードの型は、契約に書いてもこの例外に入れない。旧バージョンの構造はエントリポイントの互換の型に閉じ、内側へは現在の型だけを渡す。
 
 - 実現する: [unknown-fields-ignored-and-recorded](../../concerns/contracts/unknown-fields-ignored-and-recorded.md)、[event-contract-versioning](../../concerns/contracts/event-contract-versioning.md)、[keep-contracts-for-real-consumers](../../concerns/contracts/keep-contracts-for-real-consumers.md)
 - 判定:
-  - 契約に未知の項目を拒むと書いていないエントリポイントの型か、イベントか永続化したキューのジョブのペイロードの型に、`#[serde(deny_unknown_fields)]` が付いている。
+  - 契約に未知の項目を拒むと書いていないエントリポイントの型か、イベントのペイロードの型に、`#[serde(deny_unknown_fields)]` が付いている。
   - 旧バージョンの互換の型が、エントリポイントより内側の関数の引数に現れている。
 
-## 契約の HTTP 表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で変換する
+## 契約の表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で変換する
 
-公開契約のステータスコード、ヘッダー、ボディと、宣言した失敗の problem+json へのマッピングは、生成した提供側の接続が担う。
+公開契約のメッセージの形と、宣言した失敗の表現へのマッピングは、生成した提供側の接続が担う。
 surface が自分で変換するのは、契約が定めない surface 固有の表現（console の終了コード、未処理のパニックの応答など）だけである。その変換は surface のクレートが所有する型への `From` で書き、公開された失敗の `enum` を `_` なしで網羅する。
 
 - 実現する: [single-contract-source](../../concerns/contracts/single-contract-source.md)、[illegal-states-unrepresentable](../../principles/types/illegal-states-unrepresentable.md)
-- 前提: サーバー、console、protocol の surface。
+- 前提: console と protocol の surface。
 - 判定:
-  - ハンドラーか surface に、契約が宣言した失敗をステータスコードとボディへ変換する手書きの `impl IntoResponse` がある。
+  - surface に、契約が宣言した失敗を契約の表現へ変換する手書きのコードがある。
   - 失敗を変換する `From` が、公開された失敗の `enum` を `_` で受けている。
 
 ## 信頼境界の外へ出す表現は、エラーの Display、ソースの連鎖、Debug の出力から作らない

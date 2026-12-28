@@ -57,7 +57,7 @@
   - [型を持たせると決めた値は、非公開のコンストラクターと、Result を返す Create で作る](../../means/csharp/formation.md#型を持たせると決めた値は非公開のコンストラクターとresult-を返す-create-で作る)（means/csharp/formation.md）
   - [場合分けを閉じた階層で表し、`switch` を破棄なしで網羅する](../../means/csharp/formation.md#場合分けを閉じた階層で表しswitch-を破棄なしで網羅する)（means/csharp/formation.md）
   - [場合分けは `enum` と、ワイルドカードを使わない網羅の `match` で表す](../../means/rust/formation.md#場合分けは-enum-とワイルドカードを使わない網羅の-match-で表す)（means/rust/formation.md）
-  - [契約の HTTP 表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で変換する](../../means/rust/translation.md#契約の-http-表現は生成した提供側の接続に任せsurface-固有の表現だけを-surface-の型への-from-で変換する)（means/rust/translation.md）
+  - [契約の表現は生成した提供側の接続に任せ、surface 固有の表現だけを surface の型への From で変換する](../../means/rust/translation.md#契約の表現は生成した提供側の接続に任せsurface-固有の表現だけを-surface-の型への-from-で変換する)（means/rust/translation.md）
   - [区分の対応は adapter に明示し、名前の一致で推測しない](../../means/skeleton/contracts/adapters.md#区分の対応は-adapter-に明示し名前の一致で推測しない)（means/skeleton/contracts/adapters.md）
   - [更新の操作は関心の単位で分けた部分ごとに受け、取得と対になる全項目上書きの操作を作らない](../../means/skeleton/contracts/canonical.md#更新の操作は関心の単位で分けた部分ごとに受け取得と対になる全項目上書きの操作を作らない)（means/skeleton/contracts/canonical.md）
   - [集約と値は不変条件を確かめるファクトリでだけ作り、遷移は新しい状態とイベントの組を返す](../../means/skeleton/core/domain.md#集約と値は不変条件を確かめるファクトリでだけ作り遷移は新しい状態とイベントの組を返す)（means/skeleton/core/domain.md）

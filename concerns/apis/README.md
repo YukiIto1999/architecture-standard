@@ -27,7 +27,6 @@ apis が守るのは、プロセスの境を越えて操作を呼ぶ機械が、
 - [public-error-shape](./public-error-shape.md)
   - [外へ返すエラーは生成した接続と UseExceptionHandler で problem+json にし、例外の内容を載せない](../../means/csharp/publication.md#外へ返すエラーは生成した接続と-useexceptionhandler-で-problemjson-にし例外の内容を載せない)（means/csharp/publication.md）
   - [エラーは problem+json で返し、内部の詳細を含めない](../../means/http.md#エラーは-problemjson-で返し内部の詳細を含めない)（means/http.md）
-  - [axum は認証のミドルウェアで主体を特定し、ハンドラーは認証主体と生成 DTO を保護を適用するエントリポイントへ渡す](../../means/rust/publication.md#axum-は認証のミドルウェアで主体を特定しハンドラーは認証主体と生成-dto-を保護を適用するエントリポイントへ渡す)（means/rust/publication.md）
   - [信頼境界の外へ出す表現は、エラーの Display、ソースの連鎖、Debug の出力から作らない](../../means/rust/translation.md#信頼境界の外へ出す表現はエラーの-displayソースの連鎖debug-の出力から作らない)（means/rust/translation.md）
 - [stable-pagination](./stable-pagination.md)
   - [ページは不透明なカーソル、ページの大きさの既定値と上限、安定した並びで表す](../../means/skeleton/contracts/canonical.md#ページは不透明なカーソルページの大きさの既定値と上限安定した並びで表す)（means/skeleton/contracts/canonical.md）

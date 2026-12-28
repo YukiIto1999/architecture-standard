@@ -22,7 +22,6 @@ tenancy が守るのは、互いのデータを見てはならない顧客（テ
 - [tenant-isolation](./tenant-isolation.md)
   - [テナントは問い合わせの引数として受け、すべての SQL の条件と一意制約に含める](../../means/csharp/connection.md#テナントは問い合わせの引数として受けすべての-sql-の条件と一意制約に含める)（means/csharp/connection.md）
   - [テナントの行を持つテーブルは、一意制約と外部キーにテナントの列を含める](../../means/postgresql.md#テナントの行を持つテーブルは一意制約と外部キーにテナントの列を含める)（means/postgresql.md）
-  - [テナントはリポジトリの引数で受け、すべての `query!` の条件に含める](../../means/rust/connection.md#テナントはリポジトリの引数で受けすべての-query-の条件に含める)（means/rust/connection.md）
   - [顧客ごとにデプロイを分けてテナントを分けるなら、一つのデプロイに一つの顧客のシステムとデータストアを立てる](../../means/skeleton/deploy/layout.md#顧客ごとにデプロイを分けてテナントを分けるなら一つのデプロイに一つの顧客のシステムとデータストアを立てる)（means/skeleton/deploy/layout.md）
   - [非同期のジョブは、投入時のリクエストで検証したテナントをペイロードで運び、実行時に別の値から決めない](../../means/skeleton/surfaces/worker/layout.md#非同期のジョブは投入時のリクエストで検証したテナントをペイロードで運び実行時に別の値から決めない)（means/skeleton/surfaces/worker/layout.md）
 - [tenant-scoped-rows](./tenant-scoped-rows.md)

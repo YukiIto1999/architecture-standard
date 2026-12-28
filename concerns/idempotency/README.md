@@ -28,7 +28,6 @@ idempotency が守るのは、再試行、再配信、停止からの再開、�
   - [重複の判定は、意図のキーに一意制約を付けた挿入の影響行数で行う](../../means/csharp/connection.md#重複の判定は意図のキーに一意制約を付けた挿入の影響行数で行う)（means/csharp/connection.md）
   - [定時起動は systemd のタイマーで宣言し、一度だけの実行は予定時刻から導いたキーで守る](../../means/nixos.md#定時起動は-systemd-のタイマーで宣言し一度だけの実行は予定時刻から導いたキーで守る)（means/nixos.md）
   - [重複の判定は一意制約への INSERT ... ON CONFLICT DO NOTHING で行う](../../means/postgresql.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-で行う)（means/postgresql.md）
-  - [apalis のハンドラーは、業務の結果と処理済みの記録を同じ Transaction に書き、キーはジョブの識別子でなく意図の識別子にする](../../means/rust/connection.md#apalis-のハンドラーは業務の結果と処理済みの記録を同じ-transaction-に書きキーはジョブの識別子でなく意図の識別子にする)（means/rust/connection.md）
   - [重複の判定は、一意制約への INSERT ... ON CONFLICT DO NOTHING の `rows_affected` で行う](../../means/rust/connection.md#重複の判定は一意制約への-insert--on-conflict-do-nothing-の-rows_affected-で行う)（means/rust/connection.md）
   - [呼び出し側が意図を識別する冪等キーは、コマンドの項目にする](../../means/skeleton/core/application.md#呼び出し側が意図を識別する冪等キーはコマンドの項目にする)（means/skeleton/core/application.md）
   - [業務上の時刻の予約は、予約時刻と冪等キーを持つジョブとして永続化したキューに置く](../../means/skeleton/surfaces/worker/layout.md#業務上の時刻の予約は予約時刻と冪等キーを持つジョブとして永続化したキューに置く)（means/skeleton/surfaces/worker/layout.md）
@@ -37,6 +36,5 @@ idempotency が守るのは、再試行、再配信、停止からの再開、�
   - [自動の再試行は 408、429、502、503、504 と接続の失敗とタイムアウトに限り、Retry-After より短い間隔で送らない](../../means/http.md#自動の再試行は-408429502503504-と接続の失敗とタイムアウトに限りretry-after-より短い間隔で送らない)（means/http.md）
 - [durable-inbox](./durable-inbox.md)
   - [消費の重複は、業務の結果と同じトランザクションに書く処理済みの記録で見分ける](../../means/csharp/connection.md#消費の重複は業務の結果と同じトランザクションに書く処理済みの記録で見分ける)（means/csharp/connection.md）
-  - [apalis のハンドラーは、業務の結果と処理済みの記録を同じ Transaction に書き、キーはジョブの識別子でなく意図の識別子にする](../../means/rust/connection.md#apalis-のハンドラーは業務の結果と処理済みの記録を同じ-transaction-に書きキーはジョブの識別子でなく意図の識別子にする)（means/rust/connection.md）
 
 <!-- generated:end -->

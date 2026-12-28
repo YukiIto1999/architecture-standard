@@ -82,7 +82,7 @@ Oxlint の `max-lines`、`max-lines-per-function`、`max-depth` と、[eslint-pl
 
 ## TypeScript が所有する公開 API の仕様は Cucumber.js で一度だけ実行し、ステップバインディングを突き合わせる
 
-[cucumber-js](./cucumber-js.md) を使う。フィーチャーファイルのステップ、ステップバインディング、ステップバインディングが呼ぶ公開 API の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証のコマンドに置く。公開 API を他の言語（core の Rust など）が所有するなら、Vitest を使っていても Cucumber.js は要らない。
+[cucumber-js](./cucumber-js.md) を使う。フィーチャーファイルのステップ、ステップバインディング、ステップバインディングが呼ぶ公開 API の操作の三つの一覧を実体から導いて突き合わせる検査を、実装と同じ検証のコマンドに置く。公開 API を他の言語（core の C# など）が所有するなら、Vitest を使っていても Cucumber.js は要らない。
 
 - 実現する: [executable-specification](../../principles/verification/executable-specification.md)、[enumerate-required-elements](../../principles/verification/enumerate-required-elements.md)
 - 前提: TypeScript の実装単位が、業務語彙のシナリオで検証される公開 API を所有し、[executable-specification](../../principles/verification/executable-specification.md) が Gherkin を選ぶシステムである。
