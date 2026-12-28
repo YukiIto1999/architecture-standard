@@ -95,7 +95,7 @@ routes は操作ごとの手書きのデコード・ディスパッチ・エン�
 
 ## 影響の大きい操作は、認可の宣言と同じ場所で再確認のマーカーを付け、認証の時刻で確かめる
 
-再確認する操作は、routes か adapters の認可の宣言と同じ場所にマーカーを付ける。セッションの直近の認証の時刻（OIDC の `auth_time`）が許容する古さを超えていれば、`max_age` か `prompt=login` で再認証させる。
+再確認する操作は、routes か adapters の認可の宣言と同じ場所にマーカーを付ける。セッションの直近の認証の時刻（OIDC の `auth_time`）が許容する古さを超えていれば、`prompt=login` で再認証させ、戻った時刻で判定し直す。
 
 - 実現する: [reconfirm-high-impact-operations](../../../../concerns/authentication/reconfirm-high-impact-operations.md)
 - 判定: マーカーを付けた操作が、認証の時刻を問わないセッションだけで通る。

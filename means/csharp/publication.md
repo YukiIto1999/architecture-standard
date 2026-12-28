@@ -79,11 +79,26 @@ app.MapGet("/health", () => Results.Ok()).AllowAnonymous();
   - Cookie の名前が既定の `.AspNetCore.Cookies` のままか、`HttpOnly`、`SecurePolicy`、`SameSite`、`Path` が browser-session の属性を満たしていない。
   - CSRF の期待値を Cookie に置く方式（ASP.NET Core の Antiforgery の既定）を、セッションに結び付けたトークンとヘッダーの照合の代わりにしている。
 
-## 影響の大きい操作は、`auth_time` を見る認可のポリシーで守り、古ければ MaxAge か Prompt で再認証させる
+## BFF のセッションの無操作と絶対の期限は、サーバー側のチケットの時刻で判定する
+
+認証した時刻と最後の操作の時刻を、`ITicketStore` に保存するチケットに持たせ、`CookieAuthenticationEvents.OnValidatePrincipal` で両方の期限を判定する。どちらかを過ぎたら `RejectPrincipal` で拒み、ストアからチケットを消す。
+`ExpireTimeSpan` と `SlidingExpiration` だけでは絶対的な期限にならない。スライドのたびに期限が延び、操作を続ける限りセッションが終わらない。ストアの項目の TTL は掃除のためのもので、残りの短い方の期限に合わせる。
+
+- 実現する: [session-lifetime](../../concerns/authentication/session-lifetime.md)、[idp-logout-bounds-session](../../concerns/authentication/idp-logout-bounds-session.md)
+- 前提: ブラウザの利用者を OIDC で認証する BFF。
+- 判定:
+  - 期限が `SlidingExpiration` を有効にした `ExpireTimeSpan` だけで、認証した時刻からの上限が無い。
+  - 期限を過ぎたセッションのチケットが、ストアに残って使える。
+
+## 影響の大きい操作は、`auth_time` を見る認可のポリシーで守り、古ければ Prompt で再認証させる
+
+ポリシーが古いと判断したら、`OpenIdConnectChallengeProperties.Prompt` に `login` を入れてチャレンジし、戻った `auth_time` を同じポリシーで判定し直す。`MaxAge` だけを付けない。
 
 - 実現する: [reconfirm-high-impact-operations](../../concerns/authentication/reconfirm-high-impact-operations.md)
 - 前提: OIDC で認証する ASP.NET Core のサーバーと BFF。
-- 判定: 再確認が必要な操作のエンドポイントに、`auth_time` を見るポリシーが無い。
+- 判定:
+  - 再確認が必要な操作のエンドポイントに、`auth_time` を見るポリシーが無い。
+  - 再認証から戻った後に、`auth_time` を判定し直さずに操作を通している。
 
 ## 外へ返すエラーは生成した接続と UseExceptionHandler で problem+json にし、例外の内容を載せない
 

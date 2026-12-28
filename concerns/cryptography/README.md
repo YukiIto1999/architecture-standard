@@ -20,5 +20,7 @@ cryptography が守るのは、暗号で守ると決めた通信と保存のデ�
 
 - [encrypted-transport](./encrypted-transport.md)
   - [入口の横断的な処理はリバースプロキシかゲートウェイの宣言に置いて業務の判断を持たせず、サービスメッシュは各サービスで揃えきれなくなるまで導入しない](../../means/skeleton/deploy/layout.md#入口の横断的な処理はリバースプロキシかゲートウェイの宣言に置いて業務の判断を持たせずサービスメッシュは各サービスで揃えきれなくなるまで導入しない)（means/skeleton/deploy/layout.md）
+- [standard-cryptography](./standard-cryptography.md)
+  - [パスワードの条件は長さだけにし、ハッシュを argon2id に替え、漏えいの照合と文字数の判定が無いことを逸脱として残す](../../means/zitadel.md#パスワードの条件は長さだけにしハッシュを-argon2id-に替え漏えいの照合と文字数の判定が無いことを逸脱として残す)（means/zitadel.md）
 
 <!-- generated:end -->

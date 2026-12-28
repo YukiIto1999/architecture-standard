@@ -30,14 +30,18 @@ authentication が守るのは、要求が名乗る主体（利用者、ワー�
 
 ### 手段
 
+- [account-recovery](./account-recovery.md)
+  - [Login v2 でのパスワードの再設定は HidePasswordReset で止め、運用者が本人を確かめて認証器を登録し直させる](../../means/zitadel.md#login-v2-でのパスワードの再設定は-hidepasswordreset-で止め運用者が本人を確かめて認証器を登録し直させる)（means/zitadel.md）
 - [authenticated-webhooks](./authenticated-webhooks.md)
   - [Webhook の ID と時刻をヘッダーで送るなら、本文と一緒に署名の対象に含める](../../means/http.md#webhook-の-id-と時刻をヘッダーで送るなら本文と一緒に署名の対象に含める)（means/http.md）
+  - [Actions v2 の通知は、署名と時刻を確かめ、本文の instanceID、aggregateID、sequence を通知の ID にし、取りこぼしを API で補う](../../means/zitadel.md#actions-v2-の通知は署名と時刻を確かめ本文の-instanceidaggregateidsequence-を通知の-id-にし取りこぼしを-api-で補う)（means/zitadel.md）
 - [browser-session](./browser-session.md)
   - [BFF は SessionStore の ITicketStore にトークンを保存し、Cookie にはセッションの識別子だけを載せる](../../means/csharp/publication.md#bff-は-sessionstore-の-iticketstore-にトークンを保存しcookie-にはセッションの識別子だけを載せる)（means/csharp/publication.md）
   - [セッションの Cookie は Secure、HttpOnly、SameSite=Strict、__Host- の接頭辞で発行し、発行するオリジンに HSTS を付ける](../../means/http.md#セッションの-cookie-は-securehttponlysamesitestrict__host--の接頭辞で発行し発行するオリジンに-hsts-を付ける)（means/http.md）
   - [Cookie で認証する状態の変更は、セッションに結び付けた CSRF トークンを専用のヘッダーで送らせて照合する](../../means/http.md#cookie-で認証する状態の変更はセッションに結び付けた-csrf-トークンを専用のヘッダーで送らせて照合する)（means/http.md）
   - [BFF はトークンをサーバー側に置き、トークンブローカーは利用者の代わりに API を呼ぶときだけ置く](../../means/skeleton/surfaces/server/layout.md#bff-はトークンをサーバー側に置きトークンブローカーは利用者の代わりに-api-を呼ぶときだけ置く)（means/skeleton/surfaces/server/layout.md）
   - [Web BFF のフロントエンドは認証のトークンを受け取らず、セッション Cookie と CSRF のヘッダーで呼ぶ](../../means/typescript/publication.md#web-bff-のフロントエンドは認証のトークンを受け取らずセッション-cookie-と-csrf-のヘッダーで呼ぶ)（means/typescript/publication.md）
+  - [リフレッシュトークンの期限は、BFF のセッションの無操作と絶対の期限に揃える](../../means/zitadel.md#リフレッシュトークンの期限はbff-のセッションの無操作と絶対の期限に揃える)（means/zitadel.md）
 - [credential-to-subject](./credential-to-subject.md)
   - [認証ミドルウェアが ClaimsPrincipal から業務の識別子を一度だけ作り、ルートは識別子だけを adapter へ渡す](../../means/csharp/publication.md#認証ミドルウェアが-claimsprincipal-から業務の識別子を一度だけ作りルートは識別子だけを-adapter-へ渡す)（means/csharp/publication.md）
   - [Tauri の IPC のコマンドは、認証主体と資格情報を引数に取らない](../../means/rust/publication.md#tauri-の-ipc-のコマンドは認証主体と資格情報を引数に取らない)（means/rust/publication.md）
@@ -46,6 +50,9 @@ authentication が守るのは、要求が名乗る主体（利用者、ワー�
   - [host が信頼するコード以外から届く要求は、同じプロセスでも composition の認証の境界と生成したディスパッチの検証を通す](../../means/skeleton/surfaces/embedded/layout.md#host-が信頼するコード以外から届く要求は同じプロセスでも-composition-の認証の境界と生成したディスパッチの検証を通す)（means/skeleton/surfaces/embedded/layout.md）
   - [セッション Cookie とアクセストークンは、authentication の一つの境界で検証する](../../means/skeleton/surfaces/server/layout.md#セッション-cookie-とアクセストークンはauthentication-の一つの境界で検証する)（means/skeleton/surfaces/server/layout.md）
   - [組み立てと起動](../../means/skeleton/surfaces/worker/layout.md#組み立てと起動)（means/skeleton/surfaces/worker/layout.md）
+  - [API が受けるアクセストークンは opaque のままにし、introspection で確かめる](../../means/zitadel.md#api-が受けるアクセストークンは-opaque-のままにしintrospection-で確かめる)（means/zitadel.md）
+- [guessing-limits](./guessing-limits.md)
+  - [失敗の上限は MaxPasswordAttempts と MaxOTPAttempts に置き、ロックは運用者が本人を確かめて解く](../../means/zitadel.md#失敗の上限は-maxpasswordattempts-と-maxotpattempts-に置きロックは運用者が本人を確かめて解く)（means/zitadel.md）
 - [idp-login-response](./idp-login-response.md)
   - [BFF は SessionStore の ITicketStore にトークンを保存し、Cookie にはセッションの識別子だけを載せる](../../means/csharp/publication.md#bff-は-sessionstore-の-iticketstore-にトークンを保存しcookie-にはセッションの識別子だけを載せる)（means/csharp/publication.md）
   - [トークンは認可コードグラントと PKCE（S256）で得て、リダイレクト URI の完全一致と state を照合し、インプリシットグラントとパスワードグラントを使わない](../../means/oauth.md#トークンは認可コードグラントと-pkces256で得てリダイレクト-uri-の完全一致と-state-を照合しインプリシットグラントとパスワードグラントを使わない)（means/oauth.md）
@@ -55,21 +62,28 @@ authentication が守るのは、要求が名乗る主体（利用者、ワー�
   - [認証プロトコルのエンドポイントは、業務の操作でない匿名のエンドポイントとして routes に宣言する](../../means/skeleton/surfaces/server/layout.md#認証プロトコルのエンドポイントは業務の操作でない匿名のエンドポイントとして-routes-に宣言する)（means/skeleton/surfaces/server/layout.md）
   - [Chromium の拡張の認証は、Google には `getAuthToken`、ほかの発行者には `launchWebAuthFlow` と拡張 ID ごとのリダイレクトで受ける](../../means/typescript/publication.md#chromium-の拡張の認証はgoogle-には-getauthtokenほかの発行者には-launchwebauthflow-と拡張-id-ごとのリダイレクトで受ける)（means/typescript/publication.md）
 - [idp-logout-bounds-session](./idp-logout-bounds-session.md)
-  - [バックチャネルログアウトのトークンは typ、events、署名、iss、aud、iat を検証し、iss と sid（無ければ sub）でセッションを失効させる](../../means/oidc.md#バックチャネルログアウトのトークンは-typevents署名issaudiat-を検証しiss-と-sid無ければ-subでセッションを失効させる)（means/oidc.md）
-  - [バックチャネルログアウトトークンは jsonwebtoken で検証し、Validation が見ないクレームはクレームの型で要求する](../../means/rust/publication.md#バックチャネルログアウトトークンは-jsonwebtoken-で検証しvalidation-が見ないクレームはクレームの型で要求する)（means/rust/publication.md）
+  - [BFF のセッションの無操作と絶対の期限は、サーバー側のチケットの時刻で判定する](../../means/csharp/publication.md#bff-のセッションの無操作と絶対の期限はサーバー側のチケットの時刻で判定する)（means/csharp/publication.md）
+  - [バックチャネルログアウトのトークンは events、署名、iss、aud、iat、exp と nonce の不在を検証し、iss と sid（無ければ sub）でセッションを失効させる](../../means/oidc.md#バックチャネルログアウトのトークンは-events署名issaudiatexp-と-nonce-の不在を検証しiss-と-sid無ければ-subでセッションを失効させる)（means/oidc.md）
   - [BFF はトークンをサーバー側に置き、トークンブローカーは利用者の代わりに API を呼ぶときだけ置く](../../means/skeleton/surfaces/server/layout.md#bff-はトークンをサーバー側に置きトークンブローカーは利用者の代わりに-api-を呼ぶときだけ置く)（means/skeleton/surfaces/server/layout.md）
+  - [利用者を止めるときは、セッションの ID を控えてから無効化し、控えたセッションの終了と BFF での利用者単位の失効を続ける](../../means/zitadel.md#利用者を止めるときはセッションの-id-を控えてから無効化し控えたセッションの終了と-bff-での利用者単位の失効を続ける)（means/zitadel.md）
+- [no-shared-initial-credentials](./no-shared-initial-credentials.md)
+  - [最初の管理者は FIRSTINSTANCE の値で配置ごとに作り、公開されている既定のパスワードを使わない](../../means/zitadel.md#最初の管理者は-firstinstance-の値で配置ごとに作り公開されている既定のパスワードを使わない)（means/zitadel.md）
+- [password-rules](./password-rules.md)
+  - [パスワードの条件は長さだけにし、ハッシュを argon2id に替え、漏えいの照合と文字数の判定が無いことを逸脱として残す](../../means/zitadel.md#パスワードの条件は長さだけにしハッシュを-argon2id-に替え漏えいの照合と文字数の判定が無いことを逸脱として残す)（means/zitadel.md）
 - [session-lifetime](./session-lifetime.md)
-  - [tower-sessions は Cookie の属性をビルダーで明示し、絶対期限と失効を自前で補う](../../means/rust/publication.md#tower-sessions-は-cookie-の属性をビルダーで明示し絶対期限と失効を自前で補う)（means/rust/publication.md）
+  - [BFF のセッションの無操作と絶対の期限は、サーバー側のチケットの時刻で判定する](../../means/csharp/publication.md#bff-のセッションの無操作と絶対の期限はサーバー側のチケットの時刻で判定する)（means/csharp/publication.md）
+  - [リフレッシュトークンの期限は、BFF のセッションの無操作と絶対の期限に揃える](../../means/zitadel.md#リフレッシュトークンの期限はbff-のセッションの無操作と絶対の期限に揃える)（means/zitadel.md）
 - [delegate-authentication](./delegate-authentication.md)
   - [利用者は iss と sub の組で特定し、email で特定しない](../../means/oidc.md#利用者は-iss-と-sub-の組で特定しemail-で特定しない)（means/oidc.md）
+  - [方針の設定は既定のまま使わず、構成として宣言して適用し、動いている値と照合する](../../means/zitadel.md#方針の設定は既定のまま使わず構成として宣言して適用し動いている値と照合する)（means/zitadel.md）
 - [multi-factor](./multi-factor.md)
-  - [ID プロバイダーに求める認証の水準は acr_values で要求し、受け取った acr と amr を確かめる](../../means/oidc.md#id-プロバイダーに求める認証の水準は-acr_values-で要求し受け取った-acr-と-amr-を確かめる)（means/oidc.md）
+  - [多要素は ID プロバイダーの方針で強制し、受け取った ID Token の amr か acr で方式を確かめる](../../means/oidc.md#多要素は-id-プロバイダーの方針で強制し受け取った-id-token-の-amr-か-acr-で方式を確かめる)（means/oidc.md）
   - [パスキー一つを多要素とみなすのは、利用者検証を required で求め、応答の UV フラグが立つときだけにする](../../means/webauthn.md#パスキー一つを多要素とみなすのは利用者検証を-required-で求め応答の-uv-フラグが立つときだけにする)（means/webauthn.md）
   - [鍵が端末から出ないことを求める利用者には、BE フラグと構成証明で同期できるパスキーを拒む](../../means/webauthn.md#鍵が端末から出ないことを求める利用者にはbe-フラグと構成証明で同期できるパスキーを拒む)（means/webauthn.md）
+  - [多要素は ForceMFA で全員に求め、フィッシングに耐える認証は amr に user と mfa の両方があることで確かめる](../../means/zitadel.md#多要素は-forcemfa-で全員に求めフィッシングに耐える認証は-amr-に-user-と-mfa-の両方があることで確かめる)（means/zitadel.md）
 - [reconfirm-high-impact-operations](./reconfirm-high-impact-operations.md)
-  - [影響の大きい操作は、`auth_time` を見る認可のポリシーで守り、古ければ MaxAge か Prompt で再認証させる](../../means/csharp/publication.md#影響の大きい操作はauth_time-を見る認可のポリシーで守り古ければ-maxage-か-prompt-で再認証させる)（means/csharp/publication.md）
-  - [影響の大きい操作の前は auth_time を見て、古ければ max_age か prompt=login で認証し直させる](../../means/oidc.md#影響の大きい操作の前は-auth_time-を見て古ければ-max_age-か-promptlogin-で認証し直させる)（means/oidc.md）
-  - [再確認が必要な操作は保護の宣言にマーカーを付け、セッションに保存した認証時刻をミドルウェアで照合する](../../means/rust/publication.md#再確認が必要な操作は保護の宣言にマーカーを付けセッションに保存した認証時刻をミドルウェアで照合する)（means/rust/publication.md）
+  - [影響の大きい操作は、`auth_time` を見る認可のポリシーで守り、古ければ Prompt で再認証させる](../../means/csharp/publication.md#影響の大きい操作はauth_time-を見る認可のポリシーで守り古ければ-prompt-で再認証させる)（means/csharp/publication.md）
+  - [影響の大きい操作の前は auth_time を見て、古ければ prompt=login で認証し直させ、戻った auth_time を確かめる](../../means/oidc.md#影響の大きい操作の前は-auth_time-を見て古ければ-promptlogin-で認証し直させ戻った-auth_time-を確かめる)（means/oidc.md）
   - [影響の大きい操作は、認可の宣言と同じ場所で再確認のマーカーを付け、認証の時刻で確かめる](../../means/skeleton/surfaces/server/layout.md#影響の大きい操作は認可の宣言と同じ場所で再確認のマーカーを付け認証の時刻で確かめる)（means/skeleton/surfaces/server/layout.md）
 - [subject-as-business-input](./subject-as-business-input.md)
   - [認証ミドルウェアが ClaimsPrincipal から業務の識別子を一度だけ作り、ルートは識別子だけを adapter へ渡す](../../means/csharp/publication.md#認証ミドルウェアが-claimsprincipal-から業務の識別子を一度だけ作りルートは識別子だけを-adapter-へ渡す)（means/csharp/publication.md）
@@ -77,5 +91,7 @@ authentication が守るのは、要求が名乗る主体（利用者、ワー�
   - [保護を宣言した操作は、宣言を適用するエントリポイントだけを surface と host へ渡す](../../means/skeleton/contracts/adapters.md#保護を宣言した操作は宣言を適用するエントリポイントだけを-surface-と-host-へ渡す)（means/skeleton/contracts/adapters.md）
   - [認証の型は core の外で業務の識別子へ変換し、core の公開 API には業務の識別子だけを渡す](../../means/skeleton/core/layout.md#認証の型は-core-の外で業務の識別子へ変換しcore-の公開-api-には業務の識別子だけを渡す)（means/skeleton/core/layout.md）
   - [資格情報の検証は、core を埋め込む surface のコンポジションルートに一つ置き、ホストされる surface には置かない](../../means/skeleton/surfaces/README.md#資格情報の検証はcore-を埋め込む-surface-のコンポジションルートに一つ置きホストされる-surface-には置かない)（means/skeleton/surfaces/README.md）
+- [workload-identity](./workload-identity.md)
+  - [サービス間の呼び出しは、呼び出し元ごとのサービスの主体の鍵で署名した JWT を、短命のトークンに替える](../../means/zitadel.md#サービス間の呼び出しは呼び出し元ごとのサービスの主体の鍵で署名した-jwt-を短命のトークンに替える)（means/zitadel.md）
 
 <!-- generated:end -->

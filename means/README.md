@@ -59,6 +59,7 @@ means は、技術（製品、言語とエコシステム、規格・プロト�
 | WCAG | [wcag.md](./wcag.md) | WCAG、WCAG2ICT |
 | Web Vitals | [web-vitals.md](./web-vitals.md) | Web Vitals、LCP、INP、CLS、TBT |
 | WebAuthn | [webauthn.md](./webauthn.md) | WebAuthn、パスキー |
+| ZITADEL | [zitadel.md](./zitadel.md) | ZITADEL |
 
 ## 採用の読み方
 
@@ -84,6 +85,7 @@ means は、技術（製品、言語とエコシステム、規格・プロト�
 | サーバーと worker の OS | [NixOS と systemd](./nixos.md) | `実行形態: 常駐 / 定時起動` のプロセスを、所有者が運用するマシンで動かす |
 | 事実の正本のデータストア | [PostgreSQL](./postgresql.md) | `同時更新: あり`、`正本の所在: システム内` |
 | キャッシュと一時データのストア | [Valkey](./valkey.md) | 一時データを複数のプロセスかインスタンスで共有する |
+| 利用者の認証と ID プロバイダー | [ZITADEL](./zitadel.md) | `利用者: 特定の人 / 不特定多数` を認証し、任せられる組織の ID プロバイダーが無い |
 | 関係ベースの認可エンジン | [OpenFGA](./openfga.md) | `権限の差: あり` で、関係を辿って決まる権限があり、辿る関係が深いか多いか、同じ関係を複数のシステムが許可に使う |
 | シークレットの暗号化 | [SOPS と age](./sops.md) | シークレットをデプロイの定義と一緒にリポジトリで管理する |
 | テレメトリの規格と収集 | [OpenTelemetry](./opentelemetry.md) | `寿命: 継続する` で、`実行形態: 常駐` のサーバーと worker を観測するか、利用者の環境で動く viewer のトレースを集める |
@@ -225,7 +227,8 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 - [認証を認可の前に置き、宣言のないエンドポイントを FallbackPolicy で拒否する](./csharp/publication.md#認証を認可の前に置き宣言のないエンドポイントを-fallbackpolicy-で拒否する): [認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](../concerns/authorization/evaluate-at-entry.md)、[判定できない要求と、保護の定めのないエンドポイントは拒否する](../concerns/authorization/default-deny.md)
 - [認証ミドルウェアが ClaimsPrincipal から業務の識別子を一度だけ作り、ルートは識別子だけを adapter へ渡す](./csharp/publication.md#認証ミドルウェアが-claimsprincipal-から業務の識別子を一度だけ作りルートは識別子だけを-adapter-へ渡す): [資格情報は信頼境界ごとに一箇所で検証してから主体を特定する](../concerns/authentication/credential-to-subject.md)、[業務の処理へは認証の型でなく、操作に要る業務の識別子を渡す](../concerns/authentication/subject-as-business-input.md)
 - [BFF は SessionStore の ITicketStore にトークンを保存し、Cookie にはセッションの識別子だけを載せる](./csharp/publication.md#bff-は-sessionstore-の-iticketstore-にトークンを保存しcookie-にはセッションの識別子だけを載せる): [ブラウザのセッションはサーバー側に状態を置いて推測できない識別子だけを渡し、状態の変更では偽造された要求を拒む](../concerns/authentication/browser-session.md)、[ID プロバイダーから戻るログインの応答は、自分が始めた要求への、自分宛ての応答だと確かめてから受け、使うトークンだけを保持する](../concerns/authentication/idp-login-response.md)
-- [影響の大きい操作は、`auth_time` を見る認可のポリシーで守り、古ければ MaxAge か Prompt で再認証させる](./csharp/publication.md#影響の大きい操作はauth_time-を見る認可のポリシーで守り古ければ-maxage-か-prompt-で再認証させる): [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](../concerns/authentication/reconfirm-high-impact-operations.md)
+- [BFF のセッションの無操作と絶対の期限は、サーバー側のチケットの時刻で判定する](./csharp/publication.md#bff-のセッションの無操作と絶対の期限はサーバー側のチケットの時刻で判定する): [セッションには無操作タイムアウトと絶対的な期限を設け、長さは操作の影響と端末の共有の有無で決める](../concerns/authentication/session-lifetime.md)、[ID プロバイダーでのログアウトの後にセッションが使える期間を限る](../concerns/authentication/idp-logout-bounds-session.md)
+- [影響の大きい操作は、`auth_time` を見る認可のポリシーで守り、古ければ Prompt で再認証させる](./csharp/publication.md#影響の大きい操作はauth_time-を見る認可のポリシーで守り古ければ-prompt-で再認証させる): [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](../concerns/authentication/reconfirm-high-impact-operations.md)
 - [外へ返すエラーは生成した接続と UseExceptionHandler で problem+json にし、例外の内容を載せない](./csharp/publication.md#外へ返すエラーは生成した接続と-useexceptionhandler-で-problemjson-にし例外の内容を載せない): [信頼境界の外へ返すエラーは内部の詳細を含めず、詳細はサーバー側の記録に残す](../concerns/apis/public-error-shape.md)
 - [Wolverine の受信は durable inbox にコミットしてから受領を返し、デコードと検証をハンドラーの業務処理より前に置く](./csharp/publication.md#wolverine-の受信は-durable-inbox-にコミットしてから受領を返しデコードと検証をハンドラーの業務処理より前に置く): [上流の再配送に頼れない受信は、ペイロードをコンシューマーのデータストアにコミットしてから受領を返す](../concerns/messaging/durable-receipt.md)、[受領したジョブは完了させるかデッドレターキューに残し、黙って捨てない](../concerns/messaging/dead-letter-exit.md)、[信頼境界を越える入力は、一箇所で検証済みの型へ変換してから使う](../principles/types/parse-at-boundary.md)
 - [予約と内部のジョブを積むローカルキューは永続化し、旧バージョンのメッセージがストアに残る間は旧バージョンを読む](./csharp/publication.md#予約と内部のジョブを積むローカルキューは永続化し旧バージョンのメッセージがストアに残る間は旧バージョンを読む): [シグナルのない停止の後も、コミット済みの状態と冪等な再実行で回復できる](../concerns/lifecycle/crash-tolerance.md)、[イベントと永続化したジョブの形は、新旧が並行して届く間もコンシューマーを壊さずに変える](../concerns/contracts/event-contract-versioning.md)
@@ -362,9 +365,9 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 
 - [ID Token は署名、iss、aud、exp、nonce、at_hash を検証してから利用者を特定し、ログアウトの id_token_hint のためにだけ保持する](./oidc.md#id-token-は署名issaudexpnonceat_hash-を検証してから利用者を特定しログアウトの-id_token_hint-のためにだけ保持する): [ID プロバイダーから戻るログインの応答は、自分が始めた要求への、自分宛ての応答だと確かめてから受け、使うトークンだけを保持する](../concerns/authentication/idp-login-response.md)
 - [利用者は iss と sub の組で特定し、email で特定しない](./oidc.md#利用者は-iss-と-sub-の組で特定しemail-で特定しない): [利用者の認証は ID プロバイダーに任せ、自前で持つなら資格情報のライフサイクル全体を引き受ける](../concerns/authentication/delegate-authentication.md)
-- [バックチャネルログアウトのトークンは typ、events、署名、iss、aud、iat を検証し、iss と sid（無ければ sub）でセッションを失効させる](./oidc.md#バックチャネルログアウトのトークンは-typevents署名issaudiat-を検証しiss-と-sid無ければ-subでセッションを失効させる): [ID プロバイダーでのログアウトの後にセッションが使える期間を限る](../concerns/authentication/idp-logout-bounds-session.md)
-- [ID プロバイダーに求める認証の水準は acr_values で要求し、受け取った acr と amr を確かめる](./oidc.md#id-プロバイダーに求める認証の水準は-acr_values-で要求し受け取った-acr-と-amr-を確かめる): [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](../concerns/authentication/multi-factor.md)
-- [影響の大きい操作の前は auth_time を見て、古ければ max_age か prompt=login で認証し直させる](./oidc.md#影響の大きい操作の前は-auth_time-を見て古ければ-max_age-か-promptlogin-で認証し直させる): [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](../concerns/authentication/reconfirm-high-impact-operations.md)
+- [バックチャネルログアウトのトークンは events、署名、iss、aud、iat、exp と nonce の不在を検証し、iss と sid（無ければ sub）でセッションを失効させる](./oidc.md#バックチャネルログアウトのトークンは-events署名issaudiatexp-と-nonce-の不在を検証しiss-と-sid無ければ-subでセッションを失効させる): [ID プロバイダーでのログアウトの後にセッションが使える期間を限る](../concerns/authentication/idp-logout-bounds-session.md)
+- [多要素は ID プロバイダーの方針で強制し、受け取った ID Token の amr か acr で方式を確かめる](./oidc.md#多要素は-id-プロバイダーの方針で強制し受け取った-id-token-の-amr-か-acr-で方式を確かめる): [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](../concerns/authentication/multi-factor.md)
+- [影響の大きい操作の前は auth_time を見て、古ければ prompt=login で認証し直させ、戻った auth_time を確かめる](./oidc.md#影響の大きい操作の前は-auth_time-を見て古ければ-promptlogin-で認証し直させ戻った-auth_time-を確かめる): [悪用されると影響の大きい操作の直前に、本人であることを確かめ直す](../concerns/authentication/reconfirm-high-impact-operations.md)
 - [CI とデプロイの経路は、CI が発行する OIDC のトークンを相手の短命の資格情報と交換する](./oidc.md#ci-とデプロイの経路はci-が発行する-oidc-のトークンを相手の短命の資格情報と交換する): [マシンと運用者の資格情報は、長寿命の静的な値ではなく、必要なときに取得する短命の資格情報にする](../concerns/secrets/short-lived-credentials.md)
 
 ### OpenFGA
@@ -763,5 +766,21 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 
 - [パスキー一つを多要素とみなすのは、利用者検証を required で求め、応答の UV フラグが立つときだけにする](./webauthn.md#パスキー一つを多要素とみなすのは利用者検証を-required-で求め応答の-uv-フラグが立つときだけにする): [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](../concerns/authentication/multi-factor.md)
 - [鍵が端末から出ないことを求める利用者には、BE フラグと構成証明で同期できるパスキーを拒む](./webauthn.md#鍵が端末から出ないことを求める利用者にはbe-フラグと構成証明で同期できるパスキーを拒む): [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](../concerns/authentication/multi-factor.md)
+
+### ZITADEL
+
+- [方針の設定は既定のまま使わず、構成として宣言して適用し、動いている値と照合する](./zitadel.md#方針の設定は既定のまま使わず構成として宣言して適用し動いている値と照合する): [利用者の認証は ID プロバイダーに任せ、自前で持つなら資格情報のライフサイクル全体を引き受ける](../concerns/authentication/delegate-authentication.md)、[拒否と認証エンドポイントの応答で、他人の対象とアカウントの存在を区別させない](../concerns/authorization/opaque-denial.md)
+- [多要素は ForceMFA で全員に求め、フィッシングに耐える認証は amr に user と mfa の両方があることで確かめる](./zitadel.md#多要素は-forcemfa-で全員に求めフィッシングに耐える認証は-amr-に-user-と-mfa-の両方があることで確かめる): [多要素の認証を提供し、権限の大きい利用者にはフィッシングに耐える要素を求める](../concerns/authentication/multi-factor.md)
+- [パスワードの条件は長さだけにし、ハッシュを argon2id に替え、漏えいの照合と文字数の判定が無いことを逸脱として残す](./zitadel.md#パスワードの条件は長さだけにしハッシュを-argon2id-に替え漏えいの照合と文字数の判定が無いことを逸脱として残す): [パスワードは長さの下限と漏えいした値の照合で受け、文字種の規則と定期の変更を課さない](../concerns/authentication/password-rules.md)、[暗号は検証済みの標準の実装に任せる](../concerns/cryptography/standard-cryptography.md)
+- [失敗の上限は MaxPasswordAttempts と MaxOTPAttempts に置き、ロックは運用者が本人を確かめて解く](./zitadel.md#失敗の上限は-maxpasswordattempts-と-maxotpattempts-に置きロックは運用者が本人を確かめて解く): [推測できる値の失敗はアカウントの認証器ごとに数えて上限でその認証器を止め、上限の手前は遅延と追加の確認で抑える](../concerns/authentication/guessing-limits.md)
+- [Login v2 でのパスワードの再設定は HidePasswordReset で止め、運用者が本人を確かめて認証器を登録し直させる](./zitadel.md#login-v2-でのパスワードの再設定は-hidepasswordreset-で止め運用者が本人を確かめて認証器を登録し直させる): [アカウントの回復は認証と同じ強さで確かめ、回復したことを本人へ知らせる](../concerns/authentication/account-recovery.md)
+- [最初の管理者は FIRSTINSTANCE の値で配置ごとに作り、公開されている既定のパスワードを使わない](./zitadel.md#最初の管理者は-firstinstance-の値で配置ごとに作り公開されている既定のパスワードを使わない): [配るシステムは、どの配置でも同じ初期の資格情報で認証できる状態を作らず、最初の管理者を配置ごとに確立する](../concerns/authentication/no-shared-initial-credentials.md)、[シークレットは平文で保存せず、設定には参照を置く](../concerns/secrets/secret-storage.md)
+- [利用者を止めるときは、セッションの ID を控えてから無効化し、控えたセッションの終了と BFF での利用者単位の失効を続ける](./zitadel.md#利用者を止めるときはセッションの-id-を控えてから無効化し控えたセッションの終了と-bff-での利用者単位の失効を続ける): [ID プロバイダーでのログアウトの後にセッションが使える期間を限る](../concerns/authentication/idp-logout-bounds-session.md)、[付与した権限は所有者を決めて定期的に見直し、所属が変わったら外す](../concerns/authorization/access-review.md)、[シークレットは使う場所を把握して差し替えられるようにし、期限、失効、ローテーションは所有者が決める](../concerns/secrets/secret-lifecycle.md)
+- [API が受けるアクセストークンは opaque のままにし、introspection で確かめる](./zitadel.md#api-が受けるアクセストークンは-opaque-のままにしintrospection-で確かめる): [資格情報は信頼境界ごとに一箇所で検証してから主体を特定する](../concerns/authentication/credential-to-subject.md)、[認可は保護対象に触れる前に、操作と個々の対象の両方で評価する](../concerns/authorization/evaluate-at-entry.md)
+- [リフレッシュトークンの期限は、BFF のセッションの無操作と絶対の期限に揃える](./zitadel.md#リフレッシュトークンの期限はbff-のセッションの無操作と絶対の期限に揃える): [セッションには無操作タイムアウトと絶対的な期限を設け、長さは操作の影響と端末の共有の有無で決める](../concerns/authentication/session-lifetime.md)、[ブラウザのセッションはサーバー側に状態を置いて推測できない識別子だけを渡し、状態の変更では偽造された要求を拒む](../concerns/authentication/browser-session.md)
+- [署名の鍵は、作って公示し、検証する側の鍵のキャッシュが入れ替わってから有効にする](./zitadel.md#署名の鍵は作って公示し検証する側の鍵のキャッシュが入れ替わってから有効にする): [シークレットは使う場所を把握して差し替えられるようにし、期限、失効、ローテーションは所有者が決める](../concerns/secrets/secret-lifecycle.md)
+- [サービス間の呼び出しは、呼び出し元ごとのサービスの主体の鍵で署名した JWT を、短命のトークンに替える](./zitadel.md#サービス間の呼び出しは呼び出し元ごとのサービスの主体の鍵で署名した-jwt-を短命のトークンに替える): [サービス間の呼び出しでは、基盤が発行する短命のワークロードの識別子で呼び出し元を特定する](../concerns/authentication/workload-identity.md)、[実行主体には用途に必要な権限だけを与える](../concerns/authorization/least-privilege.md)
+- [Actions v2 の通知は、署名と時刻を確かめ、本文の instanceID、aggregateID、sequence を通知の ID にし、取りこぼしを API で補う](./zitadel.md#actions-v2-の通知は署名と時刻を確かめ本文の-instanceidaggregateidsequence-を通知の-id-にし取りこぼしを-api-で補う): [Webhook は、送信元、改ざん、再送を受信側が確認できる署名を付けて送り、受信時は本文を解釈する前に署名を検証する](../concerns/authentication/authenticated-webhooks.md)
+- [ZITADEL のデータベースと masterkey は別々に控え、合わせて戻せることを確かめる](./zitadel.md#zitadel-のデータベースと-masterkey-は別々に控え合わせて戻せることを確かめる): [作り直せない正本は、別の故障の範囲と別の権限に置いたバックアップから、約束した時点へ約束した時間で戻せるようにする](../concerns/recovery/restorable-backups.md)
 
 <!-- generated:end -->

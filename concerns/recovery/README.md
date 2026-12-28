@@ -25,6 +25,8 @@ recovery が守るのは、データ、デプロイ先、システムに到達�
 
 ### 手段
 
+- [restorable-backups](./restorable-backups.md)
+  - [ZITADEL のデータベースと masterkey は別々に控え、合わせて戻せることを確かめる](../../means/zitadel.md#zitadel-のデータベースと-masterkey-は別々に控え合わせて戻せることを確かめる)（means/zitadel.md）
 - [rebuild-from-loss](./rebuild-from-loss.md)
   - [デプロイ先は宣言で定義し、同じ宣言から同じデプロイ先を再現する](../../means/skeleton/deploy/layout.md#デプロイ先は宣言で定義し同じ宣言から同じデプロイ先を再現する)（means/skeleton/deploy/layout.md）
 

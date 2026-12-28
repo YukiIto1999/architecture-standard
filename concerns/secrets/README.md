@@ -35,6 +35,8 @@
   - [Chromium の権限は操作に要るものに限り、メッセージは送信者と内容の両方を検証する](../../means/typescript/publication.md#chromium-の権限は操作に要るものに限りメッセージは送信者と内容の両方を検証する)（means/typescript/publication.md）
 - [secret-lifecycle](./secret-lifecycle.md)
   - [シークレットは SOPS で暗号化してリポジトリに置き、復号はデプロイ先で行う](../../means/sops.md#シークレットは-sops-で暗号化してリポジトリに置き復号はデプロイ先で行う)（means/sops.md）
+  - [利用者を止めるときは、セッションの ID を控えてから無効化し、控えたセッションの終了と BFF での利用者単位の失効を続ける](../../means/zitadel.md#利用者を止めるときはセッションの-id-を控えてから無効化し控えたセッションの終了と-bff-での利用者単位の失効を続ける)（means/zitadel.md）
+  - [署名の鍵は、作って公示し、検証する側の鍵のキャッシュが入れ替わってから有効にする](../../means/zitadel.md#署名の鍵は作って公示し検証する側の鍵のキャッシュが入れ替わってから有効にする)（means/zitadel.md）
 - [secret-storage](./secret-storage.md)
   - [シークレットはファイル、標準入力、シークレットの保管場所の参照から受け、値を受けるオプションを作らない](../../means/cli.md#シークレットはファイル標準入力シークレットの保管場所の参照から受け値を受けるオプションを作らない)（means/cli.md）
   - [シークレットは deploy/secrets に暗号化して置き、宣言には参照を置く](../../means/skeleton/deploy/layout.md#シークレットは-deploysecrets-に暗号化して置き宣言には参照を置く)（means/skeleton/deploy/layout.md）
@@ -42,6 +44,7 @@
   - [シークレットは SOPS で暗号化してリポジトリに置き、復号はデプロイ先で行う](../../means/sops.md#シークレットは-sops-で暗号化してリポジトリに置き復号はデプロイ先で行う)（means/sops.md）
   - [Chromium の資格情報は `chrome.storage.session` に置き、既定のアクセス範囲を広げない](../../means/typescript/publication.md#chromium-の資格情報は-chromestoragesession-に置き既定のアクセス範囲を広げない)（means/typescript/publication.md）
   - [VSCode のシークレットは `SecretStorage` に置き、OS の鍵の保護を持たないバックエンドでは永続保管しない](../../means/typescript/publication.md#vscode-のシークレットは-secretstorage-に置きos-の鍵の保護を持たないバックエンドでは永続保管しない)（means/typescript/publication.md）
+  - [最初の管理者は FIRSTINSTANCE の値で配置ごとに作り、公開されている既定のパスワードを使わない](../../means/zitadel.md#最初の管理者は-firstinstance-の値で配置ごとに作り公開されている既定のパスワードを使わない)（means/zitadel.md）
 - [short-lived-credentials](./short-lived-credentials.md)
   - [CI とデプロイの経路は、CI が発行する OIDC のトークンを相手の短命の資格情報と交換する](../../means/oidc.md#ci-とデプロイの経路はci-が発行する-oidc-のトークンを相手の短命の資格情報と交換する)（means/oidc.md）
 
