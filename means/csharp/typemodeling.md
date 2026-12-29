@@ -10,9 +10,9 @@
 
 ライブラリの API、診断の一覧、移行の手順、`Result` の内部表現はライブラリの README が正本である。利用者は `Result`、`Option`、閉じた階層、共用体の機構を再実装しない。
 
-現行の設定（2026-12-23 確認、TypeModeling v0.6.0）: リリースタグ `v0.6.0` をチェックアウトして `ProjectReference` で参照し、`TypeModeling.Analysis.props` を取り込む。実行時のライブラリは netstandard2.0、net10.0、net11.0 をターゲットにし、C# 7.3 から C# 15 までの言語バージョンで使える。アナライザーとジェネレーターは Roslyn 4.14（.NET SDK 9.0.300）以上で動き、それより古いコンパイラーのビルドは TYPMOD205 で失敗する。TYPMOD021 は既定で無効である。
+現行の設定（2026-12-29 確認、TypeModeling v0.7.2）: リリースタグ `v0.7.2` をチェックアウトして `ProjectReference` で参照し、`TypeModeling.Analysis.props` を取り込む。実行時のライブラリは netstandard2.0、net10.0、net11.0 をターゲットにし、C# 7.3 から C# 15 までの言語バージョンで使える。アナライザーとジェネレーターは Roslyn 4.14（.NET SDK 9.0.300）以上で動き、それより古いコンパイラーのビルドは TYPMOD205 で失敗する。TYPMOD021 は既定で無効である。
 値オブジェクトは `[ValueObject]` を付けた `sealed partial class` か `readonly partial struct` に、`Result` を返す公開の静的な `Parse` を宣言して作る。`Parse` の引数が二つ以上なら複数の値を持つ値オブジェクトになる。v0.5 の `[ValueObject<T>]` の record と `Create` は撤去され、TYPMOD305（エラー）とそのコード修正が新しい形へ書き換える。部分コンストラクターで宣言した `[Union]` も撤去され、TYPMOD304（エラー）が `partial void Case(T value);` の形へ書き換える。
-C# 15 へ上げるときは、ライブラリの README の移行の節の順で、TYPMOD306 を単独で先に、次に TYPMOD301、TYPMOD302、TYPMOD303、TYPMOD307 をコード修正で適用する。値型の case を持つ `[Union]` は C# 15 でも独自の共用体のまま残り、TYPMOD301 は報告しない。`Result` と `Option` は型をそのまま使い、TYPMOD302 で `.Value` を介した照合を直接の照合へ書き換える。
+C# 15 へ上げるときは、TYPMOD301、TYPMOD302、TYPMOD303、TYPMOD306、TYPMOD307 を一回の `dotnet format analyzers` でまとめて適用する。値型の case を持つ `[Union]` は TYPMOD308 が `union` の宣言へ書き換えるが、その case の値はボックス化される。ボックス化を避ける型には TYPMOD308 を適用せず、`Case` の宣言のまま残す。`Result` と `Option` は型をそのまま使い、TYPMOD302 で `.Value` を介した照合を直接の照合へ書き換える。
 
 ## 判断基準
 

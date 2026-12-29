@@ -8,9 +8,9 @@ Oxlint の型情報を要する規則の違反を、検証のコマンドで止�
 
 [vite-plus](./vite-plus.md) が同梱する tsrs を、`vp check` の型情報を使う lint のバックエンドとして使う。`vite.config.ts` の `lint.options` で `typeAware` を有効にし、警告をエラーにする。`typeCheck` を有効にしてよいが、型検査の正本は TypeScript の `tsc` にする。
 
-現行の設定（2026-12-02 確認、vite-plus 1.8.0、tsrs 7.1.0-beta.tsrs4）:
+現行の設定（2026-12-29 確認、vite-plus 1.11.1、tsrs 7.1.0-rc.5）:
 
-- tsrs は TypeScript 7 の Rust の移植で、バージョンはベータ版である。Oxlint の型情報を使う lint のバックエンドには tsgolint もあり、両者は同じ CLI と設定で動く。
+- tsrs は TypeScript 7 の Rust の移植で、バージョンはリリース候補版である。Oxlint の型情報を使う lint のバックエンドには tsgolint もあり、両者は同じ CLI と設定で動く。
 - 両バックエンドとも TypeScript 7 の設定の規則に従い、`tsconfig.json` の `baseUrl` を受け付けない。`baseUrl` を残すと型情報を要する lint が成り立たない。
 - `typescript/switch-exhaustiveness-check` は `pedantic` の区分で、既定では無効である。
 

@@ -8,7 +8,7 @@
 
 標準の所有者の自作ツール mutation-dotnet を既定にする。前提は、C# の実装単位でミューテーション分析を行うことである。入手は、mutation-dotnet と、そのビルドが参照する上流のリポジトリを、リリースタグが指す Git のコミット ID に固定したソースビルドとする。ツールの使い方と制約は mutation-dotnet の README と `docs/limitations.md` が正本である。ツールが選べない影響範囲は未分析として残し、検証のコマンドに独自の範囲選択の仕組みを書かない。
 
-現行の設定（2026-12-23 確認、mutation-dotnet v0.14.0）: 変更した行は `run --since <基準のコミット> --changed-lines` で生成し、同じ基準のコミットに対して `changed-lines --report <報告> --since <基準のコミット>` で判定する。未検出は `Survived` と `NoCoverage` の合計である。
+現行の設定（2026-12-29 確認、mutation-dotnet v0.16.0）: 変更した行は `run --since <基準のコミット> --changed-lines` で生成し、同じ基準のコミットに対して `changed-lines --report <報告> --since <基準のコミット>` で判定する。未検出は `Survived` と `NoCoverage` の合計である。
 
 ## 判断基準
 
