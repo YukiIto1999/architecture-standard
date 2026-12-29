@@ -388,4 +388,5 @@ function main(argv) {
   process.exit(0);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+// 配った先は symlink なので、呼ばれた道も実体へ解いてから比べる。解かないと何もせず終了コード 0 で終わる。
+if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main(process.argv.slice(2));

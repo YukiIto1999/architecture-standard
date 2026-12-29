@@ -916,3 +916,21 @@ test("verify.sh は --only で検査を絞り、違反は終了 status 1、不�
     assert.match(invalid.output, /標準の root に principles がない/);
   });
 });
+
+test("skill のフォルダへの symlink を通して呼んでも、検査を実行して結果を報告する", () => {
+  withStandard({}, (root) => {
+    const linked = path.join(root, "linked");
+    fs.symlinkSync(SCRIPTS, linked);
+    const viaLink = (command, script, ...args) => spawnSync(command, [path.join(linked, script), "--standard-root", root, ...args], { encoding: "utf8" });
+    assert.match(viaLink("bash", "verify.sh", "--only", "norms").stdout, /PASS norms/);
+    assert.match(viaLink("node", "index.mjs").stdout, /(PASS|FAIL) indexes/);
+    assert.notEqual(viaLink("node", "moves.mjs", "--unknown").status, 0);
+  });
+});
+
+test("ファイルから呼ばれずに import したときは、検査を実行しない", () => {
+  for (const script of ["index.mjs", "moves.mjs", "verify.mjs"]) {
+    const imported = spawnSync("node", ["--input-type=module", "-", "unused"], { encoding: "utf8", input: `await import(${JSON.stringify(path.join(SCRIPTS, script))});` });
+    assert.deepEqual([script, imported.status, imported.stdout, imported.stderr], [script, 0, "", ""]);
+  }
+});

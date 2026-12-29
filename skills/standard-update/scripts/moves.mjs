@@ -7,6 +7,7 @@
 // --norms は、規範の葉と手段の葉が実現する規範だけを、重複なく一行ずつ出す（照合の範囲に使う）。
 // 今の標準に無い葉が一つでもあれば exit 1、引数の誤りは exit 2。
 // usage: moves.mjs [--standard-root ROOT] [--norms] PATH...
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MEANS_DIR, NORM_AREAS, decodeAnchor, headingAnchors, headingSlug, isDirectory, isNormFile, makeReader, movePathExists, readMoveTables, resolveFrom, sectionFields } from "./standard-model.mjs";
@@ -208,4 +209,5 @@ function main(argv) {
   process.exit(missing ? 1 : 0);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+// 配った先は symlink なので、呼ばれた道も実体へ解いてから比べる。解かないと何もせず終了コード 0 で終わる。
+if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main(process.argv.slice(2));
