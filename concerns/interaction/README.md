@@ -39,10 +39,13 @@ interaction が守るのは、利用者が操作の結果を正しく知り、�
 - [constrained-input](./constrained-input.md)
   - [選択肢は入力先の操作が公開する集合から ui port で受け、区分は識別子で送る](../../means/skeleton/surfaces/viewer/layout.md#選択肢は入力先の操作が公開する集合から-ui-port-で受け区分は識別子で送る)（means/skeleton/surfaces/viewer/layout.md）
   - [候補が決まる値は Kobalte の選択と専用の入力で受け、連動する候補は書き込める派生で外す](../../means/typescript/viewer.md#候補が決まる値は-kobalte-の選択と専用の入力で受け連動する候補は書き込める派生で外す)（means/typescript/viewer.md）
+- [forgiving-free-input](./forgiving-free-input.md)
+  - [入力途中の値を伝えない項目は `value` 属性で結ばず、確定した値が変わったときだけ書き込む](../../means/typescript/viewer.md#入力途中の値を伝えない項目は-value-属性で結ばず確定した値が変わったときだけ書き込む)（means/typescript/viewer.md）
 - [immediate-feedback](./immediate-feedback.md)
   - [再実行とキャンセルの結果は、業務の確定の前か後かを区別して表示する](../../means/cli.md#再実行とキャンセルの結果は業務の確定の前か後かを区別して表示する)（means/cli.md）
   - [重い同期の計算は Web Worker へ移す](../../means/typescript/coordination.md#重い同期の計算は-web-worker-へ移す)（means/typescript/coordination.md）
   - [表示までの時間は、ブラウザで入力と表示の時刻を測る結合テストで判定する](../../means/typescript/inspection.md#表示までの時間はブラウザで入力と表示の時刻を測る結合テストで判定する)（means/typescript/inspection.md）
+  - [答えを待つ間も入力と周りの表示を進める remote は、`createMemo` の代わりに `createDeferred` で読む](../../means/typescript/viewer.md#答えを待つ間も入力と周りの表示を進める-remote-はcreatememo-の代わりに-createdeferred-で読む)（means/typescript/viewer.md）
 - [non-interactive-callers](./non-interactive-callers.md)
   - [TTY の判定は標準入出力ごとに行い、非対話の判定には入力の TTY と明示の指定を使う](../../means/cli.md#tty-の判定は標準入出力ごとに行い非対話の判定には入力の-tty-と明示の指定を使う)（means/cli.md）
 - [predictable-defaults](./predictable-defaults.md)

@@ -61,6 +61,7 @@ verification が守るのは、検証の合格が、確かめた性質を実装�
   - [コンパイル時の検査と生成のツールは libs の機構に置き、使う側のビルド設定の共通のエントリポイントで一度だけ取り込む](../../means/skeleton/libs/layout.md#コンパイル時の検査と生成のツールは-libs-の機構に置き使う側のビルド設定の共通のエントリポイントで一度だけ取り込む)（means/skeleton/libs/layout.md）
   - [性能の計測と構造の静的検査は、機能の合否を判定するテストと別の区分に置く](../../means/skeleton/tests/layout.md#性能の計測と構造の静的検査は機能の合否を判定するテストと別の区分に置く)（means/skeleton/tests/layout.md）
   - [型検査は TypeScript の `tsc` で行い、型検査と lint の警告を検証のコマンドでエラーにする](../../means/typescript/inspection.md#型検査は-typescript-の-tsc-で行い型検査と-lint-の警告を検証のコマンドでエラーにする)（means/typescript/inspection.md）
+  - [シグナルへ書いた後の同期の読み取りを lint で止め、書いた値は引数か変数で渡す](../../means/typescript/viewer.md#シグナルへ書いた後の同期の読み取りを-lint-で止め書いた値は引数か変数で渡す)（means/typescript/viewer.md）
 - [model-based-state-testing](./model-based-state-testing.md)
   - [証明したモデルは実行ファイルにし、実装へ流したのと同じ操作列の観測を比べるテストオラクルに使う](../../means/lean.md#証明したモデルは実行ファイルにし実装へ流したのと同じ操作列の観測を比べるテストオラクルに使う)（means/lean.md）
   - [実装のテストの操作列と期待する観測は、TLC が書き出した状態のグラフの遷移から作る](../../means/tla-plus.md#実装のテストの操作列と期待する観測はtlc-が書き出した状態のグラフの遷移から作る)（means/tla-plus.md）

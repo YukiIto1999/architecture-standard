@@ -78,13 +78,13 @@ Types().That().ResideInNamespace("App.Domain")
 
 [`spec/`](../skeleton/core/layout.md#仕様の正本にした形式モデルは規則を持つ単位の-spec-に導いた図表シナリオと並べて置きテストからだけ参照する) に専用のプロジェクトを置き、`IsPackable` を `false` にする。製品のプロジェクトは参照に加えず、テストのプロジェクトだけが `ProjectReference` で参照する。
 SDK の既定の glob は `.csproj` より下のフォルダの `.cs` を全て取り込む。`spec/` より上にある製品の `.csproj` には `<Compile Remove="spec/**" />` を書く。書かないと、`ProjectReference` が無くてもモデルが製品のアセンブリに入る。
-アーキテクチャテストは、`spec/` のプロジェクトを実際のフォルダから見つけ、製品のアセンブリに `Spec` の名前空間の型が無いことと、製品とモデルがどちらの向きにも依存しないことを確かめる。
+アーキテクチャテストは、`spec/` のプロジェクトを実際のフォルダから見つけ、製品のアセンブリに `Spec` の名前空間の型が無いことと、製品とモデルがどちらの向きにも依存しないことを確かめる。閉じた直和の印の属性のように、業務の語も状態も持たない型の語彙だけを収めたプロジェクトは製品として扱わず、モデルから参照してよい。
 
 - 実現する: [formal-model-as-specification](../../principles/requirements/formal-model-as-specification.md)、[machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
 - 前提: 仕様の正本にした形式モデルを、C# の型と遷移の関数で書く。
 - 判定:
   - 製品のアセンブリに、`spec/` の型が入っている。
-  - 製品のプロジェクトが `spec/` のプロジェクトを参照しているか、`spec/` のプロジェクトが製品のプロジェクトを参照している。
+  - 製品のプロジェクトが `spec/` のプロジェクトを参照しているか、`spec/` のプロジェクトが、業務の語も状態も持たない型の語彙だけのプロジェクトを除く製品のプロジェクトを参照している。
   - 製品の `.csproj` から `<Compile Remove="spec/**" />` を消しても、検証のコマンドが合格する。
 
 ### 例

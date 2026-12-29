@@ -30,7 +30,7 @@ export const loadUser = (userId: UserId): Effect<HasUsers, LoadError, User> =>
 
 ## `Effect` はエントリポイントで、期限のラッパーを通してだけ実行する
 
-TypeScript の host ではエントリポイントが一つに集まらない。UI のイベントハンドラーと JSX の `on` 属性、remote の値を読む `createMemo` の計算関数、extension と host のコマンド、メッセージ、イベントのリスナー、host が呼ぶプロバイダーのメソッド、`activate` と `deactivate` がそれに当たる。プロジェクトはその形（関数を渡す登録 API のシンボルと引数の位置、オブジェクトを渡す登録 API のメソッド名、JSX の属性名、host が名前で呼ぶエクスポート関数とエントリのファイル）を構造検査の設定に列挙し、`Effect` はその内側で、プロジェクトに一つだけ置く期限のラッパー（以下 `withDeadlineEffect`）から実行する。列挙した API が本当にエントリポイントかはレビューで確かめる。テストのファイル（[inspection](./inspection.md) の定義）はラッパーの契約を外から確かめるので対象にしない。
+TypeScript の host ではエントリポイントが一つに集まらない。UI のイベントハンドラーと JSX の `on` 属性、remote の値を読む `createMemo` と `createDeferred` の計算関数、extension と host のコマンド、メッセージ、イベントのリスナー、host が呼ぶプロバイダーのメソッド、`activate` と `deactivate` がそれに当たる。プロジェクトはその形（関数を渡す登録 API のシンボルと引数の位置、オブジェクトを渡す登録 API のメソッド名、JSX の属性名、host が名前で呼ぶエクスポート関数とエントリのファイル）を構造検査の設定に列挙し、`Effect` はその内側で、プロジェクトに一つだけ置く期限のラッパー（以下 `withDeadlineEffect`）から実行する。列挙した API が本当にエントリポイントかはレビューで確かめる。テストのファイル（[inspection](./inspection.md) の定義）はラッパーの契約を外から確かめるので対象にしない。
 
 - 実現する: [effect-system](../../principles/effects/effect-system.md)
 - 判定:

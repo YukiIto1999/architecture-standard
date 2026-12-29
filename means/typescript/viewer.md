@@ -11,7 +11,7 @@
 
 ## remote の値を読む `createMemo` の計算関数は同期の関数にし、実行ごとの `AbortController` に結び付ける
 
-remote の値を読む `createMemo` の計算関数は `Effect` を実行するエントリポイントの一つで、`Effect` を `withDeadlineEffect` で実行した `AsyncResult` を返す。計算関数は、リアクティブな入力の読み取り、`AbortController` の生成、その `abort()` を呼ぶ `onCleanup` の登録を `withDeadlineEffect` の呼び出しより前に行い、その実行のコントローラーのシグナルだけを親のシグナルにする。オーナーを破棄したときもその実行の `onCleanup` が実行されるので、外のシグナルは要らない。
+remote の値を読む `createMemo` と `createDeferred` の計算関数は `Effect` を実行するエントリポイントの一つで、`Effect` を `withDeadlineEffect` で実行した `AsyncResult` を返す。計算関数は、リアクティブな入力の読み取り、`AbortController` の生成、その `abort()` を呼ぶ `onCleanup` の登録を `withDeadlineEffect` の呼び出しより前に行い、その実行のコントローラーのシグナルだけを親のシグナルにする。オーナーを破棄したときもその実行の `onCleanup` が実行されるので、外のシグナルは要らない。
 
 - 実現する: [cooperative-cancellation](../../concerns/concurrency/cooperative-cancellation.md)、[resource-release](../../concerns/concurrency/resource-release.md)
 - 判定:
@@ -42,6 +42,34 @@ const user = createMemo(() => {
 ```
 
 前者の `permissions()` は通信が確定した後に読まれ、変えても再計算されない。
+
+## 答えを待つ間も入力と周りの表示を進める remote は、`createMemo` の代わりに `createDeferred` で読む
+
+`createMemo` の計算関数が返した値を待つ間、その計算を再実行させた書き込みは画面に現れず、同じ書き込みから生じる他の表示の変化も一緒に待つ。検索語や絞り込みのように、答えが届く前に入力と周りの表示を進める読みは `createDeferred` で持ち、前の答えを残して、待っていることを `isPending` で示す。計算関数の書き方は `createMemo` と同じである。利用者が求めた読み直しで待っていることを示すなら、`refresh` の前に `affects` を呼ぶ。`isPending` は、待っていることを表示する末端の属性か文言で読む。remote の値と一緒に派生の `createMemo` の中で読むと、答えが届いたときに値の変わらない読み手まで再実行され、再実行される計算の中で要素を作る構成では、開いている Dialog や入力項目が作り直される。
+
+- 実現する: [immediate-feedback](../../concerns/interaction/immediate-feedback.md)
+- 判定:
+  - 通信を遅らせて検索語か絞り込みを変えると、答えが届くまで入力の表示が変わらない。
+  - 前の答えを残している間、待っていることが画面のどこにも現れない。
+  - 再計算の答えが届くと、値の変わらない Dialog か入力項目が作り直される。
+
+## シグナルへ書いた後の同期の読み取りを lint で止め、書いた値は引数か変数で渡す
+
+シグナルへの書き込みは、同じ同期の処理の中ではシグナルにも DOM にも現れない（反映される時点は [solidjs](./solidjs.md) の現行の設定）。書いた値を続けて使うなら、その値を引数か戻り値で渡す。二重の送信を防ぐ印のように、同じイベントの中の二度目の呼び出しが読む値は、シグナルではなく変数で持つ。書き込みで現れる要素にフォーカスを移すなら、イベントハンドラーの中で `flush()` を挟んでから移す。非同期の計算が書き込みを保留するなら、`flush()` の後も要素は現れないので、確定した後に実行される `onSettled` の中で移す。
+
+- 実現する: [machine-enforced-constraints](../../principles/verification/machine-enforced-constraints.md)
+- 判定:
+  - シグナルへ書いた後に、同じ関数の中で `flush()` も `await` も挟まずにそのシグナルかそこから導いた値を読むコードを、lint が拒まない。
+  - 送信の操作を一つのイベントの中で二度呼ぶと、二度送られる。
+
+## 入力途中の値を伝えない項目は `value` 属性で結ばず、確定した値が変わったときだけ書き込む
+
+確定した値だけを `value` 属性で結んだ項目は、同じテンプレートの名前や誤りの印が変わるたびに確定した値へ書き戻され、入力途中の文字を失う。一文字ごとにシグナルへ書く項目は `value` 属性で結ぶ。日付や読めない数のように途中の状態を伝えない項目は、確定した値の `createMemo` を読む `createEffect` から書き込む。
+
+- 実現する: [forgiving-free-input](../../concerns/interaction/forgiving-free-input.md)
+- 判定:
+  - 入力途中の項目の名前、誤りの印、説明の参照を変えると、入力途中の文字が消える。
+  - 開発ビルドで実行したテストの出力に、入力項目の `value` に対する `UNCOMMITTED_INPUT_OVERWRITTEN` の診断がある。
 
 ## 同じ種類の値の入力は、プロジェクトで一つの入力コンポーネントと一つの候補のソースで受ける
 
