@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 要求 | 誰かが達成したいこと。その人の言葉で書かれる | 依頼、チケット | 要求した人 |
 | 制約 | 交渉できない条件（法令、契約、数学的な性質、業務の不変条件） | 一次資料。守り方は型と検査 | 変えられない |
-| 決定 | 選択肢から選んだもの。理由と、戻せるかを持つ | コミット、コードの注釈、既定からの逸脱の一覧（[decision-records](../principles/documentation/decision-records.md)） | 決める権限を持つ人。エージェントは委ねられた範囲（実装の方式）だけを決める |
+| 決定 | 選択肢から選んだもの。理由と、戻せるかを持つ | コミット、コードと設定の注釈（[decision-records](../principles/documentation/decision-records.md)） | 決める権限を持つ人。エージェントは委ねられた範囲（実装の方式）だけを決める |
 | 仮説 | 決定が頼る、真偽がまだ分からない主張 | 作業の記録、決定の理由 | 確かめた証拠で更新する |
 | 仕様 | 合否を判定できる形にした、外から観測できる振る舞い（例、契約、不変条件、性質） | 型、テスト、実行可能な例（[executable-specification](../principles/verification/executable-specification.md)）。形式モデルを正本にする仕様は、そのモデル（[formal-model-as-specification](../principles/requirements/formal-model-as-specification.md)） | 決定を経て変わる |
 | 受入条件 | 所有者が成果を受け取る条件 | 依頼、チケット、受入テスト | 所有者 |

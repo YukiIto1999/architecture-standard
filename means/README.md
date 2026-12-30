@@ -63,7 +63,7 @@ means は、技術（製品、言語とエコシステム、規格・プロト�
 
 ## 採用の読み方
 
-- 採用は、各採用ファイルの `## 採用` に書いた前提が成り立つ用途で、最初に選ぶ技術を定める。別の技術を選ぶ場合は逸脱として、選んだもの、理由、見直しの契機を残す（[README](../README.md#逸脱)）。採用は選択の既定で、規範と作業の規律の強さ（必須と既定）を持たない。
+- 採用は、各採用ファイルの `## 採用` に書いた前提が成り立つ用途で、最初に選ぶ技術を定める。別の技術を選ぶことは逸脱で、理由を知らない保守者が覆しうるなら、その技術を宣言する設定かコードの注釈に理由を書く。採らなかった採用の一覧は作らない（[README](../README.md#逸脱)）。採用は選択の既定で、規範と作業の規律の強さ（必須と既定）を持たない。
 - 前提が成り立たないプロジェクトには、その採用は非適用であり、記録は要らない。例: 自分で運用するマシンを持たずマネージドなコンテナ基盤へデプロイするプロジェクトに、NixOS は非適用である。
 - 逸脱の理由には、技術的制約のほか、コスト、規模、期限、組織や顧客による基盤の指定を含めてよい。
 - 一覧に無い用途のツールは、プロジェクトが下の「選び方」に照らして選ぶ。一覧に無いことは禁止を意味しない。
@@ -496,7 +496,7 @@ CI やビルド基盤など、開発と運用に使うサービスはプロジ�
 - [デプロイと配布の定義は deploy に置く](./skeleton/README.md#デプロイと配布の定義は-deploy-に置く): [仕組みは前提が成り立つものだけを置き、その重さを利用者と寿命と変更の頻度に合わせる](../principles/scope/proportional-mechanisms.md)
 - [製品がライブラリなら、公開 API を製品の契約にし、エントリポイントと deploy を置かない](./skeleton/README.md#製品がライブラリなら公開-api-を製品の契約にしエントリポイントと-deploy-を置かない): [モジュールは変わりやすい決定を隠し、目的を表す最小の契約だけを公開する](../principles/modularity/information-hiding.md)
 - [どの単位の前提にも当たらない成果物は、変更理由を共有する最も近い単位の内側に置く](./skeleton/README.md#どの単位の前提にも当たらない成果物は変更理由を共有する最も近い単位の内側に置く): [業務モデルは変更を求める役割と理由で分け、形の似たデータや処理を理由にまとめない](../principles/modularity/split-by-change-reason.md)、[置き場と書き方は、共有の規約と、同じ目的で既にある書き方に揃える](../principles/code/consistent-patterns.md)
-- [継続する読み手の文書はルートの docs に、作業の記録はチェックアウトの中のバージョン管理しない work に置く](./skeleton/README.md#継続する読み手の文書はルートの-docs-に作業の記録はチェックアウトの中のバージョン管理しない-work-に置く): [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](../principles/documentation/separate-document-types.md)、[判断の理由はコミットとコードの注釈に置き、今も適用されている既定からの逸脱だけを、システムの性質と同じ一か所に現在の一覧として保つ](../principles/documentation/decision-records.md)
+- [継続する読み手の文書はルートの docs に、作業の記録はチェックアウトの中のバージョン管理しない work に置く](./skeleton/README.md#継続する読み手の文書はルートの-docs-に作業の記録はチェックアウトの中のバージョン管理しない-work-に置く): [継続する読み手の文書と作業の記録を分け、作業の記録は保守の対象にしない](../principles/documentation/separate-document-types.md)、[判断の理由はコミットとコードの注釈に置き、従っていない既定や採らなかった選択肢の一覧を作らない](../principles/documentation/decision-records.md)
 - [依存はエントリポイントと adapter から業務の判断へ一方向に張り、ルートの単位をまたぐ依存は表と許可リストの辺に限る](./skeleton/README.md#依存はエントリポイントと-adapter-から業務の判断へ一方向に張りルートの単位をまたぐ依存は表と許可リストの辺に限る): [依存は変わりにくい方針へ一方向に向け、循環を作らない](../principles/modularity/stable-abstract-dependencies.md)、[モジュールは変わりやすい決定を隠し、目的を表す最小の契約だけを公開する](../principles/modularity/information-hiding.md)
 - [ルートの単位をまたぐ依存の表を、ルートの tests のアーキテクチャテストで検査する](./skeleton/README.md#ルートの単位をまたぐ依存の表をルートの-tests-のアーキテクチャテストで検査する): [繰り返し破られた制約と破れると守るものが壊れる制約は、判定できる最も内側の機械検査に固定し、迂回できない入口で強制する](../principles/verification/machine-enforced-constraints.md)
 - [adapter は公開する操作ごとに置き、generated と core の公開 API の間だけに依存する](./skeleton/contracts/adapters.md#adapter-は公開する操作ごとに置きgenerated-と-core-の公開-api-の間だけに依存する): [置き場と書き方は、共有の規約と、同じ目的で既にある書き方に揃える](../principles/code/consistent-patterns.md)、[具体の選択はコンポジションルートだけが行い、構成要素は依存を型に現れる形で受け取る](../principles/modularity/composition-root.md)
