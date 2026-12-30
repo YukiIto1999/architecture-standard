@@ -10,14 +10,19 @@ ZITADEL を自己ホストで動かすのを既定とし、ログインの画面
 前提は `利用者: 特定の人 / 不特定多数` の利用者を認証し、任せられる組織の ID プロバイダーが無いこと。
 組織の ID プロバイダーがあるシステムには非適用で、それに直接つなぐ。
 
-現行の設定（2026-12-28 確認、ZITADEL v4.23.2）:
+現行の設定（2026-12-31 確認、ZITADEL v4.23.2）:
 
 - 本体（`ghcr.io/zitadel/zitadel`）と Login v2（`ghcr.io/zitadel/zitadel-login`）は別のコンテナで、同じ版に揃える。本体は改変せず、別のプロセスとして API で使う（本体は AGPL-3.0-only、Login v2 は MIT）。
-- 環境変数は `ZITADEL_` で始まる。下ではこの接頭辞を省いて書く。
+- 本体の環境変数は `ZITADEL_` で始まる。下ではこの接頭辞を省いて書く。Login v2 の環境変数は、下に書く名前がそのままの名前である。
 - 起動は `init`（データベースと役の作成、一度だけ）、`setup`（版ごとの移行）、`start`（常駐）に分ける。更新は、新しい版の `setup` を流してから `start` を入れ替える。
+- 本体は待ち受けを始めてから約 1 秒の間、REST の口（`/admin/v1`、`/management/v1`、`/auth/v1`）への要求に 503 を返し、口は一つずつ別に開く。`/debug/ready` はデータベースだけを確かめるので、その間も 200 を返す。起動の直後に API を呼ぶ処理は、使う口のそれぞれの `/healthz`（`/admin/v1/healthz` など）が 200 を返すまで待つ。この `/healthz` もインスタンスをホスト名から引くので、外側のホスト名を渡さないと 404 になる。
 - `ExternalDomain`、`ExternalPort`、`ExternalSecure` が発行者の URL を決め、変えたら `setup` をやり直す。前段のプロキシは本体まで HTTP/2（平文なら h2c）でつなぎ、`X-Forwarded-Proto` を外側の `https` のまま渡す。内側の段が `http` で上書きすると発行者が変わり、ログインが発行者の不一致で失敗する。
 - `DEFAULTINSTANCE_` と `FIRSTINSTANCE_` の設定は、インスタンスを作るときだけ効く。`SYSTEMDEFAULTS_` は起動のたびに効く。
 - masterkey はちょうど 32 文字で、後から変えられない。失うと、暗号化して保存した値を読めない。
+- 起動の設定の `SystemAPIUsers` に公開鍵を置いた主体（システムユーザー）は、対の秘密鍵で署名した JWT をそのまま提示して API を呼べる。`Memberships` を書かないと `SYSTEM_OWNER` になり、インスタンスを消せる一方で、方針は書けない。`MemberType: System` の役割はすべてのインスタンスに及び、一つに限るなら `IAM` とインスタンスの ID を書く。
+- Login v2 は、`AUDIENCE`、`SYSTEM_USER_ID`、`SYSTEM_USER_PRIVATE_KEY_FILE` を渡すとシステムユーザーとして名乗る。`/ui/v2/login` の下は Login v2 へ、残りは本体へ送る。
+- Login v2 は、本体から読んだ方針を 15 分、許す言語と見た目を 60 分までキャッシュし、期限を過ぎた最初の要求にも古い値を返す。`API_CACHE_ENABLED` を `false` にすると、キャッシュせずに毎回読む。
+- Login v2 の画面の言語は、利用者が選んだ言語（クッキー）、ブラウザの言語、インスタンスの既定の言語の順に決まる。クッキーの言語が許す言語に無ければ、ブラウザの言語を見ずに既定の言語になる。一つの言語だけで出すなら、既定の言語をその言語に替えてから、制限（restrictions）の `allowedLanguages` をその言語だけにする。既定の言語を含まない制限は拒まれる。
 - ID Token は `acr` を持たず、`acr_values` は無視される。Login v2 は `max_age` で再認証させず、`prompt=login` では再認証させる。
 - JWT の `typ` は、ID Token、アクセストークン、ログアウトトークンのどれも `JWT` である。
 - 利用状況の送信は `ServicePing.Enabled: false` で止める。
@@ -39,13 +44,14 @@ ZITADEL を自己ホストで動かすのを既定とし、ログインの画面
 
 ### 方針の設定は既定のまま使わず、構成として宣言して適用し、動いている値と照合する
 
-インスタンスの方針（ログイン、パスワード、ロック、トークンの期限）、プロジェクト、アプリケーション、役割は、リポジトリの構成から Terraform の provider か API で適用する。`DEFAULTINSTANCE_` の環境変数は最初の値を決めるだけで、後から変えても効かない。適用した後に API で現在の値を読み、宣言と一致することを確かめる。
+インスタンスの方針（ログイン、パスワード、ロック、トークンの期限）、プロジェクト、アプリケーション、役割は、リポジトリの構成から Terraform の provider か API で適用する。`DEFAULTINSTANCE_` の環境変数は最初の値を決めるだけで、後から変えても効かない。適用した後に API で現在の値を読み、宣言と一致することを確かめる。Login v2 はキャッシュした古い方針で画面を出し続けるので、キャッシュを止めていなければ、方針を変えて適用したら起動し直す。
 既定は、自己登録を許し、多要素を求めず、失敗の上限を持たない。`利用者: 特定の人` のシステムでは `AllowRegister` を false にする。
-未登録の利用者名を応答で区別させないように、`IgnoreUnknownUsernames` を true、`ShouldShowLockoutFailure` を false にする。この設定で揃うのは、パスワードの画面へ進む利用者の応答だけである。Login v2 は、パスキーか外部の ID プロバイダーを使う利用者をそれぞれの画面へ送るので、遷移の違いから登録済みだと分かる。送信元ごとの上限で名前を順に試す速さを抑え、残る差を逸脱として残す。
+未登録の利用者名を応答で区別させないように、`IgnoreUnknownUsernames` を true、`ShouldShowLockoutFailure` を false にする。後の値は API の入力にも応答にも無く、ロックの方針を API で更新すると false になる。この設定で揃うのは、パスワードの画面へ進む利用者の応答だけである。Login v2 は、パスキーか外部の ID プロバイダーを使う利用者をそれぞれの画面へ送るので、遷移の違いから登録済みだと分かる。送信元ごとの上限で名前を順に試す速さを抑え、残る差を逸脱として残す。
 
 - 実現する: [delegate-authentication](../concerns/authentication/delegate-authentication.md)、[opaque-denial](../concerns/authorization/opaque-denial.md)
 - 判定:
   - 方針の設定が構成に宣言されていないか、動いている値が宣言と違う。
+  - 方針を変えて適用した後も、キャッシュを持つ Login v2 を起動し直さずに使っている。
   - 作った後のインスタンスの方針を、`DEFAULTINSTANCE_` の環境変数で変えたつもりでいる。
   - `利用者: 特定の人` のシステムで、自己登録を許している。
   - `IgnoreUnknownUsernames` が false か、`ShouldShowLockoutFailure` が true である。
@@ -167,14 +173,16 @@ JWT にすると、ID Token と `typ` も `aud` も同じになり、API が ID 
 ### サービス間の呼び出しは、呼び出し元ごとのサービスの主体の鍵で署名した JWT を、短命のトークンに替える
 
 呼び出し元ごとにサービスの主体を作り、公開鍵だけを `AddKey` で登録し、JWT profile で短命のアクセストークンを得る。client credentials のシークレットは、この方式を使えない呼び出し元に限る。
-個人アクセストークン（PAT）を使うのは、それを必要とする Login v2 だけにし、期限を付けて差し替える。Login v2 の主体には `IAM_LOGIN_CLIENT` だけを与える。
+Login v2 と、方針の設定を適用するジョブは、システムユーザーとしてそれぞれの鍵で名乗らせる。インスタンスを作る前から公開鍵を登録でき、最初の資格情報を別に配らずに済む。Login v2 の主体には `IAM_LOGIN_CLIENT` だけを、適用するジョブの主体には方針を書ける `IAM_OWNER` だけを与える。
+個人アクセストークン（PAT）は、提示するだけで使え、期限まで有効なので、呼び出しに使わない。例外は、最初の主体の鍵を `FIRSTINSTANCE_PATPATH` の PAT で登録する一度だけで、その PAT は、登録と同じ手順の中で本体とファイルの両方から消す。
 ZITADEL は外部のワークロード ID（クラウド、Kubernetes、CI の発行者）を受け入れない。基盤が短命の識別子を発行するなら、受け手が基盤の発行者を直接検証し、ZITADEL を通さない。
 
 - 実現する: [workload-identity](../concerns/authentication/workload-identity.md)、[least-privilege](../concerns/authorization/least-privilege.md)
 - 判定:
   - 複数の呼び出し元が、一つのサービスの主体か鍵を共有している。
-  - Login v2 の他に PAT で呼び出しているか、PAT に期限が無いか、差し替えない前提の遠い期限を付けている。
-  - Login v2 の主体に、`IAM_LOGIN_CLIENT` を超える役割がある。
+  - 最初の鍵の登録のほかの呼び出しに、PAT を使っている。
+  - 最初の鍵を登録する手順が、使った PAT を本体とファイルに残したまま終わる。
+  - Login v2 の主体に `IAM_LOGIN_CLIENT` を超える役割があるか、適用するジョブの主体が `SYSTEM_OWNER` である。
 
 ### Actions v2 の通知は、署名と時刻を確かめ、本文の instanceID、aggregateID、sequence を通知の ID にし、取りこぼしを API で補う
 
